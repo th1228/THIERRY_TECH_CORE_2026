@@ -452,11 +452,11 @@ class C2SovereignIntelligenceEngine:
         matplotlib.use('Agg')
         import matplotlib.pyplot as plt
         from scipy.interpolate import make_interp_spline
-        
-        anos_raw = np.array([0] + list(projecoes.keys()))
-        v_degradado_raw = np.array([self.aum] + [info["metricas"]["valuation_degradado"] for info in projecoes.values()])
-        v_otimizado_raw = np.array([self.aum] + [info["recuperacao"]["valuation_otimizado"] for info in projecoes.values()])
-        
+
+        anos_raw = np.array([0] + list(projecoes.keys()), dtype=float)
+        v_degradado_raw = np.array([self.aum] + [info["metricas"]["valuation_degradado"] for info in projecoes.values()], dtype=float)
+        v_otimizado_raw = np.array([self.aum] + [info["recuperacao"]["valuation_otimizado"] for info in projecoes.values()], dtype=float)
+
         if len(anos_raw) > 2:
             anos_smooth = np.linspace(anos_raw.min(), anos_raw.max(), 400)
             spl_deg = make_interp_spline(anos_raw, v_degradado_raw, k=2)
@@ -469,34 +469,145 @@ class C2SovereignIntelligenceEngine:
             v_degradado = v_degradado_raw
             v_otimizado = v_otimizado_raw
 
-        oscilacao = np.sin(anos_plot * 1.2) * (self.aum * 0.015)
-        v_pulso_dinamico = v_degradado + (v_otimizado - v_degradado) * 0.70 + oscilacao
+        oscilacao = np.sin(anos_plot * 1.2) * (self.aum * 0.012)
+        v_pulso_dinamico = v_degradado + (v_otimizado - v_degradado) * 0.72 + oscilacao
 
-        fig, ax = plt.subplots(figsize=(4.85, 1.25), dpi=300)
-        fig.patch.set_facecolor('#0A1128')
-        ax.set_facecolor('#0A1128')
-        
-        ax.plot(anos_plot, v_otimizado, color='#D4AF37', linewidth=1.1, label='Curva Otimizada (IEP & Oximetria)', linestyle='--')
-        ax.plot(anos_plot, v_degradado, color='#C0392B', linewidth=1.0, label='Linha de Base de Erosão', linestyle=':')
-        ax.plot(anos_plot, v_pulso_dinamico, color='#00875A', linewidth=1.1, label='Pulso Quântico 528Hz', linestyle='--')
-        
+        fig, ax = plt.subplots(figsize=(5.03, 1.85), dpi=300)
+        fig.patch.set_facecolor('#FFFFFF')
+        ax.set_facecolor('#F8FAFC')
+
+        ax.fill_between(anos_plot, v_degradado, v_otimizado, color='#15803D', alpha=0.08)
+        ax.plot(anos_plot, v_otimizado, color='#15803D', linewidth=1.6, label='Curva Blindada (IEP & Oximetria)')
+        ax.plot(anos_plot, v_pulso_dinamico, color='#B8860B', linewidth=1.25, linestyle='--', label='Pulso 528Hz / Trajetória Dinâmica')
+        ax.plot(anos_plot, v_degradado, color='#B91C1C', linewidth=1.35, linestyle=':', label='Erosão Sem Blindagem')
+
+        ax.scatter(anos_raw, v_otimizado_raw, color='#15803D', s=14, zorder=4)
+        ax.scatter(anos_raw, v_degradado_raw, color='#B91C1C', s=14, zorder=4)
+
         ax.set_xlim(0, 15)
         ax.set_xticks([0, 5, 10, 15])
-        
-        ax.set_title('PULSO DE RECUPERAÇÃO BIOMÉTRICA & TRAJETÓRIA DE VALUATION', fontsize=5.5, fontname='sans-serif', weight='bold', color='#FFFFFF', pad=4)
-        ax.set_xlabel('Horizonte Temporal (Anos)', fontsize=4.5, color='#BDC3C7', weight='bold')
-        ax.set_ylabel('Valuation (€ M)', fontsize=4.5, color='#BDC3C7', weight='bold')
-        ax.tick_params(axis='both', which='major', labelsize=4.0, colors='#BDC3C7')
-        
-        ax.grid(True, linestyle='--', alpha=0.15, color='#FFFFFF')
-        ax.legend(loc='lower left', fontsize=3.2, frameon=True, facecolor='#0A1128', edgecolor='#D4AF37', labelcolor='#FFFFFF')
-        
-        for spine in ax.spines.values():
-            spine.set_edgecolor('#D4AF37')
-            spine.set_linewidth(0.4)
-            
-        plt.tight_layout()
-        plt.savefig(caminho_grafico, facecolor=fig.get_facecolor(), edgecolor='none')
+
+        titulo_g = (
+            "TRAJETÓRIA DE VALUATION & BLINDAGEM (0–15 ANOS)"
+            if self.lang != "EN"
+            else "VALUATION & SHIELDING TRAJECTORY (0–15 YEARS)"
+        )
+        eixo_x = "Horizonte (Anos)" if self.lang != "EN" else "Horizon (Years)"
+        eixo_y = "Valuation (€ M)" if self.lang != "EN" else "Valuation (€M)"
+
+        ax.set_title(titulo_g, fontsize=6.5, fontname='sans-serif', weight='bold', color='#0A1128', loc='left', pad=5)
+        ax.set_xlabel(eixo_x, fontsize=5.2, color='#334155', weight='bold')
+        ax.set_ylabel(eixo_y, fontsize=5.2, color='#334155', weight='bold')
+        ax.tick_params(axis='both', which='major', labelsize=4.8, colors='#334155')
+
+        ax.grid(True, linestyle='--', linewidth=0.5, alpha=0.45, color='#CBD5E1')
+        ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+        ax.spines['left'].set_color('#94A3B8')
+        ax.spines['bottom'].set_color('#94A3B8')
+
+        ax.legend(
+            loc='lower left',
+            fontsize=4.2,
+            frameon=True,
+            facecolor='#FFFFFF',
+            edgecolor='#CBD5E1',
+            labelcolor='#0F172A'
+        )
+
+        plt.tight_layout(pad=0.35)
+        plt.savefig(caminho_grafico, dpi=300, facecolor=fig.get_facecolor(), edgecolor='none', bbox_inches='tight')
+        plt.close()
+
+    def _gerar_grafico_eixos_soberano(self, projecoes: dict, caminho_grafico: str = "chart_eixos_temp.png"):
+        """Segundo gráfico analítico: divergência por eixos (Sustentação/ROI em verde vs. Risco/Erosão em vermelho)."""
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+
+        r15 = projecoes.get(15, {}).get("recuperacao", {})
+        m15 = projecoes.get(15, {}).get("metricas", {})
+
+        integr = float(r15.get("integridade_tratada", min(99.5, self.oximetria)))
+        ganho_pct = min(98.0, max(25.0, (self.iep * 0.65) + 25.0))
+        estab_528 = min(99.0, max(35.0, 60.0 + float(self.coerencia_biogenica or 0.28) * 90.0))
+
+        ive_risco = -min(95.0, max(12.0, float(m15.get("ive_score", 35.0))))
+        wacc_pressao = -min(95.0, max(10.0, float(m15.get("wacc_atual", 11.5)) * 4.5))
+        ameaca_vet = -min(95.0, max(10.0, self.ameaca * 110.0))
+
+        if self.lang == "EN":
+            labels = [
+                "Integrity (+)",
+                "IEP Shield (+)",
+                "528Hz Stability (+)",
+                "IVE Risk (-)",
+                "WACC Load (-)",
+                "Threat Vector (-)",
+            ]
+            titulo = "AXIS DIVERGENCE MATRIX: SHIELDING (+) vs. RISK EXPOSURE (-)"
+            eixo_y = "Score / Impact"
+        else:
+            labels = [
+                "Integridade (+)",
+                "Blindagem IEP (+)",
+                "Estab. 528Hz (+)",
+                "Risco IVE (-)",
+                "Pressão WACC (-)",
+                "Vetor Ameaça (-)",
+            ]
+            titulo = "MATRIZ DE DIVERGÊNCIA POR EIXOS: BLINDAGEM (+) vs. RISCO (-)"
+            eixo_y = "Índice / Impacto"
+
+        valores = [
+            round(integr, 1),
+            round(ganho_pct, 1),
+            round(estab_528, 1),
+            round(ive_risco, 1),
+            round(wacc_pressao, 1),
+            round(ameaca_vet, 1),
+        ]
+        cores = ['#15803D' if v >= 0 else '#B91C1C' for v in valores]
+        x_pos = np.arange(len(labels))
+
+        fig, ax = plt.subplots(figsize=(5.11, 1.85), dpi=300)
+        fig.patch.set_facecolor('#FFFFFF')
+        ax.set_facecolor('#F8FAFC')
+
+        ax.axhspan(0, 115, color='#15803D', alpha=0.04)
+        ax.axhspan(-115, 0, color='#B91C1C', alpha=0.04)
+        ax.axhline(0, color='#1E293B', linewidth=0.9)
+
+        barras = ax.bar(x_pos, valores, width=0.46, color=cores, edgecolor='#0F172A', linewidth=0.4, zorder=3)
+        ax.plot(x_pos, valores, color='#0F172A', linewidth=0.8, linestyle=':', marker='o', markersize=2.8, zorder=4)
+
+        for barra, val in zip(barras, valores):
+            y_txt = val + 4.0 if val >= 0 else val - 9.5
+            ax.text(
+                barra.get_x() + barra.get_width() / 2.0,
+                y_txt,
+                f"{val:+.1f}",
+                ha='center',
+                va='bottom' if val >= 0 else 'top',
+                fontsize=4.6,
+                fontweight='bold',
+                color='#15803D' if val >= 0 else '#B91C1C',
+            )
+
+        ax.set_ylim(-115, 118)
+        ax.set_xticks(x_pos)
+        ax.set_xticklabels(labels, fontsize=4.5, fontweight='bold', color='#0F172A')
+        ax.set_ylabel(eixo_y, fontsize=5.0, fontweight='bold', color='#334155')
+        ax.set_title(titulo, fontsize=6.5, fontweight='bold', color='#0A1128', loc='left', pad=5)
+        ax.tick_params(axis='y', labelsize=4.6, colors='#334155')
+        ax.grid(True, axis='y', linestyle='--', linewidth=0.45, alpha=0.4, color='#CBD5E1')
+        ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+        ax.spines['left'].set_color('#94A3B8')
+        ax.spines['bottom'].set_color('#94A3B8')
+
+        plt.tight_layout(pad=0.35)
+        plt.savefig(caminho_grafico, dpi=300, facecolor=fig.get_facecolor(), edgecolor='none', bbox_inches='tight')
         plt.close()
 
     def _gerar_briefing_inteligencia(self, anos: int, ive: float, atrito: float, deslocamento: float) -> str:
@@ -756,21 +867,33 @@ class C2SovereignIntelligenceEngine:
         _os_patch.close(fd_g)
         self._gerar_grafico_erosao(dados_motor["projecao_temporal"], caminho_grafico_temp)
 
+        fd_e, caminho_grafico_eixos = tempfile.mkstemp(
+            prefix=f"c2_axes_{uuid.uuid4().hex[:8]}_",
+            suffix=".png"
+        )
+        os.close(fd_e)
+        self._gerar_grafico_eixos_soberano(dados_motor["projecao_temporal"], caminho_grafico_eixos)
+
+        # --- PATCH MARCA DAGUA GLOBAL THIERRY C2 ---
+        # --- PATCH MARCA DAGUA GLOBAL THIERRY VISIVEL ---
         def _desenhar_elementos_pagina(canvas, doc):
             canvas.saveState()
-            canvas.translate(A4[0] / 2.0, (A4[1] / 2.0) + 30)
-            canvas.rotate(30)
-            canvas.setFont("Helvetica-Bold", 26)
-            canvas.setFillColor(colors.Color(0.77, 0.63, 0.35, alpha=0.03))
-            canvas.drawCentredString(0, 0, "GLOBAL QUANTUM PLATINUM • THIERRY TECHNOLOGY CONCEPT GLOBAL")
+            canvas.translate(A4[0] / 2.0, A4[1] / 2.0)
+            canvas.rotate(35)
+            canvas.setFont("Helvetica-Bold", 44)
+            # Verde #15803D com alpha=0.18: visível com clareza sem cobrir a leitura
+            canvas.setFillColor(colors.Color(0.082, 0.502, 0.239, alpha=0.18))
+            canvas.drawCentredString(0, 18, "Global Thierry")
+            canvas.setFont("Helvetica-Bold", 11)
+            canvas.setFillColor(colors.Color(0.722, 0.525, 0.043, alpha=0.20))
+            canvas.drawCentredString(0, -10, "THIERRY TECHNOLOGY CONCEPT GLOBAL")
             canvas.restoreState()
-            
+
             canvas.saveState()
             canvas.setStrokeColor(colors.HexColor('#B8860B'))
             canvas.setLineWidth(0.75)
-            # Margens sincronizadas com o doc (42pt)
             canvas.line(42, 36, A4[0] - 42, 36)
-            
+
             canvas.setFont("Helvetica", 7)
             canvas.setFillColor(colors.HexColor('#0A1128'))
             canvas.drawString(42, 24, "Classificado • C2 Quantum Intelligence & UHNW Nexus (528Hz Active)")
@@ -778,7 +901,6 @@ class C2SovereignIntelligenceEngine:
             canvas.drawRightString(A4[0] - 42, 24, f"GLOBAL SEAL • PÁGINA {pagina_atual} • PQC SECURED")
             canvas.restoreState()
 
-        # ==================== CONFIGURAÇÃO DO DOCUMENTO A4 INTERNACIONAL ====================
         doc = SimpleDocTemplate(
             caminho_salvamento,
             pagesize=A4,
@@ -856,7 +978,7 @@ class C2SovereignIntelligenceEngine:
 
         elementos_bloco_unificado = []
         if os.path.exists(caminho_grafico_temp):
-            elementos_bloco_unificado.append(Image(caminho_grafico_temp, width=503, height=90))
+            elementos_bloco_unificado.append(Image(caminho_grafico_temp, width=503, height=125))
         
         t_divisor_prata = Table([[""]], colWidths=[503], rowHeights=[2])
         t_divisor_prata.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#BDC3C7'))]))
@@ -905,6 +1027,23 @@ class C2SovereignIntelligenceEngine:
         story.append(bloco_mestre_tabela)
         story.append(Spacer(1, 3))
         story.append(Paragraph(self._obter_texto_analitico_bloco_1().strip(), styles['ExecutiveSummaryBlock']))
+
+        if os.path.exists(caminho_grafico_eixos):
+            story.append(Spacer(1, 5))
+            caixa_eixos = Table(
+                [[Image(caminho_grafico_eixos, width=499, height=125)]],
+                colWidths=[511]
+            )
+            caixa_eixos.setStyle(TableStyle([
+                ('BACKGROUND', (0, 0), (-1, -1), colors.HexColor('#FFFFFF')),
+                ('BOX', (0, 0), (-1, -1), 0.8, CARD_BORDER),
+                ('TOPPADDING', (0, 0), (-1, -1), 4),
+                ('BOTTOMPADDING', (0, 0), (-1, -1), 4),
+                ('LEFTPADDING', (0, 0), (-1, -1), 5),
+                ('RIGHTPADDING', (0, 0), (-1, -1), 5),
+                ('ALIGN', (0, 0), (-1, -1), 'CENTER'),
+            ]))
+            story.append(caixa_eixos)
         story.append(PageBreak())
 
         # ==================== PÁGINA 3: SEÇÃO II - CARDS & BLOCO I ====================
@@ -1080,11 +1219,12 @@ class C2SovereignIntelligenceEngine:
 
         doc.build(story, onFirstPage=_desenhar_elementos_pagina, onLaterPages=_desenhar_elementos_pagina)
 
-        if os.path.exists(caminho_grafico_temp):
-            try:
-                os.remove(caminho_grafico_temp)
-            except:
-                pass
+        for tmp_arq in (caminho_grafico_temp, caminho_grafico_eixos):
+            if tmp_arq and os.path.exists(tmp_arq):
+                try:
+                    os.remove(tmp_arq)
+                except Exception:
+                    pass
 
         return str(caminho_salvamento)
 
