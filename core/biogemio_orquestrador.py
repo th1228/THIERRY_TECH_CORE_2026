@@ -1,8 +1,42 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
-THIÉRRY TECHNOLOGY CONCEPT GLOBAL - MAIN ORCHESTRATOR & SOVEREIGN NODE
-Módulo Master Central com Roteamento por Gateways (Biogêmeos, Clínica e Salão/Tricologia),
-Gerador de Dossiês PDF Nativos e Criptografia ECDSA Padrão Tier-1 de Mônaco.
+THIERRY TECHNOLOGY CONCEPT GLOBAL - MAIN ORCHESTRATOR & SOVEREIGN NODE
+Modulo Master Central com Roteamento por Gateways (Biogemeos, Clinica e Salao/Tricologia),
+Gerador de Dossies PDF Nativos e Criptografia ECDSA Padrao Tier-1 de Monaco.
 """
 
 from datetime import datetime
@@ -24,9 +58,9 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
-import fitz  # PyMuPDF para conversão dinâmica de PDF em imagem
+import fitz  # PyMuPDF para conversao dinamica de PDF em imagem
 
-# Garantia de Criptografia Assimétrica de nível bancário para Mônaco
+# Garantia de Criptografia Assimetrica de nivel bancario para Monaco
 try:
     from cryptography.hazmat.primitives.asymmetric import ec
     from cryptography.hazmat.primitives import hashes, serialization
@@ -39,7 +73,7 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
-# --- CAMINHO BASE BLINDADO (À PROVA DE DESZIPAGEM) ---
+# --- CAMINHO BASE BLINDADO (A PROVA DE DESZIPAGEM) ---
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.append(str(BASE_DIR))
 
@@ -49,7 +83,7 @@ PASTA_VAULT.mkdir(parents=True, exist_ok=True)
 PASTA_PDFS_FINAIS = BASE_DIR / "pdfs_finais"
 PASTA_PDFS_FINAIS.mkdir(parents=True, exist_ok=True)
 
-# --- CAMADA DE SEGURANÇA E FALLBACKS ---
+# --- CAMADA DE SEGURANCA E FALLBACKS ---
 class LogSeguroFallback:
     def registrar(self, modulo: str, acao: str, desc: str) -> None:
         print(f"[LOG SEGURO] [{modulo}] {acao}: {desc}")
@@ -60,7 +94,7 @@ try:
 except ImportError:
     LogSeguro = LogSeguroFallback
 
-# --- IMPORTAÇÃO DOS MÓDULOS NATIVOS DO ECOSSISTEMA TCC GLOBAL ---
+# --- IMPORTACAO DOS MODULOS NATIVOS DO ECOSSISTEMA TCC GLOBAL ---
 ValidadorLocal: Any = None
 try:
     from core.validador_licenca import ValidadorLocal # type: ignore
@@ -73,7 +107,7 @@ except ImportError:
     def validar_geofencing_global(*args: Any, **kwargs: Any) -> bool: return True # type: ignore
     def gerar_token_titular_global() -> str: return "TCC-GLOBAL-FALLBACK" # type: ignore
 
-# --- IMPORTAÇÃO DA MEMÓRIA COMUM OFICIAL DO SISTEMA ---
+# --- IMPORTACAO DA MEMORIA COMUM OFICIAL DO SISTEMA ---
 try:
     from memoria_comum import memoria_global # type: ignore
 except ImportError:
@@ -82,7 +116,7 @@ except ImportError:
     except ImportError:
         memoria_global = None
 
-# --- IMPORTAÇÃO DOS MOTORES DE CADA NICHO ---
+# --- IMPORTACAO DOS MOTORES DE CADA NICHO ---
 MotorBiociberneticoUHNW: Any = None
 try:
     from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW # type: ignore
@@ -112,7 +146,7 @@ try:
 except ImportError:
     pass
 
-# --- IMPORTAÇÃO DO AUDITOR DE INTEGRIDADE GLOBAL ---
+# --- IMPORTACAO DO AUDITOR DE INTEGRIDADE GLOBAL ---
 try:
     from auditor_integridade_global import AuditorIntegridadeGlobal # type: ignore
 except ImportError:
@@ -127,7 +161,7 @@ except ImportError:
 
 
 # =====================================================================
-# 1. NÚCLEO CRIPTOGRÁFICO DE AUDITORIA REAL TIER-1 (ECDSA AUTÊNTICO)
+# 1. NUCLEO CRIPTOGRAFICO DE AUDITORIA REAL TIER-1 (ECDSA AUTENTICO)
 # =====================================================================
 class AuditoriaMonacoComplianceTier1:
     def __init__(self, ledger_dir: Path, lang: str = "PT"):
@@ -243,21 +277,21 @@ class AuditoriaMonacoComplianceTier1:
                         ec.ECDSA(hashes.SHA256())  # type: ignore[arg-type]
                     )
                 except Exception:
-                    return {"status_valido": False, "erro": f"Assinatura criptográfica violada/falsa na linha {i+1}"}
+                    return {"status_valido": False, "erro": f"Assinatura criptografica violada/falsa na linha {i+1}"}
                 
                 hash_esperado = bloco["proof_hash"]
                 
-        return {"status_valido": True, "mensagem": "Cadeia e chaves assimétricas Mônaco Tier-1 100% íntegras."}
+        return {"status_valido": True, "mensagem": "Cadeia e chaves assimetricas Monaco Tier-1 100% integras."}
 
 
 auditor_ledger = AuditoriaMonacoComplianceTier1(PASTA_VAULT)
 
 
 # =====================================================================
-# 2. MOTOR NATIVO INTERNO DE GERAÇÃO DE DOSSIÊS EM PDF
+# 2. MOTOR NATIVO INTERNO DE GERACAO DE DOSSIES EM PDF
 # =====================================================================
 def gerar_dossie_monaco_nativo(dados_paciente: Dict[str, Any]) -> str:
-    nome_cli = str(dados_paciente.get("nome", "THIÉRRY RODRIGUES"))
+    nome_cli = str(dados_paciente.get("nome", "THIERRY RODRIGUES"))
     nome_arquivo = f"Dossie_Auditoria_Monaco_{nome_cli.replace(' ', '_')}.pdf"
     caminho_saida = PASTA_PDFS_FINAIS / nome_arquivo
 
@@ -271,19 +305,19 @@ def gerar_dossie_monaco_nativo(dados_paciente: Dict[str, Any]) -> str:
     estilo_cab = ParagraphStyle('CabTabelaMonaco', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=10, textColor=colors.HexColor('#D4AF37'))
 
     story.append(Paragraph("THIERRY TECHNOLOGY CONCEPT GLOBAL • MONACO TIER-1", estilo_sub))
-    story.append(Paragraph("DOSSIÊ DE AUDITORIA BIOMÉTRICA SOBERANA UHNW", estilo_titulo))
-    story.append(Paragraph("Relatório Certificado por Assinatura Assimétrica ECDSA Padrão Mônaco", estilo_sub))
+    story.append(Paragraph("DOSSIE DE AUDITORIA BIOMETRICA SOBERANA UHNW", estilo_titulo))
+    story.append(Paragraph("Report Certificado por Assinatura Assimetrica ECDSA Padrao Monaco", estilo_sub))
     story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#D4AF37'), spaceBefore=4, spaceAfter=12))
 
-    story.append(Paragraph(f"<b>Titular Certificado:</b> {nome_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Idade Biológica:</b> {dados_paciente.get('idade_bio', '31 Anos')} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Densidade:</b> {dados_paciente.get('densidade', '128 fios/cm²')}", estilo_texto))
+    story.append(Paragraph(f"<b>Holder Certificado:</b> {nome_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Idade Biologica:</b> {dados_paciente.get('idade_bio', '31 Anos')} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Density:</b> {dados_paciente.get('density', '128 strands/cm²')}", estilo_texto))
     story.append(Spacer(1, 10))
 
     tabela_resumo_dados = [
-        [Paragraph("Indicador Biocibernético", estilo_cab), Paragraph("Medição em Tempo Real", estilo_cab), Paragraph("Status Tier-1", estilo_cab)],
-        [Paragraph("Tônico Vagal / Estresse", estilo_texto), Paragraph(str(dados_paciente.get('estresse', 'Moderado')), estilo_texto), Paragraph("Estável / Calibrado", estilo_texto)],
+        [Paragraph("Indicador Biocibernetico", estilo_cab), Paragraph("Medicao em Tempo Real", estilo_cab), Paragraph("Status Tier-1", estilo_cab)],
+        [Paragraph("Tonico Vagal / Estresse", estilo_texto), Paragraph(str(dados_paciente.get('estresse', 'Moderado')), estilo_texto), Paragraph("Estavel / Calibrado", estilo_texto)],
         [Paragraph("Atividade ATP Celular", estilo_texto), Paragraph(str(dados_paciente.get('atp', '84.2%')), estilo_texto), Paragraph("Alta Energia Celular", estilo_texto)],
-        [Paragraph("Oxigenação Tecidual", estilo_texto), Paragraph(str(dados_paciente.get('oxigenacao', '88.5%')), estilo_texto), Paragraph("Otimizado", estilo_texto)],
-        [Paragraph("Índice de Regeneração", estilo_texto), Paragraph(str(dados_paciente.get('regeneracao', '92.17%')), estilo_texto), Paragraph("Nível Superior", estilo_texto)],
+        [Paragraph("Oxigenacao Tecidual", estilo_texto), Paragraph(str(dados_paciente.get('oxigenacao', '88.5%')), estilo_texto), Paragraph("Otimizado", estilo_texto)],
+        [Paragraph("Indice de Regeneracao", estilo_texto), Paragraph(str(dados_paciente.get('regeneracao', '92.17%')), estilo_texto), Paragraph("Nivel Superior", estilo_texto)],
         [Paragraph("Taxa Retardamento Biological", estilo_texto), Paragraph(str(dados_paciente.get('retardamento', '94.5%')), estilo_texto), Paragraph("Alvo Atingido", estilo_texto)],
     ]
 
@@ -299,25 +333,25 @@ def gerar_dossie_monaco_nativo(dados_paciente: Dict[str, Any]) -> str:
     story.append(Spacer(1, 15))
 
     hash_val = str(dados_paciente.get("hash_validacao", "3C1D41E3EE2CFC0D91A"))
-    story.append(Paragraph(f"<b>CÓDIGO DE AUDITORIA CRIPTOGRÁFICA:</b> SHA256::{hash_val}", estilo_sub))
-    story.append(Paragraph("Autenticidade garantida sem intervenção humana de IA genérica. Processo soberano.", estilo_texto))
+    story.append(Paragraph(f"<b>CODIGO DE AUDITORIA CRIPTOGRAFICA:</b> SHA256::{hash_val}", estilo_sub))
+    story.append(Paragraph("Autenticidade garantida sem intervencao humana de IA generica. Processo soberano.", estilo_texto))
 
     doc.build(story)
     return str(caminho_saida)
 
 
-# --- DICIONÁRIO DE SUPORTE BILÍGUE AUTOMÁTICO (APEX GATE) ---
+# --- DICIONARIO DE SUPORTE BILIGUE AUTOMATICO (APEX GATE) ---
 DICIONARIO_IDIOMAS = {
     "PT": {
-        "FUNDAMENTACAO": "FUNDAMENTAÇÃO ESTRATÉGICA E ANÁLISE DE LIDERANÇA FACIAL",
-        "CLÁUSULA": "CLÁUSULA PRIMEIRA: DA ESCASSEZ MUNDIAL DE 10 VAGAS",
-        "DEPRECIAÇÃO": "ANÁLISE DE DEPRECIAÇÃO E VALUATION DO CAPITAL DE IMAGEM",
+        "FUNDAMENTACAO": "FUNDAMENTACAO ESTRATEGICA E ANALYSIS DE LIDERANCA FACIAL",
+        "CLAUSULA": "CLAUSULA PRIMEIRA: DA ESCASSEZ MUNDIAL DE 10 VAGAS",
+        "DEPRECIACAO": "ANALYSIS DE DEPRECIACAO E VALUATION DO CAPITAL DE IMAGEM",
         "ENGENHARIA": "ENGENHARIA DE VALUATION E RETORNO DE BLINDAGEM ATIVA",
     },
     "EN": {
         "FUNDAMENTACAO": "STRATEGIC FOUNDATION AND FACIAL LEADERSHIP ANALYSIS",
-        "CLÁUSULA": "FIRST CLAUSE: WORLDWIDE SCARCITY OF 10 EXCLUSIVE SLOTS",
-        "DEPRECIAÇÃO": "DEPRECIATION ANALYSIS AND IMAGE CAPITAL VALUATION",
+        "CLAUSULA": "FIRST CLAUSE: WORLDWIDE SCARCITY OF 10 EXCLUSIVE SLOTS",
+        "DEPRECIACAO": "DEPRECIATION ANALYSIS AND IMAGE CAPITAL VALUATION",
         "ENGENHARIA": "VALUATION ENGINEERING AND ACTIVE SHIELDING RETURN",
     }
 }
@@ -352,8 +386,8 @@ logger = LogSeguro()
 EMAIL_NOTIFICACAO = os.getenv("EMAIL_NOTIFICACAO", "theiry10rd@gmail.com")
 
 def disparar_alerta_celular_email(nome_cliente: str, email_cliente: str, valor: str):
-    print(f"\n[ALERTA TCC GLOBAL] 🚨 Nova Licença UHNW Ativada via Stripe!")
-    logger.registrar("STRIPE", "PAGAMENTO_CONFIRMADO", f"Licença UHNW ativada para {nome_cliente} ({valor})")
+    print(f"\n[ALERTA TCC GLOBAL] 🚨 Nova Licenca UHNW Ativada via Stripe!")
+    logger.registrar("STRIPE", "PAGAMENTO_CONFIRMADO", f"Licenca UHNW ativada para {nome_cliente} ({valor})")
     auditor_ledger.gerar_bloco_auditado("STRIPE_WEBHOOK", f"PAGAMENTO:{nome_cliente}", f"VALOR:{valor}|STATUS:OK")
 
 
@@ -364,7 +398,7 @@ class BiogemeoOrquestradorMaster:
         self.auditor = AuditorIntegridadeGlobal(limiar_confianca_minimo=100.0)
         
         self.memoria_sessao: Dict[str, Any] = {
-            "ultimo_cliente": "THIÉRRY RODRIGUES",
+            "ultimo_cliente": "THIERRY RODRIGUES",
             "email_cliente": "theiry10rd@gmail.com",
             "telemetria": {"frequencia_vetorial": "1.618 Hz", "oximetria_tecidual": "99.9%"},
             "tabela_biogemeos": [],
@@ -373,14 +407,14 @@ class BiogemeoOrquestradorMaster:
         }
 
     def inicializar_sistema(self) -> None:
-        print("[TERMINAL DE RASTREIO] Inicializando subsistema de orquestração por Gateways e Relatórios...")
+        print("[TERMINAL DE RASTREIO] Inicializando subsistema de orquestracao por Gateways e Relatorios...")
         if ValidadorLocal is not None:
             try:
                 validador = ValidadorLocal()
                 _, msg_lic = validador.varrer_servidor_local()
                 print(f"[SECURITY CHECK] {msg_lic}")
             except Exception as e:
-                print(f"[AVISO VALIDADOR] Falha na execução do validador local: {e}")
+                print(f"[AVISO VALIDADOR] Falha na execucao do validador local: {e}")
         logger.registrar("ORQUESTRADOR", "STARTUP", "Ecossistema TCC Global inicializado na porta 801.")
         auditor_ledger.gerar_bloco_auditado("SISTEMA_MASTER", "STARTUP_NODE", "STATUS_OK_PORTA_801")
 
@@ -405,7 +439,7 @@ orquestrador = BiogemeoOrquestradorMaster()
 
 
 class RelatorioDossierRequest(BaseModel):
-    cliente: Optional[str] = "THIÉRRY RODRIGUES"
+    cliente: Optional[str] = "THIERRY RODRIGUES"
     empresa: Optional[str] = "TTC Global Corp"
     email: Optional[str] = "theiry10rd@gmail.com"
     operador: Optional[str] = "Thierry (TCC SOBERANO)"
@@ -414,17 +448,17 @@ class RelatorioDossierRequest(BaseModel):
 
 
 class BiogemProcessRequest(BaseModel):
-    cliente_id: Optional[str] = "THIÉRRY RODRIGUES"
+    cliente_id: Optional[str] = "THIERRY RODRIGUES"
     respiracao_bpm: Optional[float] = 13.5
-    tonus_vagal: Optional[str] = "Coerente / Parassimpático Ativo"
+    tonus_vagal: Optional[str] = "Coerente / Parassimpatico Ativo"
     inflamacao_grau: Optional[float] = 2.0
     descolamento_mm: Optional[float] = 0.65
     perda_colageno_pct: Optional[float] = 3.2
 
 
 class DadosSessaoReal(BaseModel):
-    nome: Optional[str] = "THIÉRRY RODRIGUES"
-    densidade: Optional[str] = "128 fios/cm²"
+    nome: Optional[str] = "THIERRY RODRIGUES"
+    density: Optional[str] = "128 strands/cm²"
     termico: Optional[str] = "34.2°C (LED 830nm)"
     estresse: Optional[str] = "Moderado (Tratado)"
     miniatura: Optional[str] = "22.5% (LLLT)"
@@ -433,9 +467,9 @@ class DadosSessaoReal(BaseModel):
     glycation: Optional[str] = "Tier-1 Ativo"
     idade_bio: Optional[str] = "31 Anos (-3 vs Crono)"
     regeneracao: Optional[str] = "92.17% (Superior)"
-    biogem: Optional[str] = "Manutenção 24.2%"
+    biogem: Optional[str] = "Manutencao 24.2%"
     retardamento: Optional[str] = "94.5% (Alvo)"
-    adesao: Optional[str] = "+18.5% Densidade"
+    adesao: Optional[str] = "+18.5% Density"
     rejuvenescimento: Optional[str] = "SHA-256 Validado"
     hash_validacao: Optional[str] = "3C1D41E3EE2CFC0D91A"
     tabela_oximetria: Optional[List[Any]] = []
@@ -454,7 +488,7 @@ def servir_painel_html() -> HTMLResponse:
     if html_path.exists():
         with open(html_path, "r", encoding="utf-8") as f:
             return HTMLResponse(content=f.read())
-    return HTMLResponse(content="<h1>Erro: index.html não encontrado na raiz do diretório.</h1>", status_code=404)
+    return HTMLResponse(content="<h1>Erro: index.html nao encontrado na raiz do diretorio.</h1>", status_code=404)
 
 
 def gerar_frames():
@@ -497,7 +531,7 @@ async def receber_frame_html(file: UploadFile = File(...)):
 def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
     try:
         if MotorBiociberneticoUHNW is None or memoria_global is None:
-            raise HTTPException(status_code=500, detail="MotorBiociberneticoUHNW indisponível.")
+            raise HTTPException(status_code=500, detail="MotorBiociberneticoUHNW indisponivel.")
         motor_mestre = MotorBiociberneticoUHNW(memoria_global)
         metricas_video = {
             "respiracao_bpm": data.respiracao_bpm,
@@ -510,41 +544,41 @@ def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
         auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{data.cliente_id}", "STATUS:OK")
         return JSONResponse(content={"status": "sucesso", "gateway": "biogemeos", "dados": resultado})
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Erro no gateway de biogêmeos: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Erro no gateway de biogemeos: {str(e)}")
 
 
 @app.post("/api/gateway/clinica")
 def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:
     try:
-        nome_cli = data.cliente or "THIÉRRY RODRIGUES"
+        nome_cli = data.cliente or "THIERRY RODRIGUES"
         dossie_clinico = {
             "cliente": nome_cli,
-            "modulo": "Clinica & Estética Avançada",
+            "modulo": "Clinica & Estetica Avancada",
             "simetria_facial": "98.2%",
             "colageno_apex": "Preservado",
-            "status_regenerativo": "Estágio Ótimo"
+            "status_regenerativo": "Estagio Otimo"
         }
         auditor_ledger.gerar_bloco_auditado("GATEWAY_CLINICA", f"CLIENTE:{nome_cli}", "STATUS:OK")
         return JSONResponse(content={"status": "sucesso", "gateway": "clinica", "resultado": dossie_clinico})
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Erro no gateway clínico: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Erro no gateway clinico: {str(e)}")
 
 
 @app.post("/api/gateway/salao")
 def gateway_salao(data: RelatorioDossierRequest) -> JSONResponse:
     try:
-        nome_cli = data.cliente or "THIÉRRY RODRIGUES"
+        nome_cli = data.cliente or "THIERRY RODRIGUES"
         metricas_tricologia = {
             "cliente": nome_cli,
-            "modulo": "Salão de Beleza & Tricologia",
-            "densidade_fio": "Alta densidade (85 fios/cm²)",
-            "saude_couro_cabeludo": "Equilibrado / Sem descamação visível",
-            "colorimetria_sugerida": "Subtom Quente / Fórmulas Davines & Wella preparadas"
+            "modulo": "Salao de Beleza & Tricologia",
+            "densidade_fio": "Alta density (85 strands/cm²)",
+            "saude_couro_cabeludo": "Equilibrado / Sem descamacao visivel",
+            "colorimetria_sugerida": "Subtom Quente / Formulas Davines & Wella preparadas"
         }
         auditor_ledger.gerar_bloco_auditado("GATEWAY_SALAO", f"CLIENTE:{nome_cli}", "STATUS:OK")
         return JSONResponse(content={"status": "sucesso", "gateway": "salao_visagismo_tricologia", "resultado": metricas_tricologia})
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Erro no gateway de salão/tricologia: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Erro no gateway de salao/tricologia: {str(e)}")
 
 
 @app.post("/api/v1/stripe/webhook-notificacao")
@@ -553,7 +587,7 @@ async def stripe_webhook_producao(request: Request):
         body_bytes = await request.body()
         payload = json.loads(body_bytes.decode('utf-8'))
     except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Payload inválido: {str(e)}")
+        raise HTTPException(status_code=400, detail=f"Payload invalido: {str(e)}")
 
     event_type = payload.get('type')
     data_object = payload.get('data', {}).get('object', {})
@@ -574,7 +608,7 @@ async def stripe_webhook_producao(request: Request):
 @app.post("/api/pdf/{tipo_relatorio}")
 def gerar_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierRequest):
     try:
-        nome_cli = data.cliente or "THIÉRRY RODRIGUES"
+        nome_cli = data.cliente or "THIERRY RODRIGUES"
         empresa_cli = data.empresa or "TTC Global Corp"
         email_cli = data.email or "theiry10rd@gmail.com"
         tipo_limpo = tipo_relatorio.lower().strip()
@@ -590,60 +624,60 @@ def gerar_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierReques
         
         banco_relatorios = {
             "modelo_matematico": {
-                "titulo": "MODELO MATEMÁTICO DE VISAGISMO & GEOMETRIA FACIAL",
-                "sub": "Mapeamento Algébrico de Proporções Áureas e Malha Facial de Precisão",
-                "t1_nome": "Vetores e Coordenadas de Referência",
-                "t1_dados": [["Eixo de Simetria Frontal", "1:1.618 (Áureo Puro)"], ["Malha Landmark OpenCV", "468 Pontos Ativos"], ["Frequência Vetorial", "1.618 Hz"]],
-                "t2_nome": "Parâmetros de Malha e Algoritmo",
-                "t2_dados": [["Tipo de Processamento", "Precision Mesh Matrix"], ["Correção de Perspectiva", "Calibrado"], ["ID do Modelo Matemático", "#TCC-MATH-VISAGISMO"]]
+                "titulo": "MODELO MATEMATICO DE VISAGISMO & GEOMETRIA FACIAL",
+                "sub": "Mapeamento Algebrico de Proporcoes Aureas e Malha Facial de Precisao",
+                "t1_nome": "Vetores e Coordenadas de Referencia",
+                "t1_dados": [["Eixo de Simetria Frontal", "1:1.618 (Aureo Puro)"], ["Malha Landmark OpenCV", "468 Pontos Ativos"], ["Frequencia Vetorial", "1.618 Hz"]],
+                "t2_nome": "Parametros de Malha e Algoritmo",
+                "t2_dados": [["Tipo de Processamento", "Precision Mesh Matrix"], ["Correcao de Perspectiva", "Calibrado"], ["ID do Modelo Matematico", "#TCC-MATH-VISAGISMO"]]
             },
             "lideranca": {
-                "titulo": "DOSSIÊ DE AUTOLIDERANÇA & COMANDO SOBERANO",
-                "sub": "Mapeamento Morfológico, Eixos de Postura e Tração Vetorial UHNW",
-                "t1_nome": "Métricas Osteométricas & Vetoriais de Comando",
-                "t1_dados": [["Retração Mandibular", "0.02 mm (Estável)"], ["Tonicidade Média Facial", "99.4%"], ["Frequência Vetorial Ativa", "1.618 Hz"]],
-                "t2_nome": "Governança & Executiva Tier-1",
-                "t2_dados": [["Nível de Blindagem", "100% Tier-1"], ["Protocolo Executivo", "Ativo / PQC"], ["ID de Sessão", "#TCC-LD-2026"]]
+                "titulo": "DOSSIE DE AUTOLIDERANCA & COMANDO SOBERANO",
+                "sub": "Mapeamento Morfologico, Eixos de Postura e Tracao Vetorial UHNW",
+                "t1_nome": "Metricas Osteometricas & Vetoriais de Comando",
+                "t1_dados": [["Retracao Mandibular", "0.02 mm (Estavel)"], ["Tonicidade Media Facial", "99.4%"], ["Frequencia Vetorial Ativa", "1.618 Hz"]],
+                "t2_nome": "Governanca & Executiva Tier-1",
+                "t2_dados": [["Nivel de Blindagem", "100% Tier-1"], ["Protocolo Executivo", "Ativo / PQC"], ["ID de Sessao", "#TCC-LD-2026"]]
             },
             "estetica_roi": {
-                "titulo": "AUDITORIA CLÍNICA ESTÉTICA & RETORNO (ROI)",
-                "sub": "Otimização Volumétrica Celular, Vigor Cutâneo e Lucratividade",
-                "t1_nome": "Indicadores de Vigor Celular & Colágeno",
-                "t1_dados": [["Densidade de Colágeno Apex", "99.8% (Ótimo)"], ["Hidratação Tecidual Profunda", "Nível Soberano"], ["Retenção e Retorno (ROI)", "4.8x ROI Clínico"]],
-                "t2_nome": "Parâmetros & Fórmulas Aplicadas",
-                "t2_dados": [["Protocolo Base", "Davines & Kérastase Apex"], ["Compatibilidade UHNW", "100% Validada"], ["ID de Auditoria Clínica", "#TCC-ROI-CLINIC"]]
+                "titulo": "AUDITORIA CLINICA ESTETICA & RETORNO (ROI)",
+                "sub": "Otimizacao Volumetrica Celular, Vigor Cutaneo e Lucratividade",
+                "t1_nome": "Indicadores de Vigor Celular & Colageno",
+                "t1_dados": [["Density de Colageno Apex", "99.8% (Otimo)"], ["Hydration Tecidual Profunda", "Nivel Soberano"], ["Retencao e Retorno (ROI)", "4.8x ROI Clinico"]],
+                "t2_nome": "Parametros & Formulas Aplicadas",
+                "t2_dados": [["Protocolo Base", "Davines & Kerastase Apex"], ["Compatibilidade UHNW", "100% Validada"], ["ID de Auditoria Clinica", "#TCC-ROI-CLINIC"]]
             },
             "visagismo_tricologia": {
-                "titulo": "DOSSIÊ DE VISAGISMO E TRICOLOGIA AVANÇADA",
-                "sub": "Mapeamento Capilar Forense, Densidade Folicular e Harmonização de Eixos",
-                "t1_nome": "Mapeamento Folicular & Tricológico",
-                "t1_dados": [["Densidade Capilar Real", "128 fios/cm² (Alta)"], ["Resistência e Tração do Fio", "Nível Máximo"], ["Equilíbrio do Couro Cabeludo", "100% Saneado / LED 830nm"]],
-                "t2_nome": "Colorimetria & Sequência Magistral",
-                "t2_dados": [["Fórmulas Ativas Aplicadas", "Truss / Joico / Wella Master"], ["Harmonização de Eixo Facial", "Simetria Áurea 1:1.618"], ["ID Técnico Tricológico", "#TCC-TRICO-ADV"]]
+                "titulo": "DOSSIE DE VISAGISMO E TRICOLOGIA AVANCADA",
+                "sub": "Mapeamento Hair Forense, Density Folicular e Harmonizacao de Eixos",
+                "t1_nome": "Mapeamento Folicular & Tricologico",
+                "t1_dados": [["Density Hair Real", "128 strands/cm² (Alta)"], ["Resistencia e Tracao do Fio", "Nivel Maximo"], ["Equilibrio do Scalp tissue", "100% Saneado / LED 830nm"]],
+                "t2_nome": "Colorimetria & Sequencia Magistral",
+                "t2_dados": [["Formulas Ativas Aplicadas", "Truss / Joico / Wella Master"], ["Harmonizacao de Eixo Facial", "Simetria Aurea 1:1.618"], ["ID Tecnico Tricologico", "#TCC-TRICO-ADV"]]
             },
             "pitch": {
-                "titulo": "PITCH ESTRATÉGICO GLOBAL • TTC ECOSYSTEM",
-                "sub": "Escalabilidade de Mercado Internacional, Exclusividade e Expansão Mônaco/Dubai",
-                "t1_nome": "Métricas de Mercado & Tração Global",
-                "t1_dados": [["Penetração de Mercado UHNW", "Mônaco / Dubai / NY / SP"], ["Valor de Ativo Estratégico", "$999,000.00 Tier-1"], ["Conversão de Ecossistema", "Stripe API Integrada"]],
-                "t2_nome": "Arquitetura & Soberania Tecnológica",
-                "t2_dados": [["Tecnologia Base Core", "Python / OpenCV Próprio"], ["Independência de IA Genérica", "100% Sistema Autônomo"], ["ID de Licença Global", "#TCC-PITCH-GLB"]]
+                "titulo": "PITCH ESTRATEGICO GLOBAL • TTC ECOSYSTEM",
+                "sub": "Escalabilidade de Mercado Internacional, Exclusividade e Expansao Monaco/Dubai",
+                "t1_nome": "Metricas de Mercado & Tracao Global",
+                "t1_dados": [["Penetracao de Mercado UHNW", "Monaco / Dubai / NY / SP"], ["Valor de Ativo Estrategico", "$999,000.00 Tier-1"], ["Conversao de Ecossistema", "Stripe API Integrada"]],
+                "t2_nome": "Arquitetura & Soberania Tecnologica",
+                "t2_dados": [["Tecnologia Base Core", "Python / OpenCV Proprio"], ["Independencia de IA Generica", "100% Sistema Autonomo"], ["ID de Licenca Global", "#TCC-PITCH-GLB"]]
             },
             "roi": {
-                "titulo": "RELATÓRIO FINANCEIRO & RETORNO DE CAPITAL (ROI)",
-                "sub": "Projeção de Monetização de Ecossistemas de Luxo e Licenciamento UHNW",
-                "t1_nome": "Projeções Econômicas & Margens",
-                "t1_dados": [["Margem Líquida Projetada", "85.0%"], ["Ciclo de Conversão de Vendas", "Instantâneo (Stripe Engine)"], ["Ticket Médio UHNW Alvo", "R$ 200k / $999k"]],
-                "t2_nome": "Segurança & Compliance Financeiro",
-                "t2_dados": [["Segurança de Transação", "Criptografia PQC End-to-End"], ["Compliance Fiscal Global", "Tier-1 Certificado"], ["ID Financeiro Master", "#TCC-FIN-ROI"]]
+                "titulo": "REPORT FINANCEIRO & RETORNO DE CAPITAL (ROI)",
+                "sub": "Projection de Monetizacao de Ecossistemas de Luxo e Licenciamento UHNW",
+                "t1_nome": "Projecoes Economicas & Margens",
+                "t1_dados": [["Margem Liquida Projetada", "85.0%"], ["Ciclo de Conversao de Vendas", "Instantaneo (Stripe Engine)"], ["Ticket Medio UHNW Alvo", "R$ 200k / $999k"]],
+                "t2_nome": "Seguranca & Compliance Financeiro",
+                "t2_dados": [["Seguranca de Transacao", "Criptografia PQC End-to-End"], ["Compliance Fiscal Global", "Tier-1 Certificado"], ["ID Financeiro Master", "#TCC-FIN-ROI"]]
             },
             "carta": {
-                "titulo": "CARTA DE GOVERNANÇA & CONFORMIDADE SOBERANA",
-                "sub": "Termos de Custódia de Dados Biométricos, Privacidade Zero-Trust e Auditoria",
+                "titulo": "CARTA DE GOVERNANCA & CONFORMIDADE SOBERANA",
+                "sub": "Termos de Custodia de Dados Biometricos, Privacidade Zero-Trust e Auditoria",
                 "t1_nome": "Termos de Conformidade & Privacidade",
-                "t1_dados": [["Criptografia de Dados Biométricos", "PQC End-to-End Inviolável"], ["Proteção de Sessão Ativa", "Zero-Trust Governor"], ["Auditoria de Logs do Sistema", "100% Conforme"]],
+                "t1_dados": [["Criptografia de Dados Biometricos", "PQC End-to-End Inviolavel"], ["Protecao de Sessao Ativa", "Zero-Trust Governor"], ["Auditoria de Logs do Sistema", "100% Conforme"]],
                 "t2_nome": "Credenciamento Oficial Corporativo",
-                "t2_dados": [["Titular Credenciado Master", nome_cli], ["Organização Vinculada", empresa_cli], ["ID da Carta de Governança", "#TCC-GOV-CHARTER"]]
+                "t2_dados": [["Holder Credenciado Master", nome_cli], ["Organizacao Vinculada", empresa_cli], ["ID da Carta de Governanca", "#TCC-GOV-CHARTER"]]
             }
         }
 
@@ -662,10 +696,10 @@ def gerar_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierReques
         story.append(Paragraph(cfg["titulo"], estilo_titulo))
         story.append(Paragraph(cfg["sub"], estilo_sub))
         story.append(HRFlowable(width="100%", thickness=1.5, color=colors.HexColor('#D4AF37'), spaceBefore=5, spaceAfter=15))
-        story.append(Paragraph(f"<b>Titular:</b> {nome_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Organização:</b> {empresa_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Contato:</b> {email_cli}", estilo_texto))
+        story.append(Paragraph(f"<b>Holder:</b> {nome_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Organizacao:</b> {empresa_cli} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Contato:</b> {email_cli}", estilo_texto))
         story.append(Spacer(1, 10))
 
-        dados_t1: List[List[Any]] = [[Paragraph(cfg["t1_nome"], estilo_cabecalho_tabela), Paragraph("Parâmetro de Precisão", estilo_cabecalho_tabela)]]
+        dados_t1: List[List[Any]] = [[Paragraph(cfg["t1_nome"], estilo_cabecalho_tabela), Paragraph("Parametro de Precisao", estilo_cabecalho_tabela)]]
         for row in cfg["t1_dados"]:
             dados_t1.append([Paragraph(row[0], estilo_texto), Paragraph(row[1], estilo_texto)])
 
@@ -680,7 +714,7 @@ def gerar_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierReques
         story.append(t1)
         story.append(Spacer(1, 15))
 
-        dados_t2: List[List[Any]] = [[Paragraph(cfg["t2_nome"], estilo_cabecalho_tabela), Paragraph("Especificação / Validação", estilo_cabecalho_tabela)]]
+        dados_t2: List[List[Any]] = [[Paragraph(cfg["t2_nome"], estilo_cabecalho_tabela), Paragraph("Especificacao / Validacao", estilo_cabecalho_tabela)]]
         for row in cfg["t2_dados"]:
             dados_t2.append([Paragraph(row[0], estilo_texto), Paragraph(row[1], estilo_texto)])
 
@@ -707,7 +741,7 @@ def gerar_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierReques
         raise HTTPException(status_code=500, detail=f"Erro interno no gerador de PDF: {str(e)}")
 
 
-@app.post("/api/v1/gerar-relatorio-monaco")
+@app.post("/api/v1/gerar-report-monaco")
 def endpoint_gerar_relatorio_monaco(sessao: DadosSessaoReal):
     try:
         if hasattr(sessao, "model_dump"):
@@ -725,13 +759,13 @@ def endpoint_gerar_relatorio_monaco(sessao: DadosSessaoReal):
 
         return {
             "status": "sucesso",
-            "mensagem": "Dossiê UHNW Mônaco gerado e assinado com sucesso!",
+            "mensagem": "Dossie UHNW Monaco gerado e assinado com sucesso!",
             "cliente": dados_reais.get("nome"),
             "caminho_arquivo": caminho_url,
             "fila_atual": orquestrador.memoria_sessao["fila_arquivos_gerados"]
         }
     except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Erro ao gerar PDF Mônaco: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Erro ao gerar PDF Monaco: {str(e)}")
 
 
 @app.get("/api/v1/compliance/verificar-ledger")
@@ -752,7 +786,7 @@ def consultar_fila_arquivos() -> JSONResponse:
 def listar_pdfs_finais() -> JSONResponse:
     try:
         if not PASTA_PDFS_FINAIS.exists():
-            return JSONResponse(content={"status": "erro", "mensagem": "Pasta não encontrada."}, status_code=404)
+            return JSONResponse(content={"status": "erro", "mensagem": "Pasta nao encontrada."}, status_code=404)
         
         arquivos = sorted(PASTA_PDFS_FINAIS.glob("*.pdf"), key=os.path.getmtime, reverse=True)
         lista_arquivos = []
@@ -775,7 +809,7 @@ def abrir_pdf_especifico(nome_arquivo: str):
     caminho_arquivo = PASTA_PDFS_FINAIS / nome_arquivo
     if caminho_arquivo.exists() and caminho_arquivo.is_file():
         return FileResponse(path=caminho_arquivo, media_type='application/pdf', filename=nome_arquivo)
-    raise HTTPException(status_code=404, detail="Arquivo PDF não encontrado.")
+    raise HTTPException(status_code=404, detail="Arquivo PDF nao encontrado.")
 
 
 @app.get("/api/v1/pdfs/renderizar/{nome_arquivo}")
@@ -783,7 +817,7 @@ def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0):
     try:
         caminho_arquivo = PASTA_PDFS_FINAIS / nome_arquivo
         if not caminho_arquivo.exists():
-            raise HTTPException(status_code=404, detail="Arquivo PDF não encontrado.")
+            raise HTTPException(status_code=404, detail="Arquivo PDF nao encontrado.")
 
         doc = fitz.open(str(caminho_arquivo))
         if pagina >= len(doc):
@@ -802,7 +836,7 @@ def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0):
 
 if __name__ == "__main__":
     print("=================================================================")
-    print("   THIÉRRY TECHNOLOGY CONCEPT GLOBAL - GATEWAY MASTER NODE       ")
-    print("   Servidor Soberano FastAPI Ativo na Porta 801 (Mônaco Tier-1)    ")
+    print("   THIERRY TECHNOLOGY CONCEPT GLOBAL - GATEWAY MASTER NODE       ")
+    print("   Servidor Soberano FastAPI Ativo na Porta 801 (Monaco Tier-1)    ")
     print("=================================================================")
     uvicorn.run("main:app", host="127.0.0.1", port=801, reload=False)

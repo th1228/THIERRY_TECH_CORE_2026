@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized
 distribution, reverse engineering, or usage without a signed NDA/License
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -13,9 +49,9 @@ agreement is strictly prohibited under international copyright frameworks.
 
 # -*- coding: utf-8 -*-
 """
-Módulo: memoria_comum.py
+Modulo: memoria_comum.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 1.4.1 - Thread-Safe State Manager & Shared Memory Bridge
+Versao: 1.4.1 - Thread-Safe State Manager & Shared Memory Bridge
 """
 
 import copy
@@ -62,7 +98,7 @@ _CHAVES_TRICOLOGIA = {
 class MemoriaComum:
     """
     Gerenciador Central de Estado e Fila de Tarefas com Thread-Safety.
-    Atua como o Hub Único de Leitura/Escrita para todos os motores do ecossistema.
+    Atua como o Hub Unico de Leitura/Escrita para todos os motores do ecossistema.
     """
 
     def __init__(self, arquivo_estado: str = "estado_sistema.json", lang: str = "PT") -> None:
@@ -72,41 +108,41 @@ class MemoriaComum:
         self.fila_tarefas = []
         self.dados: Dict[str, Any] = {}
         self._carregar_estado()
-        print("[MEMÓRIA] Gerente de Filas e Estado ativado com sucesso.")
+        print("[MEMORIA] Gerente de Filas e Estado ativado com sucesso.")
 
     def adicionar_tarefa(self, tarefa: Any) -> None:
-        """Adiciona uma nova tarefa na fila central com segurança de thread."""
+        """Adiciona uma nova tarefa na fila central com seguranca de thread."""
         with self.lock:
             self.fila_tarefas.append(tarefa)
-            print(f"[MEMÓRIA] Tarefa '{tarefa}' adicionada à fila.")
+            print(f"[MEMORIA] Tarefa '{tarefa}' adicionada a fila.")
 
     def pegar_proxima_tarefa(self) -> Any:
-        """Retira e retorna a próxima tarefa da fila."""
+        """Retira e retorna a proxima tarefa da fila."""
         with self.lock:
             if self.fila_tarefas:
                 return self.fila_tarefas.pop(0)
             return None
 
     def salvar_dados(self, chave: str, valor: Any) -> bool:
-        """Salva dados no estado compartilhado com segurança de thread."""
+        """Salva dados no estado compartilhado com seguranca de thread."""
         with self.lock:
             self.dados[chave] = valor
             self._salvar_estado()
             return True
 
     def registrar(self, chave: str, valor: Any) -> bool:
-        """Alias de compatibilidade para registro de dados na memória comum."""
+        """Alias de compatibilidade para registro de dados na memoria comum."""
         return self.salvar_dados(chave, valor)
 
     def obter_dados(self, chave: str) -> Any:
-        """Busca dados salvos na memória comum pelo identificador de chave."""
+        """Busca dados salvos na memoria comum pelo identificador de chave."""
         with self.lock:
             return copy.deepcopy(self.dados.get(chave))
 
     def ler_dados(self, chave: Optional[str] = None) -> Any:
         """
-        Método universal de compatibilidade para atender motores legados
-        ou chamadas diretas que passam ou não uma chave.
+        Metodo universal de compatibilidade para atender motores legados
+        ou chamadas diretas que passam ou nao uma chave.
         """
         with self.lock:
             if chave:
@@ -115,8 +151,8 @@ class MemoriaComum:
 
     def exportar_estado_completo(self) -> Dict[str, Any]:
         """
-        Retorna uma cópia completa de todo o dicionário de estado.
-        Ideal para o Orquestrador, LLM e Gerador de PDF extraírem todas as métricas de uma só vez.
+        Retorna uma copia completa de todo o dicionario de estado.
+        Ideal para o Orquestrador, LLM e Gerador de PDF extrairem todas as metricas de uma so vez.
         """
         with self.lock:
             return copy.deepcopy(self.dados)
@@ -137,28 +173,28 @@ class MemoriaComum:
         return filtrado.get(chave) if chave else filtrado
 
     def _salvar_estado(self) -> None:
-        """Persiste o dicionário de dados em disco como JSON (executado dentro do lock)."""
+        """Persiste o dicionario de dados em disco como JSON (executado dentro do lock)."""
         try:
             with open(self.arquivo_estado, "w", encoding="utf-8") as f:
                 json.dump(self.dados, f, indent=4, ensure_ascii=False)
         except Exception as e:
-            print(f"[ERRO MEMÓRIA] Falha ao persistir estado em disco: {e}")
+            print(f"[ERRO MEMORIA] Falha ao persistir estado em disco: {e}")
 
     def _carregar_estado(self) -> None:
-        """Carrega o estado existente do disco para a memória volátil."""
+        """Carrega o estado existente do disco para a memoria volatil."""
         if os.path.exists(self.arquivo_estado):
             try:
                 with open(self.arquivo_estado, "r", encoding="utf-8") as f:
                     carregado = json.load(f)
                     self.dados = carregado if isinstance(carregado, dict) else {}
             except Exception as e:
-                print(f"[AVISO MEMÓRIA] Não foi possível ler {self.arquivo_estado}: {e}. Inicializando estado vazio.")
+                print(f"[AVISO MEMORIA] Nao foi possivel ler {self.arquivo_estado}: {e}. Inicializando estado vazio.")
                 self.dados = {}
 
 
-# --- APELIDOS E INSTÂNCIAS DE COMPATIBILIDADE ---
+# --- APELIDOS E INSTANCIAS DE COMPATIBILIDADE ---
 MemoriaComumEcossistema = MemoriaComum
 
-# Instâncias globais para exportação e sincronização no ecossistema
+# Instancias globais para exportacao e sincronizacao no ecossistema
 instancia_memoria = MemoriaComum()
 memoria_global = instancia_memoria

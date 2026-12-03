@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -34,7 +70,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Banco de dados em tempo real da telemetria quântica de visagismo
+# Banco de dados em tempo real da telemetria quantica de visagismo
 estado_sistema = {
     "scanner_ativo": False,
     "frame_camera": "",
@@ -47,7 +83,7 @@ estado_sistema = {
 }
 
 # ==========================================
-# 1. MOTOR DE INTELIGÊNCIA ARTIFICIAL FACIAL
+# 1. MOTOR DE INTELIGENCIA ARTIFICIAL FACIAL
 # ==========================================
 def loop_visao_computacional():
     global estado_sistema
@@ -72,7 +108,7 @@ def loop_visao_computacional():
                     estado_sistema["pitch"] = round((nariz.y - 0.5) * -50, 1)
                     estado_sistema["yaw"] = round((nariz.x - 0.5) * 50, 1)
                     
-                    # Desenha a malha cibernética de alta densidade no rosto
+                    # Desenha a malha cibernetica de alta density no rosto
                     for i in range(0, 468, 6):
                         pt = face_landmarks.landmark[i]
                         cx, cy = int(pt.x * w), int(pt.y * h)
@@ -89,7 +125,7 @@ def loop_visao_computacional():
 threading.Thread(target=loop_visao_computacional, daemon=True).start()
 
 # ==========================================
-# 2. CANAL DE SINCRONIZAÇÃO DE DADOS (WS)
+# 2. CANAL DE SINCRONIZACAO DE DADOS (WS)
 # ==========================================
 @app.websocket("/ws/visagismo")
 async def canal_comunicacao(websocket: WebSocket):
@@ -109,7 +145,7 @@ async def canal_comunicacao(websocket: WebSocket):
         pass
 
 # ==========================================
-# 3. INTERFACE SCI-FI CINEMATOGRÁFICA
+# 3. INTERFACE SCI-FI CINEMATOGRAFICA
 # ==========================================
 INTERFACE_HTML = """
 <!DOCTYPE html>
@@ -201,27 +237,27 @@ INTERFACE_HTML = """
 
     <div id="lado-esquerdo" class="painel-hud">
         <div class="tag-titulo"><span class="lang-txt" data-pt="COREIA VISAGISMO ENGINE" data-en="KOREA VISAGISM ENGINE">COREIA VISAGISMO ENGINE</span></div>
-        <button class="btn-premium" onclick="acionarScanner()"><span class="lang-txt" data-pt="🔬 LABORATÓRIO SCANNER" data-en="🔬 SCANNER LABORATORY">🔬 LABORATÓRIO SCANNER</span> <span id="lbl-scan-status" style="color:#ff4757;">[OFFLINE]</span></button>
+        <button class="btn-premium" onclick="acionarScanner()"><span class="lang-txt" data-pt="🔬 LABORATORIO SCANNER" data-en="🔬 SCANNER LABORATORY">🔬 LABORATORIO SCANNER</span> <span id="lbl-scan-status" style="color:#ff4757;">[OFFLINE]</span></button>
         <button class="btn-premium"><span class="lang-txt" data-pt="🧬 DESIGN ENGINE 4D" data-en="🧬 4D DESIGN ENGINE">🧬 DESIGN ENGINE 4D</span></button>
         <button class="btn-premium"><span class="lang-txt" data-pt="🔲 MONOBLOCO DIGITAL" data-en="🔲 DIGITAL MONOBLOCK">🔲 MONOBLOCO DIGITAL</span></button>
-        <button class="btn-premium"><span class="lang-txt" data-pt="🛡️ ANTIPOLUIÇÃO CORTICAL" data-en="🛡️ CORTICAL ANTIPOLLUTION">🛡️ ANTIPOLUIÇÃO CORTICAL</span></button>
+        <button class="btn-premium"><span class="lang-txt" data-pt="🛡️ ANTIPOLUICAO CORTICAL" data-en="🛡️ CORTICAL ANTIPOLLUTION">🛡️ ANTIPOLUICAO CORTICAL</span></button>
     </div>
 
     <div id="lado-direito" class="painel-hud">
-        <div class="tag-titulo"><span class="lang-txt" data-pt="DIAGNÓSTICO BIOMÉTRICO" data-en="BIOMETRIC DIAGNOSTICS">DIAGNÓSTICO BIOMÉTRICO</span></div>
+        <div class="tag-titulo"><span class="lang-txt" data-pt="ASSESSMENT BIOMETRICO" data-en="BIOMETRIC DIAGNOSTICS">ASSESSMENT BIOMETRICO</span></div>
         
         <div class="bloco-metrica">
-            <div class="label-metrica lang-txt" data-pt="Biogenômica Celular" data-en="Cellular Biogenomics">Biogenômica Celular</div>
+            <div class="label-metrica lang-txt" data-pt="Biogenomica Celular" data-en="Cellular Biogenomics">Biogenomica Celular</div>
             <div class="valor-metrica" id="val-biogenomica">OPTIMAL</div>
         </div>
 
         <div class="bloco-metrica">
-            <div class="label-metrica lang-txt" data-pt="Índice de Neuroplasticidade" data-en="Neuroplasticity Index">Índice de Neuroplasticidade</div>
+            <div class="label-metrica lang-txt" data-pt="Indice de Neuroplasticidade" data-en="Neuroplasticity Index">Indice de Neuroplasticidade</div>
             <div class="valor-metrica" id="val-neuro" style="color:#bc6ffb;">88.4</div>
         </div>
 
         <div class="bloco-metrica">
-            <div class="label-metrica lang-txt" data-pt="Taxa de Inflamação Cortical" data-en="Cortical Inflammation Rate">Taxa de Inflamação Cortical</div>
+            <div class="label-metrica lang-txt" data-pt="Taxa de Inflamacao Cortical" data-en="Cortical Inflammation Rate">Taxa de Inflamacao Cortical</div>
             <div class="valor-metrica" id="val-inflamacao" style="color:#ff4757;">12%</div>
         </div>
     </div>

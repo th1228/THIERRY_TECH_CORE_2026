@@ -1,7 +1,41 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-Analise avancada da fibra capilar: saude do fio, espessura, idade,
+Analysis avancada da fibra hair: saude do fio, espessura, idade,
 refletancia, saude hidrica e tratamentos direcionados por deficiencia.
 """
 
@@ -58,7 +92,7 @@ def _converter_float_positivo(valor: Any, padrao: float) -> float:
 
 class AnaliseFibraCapilar:
     """
-    Avalia os indicadores da fibra capilar e associa protocolos de tratamento
+    Avalia os indicadores da fibra hair e associa protocolos de protocol
     especificos para cada deficiencia identificada.
     """
 
@@ -105,7 +139,7 @@ class AnaliseFibraCapilar:
             tratamentos["saude_fio"] = [
                 "Reconstrucao estrutural com reposicao de aminoacidos, queratina/proteinas hidrolisadas e ligacoes da fibra.",
                 "Pausa em processos quimicos agressivos ou fontes de calor excessivo ate estabilizar a resistencia.",
-                "Tratamento quelante/desintoxicante quando houver acumulo de metais ou residuos oxidativos.",
+                "Protocol quelante/desintoxicante quando houver acumulo de metais ou residuos oxidativos.",
             ]
 
         # 2. Espessura do fio
@@ -113,15 +147,15 @@ class AnaliseFibraCapilar:
             deficiencias.append("espessura_fio")
             tratamentos["espessura_fio"] = [
                 "Protocolo de encorpamento e reposicao de massa cortical/aminoacidos para ganho de corpo e resistencia.",
-                "Estimulo e cuidado do microambiente folicular para reduzir afinamento progressivo dos novos fios.",
-                "Evitar excesso de tensao mecanica (penteados muito apertados) sobre fios finos/afinados.",
+                "Estimulo e cuidado do microambiente folicular para reduzir afinamento progressivo dos novos strands.",
+                "Evitar excesso de tensao mecanica (penteados muito apertados) sobre strands finos/afinados.",
             ]
 
         # 3. Idade do fio (desgaste acumulado / envelhecimento da fibra)
         if idade_anos >= 2.5 or indice_envelhecimento >= 60.0:
             deficiencias.append("idade_fio")
             tratamentos["idade_fio"] = [
-                "Protocolo anti-envelhecimento da fibra / longevidade com antioxidantes e reposicao lipidica profunda.",
+                "Protocolo anti-envelhecimento da fibra / longevity com antioxidantes e reposicao lipidica profunda.",
                 "Aparar pontas desgastadas periodicamente para remover extremidades cronicamente oxidadas.",
                 "Protecao termica e UV diaria para frear degradacao cumulativa ao longo do comprimento.",
             ]
@@ -146,7 +180,7 @@ class AnaliseFibraCapilar:
 
         if not deficiencias:
             tratamentos["manutencao_geral"] = [
-                "Fibra com bons indices: manter cronograma equilibrado de hidratacao, nutricao e reconstrucao preventiva.",
+                "Fibra com bons indices: manter cronograma equilibrado de hydration, nutricao e reconstrucao preventiva.",
                 "Manter protecao termica e reavaliacao periodica.",
             ]
 

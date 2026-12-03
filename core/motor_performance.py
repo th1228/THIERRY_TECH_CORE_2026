@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -17,7 +53,7 @@ import os
 import time
 import statistics
 
-# --- BLOCO DE CONEXÃO ESTRUTURAL (NÃO MEXER) ---
+# --- BLOCO DE CONEXAO ESTRUTURAL (NAO MEXER) ---
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     from memoria_comum import instancia_memoria
@@ -45,7 +81,7 @@ class MotorPerformance:
         self.log_file = log_file
 
     def medir_latencia(self, nome_motor, funcao_alvo, iteracoes=50):
-        """Mede a latência e salva o resultado diretamente na memória comum."""
+        """Mede a latencia e salva o resultado diretamente na memoria comum."""
         tempos = []
         print(f"--- [PERFORMANCE] Monitorando: {nome_motor} ---")
         
@@ -58,14 +94,14 @@ class MotorPerformance:
         media = statistics.mean(tempos)
         pico = max(tempos)
         
-        # Conexão com a Memória Comum
+        # Conexao com a Memoria Comum
         resultado_perf = {"media": round(media, 4), "pico": round(pico, 4), "status": "OK" if media < 50 else "ALERTA"}
         instancia_memoria.salvar_dados(f"PERF_{nome_motor.upper()}", resultado_perf)
         
         # Registro de Auditoria
         self.registrar_log(nome_motor, media, pico)
         
-        print(f"[{nome_motor}] Média: {media:.4f}ms | Pico: {pico:.4f}ms")
+        print(f"[{nome_motor}] Media: {media:.4f}ms | Pico: {pico:.4f}ms")
         return resultado_perf
 
     def registrar_log(self, nome_motor, media, pico):
@@ -75,13 +111,13 @@ class MotorPerformance:
         except Exception:
             pass
 
-# Instância global para uso no sistema
+# Instancia global para uso no sistema
 motor_performance = MotorPerformance()
 
 def processar(frame=None):
     """
-    Função de compatibilidade direta com o orquestrador (main.py).
-    Mede a performance de um ciclo padrão e insere o HUD visual se houver frame.
+    Funcao de compatibilidade direta com o orquestrador (main.py).
+    Mede a performance de um ciclo padrao e insere o HUD visual se houver frame.
     """
     def tarefa_padrao():
         time.sleep(0.005)

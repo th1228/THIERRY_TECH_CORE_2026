@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -20,7 +56,7 @@ import cv2
 import mediapipe as mp
 import numpy as np
 
-# --- BLOCO DE CONEXÃO ESTRUTURAL ---
+# --- BLOCO DE CONEXAO ESTRUTURAL ---
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     from memoria_comum import instancia_memoria as memoria
@@ -42,7 +78,7 @@ class MotorOlharLimbico:
         self.olhos_fechados = False
         self.tempo_inicio = time.time()
         
-        print("[MOTOR OLHAR] Módulo de Biometria Ocular e Límbica inicializado com sucesso.")
+        print("[MOTOR OLHAR] Modulo de Biometria Ocular e Limbica inicializado com sucesso.")
 
     def _calcular_ear(self, landmarks, indices_olho, largura, altura):
         p_superior = np.array([landmarks[indices_olho[0]].x * largura, landmarks[indices_olho[0]].y * altura])
@@ -115,24 +151,24 @@ class MotorOlharLimbico:
                 cv2.circle(frame, (nx, ny), 20, (0, 255, 102), 2)
                 cv2.circle(frame, (nx, ny), 3, (212, 175, 55), -1)
 
-        # Persistência na Memória Comum 🧠
+        # Persistencia na Memoria Comum 🧠
         if memoria:
             memoria.salvar_dados("ANALISE_OCULAR_LIMBICA", metricas_olhar)
 
         # HUD incorporado na tela 💻
-        cv2.putText(frame, "TTC GLOBAL // ANALISE OCULAR 👁️", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 102), 2, cv2.LINE_AA)
+        cv2.putText(frame, "TTC GLOBAL // ANALYSIS OCULAR 👁️", (25, 40), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 102), 2, cv2.LINE_AA)
         cv2.putText(frame, f"1. PESTANEJO: {metricas_olhar['frequencia_piscar']}", (25, 70), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (212, 175, 55), 1, cv2.LINE_AA)
         cv2.putText(frame, f"2. VISAGISMO: {metricas_olhar['alinhamento_visagismo']}", (25, 100), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (212, 175, 55), 1, cv2.LINE_AA)
         cv2.putText(frame, f"3. FOCO / PUPILA: X:{metricas_olhar['vetor_x']:.0f} Y:{metricas_olhar['vetor_y']:.0f}", (25, 130), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (212, 175, 55), 1, cv2.LINE_AA)
 
         return frame, metricas_olhar
 
-# Instância global para uso no sistema
+# Instancia global para uso no sistema
 motor_olhar = MotorOlharLimbico()
 
 def processar(frame=None):
     """
-    Função de compatibilidade direta com o orquestrador (main.py).
+    Funcao de compatibilidade direta com o orquestrador (main.py).
     """
     if frame is not None:
         frame_processado, _ = motor_olhar.processar_frame(frame)

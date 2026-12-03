@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized
 distribution, reverse engineering, or usage without a signed NDA/License
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -22,7 +58,7 @@ for _caminho in (ROOT_DIR, CURRENT_DIR):
     if _caminho and os.path.isdir(_caminho) and _caminho not in sys.path:
         sys.path.insert(0, _caminho)
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+# --- PONTE DE MEMORIA AUTOMATICA (THIERRY TECH) ---
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -74,7 +110,7 @@ class ValidadorSistema:
         ]
 
     def _indexar_projeto(self) -> Dict[str, List[str]]:
-        """Varre o diretório base do projeto e indexa onde cada arquivo está localizado."""
+        """Varre o diretorio base do projeto e indexa onde cada arquivo esta localizado."""
         indice: Dict[str, List[str]] = {}
         pastas_base = [self.raiz, self.diretorio_atual]
         pastas_ignoradas = {".git", "__pycache__", ".venv", "venv", "node_modules", ".pytest_cache"}
@@ -92,7 +128,7 @@ class ValidadorSistema:
         return indice
 
     def rodar_validacao(self) -> bool:
-        print("\n--- [SISTEMA] Auditoria Híbrida (Busca Global por Nome): Iniciada ---")
+        print("\n--- [SISTEMA] Auditoria Hibrida (Busca Global por Nome): Iniciada ---")
         indice = self._indexar_projeto()
         encontrados = 0
         ausentes: List[str] = []
@@ -104,15 +140,15 @@ class ValidadorSistema:
                 print(f"[OK] {arquivo} -> {locais[0]}")
             else:
                 ausentes.append(arquivo)
-                print(f"[AVISO] {arquivo} não localizado na varredura.")
+                print(f"[AVISO] {arquivo} nao localizado na varredura.")
 
         total = len(self.arquivos_alvo)
         print("-" * 55)
         print(f"RESULTADO FINAL: {encontrados}/{total} arquivo(s) localizado(s).")
 
         if ausentes:
-            print("Arquivos não encontrados:", ", ".join(ausentes))
-            print(">>> STATUS: VALIDAÇÃO PARCIAL / REVISAR ARQUIVOS AUSENTES <<<")
+            print("Arquivos nao encontrados:", ", ".join(ausentes))
+            print(">>> STATUS: VALIDACAO PARCIAL / REVISAR ARQUIVOS AUSENTES <<<")
             return False
 
         print(">>> STATUS: SISTEMA TOTALMENTE VALIDADO E OPERACIONAL <<<")

@@ -37,6 +37,21 @@ PASTAS_IGNORADAS = {
     ".mypy_cache",
 }
 
+PREFIXOS_PASTAS_IGNORADAS = (
+    "_copia",
+    "_snapshot",
+    "backup",
+    "_backup",
+    "bak",
+    "_bak",
+    "old",
+    "_old",
+    "temp",
+    "_temp",
+    "tmp",
+    "_tmp",
+)
+
 # Pilares especificos avaliados antes de "Nucleo & Memoria" para nao capturar pastas "core"
 PILARES_ARQUITETURA = {
     "Tricologia & Saude": [
@@ -155,8 +170,15 @@ LIBS_REAIS_RELEVANTES = {
 }
 
 
+def _parte_e_pasta_ignorada(parte: str) -> bool:
+    if parte in PASTAS_IGNORADAS:
+        return True
+    parte_lower = parte.lower()
+    return any(parte_lower.startswith(prefixo) for prefixo in PREFIXOS_PASTAS_IGNORADAS)
+
+
 def deve_ignorar(caminho: Path) -> bool:
-    if any(parte in PASTAS_IGNORADAS for parte in caminho.parts):
+    if any(_parte_e_pasta_ignorada(parte) for parte in caminho.parts):
         return True
     if caminho.name.startswith("tempCodeRunnerFile"):
         return True
@@ -317,12 +339,13 @@ def gerar_arvore_visual(raiz: Path) -> list[str]:
     ]
 
     for dirpath, dirnames, filenames in os.walk(raiz):
-        dirnames[:] = sorted(d for d in dirnames if d not in PASTAS_IGNORADAS)
+        dirnames[:] = sorted(d for d in dirnames if not _parte_e_pasta_ignorada(d))
         caminho_atual = Path(dirpath)
-        if deve_ignorar(caminho_atual.relative_to(raiz)) and caminho_atual != raiz:
+        rel_atual = caminho_atual.relative_to(raiz)
+        if caminho_atual != raiz and deve_ignorar(rel_atual):
             continue
 
-        nivel = len(caminho_atual.relative_to(raiz).parts)
+        nivel = len(rel_atual.parts)
         indent = "    " * nivel
         nome_pasta = raiz.name if caminho_atual == raiz else caminho_atual.name
         linhas.append(f"{indent}[DIR] {nome_pasta}/")

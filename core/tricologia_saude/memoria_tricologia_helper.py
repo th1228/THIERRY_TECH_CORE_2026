@@ -1,17 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-Modulo: memoria_tricologia_helper.py
-Sistema: Thierry Technology Concept Global - Trichology & Longevity Engine
-Descricao: Helper centralizado para gravar e consolidar dados de todos os
-           modulos do pilar Tricologia & Saude na memoria_comum, garantindo
-           que o motor de PDF (tricologia_ultra_avancada.py) puxe tudo.
-===========================================================================
-"""
-
+'===========================================================================. THIERRY\n\nTECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED.\n\nMIBO SOVEREIGN INTELLIGENCE\n\nFRAMEWORK - PROPRIETARY TECH DIRECTIVE.\n\n===========================================================================.\n\nModulo:\n\nmemoria_tricologia_helper.py. Sistema: Thierry Technology Concept Global -\n\nTrichology & Longevity Engine.\n\nDescricao: Helper centralizado para gravar e\n\nconsolidar dados de todos os. modulos do pilar Tricologia & Saude na memoria_comum,\n\ngarantindo.\n\nque o motor de PDF (tricologia_ultra_avancada.py) puxe tudo.\n\n===========================================================================.'
 import datetime
 from typing import Any, Dict, List, Optional
 from .memoria_tricologia_helper import registrar_na_memoria_comum
@@ -22,11 +10,7 @@ CHAVE_INDICE = "tricologia_indice_secoes"
 
 
 def obter_memoria_comum(memoria_instancia: Optional[Any] = None) -> Any:
-    """
-    Retorna a instancia compartilhada de memoria_comum.
-    Se nao estiver acessivel no ambiente atual, retorna um fallback local seguro
-    para nao interromper a execucao dos modulos.
-    """
+    'Retorna a instancia compartilhada de memoria_comum.\n    Se nao estiver acessivel no\n\nambiente atual, retorna um fallback local seguro\n    para nao interromper a execucao\n\ndos modulos.'
     if memoria_instancia is not None:
         return memoria_instancia
 
@@ -72,13 +56,7 @@ def registrar_na_memoria_comum(
     cliente: str = "Paciente / Cliente",
     memoria_instancia: Optional[Any] = None,
 ) -> Dict[str, Any]:
-    """
-    Grava o resultado de um modulo de tricologia na memoria_comum:
-      - Salva na chave da secao (ex.: 'tricologia_fibra')
-      - Salva na chave por cliente (ex.: 'tricologia_fibra_Nome do Cliente')
-      - Atualiza o dossie consolidado ('tricologia_dossie_consolidado')
-      - Atualiza o indice de secoes ('tricologia_indice_secoes')
-    """
+    "Grava o resultado de um modulo de tricologia na memoria_comum: - Salva na chave da\n\nsecao (ex.: 'tricologia_fibra').\n\n- Salva na chave por cliente (ex.:\n\n'tricologia_fibra_Nome do Cliente'). - Atualiza o dossie consolidado\n\n('tricologia_dossie_consolidado').\n\n- Atualiza o indice de secoes\n\n('tricologia_indice_secoes')."
     mem = obter_memoria_comum(memoria_instancia)
     secao_limpa = (secao or "modulo").strip().lower().replace(" ", "_")
     cliente_limpo = (str(cliente).strip() if cliente else "") or "Paciente / Cliente"
@@ -187,3 +165,55 @@ def ler_dossie_tricologia_memoria(
     if cliente and not resultado.get("cliente"):
         resultado["cliente"] = cliente
     return resultado
+
+# === INICIO QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===
+import re as _re_trico_ultra
+from typing import List as _List_trico_ultra
+
+
+def _quebrar_maximo_tricologia_ultra(
+    texto: object,
+    max_chars: int = 85,
+    respiro_duplo: bool = True,
+) -> str:
+    """
+    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    """
+    if texto is None:
+        return ""
+    raw = str(texto).strip()
+    if not raw:
+        return ""
+
+    normalizado = _re_trico_ultra.sub(r"[ \t]+", " ", raw)
+
+    segmentos = _re_trico_ultra.split(
+        r"(?<=[.!?;:])\s+|\s+(?=[•\-–—|])\s*|,\s+(?=.{25,})",
+        normalizado,
+    )
+
+    pedacos: _List_trico_ultra[str] = []
+    for seg in segmentos:
+        trecho = seg.strip()
+        if not trecho:
+            continue
+
+        while len(trecho) > max_chars:
+            corte = trecho.rfind(" ", 18, max_chars)
+            if corte == -1:
+                corte = max_chars
+            parte = trecho[:corte].strip()
+            if parte:
+                pedacos.append(parte)
+            trecho = trecho[corte:].strip()
+
+        if trecho:
+            pedacos.append(trecho)
+
+    if not pedacos:
+        return raw
+
+    sep = "<br/><br/>" if respiro_duplo else "<br/>"
+    return sep.join(pedacos)
+# === FIM QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===

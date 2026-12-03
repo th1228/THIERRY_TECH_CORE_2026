@@ -1,321 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Thierry Technology Concept Global</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-deep: #020403;
-      --emerald-glow: rgba(16, 185, 129, 0.18);
-      --emerald-accent: #34D399;
-      --silver-muted: #B4C2BE;
-      --chrome-white: #FFFFFF;
-      --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THIERRY — Technology Concept Global</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: var(--font-sans);
-    }
+<style>
+  :root {
+    --bg-obsidian: #050709;
+    --emerald: #10B981;
+    --emerald-glow: rgba(16, 185, 129, 0.14);
+    --silver-top: #FFFFFF;
+    --silver-mid: #E2E8F0;
+    --silver-base: #64748B;
+  }
 
-    body {
-      background-color: var(--bg-deep);
-      background-image: radial-gradient(circle at 50% 45%, var(--emerald-glow) 0%, #020403 65%);
-      color: var(--chrome-white);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-    /* Topo limpo, sem bordas */
-    header {
-      width: 100%;
-      max-width: 1240px;
-      padding: 32px 48px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.74rem;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--silver-muted);
-      opacity: 0;
-      animation: fadeIn 1s ease 0.1s forwards;
-    }
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-obsidian);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--silver-mid);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-    }
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
 
-    .lang-switch button {
-      background: none;
-      border: none;
-      color: var(--silver-muted);
-      font-size: 0.74rem;
-      letter-spacing: 0.15em;
-      cursor: pointer;
-      padding: 4px 2px;
-      transition: color 0.3s ease;
-    }
+  /* 1. CAMADA BASE COM ESFUMADO RADIAL ULTRA SUAVE */
+  .ambient-canvas {
+    position: fixed;
+    inset: 0;
+    background-color: #050709;
+    background-image: radial-gradient(
+      ellipse 85% 65% at 50% 42%,
+      rgba(24, 32, 38, 0.75) 0%,
+      rgba(16, 21, 26, 0.52) 38%,
+      rgba(9, 12, 15, 0.28) 72%,
+      #050709 100%
+    );
+    background-attachment: fixed;
+    z-index: 0;
+    pointer-events: none;
+  }
 
-    .lang-switch button.active,
-    .lang-switch button:hover {
-      color: var(--emerald-accent);
-    }
+  /* 2. MALHA DE ENGENHARIA REVELADA PELO CURSOR */
+  .precision-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 45%), black 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(380px circle at var(--mouse-x, 50%) var(--mouse-y, 45%), black 0%, transparent 75%);
+    z-index: 1;
+    pointer-events: none;
+  }
 
-    .lang-switch button:focus-visible,
-    .enter-link:focus-visible {
-      outline: 1px solid var(--emerald-accent);
-      outline-offset: 4px;
-      border-radius: 2px;
-    }
+  /* 3. MICRO-DITHERING ÓPTICO */
+  .optical-grain {
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    z-index: 2;
+    pointer-events: none;
+  }
 
-    /* Centro Minimalista */
-    main {
-      text-align: center;
-      max-width: 980px;
-      padding: 0 24px;
-    }
+  /* BARRA SUPERIOR */
+  .top-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 52px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, 0.55);
+    animation: fadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 
-    .greeting {
-      font-size: 0.76rem;
-      letter-spacing: 0.38em;
-      text-transform: uppercase;
-      color: var(--emerald-accent);
-      margin-bottom: 24px;
-      opacity: 0;
-      animation: fadeIn 0.9s ease 0.2s forwards;
-    }
+  .jurisdictions span {
+    color: var(--emerald);
+    margin: 0 10px;
+  }
 
-    /* TÍTULO ESMERALDA SÓLIDO, ESPELHADO E BRILHANTE */
-    .hero-title {
-      opacity: 0;
-      transform: translateY(14px);
-      animation: reveal 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
-      margin-bottom: 28px;
-    }
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 6px 14px;
+    border-radius: 999px;
+    backdrop-filter: blur(8px);
+  }
 
-    .emerald-jewel-text {
-      display: inline-block;
-      font-family: var(--font-display);
-      font-size: clamp(3.6rem, 8vw, 6.8rem);
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      line-height: 1;
-      background-image: linear-gradient(
+  .lang-btn {
+    background: none;
+    border: none;
+    color: rgba(203, 213, 225, 0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .lang-btn.active {
+    color: #FFFFFF;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  }
+
+  .lang-btn:hover {
+    color: var(--emerald);
+  }
+
+  /* PALCO CENTRAL */
+  .hero-stage {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 24px;
+    margin-top: -16px;
+  }
+
+  /* Linha de precisão esmeralda */
+  .meridian-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0) 0%, var(--emerald) 100%);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: growLine 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  }
+
+  .greeting {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+  }
+
+  /* NOME PRINCIPAL: Prata Luminoso no Topo + Esfumado Gradual do Meio para Baixo */
+  .brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3.6rem, 8vw, 6.8rem);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1;
+    margin-right: -0.2em;
+
+    background:
+      linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, 0.92) 50%, transparent 64%),
+      linear-gradient(
         180deg,
         #FFFFFF 0%,
-        #ECFDF5 22%,
-        #A7F3D0 44%,
-        #34D399 64%,
-        #10B981 84%,
-        #A7F3D0 100%
+        #F8FAFC 28%,
+        #E2E8F0 48%,
+        #CBD5E1 68%,
+        #94A3B8 86%,
+        #64748B 100%
       );
-      color: #34D399;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation: emeraldPulse 3.8s ease-in-out infinite;
+    background-size: 240% 100%, 100% 100%;
+    background-position: 160% 0, 0 0;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.65));
+
+    opacity: 0;
+    animation:
+      revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards,
+      liquidMetalSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) 1.4s infinite;
+  }
+
+  .brand-subtitle {
+    font-size: clamp(0.78rem, 1.35vw, 0.98rem);
+    font-weight: 400;
+    letter-spacing: 0.46em;
+    margin-right: -0.46em;
+    text-transform: uppercase;
+    margin-top: 14px;
+
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 45%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+  }
+
+  .divider-node {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0;
+    opacity: 0;
+    animation: revealUp 1s ease 0.65s forwards;
+  }
+
+  .divider-node::before,
+  .divider-node::after {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), transparent);
+  }
+
+  .divider-node span {
+    width: 4px;
+    height: 4px;
+    background: var(--emerald);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--emerald);
+  }
+
+  .manifesto {
+    max-width: 560px;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.8;
+    letter-spacing: 0.03em;
+    color: rgba(226, 232, 240, 0.72);
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+  }
+
+  .pillars {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 30px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: rgba(203, 213, 225, 0.65);
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+  }
+
+  .pillars span.sep {
+    color: var(--emerald);
+  }
+
+  /* BOTÃO CRISTAL LAPIDADO */
+  .cta-wrapper {
+    margin-top: 44px;
+    opacity: 0;
+    animation: revealUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.05s forwards;
+  }
+
+  .cta-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 40px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-decoration: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+    transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+
+  /* Reflexo de luz limpa cristal/esmeralda */
+  .cta-button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(16, 185, 129, 0.22) 50%,
+      rgba(255, 255, 255, 0.08) 60%,
+      transparent 100%
+    );
+    transition: left 0.7s ease;
+  }
+
+  .cta-button:hover {
+    border-color: var(--emerald);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.03) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.95), 0 0 24px -6px rgba(16, 185, 129, 0.25);
+  }
+
+  .cta-button:hover::before {
+    left: 100%;
+  }
+
+  .cta-arrow {
+    color: var(--emerald);
+    transition: transform 0.35s ease;
+  }
+
+  .cta-button:hover .cta-arrow {
+    transform: translateX(5px);
+  }
+
+  /* RODAPÉ DE TELEMETRIA E SEGURANÇA */
+  .bottom-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 52px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: rgba(148, 163, 184, 0.4);
+    opacity: 0;
+    animation: fadeIn 1.4s ease 1.2s forwards;
+  }
+
+  .status-dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    background-color: var(--emerald);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 8px var(--emerald);
+    animation: pulseCore 2.5s infinite;
+  }
+
+  .bottom-center span {
+    color: rgba(16, 185, 129, 0.5);
+    margin: 0 8px;
+  }
+
+  @keyframes liquidMetalSweep {
+    0% { background-position: 160% 0, 0 0; }
+    45% { background-position: -60% 0, 0 0; }
+    100% { background-position: -60% 0, 0 0; }
+  }
+
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes growLine {
+    from { opacity: 0; transform: scaleY(0); transform-origin: top; }
+    to { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  }
+
+  @keyframes pulseCore {
+    0%, 100% { opacity: 0.45; transform: scale(0.92); }
+    50% { opacity: 1; transform: scale(1.1); }
+  }
+
+  @media (max-width: 768px) {
+    html, body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
-    .brand-subtitle {
-      display: block;
-      font-family: var(--font-sans);
-      font-size: clamp(0.95rem, 1.7vw, 1.3rem);
-      font-weight: 400;
-      letter-spacing: 0.48em;
-      text-transform: uppercase;
-      margin-top: 18px;
-      background: linear-gradient(180deg, #F8FAFC 0%, #94A3B8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .top-bar {
+      padding: 20px 24px;
+      gap: 12px;
+      letter-spacing: 0.18em;
     }
 
-    /* Descrição limpa */
-    .description {
-      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
-      font-weight: 300;
-      color: var(--silver-muted);
-      line-height: 1.75;
-      max-width: 660px;
-      margin: 0 auto 32px auto;
-      opacity: 0;
-      animation: fadeIn 1s ease 0.6s forwards;
+    .hero-stage {
+      margin-top: 8px;
+      padding: 16px 20px;
     }
 
-    .description strong {
-      color: var(--chrome-white);
-      font-weight: 400;
+    .pillars {
+      flex-direction: column;
+      gap: 8px;
     }
 
-    /* Metadados flutuantes */
-    .meta-specs {
-      font-size: 0.78rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #6EE7B7;
-      margin-bottom: 48px;
-      opacity: 0;
-      animation: fadeIn 1s ease 0.8s forwards;
+    .pillars span.sep {
+      display: none;
     }
 
-    .meta-specs span {
-      color: rgba(255, 255, 255, 0.28);
-      margin: 0 14px;
-    }
-
-    /* Botão Minimalista */
-    .enter-link {
-      display: inline-block;
-      background: none;
-      border: none;
-      color: var(--chrome-white);
-      font-size: 0.86rem;
-      font-weight: 500;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      cursor: pointer;
-      padding: 10px 4px;
-      position: relative;
-      transition: color 0.3s ease, letter-spacing 0.3s ease;
-      opacity: 0;
-      animation: fadeIn 1s ease 1s forwards;
-    }
-
-    .enter-link::after {
-      content: '';
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 40px;
-      height: 1px;
-      background: var(--emerald-accent);
-      transform: translateX(-50%);
-      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 0 10px var(--emerald-accent);
-    }
-
-    .enter-link:hover:not(:disabled) {
-      color: var(--emerald-accent);
-      letter-spacing: 0.36em;
-    }
-
-    .enter-link:hover:not(:disabled)::after {
-      width: 100%;
-    }
-
-    .enter-link:disabled {
-      opacity: 0.75;
-      cursor: wait;
-    }
-
-    /* Rodapé discreto */
-    footer {
-      width: 100%;
-      padding: 28px;
+    .bottom-bar {
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px 24px;
       text-align: center;
-      font-size: 0.7rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: rgba(180, 194, 190, 0.55);
-      opacity: 0;
-      animation: fadeIn 1s ease 1.1s forwards;
+      letter-spacing: 0.18em;
     }
-
-    @keyframes emeraldPulse {
-      0%, 100% {
-        filter:
-          drop-shadow(0 2px 0 #065F46)
-          drop-shadow(0 4px 0 #022C22)
-          drop-shadow(0 10px 20px rgba(0, 0, 0, 0.9))
-          drop-shadow(0 0 22px rgba(110, 231, 183, 0.55));
-      }
-      50% {
-        filter:
-          drop-shadow(0 2px 0 #065F46)
-          drop-shadow(0 4px 0 #022C22)
-          drop-shadow(0 10px 20px rgba(0, 0, 0, 0.9))
-          drop-shadow(0 0 42px rgba(236, 253, 245, 0.95));
-      }
-    }
-
-    @keyframes reveal {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeIn {
-      to { opacity: 1; }
-    }
-
-    @media (max-width: 768px) {
-      header {
-        padding: 24px 20px;
-        letter-spacing: 0.18em;
-        font-size: 0.68rem;
-      }
-
-      .brand-subtitle {
-        letter-spacing: 0.26em;
-      }
-
-      .meta-specs span {
-        margin: 0 8px;
-      }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
 
-  <header>
-    <div id="headerPlaces">Monaco • Dubai • United States</div>
+  <div class="ambient-canvas"></div>
+  <div class="precision-grid" id="precisionGrid"></div>
+  <div class="optical-grain"></div>
+
+  <header class="top-bar">
+    <div class="jurisdictions" id="txt-cities">
+      MONACO <span>•</span> DUBAI <span>•</span> UNITED STATES
+    </div>
     <div class="lang-switch" role="group" aria-label="Language selector">
-      <button type="button" id="btnPt" aria-pressed="false" onclick="setLang('pt', this)">PT</button>
-      <span style="opacity: 0.25; margin: 0 6px;">/</span>
-      <button type="button" id="btnEn" class="active" aria-pressed="true" onclick="setLang('en', this)">EN</button>
+      <button type="button" class="lang-btn" id="btn-pt" onclick="setLang('pt')">PT</button>
+      <span style="opacity:0.25">|</span>
+      <button type="button" class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
     </div>
   </header>
 
-  <main>
-    <div class="greeting" id="greetingText">Welcome to</div>
+  <main class="hero-stage">
+    <div class="meridian-line"></div>
+    <div class="greeting" id="txt-greeting"></div>
 
-    <h1 class="hero-title">
-      <span class="emerald-jewel-text">Thierry</span>
-      <span class="brand-subtitle">Technology Concept Global</span>
-    </h1>
+    <h1 class="brand-title">THIERRY</h1>
+    <div class="brand-subtitle">TECHNOLOGY CONCEPT GLOBAL</div>
 
-    <p class="description" id="subText">
-      Private ecosystem of <strong>telemedicine</strong>, <strong>strategic visagism</strong>, and image value engineering for intangible assets.
-    </p>
+    <div class="divider-node"><span></span></div>
 
-    <div class="meta-specs" id="specsText">
-      Protocol 388 <span>•</span> 10 Global Allocations <span>•</span> Curated Jurisdictions
-    </div>
+    <p class="manifesto" id="txt-manifesto"></p>
 
-    <div>
-      <button type="button" class="enter-link" id="ctaBtn" onclick="enterSystem()">Enter Ecosystem</button>
+    <div class="pillars" id="txt-pillars"></div>
+
+    <div class="cta-wrapper">
+      <button type="button" class="cta-button" id="cta-btn" onclick="enterSystem()">
+        <span id="txt-cta"></span>
+        <span class="cta-arrow">→</span>
+      </button>
     </div>
   </main>
 
-  <footer id="footerText">
-    By Invitation Only • End-to-End Encrypted
+  <footer class="bottom-bar">
+    <div class="bottom-left">
+      <span class="status-dot"></span><span id="txt-status"></span>
+    </div>
+    <div class="bottom-center" id="txt-security"></div>
+    <div class="bottom-right">© 2026 TTC GLOBAL</div>
   </footer>
 
   <script>
@@ -324,89 +491,91 @@
     const i18n = {
       en: {
         htmlLang: 'en',
-        places: 'Monaco • Dubai • United States',
-        greeting: (h) => h < 12
-          ? 'Good Morning • Welcome to'
-          : h < 18
-            ? 'Good Afternoon • Welcome to'
-            : 'Good Evening • Welcome to',
-        subText: 'Private ecosystem of <strong>telemedicine</strong>, <strong>strategic visagism</strong>, and image value engineering for intangible assets.',
-        specsText: 'Protocol 388 <span>•</span> 10 Global Allocations <span>•</span> Curated Jurisdictions',
-        ctaIdle: 'Enter Ecosystem',
-        ctaLoading: 'Authenticating...',
-        footerText: 'By Invitation Only • End-to-End Encrypted'
+        cities: 'MONACO <span>•</span> DUBAI <span>•</span> UNITED STATES',
+        greeting: (h) => {
+          if (h >= 5 && h < 12) return 'GOOD MORNING • WELCOME TO';
+          if (h >= 12 && h < 18) return 'GOOD AFTERNOON • WELCOME TO';
+          return 'GOOD EVENING • WELCOME TO';
+        },
+        manifesto: 'Private ecosystem for telemedicine, strategic visagism, and image equity engineering for intangible assets.',
+        pillars: '<span>PROTOCOL 360</span><span class="sep">•</span><span>10 GLOBAL ALLOCATIONS</span><span class="sep">•</span><span>CURATED JURISDICTIONS</span>',
+        ctaIdle: 'ENTER ECOSYSTEM',
+        ctaLoading: 'AUTHENTICATING...',
+        status: 'SOVEREIGN NODE ONLINE',
+        security: 'BY INVITATION ONLY <span>•</span> END-TO-END ENCRYPTED'
       },
       pt: {
         htmlLang: 'pt-BR',
-        places: 'Mônaco • Dubai • Estados Unidos',
-        greeting: (h) => h < 12
-          ? 'Bom dia • Bem-vindo ao'
-          : h < 18
-            ? 'Boa tarde • Bem-vindo ao'
-            : 'Boa noite • Bem-vindo ao',
-        subText: 'Ecossistema privado de <strong>telemedicina</strong>, <strong>visagismo estratégico</strong> e engenharia de valor de imagem para ativos intangíveis.',
-        specsText: 'Protocolo 388 <span>•</span> 10 Alocações Globais <span>•</span> Jurisdições Curadas',
-        ctaIdle: 'Acessar Ecossistema',
-        ctaLoading: 'Autenticando...',
-        footerText: 'Acesso Exclusivo por Convite • Criptografia Ponta a Ponta'
+        cities: 'MÔNACO <span>•</span> DUBAI <span>•</span> ESTADOS UNIDOS',
+        greeting: (h) => {
+          if (h >= 5 && h < 12) return 'BOM DIA • BEM-VINDO AO';
+          if (h >= 12 && h < 18) return 'BOA TARDE • BEM-VINDO AO';
+          return 'BOA NOITE • BEM-VINDO AO';
+        },
+        manifesto: 'Ecossistema privado de telemedicina, visagismo estratégico e engenharia de valor de imagem para ativos intangíveis.',
+        pillars: '<span>PROTOCOLO 360</span><span class="sep">•</span><span>10 ALOCAÇÕES GLOBAIS</span><span class="sep">•</span><span>JURISDIÇÕES CURADAS</span>',
+        ctaIdle: 'ACESSAR ECOSSISTEMA',
+        ctaLoading: 'AUTENTICANDO...',
+        status: 'NÓ SOBERANO ATIVO',
+        security: 'ACESSO EXCLUSIVO POR CONVITE <span>•</span> CRIPTOGRAFIA PONTA A PONTA'
       }
     };
 
     function updateGreeting() {
       const h = new Date().getHours();
-      const el = document.getElementById('greetingText');
+      const el = document.getElementById('txt-greeting');
       if (el) {
-        el.innerText = i18n[currentLang].greeting(h);
+        el.textContent = i18n[currentLang].greeting(h);
       }
     }
 
-    function setLang(lang, btn) {
+    function setLang(lang) {
       if (!i18n[lang]) return;
       currentLang = lang;
       const dict = i18n[lang];
 
       document.documentElement.lang = dict.htmlLang;
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
 
-      const btnPt = document.getElementById('btnPt');
-      const btnEn = document.getElementById('btnEn');
-      [btnPt, btnEn].forEach((b) => {
-        if (!b) return;
-        b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
-      });
+      document.getElementById('txt-cities').innerHTML = dict.cities;
+      document.getElementById('txt-manifesto').textContent = dict.manifesto;
+      document.getElementById('txt-pillars').innerHTML = dict.pillars;
+      document.getElementById('txt-status').textContent = dict.status;
+      document.getElementById('txt-security').innerHTML = dict.security;
 
-      const activeBtn = btn || (lang === 'pt' ? btnPt : btnEn);
-      if (activeBtn) {
-        activeBtn.classList.add('active');
-        activeBtn.setAttribute('aria-pressed', 'true');
-      }
-
-      document.getElementById('headerPlaces').innerText = dict.places;
-      document.getElementById('subText').innerHTML = dict.subText;
-      document.getElementById('specsText').innerHTML = dict.specsText;
-      document.getElementById('footerText').innerText = dict.footerText;
-
-      const ctaBtn = document.getElementById('ctaBtn');
-      if (ctaBtn && !ctaBtn.disabled) {
-        ctaBtn.innerText = dict.ctaIdle;
+      const btn = document.getElementById('cta-btn');
+      if (btn && !btn.disabled) {
+        document.getElementById('txt-cta').textContent = dict.ctaIdle;
       }
 
       updateGreeting();
     }
 
     function enterSystem() {
-      const btn = document.getElementById('ctaBtn');
+      const btn = document.getElementById('cta-btn');
       if (!btn || btn.disabled) return;
 
       btn.disabled = true;
-      btn.innerText = i18n[currentLang].ctaLoading;
+      document.getElementById('txt-cta').textContent = i18n[currentLang].ctaLoading;
 
       setTimeout(() => {
         window.location.href = '/painel';
       }, 600);
     }
 
-    updateGreeting();
+    document.addEventListener('mousemove', (e) => {
+      const grid = document.getElementById('precisionGrid');
+      if (!grid) return;
+      grid.style.setProperty('--mouse-x', `${e.clientX}px`);
+      grid.style.setProperty('--mouse-y', `${e.clientY}px`);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setLang('en');
+    });
+
+    setInterval(updateGreeting, 60000);
   </script>
 </body>
 </html>

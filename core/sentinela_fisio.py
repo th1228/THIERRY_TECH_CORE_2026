@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -13,21 +49,21 @@ agreement is strictly prohibited under international copyright frameworks.
 
 # -*- coding: utf-8 -*-
 """
-Módulo: sentinela_fisio.py
+Modulo: sentinela_fisio.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 1.1.0 - Monitoramento Resiliente e Integridade de Módulos
+Versao: 1.1.0 - Monitoramento Resiliente e Integridade de Modulos
 """
 
 import sys
 import os
 
-# --- CORREÇÃO DE CAMINHO E CONEXÃO ESTRUTURAL ---
+# --- CORRECAO DE CAMINHO E CONEXAO ESTRUTURAL ---
 # Adiciona a raiz do projeto ao Python de forma limpa e segura
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+# --- PONTE DE MEMORIA AUTOMATICA (THIERRY TECH) ---
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -51,7 +87,7 @@ except ImportError:
         memoria = MemoriaMock()
 # ---------------------------------------------------
 
-# IMPORTAÇÃO RESILIENTE DO MOTOR BIOMÉTRICO
+# IMPORTACAO RESILIENTE DO MOTOR BIOMETRICO
 biometria = None
 try:
     from core import biometria
@@ -63,15 +99,15 @@ except ImportError:
 
 def executar_vigilancia():
     """
-    Função principal do Sentinela para validação de integridade física e biométrica.
+    Funcao principal do Sentinela para validacao de integridade fisica e biometrica.
     """
     status_sentinela = {
         "status": "Ativo",
-        "motor_biometria": "OK" if biometria else "Indisponível",
-        "vigilancia": "Monitorando metas e parâmetros UHNW"
+        "motor_biometria": "OK" if biometria else "Indisponivel",
+        "vigilancia": "Monitorando metas e parametros UHNW"
     }
     
-    # Sincroniza com a memória comum
+    # Sincroniza com a memoria comum
     try:
         memoria.salvar_dados("sentinela_fisio_status", status_sentinela)
     except Exception:
@@ -80,7 +116,7 @@ def executar_vigilancia():
     return status_sentinela
 
 def processar(frame=None):
-    """Função de compatibilidade direta com o orquestrador (main.py) 💻."""
+    """Funcao de compatibilidade direta com o orquestrador (main.py) 💻."""
     return executar_vigilancia()
 
 # --- TESTE DE VIDA DO SENTINELA ---
@@ -89,7 +125,7 @@ if __name__ == "__main__":
     try:
         executar_vigilancia()
         print("[SENTINELA] Motor de Biometria: OK")
-        print("[SENTINELA] Sentinela está vigiando as metas ativamente.")
+        print("[SENTINELA] Sentinela esta vigiando as metas ativamente.")
     except Exception as e:
-        print(f"[SENTINELA] ERRO: Falha na verificação de integridade: {e}")
+        print(f"[SENTINELA] ERRO: Falha na verificacao de integridade: {e}")
     print("---------------------------------\n")

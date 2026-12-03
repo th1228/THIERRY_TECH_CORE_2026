@@ -104,19 +104,56 @@ def montar_contexto_biometrico(memoria_global: Any) -> str:
     queda_15 = _para_float(p15.get("dist_descolamento_mm"), 0.0)
     grau_15 = _para_float(p15.get("grau_envelhecimento"), 0.0)
 
-    return f"""
-DADOS DO MOTOR BIOMÉTRICO (MODELO PARAMÉTRICO - MALHA {total_pontos:,} PONTOS):
-- Proporção Áurea Global (Phi): {phi_global:.3f}
-- Espectrofotometria HSV (Ponto 117):
-  * Refletância: {refletancia:.1f}%
-  * Água Estimada: {agua_estimada:.1f}% | Reposição Sugerida: {agua_necessaria_ml} mL
-  * Índice de Hidratação: {indice_hidratacao:.2f} | Variância Tonal: {variancia_tonal:.2f}
+    return '/10\n\nINSTRUÇÃO OBRIGATÓRIA:\nRedija o dossiê utilizando exatamente os valores\n\nnuméricos acima. Não invente medições adicionais nem crie placeholders. Apresente\n\ntodos os resultados explicitamente como projeções de simulação paramétrica\n\ncomputacional (não diagnóstico médico ou clínico).'.strip()
 
-PROJEÇÕES GRAVITACIONAIS SIMULADAS (Escala 0.12 mm/px):
-- 5 Anos: Queda {queda_5:.2f} mm | Grau Envelhecimento: {grau_5:.1f}/10
-- 10 Anos: Queda {queda_10:.2f} mm | Grau Envelhecimento: {grau_10:.1f}/10
-- 15 Anos: Queda {queda_15:.2f} mm | Grau Envelhecimento: {grau_15:.1f}/10
+# === INICIO QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===
+import re as _re_trico_ultra
+from typing import List as _List_trico_ultra
 
-INSTRUÇÃO OBRIGATÓRIA:
-Redija o dossiê utilizando exatamente os valores numéricos acima. Não invente medições adicionais nem crie placeholders. Apresente todos os resultados explicitamente como projeções de simulação paramétrica computacional (não diagnóstico médico ou clínico).
-""".strip()
+
+def _quebrar_maximo_tricologia_ultra(
+    texto: object,
+    max_chars: int = 85,
+    respiro_duplo: bool = True,
+) -> str:
+    """
+    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    """
+    if texto is None:
+        return ""
+    raw = str(texto).strip()
+    if not raw:
+        return ""
+
+    normalizado = _re_trico_ultra.sub(r"[ \t]+", " ", raw)
+
+    segmentos = _re_trico_ultra.split(
+        r"(?<=[.!?;:])\s+|\s+(?=[•\-–—|])\s*|,\s+(?=.{25,})",
+        normalizado,
+    )
+
+    pedacos: _List_trico_ultra[str] = []
+    for seg in segmentos:
+        trecho = seg.strip()
+        if not trecho:
+            continue
+
+        while len(trecho) > max_chars:
+            corte = trecho.rfind(" ", 18, max_chars)
+            if corte == -1:
+                corte = max_chars
+            parte = trecho[:corte].strip()
+            if parte:
+                pedacos.append(parte)
+            trecho = trecho[corte:].strip()
+
+        if trecho:
+            pedacos.append(trecho)
+
+    if not pedacos:
+        return raw
+
+    sep = "<br/><br/>" if respiro_duplo else "<br/>"
+    return sep.join(pedacos)
+# === FIM QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===

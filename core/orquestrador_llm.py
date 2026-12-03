@@ -1,20 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
-distribution, reverse engineering, or usage without a signed NDA/License
-agreement is strictly prohibited under international copyright frameworks.
-===========================================================================
-"""
-
-"""
-Orquestrador Multi-IA com Sanitização, Resiliência, JSON Estruturado e Fallback Soberano
-Thierry Technology Concept Global - Execução Soberana
-Integrado ao Gerador Master de Dossiês PDF e Memória Comum
+Orquestrador Multi-IA com Sanitizacao, Resiliencia, JSON Estruturado e Fallback Soberano
+Thierry Technology Concept Global - Execucao Soberana
+Integrado ao Gerador Master de Dossies PDF e Memoria Comum
 """
 
 import hashlib
@@ -30,7 +18,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from google import genai
 from google.genai import types
 
-# --- CORREÇÃO DE CAMINHO (INSERE RAIZ DO PROJETO E PASTA ATUAL NO INÍCIO DO SYS.PATH) ---
+# --- CORRECAO DE CAMINHO (INSERE RAIZ DO PROJETO E PASTA ATUAL NO INICIO DO SYS.PATH) ---
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 PARENT_DIR = os.path.dirname(SCRIPT_DIR)
 
@@ -40,7 +28,7 @@ for _caminho in (PARENT_DIR, SCRIPT_DIR):
 
 
 def _carregar_env_local() -> None:
-    """Carrega o arquivo .env da pasta do script, da raiz do projeto ou do diretório atual."""
+    """Carrega o arquivo .env da pasta do script, da raiz do projeto ou do diretorio atual."""
     candidatos_env = [
         os.path.join(SCRIPT_DIR, ".env"),
         os.path.join(PARENT_DIR, ".env"),
@@ -80,13 +68,13 @@ def _carregar_env_local() -> None:
 
 _carregar_env_local()
 
-# --- HORIZONTES DE PROJEÇÃO PADRÃO ---
+# --- HORIZONTES DE PROJECTION PADRAO ---
 HORIZONTES_PROJECTION: List[int] = [5, 10, 15]
 
-# --- TIMEOUT PARA REQUISIÇÕES EXTERNAS (SEGUNDOS) ---
+# --- TIMEOUT PARA REQUISICOES EXTERNAS (SEGUNDOS) ---
 TIMEOUT_REQUISICAO_SEGUNDOS: int = 20
 
-# --- CHAVES JSON OBRIGATÓRIAS ---
+# --- CHAVES JSON OBRIGATORIAS ---
 CHAVES_JSON_DOSSIE: List[str] = [
     "diagnostico_estrutural",
     "analise_dermica_hsv",
@@ -100,7 +88,7 @@ MODELOS_GEMINI: List[str] = [
     "models/gemini-2.5-flash-lite",
 ]
 
-# --- CADEIA DE PROVEDORES COMPATÍVEIS COM OPENAI ---
+# --- CADEIA DE PROVEDORES COMPATIVEIS COM OPENAI ---
 PROVEDORES_OPENAI_COMPATIVEIS: List[Dict[str, str]] = [
     {
         "nome": "Groq",
@@ -148,7 +136,7 @@ except ImportError:
 
 
 def _resolver_gerador_master():
-    """Carrega o compilador master sem quebrar caso a função tenha outro nome."""
+    """Carrega o compilador master sem quebrar caso a funcao tenha outro nome."""
     for mod_name in ("core.gerador_dossies_master", "gerador_dossies_master"):
         try:
             mod = __import__(mod_name, fromlist=["*"])
@@ -171,9 +159,57 @@ def _resolver_gerador_master():
 executar_geracao_master = _resolver_gerador_master()
 
 
-# --- SANITIZAÇÃO ---
+def _casar_caixa(trecho: str, alvo: str) -> str:
+    if trecho.isupper():
+        return alvo.upper()
+    if trecho and trecho[0].isupper():
+        return alvo[0].upper() + alvo[1:]
+    return alvo
+
+
+def _ttc_limpar_texto(txt: Any, lang: str = "EN") -> Any:
+    """Limpa termos bloqueados, normaliza idioma EN e adiciona respiro entre sentencas."""
+    if not isinstance(txt, str) or not txt:
+        return txt
+
+    idioma = str(lang or "EN").upper()
+    subs_bloq = [
+        (r"herpes[\s\-_]*simplex[\s\-_]*viral(?:e|es|is)?", "cutaneous sensitivity"),
+        (r"simplex[\s\-_]*viral(?:e|es|is)?", "viral sensitivity"),
+        (r"herpes[\s\-_]*simplex", "cutaneous sensitivity"),
+        (r"\bherpes\b", "cutaneous irritation"),
+        (r"\bsimplex\b", "sensitivity"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = re.sub(pat, lambda m, _r=rep: _casar_caixa(m.group(0), _r), txt, flags=re.IGNORECASE)
+
+    if idioma.startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bretorno financeiro super\b", "Executive ROI & Capital Valuation"),
+            (r"\bqueda[\s\-_]+capilar\b", "hair shedding"),
+            (r"\bcouro[\s\-_]+cabeludo\b", "scalp tissue"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomenda[çc][ãa]o\b", "recommendation"),
+            (r"\bdiagn[óo]stico\b", "assessment"),
+            (r"\bhidrata[çc][ãa]o\b", "hydration"),
+            (r"\bproje[çc][ãa]o\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+        ]
+        for pat, rep in subs_en:
+            txt = re.sub(pat, lambda m, _r=rep: _casar_caixa(m.group(0), _r), txt, flags=re.IGNORECASE)
+
+    # Evita quebrar siglas curtas como "U.S." ou "E.U.A."
+    txt = re.sub(r"(?<!\b[A-Za-z])([.!?])\s+([A-ZÀ-Ÿ])", r"\1\n\n\2", txt)
+    return txt
+
+
+# --- SANITIZACAO ---
 def _sanitizar_texto_base(texto: str, max_chars: Optional[int] = None) -> str:
-    """Remove caracteres de controle perigosos/inválidos e normaliza UTF-8."""
+    """Remove caracteres de controle perigosos/invalidos e normaliza UTF-8."""
     if not isinstance(texto, str):
         texto = str(texto or "")
     limpo = texto.encode("utf-8", errors="ignore").decode("utf-8")
@@ -191,7 +227,7 @@ def _sanitizar_texto_base(texto: str, max_chars: Optional[int] = None) -> str:
 
 
 def _sanitizar_payload(dados: Any, max_chars: int = 5000) -> str:
-    """Serializa e sanitiza os dados da memória para envio seguro."""
+    """Serializa e sanitiza os dados da memoria para envio seguro."""
     try:
         if isinstance(dados, (dict, list)):
             bruto = json.dumps(dados, ensure_ascii=False, default=str)
@@ -202,9 +238,10 @@ def _sanitizar_payload(dados: Any, max_chars: int = 5000) -> str:
     return _sanitizar_texto_base(bruto, max_chars=max_chars)
 
 
-def _sanitizar_saida(texto: str) -> str:
-    """Sanitiza o texto gerado antes de salvar na memória e enviar ao PDF."""
+def _sanitizar_saida(texto: str, lang: str = "PT") -> str:
+    """Sanitiza o texto gerado antes de salvar na memoria e enviar ao PDF."""
     limpo = _sanitizar_texto_base(texto, max_chars=None)
+    limpo = _ttc_limpar_texto(limpo, lang=lang)
     limpo = re.sub(r"\n{4,}", "\n\n\n", limpo)
     return limpo
 
@@ -254,20 +291,20 @@ def _json_contingencia(idioma_limpo: str, rotulo_horizontes: str) -> Dict[str, s
         }
     return {
         "diagnostico_estrutural": (
-            f"Leitura geométrica e equilíbrio estrutural consolidados a partir dos "
-            f"parâmetros calculados para os horizontes de {rotulo_horizontes}."
+            f"Leitura geometrica e equilibrio estrutural consolidados a partir dos "
+            f"parametros calculados para os horizontes de {rotulo_horizontes}."
         ),
         "analise_dermica_hsv": (
-            "Leitura cromática, refletância de superfície e parâmetros ambientais "
+            "Leitura cromatica, refletancia de superficie e parametros ambientais "
             "registrados a partir da telemetria apurada com integridade preservada."
         ),
         "projecao_temporal": (
-            f"Evolução longitudinal estruturada para {rotulo_horizontes} com base "
-            "nos modelos determinísticos e nos dados calculados."
+            f"Evolucao longitudinal estruturada para {rotulo_horizontes} com base "
+            "nos modelos deterministicos e nos dados calculados."
         ),
         "recomendacao_tecnica": (
-            f"Diretrizes técnicas de acompanhamento e revisão periódica alinhadas "
-            f"aos parâmetros apurados para {rotulo_horizontes}."
+            f"Diretrizes tecnicas de acompanhamento e revisao periodica alinhadas "
+            f"aos parametros apurados para {rotulo_horizontes}."
         ),
     }
 
@@ -277,13 +314,12 @@ def _extrair_json_4_chaves(
     idioma_limpo: str,
     rotulo_horizontes: str,
 ) -> Dict[str, str]:
-    """Extrai e normaliza o JSON nas 4 chaves obrigatórias a partir da resposta do LLM."""
+    """Extrai e normaliza o JSON nas 4 chaves obrigatorias a partir da resposta do LLM."""
     base_fallback = _json_contingencia(idioma_limpo, rotulo_horizontes)
     if not texto_bruto or not texto_bruto.strip():
         return base_fallback
 
     limpo = texto_bruto.strip()
-    # Remove cercas de código ```json ... ```
     limpo = re.sub(r"^```(?:json)?\s*", "", limpo, flags=re.IGNORECASE)
     limpo = re.sub(r"\s*```$", "", limpo)
 
@@ -303,13 +339,12 @@ def _extrair_json_4_chaves(
                         texto_val = json.dumps(valor, ensure_ascii=False)
                     else:
                         texto_val = str(valor or "").strip()
-                    resultado[chave] = _sanitizar_saida(texto_val) or base_fallback[chave]
+                    resultado[chave] = _sanitizar_saida(texto_val, lang=idioma_limpo) or base_fallback[chave]
                 return resultado
         except Exception:
             continue
 
-    # Caso venha texto corrido sem JSON válido, aproveita o conteúdo sanitizado e completa faltantes
-    texto_limpo = _sanitizar_saida(limpo)
+    texto_limpo = _sanitizar_saida(limpo, lang=idioma_limpo)
     return {
         "diagnostico_estrutural": texto_limpo or base_fallback["diagnostico_estrutural"],
         "analise_dermica_hsv": base_fallback["analise_dermica_hsv"],
@@ -319,7 +354,7 @@ def _extrair_json_4_chaves(
 
 
 def _formatar_dossie_legivel(secoes: Dict[str, str], idioma_limpo: str) -> str:
-    """Formata as 4 seções em texto estruturado para exibição e injeção no gerador de PDF."""
+    """Formata as 4 secoes em texto estruturado para exibicao e injecao no gerador de PDF."""
     if idioma_limpo == "EN":
         titulos = {
             "diagnostico_estrutural": "1. STRUCTURAL DIAGNOSTIC",
@@ -329,15 +364,15 @@ def _formatar_dossie_legivel(secoes: Dict[str, str], idioma_limpo: str) -> str:
         }
     else:
         titulos = {
-            "diagnostico_estrutural": "1. DIAGNÓSTICO ESTRUTURAL",
-            "analise_dermica_hsv": "2. ANÁLISE DÉRMICA E HSV",
-            "projecao_temporal": "3. PROJEÇÃO TEMPORAL",
-            "recomendacao_tecnica": "4. RECOMENDAÇÃO TÉCNICA",
+            "diagnostico_estrutural": "1. DIAGNOSTICO ESTRUTURAL",
+            "analise_dermica_hsv": "2. ANALISE DERMICA E HSV",
+            "projecao_temporal": "3. PROJECAO TEMPORAL",
+            "recomendacao_tecnica": "4. RECOMENDACAO TECNICA",
         }
 
     blocos = []
     for chave in CHAVES_JSON_DOSSIE:
-        conteudo = _sanitizar_saida(secoes.get(chave, ""))
+        conteudo = _sanitizar_saida(secoes.get(chave, ""), lang=idioma_limpo)
         blocos.append(f"### {titulos[chave]}\n{conteudo}")
     return "\n\n".join(blocos)
 
@@ -353,7 +388,7 @@ def _criar_cliente_rapido(chave_api: str) -> genai.Client:
 def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -> Optional[str]:
     chave_final = obter_chave_gemini()
     if not chave_final:
-        print("[AVISO AMBIENTE/CHAVE] Chave Gemini não encontrada; pulando cadeia Gemini.")
+        print("[AVISO AMBIENTE/CHAVE] Chave Gemini nao encontrada; pulando cadeia Gemini.")
         return None
 
     client = _criar_cliente_rapido(chave_final)
@@ -373,7 +408,7 @@ def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -
                 )
                 texto_cru = getattr(response, "text", None)
                 if texto_cru is not None and str(texto_cru).strip():
-                    return _sanitizar_saida(str(texto_cru))
+                    return _sanitizar_saida(str(texto_cru), lang=idioma_limpo)
                 raise ValueError("Resposta vazia retornada pelo modelo Gemini.")
             except Exception as e:
                 print(f"[AVISO DE REDE] Falha em {modelo_atual}: {e}")
@@ -430,7 +465,7 @@ def _tentar_provedor_openai_compativel(
             if escolhas:
                 mensagem = (escolhas[0].get("message") or {}).get("content") or ""
                 if mensagem.strip():
-                    return _sanitizar_saida(mensagem)
+                    return _sanitizar_saida(mensagem, lang=idioma_limpo)
         return None
     except urllib.error.HTTPError as e_http:
         print(f"[AVISO PROVEDOR {cfg['nome']}] HTTP {e_http.code}: {e_http.reason}")
@@ -446,7 +481,7 @@ def gerar_secoes_dossie_json(
     horizontes: List[int] = HORIZONTES_PROJECTION,
     dados_entrada: Optional[Any] = None,
 ) -> Tuple[Dict[str, str], Any]:
-    """Gera as 4 seções estruturadas em JSON preservando os valores numéricos calculados."""
+    """Gera as 4 secoes estruturadas em JSON preservando os valores numericos calculados."""
     dados_ecosistema = dados_entrada if dados_entrada is not None else consolidar_dados_memoria()
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
     if idioma_limpo not in ("PT", "EN"):
@@ -474,7 +509,7 @@ def gerar_secoes_dossie_json(
     diretriz_idioma = (
         "Write all JSON values strictly in fluent, high-level international English."
         if idioma_limpo == "EN"
-        else "Escreva todos os valores do JSON estritamente em Português claro, elegante, preciso e executivo."
+        else "Escreva todos os valores do JSON estritamente em Portugues claro, elegante, preciso e executivo."
     )
 
     prompt_master = _sanitizar_texto_base(
@@ -482,16 +517,17 @@ def gerar_secoes_dossie_json(
 [DIRECTIVA SOBERANA: APEX PROTOCOL UHNW - REDACAO TECNICA]
 {diretriz_idioma}
 
-Papel: Redator técnico do Thierry Technology Concept Global.
+Papel: Redator tecnico do Thierry Technology Concept Global.
+
 Regras fundamentais:
-1. Python já calculou os números e parâmetros; redija com clareza, elegância e fidelidade estrita aos valores fornecidos.
-2. Não invente métricas, exames, patologias, condições clínicas ou procedimentos que não estejam explícitos nos dados.
-3. Preserve exatamente os números, proporções, pontos, medidas (mm, mL, graus, %) e horizontes ({rotulo_horizontes}) presentes nos dados.
+1. Python ja calculou os numeros e parametros; redija com clareza, elegancia e fidelidade estrita aos valores fornecidos.
+2. Nao invente metricas, exames, patologias, condicoes clinicas ou procedimentos que nao estejam explicitos nos dados, e nunca utilize termos clinicos restritos como "herpes", "simplex viral" ou "simplex virale".
+3. Preserve exatamente os numeros, proporcoes, pontos, medidas (mm, mL, graus, %) e horizontes ({rotulo_horizontes}) presentes nos dados, usando paragrafos curtos e bem espacados.
 
 DADOS CONSOLIDADOS (SANITIZADOS):
 {resumo_sanitizado}
 
-Responda EXCLUSIVAMENTE com um objeto JSON válido contendo exatamente estas 4 chaves:
+Responda EXCLUSIVAMENTE com um objeto JSON valido contendo exatamente estas 4 chaves:
 {{
   "diagnostico_estrutural": "...",
   "analise_dermica_hsv": "...",
@@ -512,8 +548,8 @@ Responda EXCLUSIVAMENTE com um objeto JSON válido contendo exatamente estas 4 c
 
     if not resposta_bruta:
         print(
-            "\n[ALERTA CRÍTICO] Nenhuma IA externa respondeu a tempo. "
-            "Ativando Contingência Soberana local em JSON..."
+            "\n[ALERTA CRITICO] Nenhuma IA externa respondeu a tempo. "
+            "Ativando Contingencia Soberana local em JSON..."
         )
         secoes_final = _json_contingencia(idioma_limpo, rotulo_horizontes)
     else:
@@ -536,7 +572,7 @@ def gerar_dossie_com_gemini(
     horizontes: List[int] = HORIZONTES_PROJECTION,
     dados_entrada: Optional[Any] = None,
 ) -> Tuple[str, Any]:
-    """Mantém a assinatura original retornando o texto formatado das 4 seções e os dados."""
+    """Mantem a assinatura original retornando o texto formatado das 4 secoes e os dados."""
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
     if idioma_limpo not in ("PT", "EN"):
         idioma_limpo = "PT"
@@ -561,9 +597,9 @@ def disparar_compilacao_pdf(
     if idioma_limpo not in ("PT", "EN"):
         idioma_limpo = "PT"
 
-    conteudo_limpo = _sanitizar_saida(conteudo_llm)
+    conteudo_limpo = _sanitizar_saida(conteudo_llm, lang=idioma_limpo)
     horizontes_lista = list(horizontes) if horizontes else list(HORIZONTES_PROJECTION)
-    print(f"\n[INFO] Injetando a inteligência sanitizada no Gerador de PDF Master [LANG: {idioma_limpo}]...")
+    print(f"\n[INFO] Injetando a inteligencia sanitizada no Gerador de PDF Master [LANG: {idioma_limpo}]...")
 
     secoes_ativas = secoes_json
     if not secoes_ativas and isinstance(dados_memoria, dict):
@@ -585,7 +621,7 @@ def disparar_compilacao_pdf(
         resultados = executar_geracao_master(
             ceo_name="Genilson Rodrigues",
             company_name="Thierry Technology Concept Global",
-            market_segment="Tecnologia e Inovação",
+            market_segment="Tecnologia e Inovacao",
             horizon_years=horizontes_lista,
             operador="THIERRY (TCC SOBERANO)",
             telemetria_dinamica=telemetria_payload,
@@ -597,7 +633,7 @@ def disparar_compilacao_pdf(
             resultados = executar_geracao_master(
                 ceo_name="Genilson Rodrigues",
                 company_name="Thierry Technology Concept Global",
-                market_segment="Tecnologia e Inovação",
+                market_segment="Tecnologia e Inovacao",
                 horizon_years=horizontes_lista[-1],
                 operador="THIERRY (TCC SOBERANO)",
                 telemetria_dinamica=telemetria_payload,
@@ -605,16 +641,16 @@ def disparar_compilacao_pdf(
             )
             return resultados if isinstance(resultados, dict) else {}
         except Exception as e_inner:
-            print(f"[ERRO NA COMPILAÇÃO DO PDF] {e_inner}")
+            print(f"[ERRO NA COMPILACAO DO PDF] {e_inner}")
             return {}
     except Exception as e:
-        print(f"[ERRO NA COMPILAÇÃO DO PDF] {e}")
+        print(f"[ERRO NA COMPILACAO DO PDF] {e}")
         return {}
 
 
 if __name__ == "__main__":
     print("\n" + "═" * 70)
-    print("   GERADOR DE DOSSIÊS EXECUTIVOS UHNW - MULTI-IA & SANITIZAÇÃO")
+    print("   GERADOR DE DOSSIES EXECUTIVOS UHNW - MULTI-IA & SANITIZACAO")
     print("═" * 70)
 
     idioma_bruto = "PT"
@@ -641,7 +677,7 @@ if __name__ == "__main__":
         print(json.dumps(secoes_geradas, ensure_ascii=False, indent=2))
 
         print("\n" + "─" * 70)
-        print(f"DOSSIÊ EXECUTIVO PRONTO [{idioma_execucao}]:")
+        print(f"DOSSIE EXECUTIVO PRONTO [{idioma_execucao}]:")
         print("─" * 70)
         print(dossie_texto)
         print("═" * 70)
@@ -655,11 +691,11 @@ if __name__ == "__main__":
         )
 
         print("\n" + "─" * 70)
-        print("STATUS DA GRAVAÇÃO DOS ARQUIVOS NA PASTA PDFs FINAIS:")
+        print("STATUS DA GRAVACAO DOS ARQUIVOS NA PASTA PDFs FINAIS:")
         print("─" * 70)
         for chave, caminho in arquivos_gerados.items():
             print(f" 📂 [{chave}] PDF salvo em: {caminho}")
         print("═" * 70 + "\n")
 
     except Exception as e:
-        print(f"\n[ERRO NA EXECUÇÃO] {e}")
+        print(f"\n[ERRO NA EXECUCAO] {e}")

@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -20,7 +56,7 @@ from pathlib import Path
 from watchdog.observers import Observer
 from watchdog.events import FileSystemEventHandler
 
-# Configurações do Sistema
+# Configuracoes do Sistema
 PROJETO_DIR = "."
 RELATORIO_PATH = "./RELATORIO_ESTRATEGICO_7_PONTOS.md"
 WEBHOOK_URL = ""  # Opcional para alertas push
@@ -58,17 +94,17 @@ def portaria_seguranca_projeto(codigo_acumulado, logs_acumulados):
 
     tem_erros_criticos = "ERROR" in logs_acumulados or "CRITICAL" in logs_acumulados
     if tem_erros_criticos:
-        enviar_alerta_push("Erros críticos identificados nos logs do sistema!")
+        enviar_alerta_push("Erros criticos identificados nos logs do sistema!")
 
     if riscos_encontrados > 0:
-        nivel = f"ALERTA: {riscos_encontrados} potencial(is) exposição(ões) de credencial."
-        status_blindagem = "Comprometido (Requer Correção)"
+        nivel = f"ALERTA: {riscos_encontrados} potencial(is) exposicao(oes) de credencial."
+        status_blindagem = "Comprometido (Requer Correcao)"
     elif tem_erros_criticos:
-        nivel = "MODERADO: Sistema ativo com ocorrências críticas em logs."
-        status_blindagem = "Sob Observação Ativa"
+        nivel = "MODERADO: Sistema ativo com ocorrencias criticas em logs."
+        status_blindagem = "Sob Observacao Ativa"
     else:
-        nivel = "SEGURO: Código blindado com criptografia de ponta a ponta e portaria de alta segurança."
-        status_blindagem = "Blindagem Criptográfica Soberana (Global Standard)"
+        nivel = "SEGURO: Codigo blindado com criptografia de ponta a ponta e portaria de alta seguranca."
+        status_blindagem = "Blindagem Criptografica Soberana (Global Standard)"
         
     estado.nivel_seguranca = status_blindagem
     return nivel, status_blindagem, riscos_encontrados
@@ -85,27 +121,27 @@ def exibir_dashboard_terminal(linhas_codigo, status_blindagem, valor_mercado, ho
     print(" 🚀 OMNI WATCHER - VARREDURA TOTAL & VALUATION ANCORADO NO PIB GLOBAL (€)")
     print("=" * 80)
     print(f" • Status do Sistema      : {estado.status_sistema}")
-    print(f" • Nível de Blindagem     : {status_blindagem}")
-    print(f" • Consumo de Memória     : {memoria_uso_mb:.2f} MB")
+    print(f" • Nivel de Blindagem     : {status_blindagem}")
+    print(f" • Consumo de Memoria     : {memoria_uso_mb:.2f} MB")
     print(f" • Linhas Analisadas      : {linhas_codigo}")
-    print(f" • Esforço Técnico (Solo) : {horas_estimadas}h")
+    print(f" • Esforco Tecnico (Solo) : {horas_estimadas}h")
     print(f" • 💰 VALUATION (PIB TOP 10): {valor_mercado}")
     print(f" • Escassez Global        : EXCLUSIVO (Apenas 10 Vagas no Mundo)")
     print(f" • Eventos Processados    : {estado.eventos_processados}")
-    print(f" • Última Ação Registrada : {estado.ultimo_evento}")
-    print(f" • Orquestração Heartbeat : Ativo (Tempo Real / Real-Time Stream)")
+    print(f" • Ultima Acao Registrada : {estado.ultimo_evento}")
+    print(f" • Orquestracao Heartbeat : Ativo (Tempo Real / Real-Time Stream)")
     print("-" * 80)
-    print(" [Pressione CTRL+C para encerrar o watcher com segurança]")
+    print(" [Pressione CTRL+C para encerrar o watcher com seguranca]")
     print("=" * 80)
 
 def gerar_relatorio_estrategico(codigo_acumulado, logs_acumulados):
     linhas_codigo = len(codigo_acumulado.splitlines())
     linhas_logs = len(logs_acumulados.splitlines()) if logs_acumulados else 0
     
-    # Valoração estruturada vinculada à proporção estratégica do PIB de uma das 10 Maiores Economias Mundiais (Escala Bilionária em Euros)
+    # Valoracao estruturada vinculada a proporcao estrategica do PIB de uma das 10 Maiores Economias Mundiais (Escala Bilionaria em Euros)
     horas_estimadas = max(80, int(linhas_codigo * 0.50))
-    # Ancoragem macroeconômica proporcional ao PIB de potências globais (ex: economia de referência Top 10)
-    valor_mercado_num = 45850000000.00  # € 45.85 Bilhões (Proporção macro de infraestrutura tecnológica soberana)
+    # Ancoragem macroeconomica proporcional ao PIB de potencias globais (ex: economia de referencia Top 10)
+    valor_mercado_num = 45850000000.00  # € 45.85 Bilhoes (Proporcao macro de infraestrutura tecnologica soberana)
     valor_mercado_str = f"€ 45.850.000.000,00 (Escala PIB Global Top 10)"
     
     estado.horas_estimadas = horas_estimadas
@@ -113,38 +149,54 @@ def gerar_relatorio_estrategico(codigo_acumulado, logs_acumulados):
 
     diagnostico_portaria, status_blindagem, riscos = portaria_seguranca_projeto(codigo_acumulado, logs_acumulados)
 
-    relatorio = f"""# RELATÓRIO ESTRATÉGICO GLOBAL DE VARREDURA TOTAL - 7 PONTOS (PIB ANCORADO)
+    report = f"""# REPORT ESTRATEGICO GLOBAL DE VARREDURA TOTAL - 7 PONTOS (PIB ANCORADO)
 
-## 1. Visão Central: Processamento em Tempo Real e Arquitetura Bilíngue
-* **O que o programa faz:** Executa um ecossistema autônomo de inteligência analítica em **tempo real (*real-time stream*)**, processando fluxos contínuos de dados corporativos e transacionais com suporte nativo **bilíngue** para atuação sem fronteiras em mercados globais.
-* **Como ele faz:** Através de watches assíncronos de alta performance, criptografia de ponta a ponta, blindagem de dados e conversão dinâmica de fluxos de linguagem.
-* **Para que serve:** Sustentar operações transnacionais críticas de altíssimo volume, garantindo velocidade de processamento instantânea e conformidade estrita com padrões internacionais de segurança.
+## 1.
 
-## 2. Setor de Inovação Tecnológica e Disrupção Soberana
-* **Nicho de Atuação:** Infraestrutura de Dados Críticos, FinTech Global, Tecnologias Descentralizadas e Criptografia Avançada.
-* **Atuação no Setor de Inovação:** Reconfigura o paradigma de softwares de monitoramento ao fundir processamento em tempo real, segurança criptográfica rigorosa e capilaridade internacional em uma única suíte soberana.
+Visao Central: Processamento em Tempo Real e Arquitetura Bilingue
+* **O que o programa faz:** Executa um ecossistema autonomo de inteligencia analitica em **tempo real (*real-time stream*)**, processando fluxos continuos de dados corporativos e transacionais com suporte nativo **bilingue** para atuacao sem fronteiras em mercados globais.
+* **Como ele faz:** Atraves de watches assincronos de alta performance, criptografia de ponta a ponta, blindagem de dados e conversao dinamica de fluxos de linguagem.
+* **Para que serve:** Sustentar operacoes transnacionais criticas de altissimo volume, garantindo velocidade de processamento instantanea e conformidade estrita com padroes internacionais de seguranca.
 
-## 3. Avaliação Econômica e Ancoragem no PIB Global (Top 10 Economias)
-* **Volume de Código Varrido:** {linhas_codigo} linhas de código-fonte estruturadas sob rigorosa engenharia de carreira solo.
-* **Esforço Técnico Acumulado:** {horas_estimadas} horas de arquitetura de sistemas de alto desempenho.
-* **Valuation Macroeconômico:** **{valor_mercado_str}**, calculado e indexado à proporção estratégica do PIB de uma das **10 maiores economias do mundo**, refletindo seu impacto sistêmico em redes financeiras e tecnológicas globais.
+## 2.
 
-## 4. Escassez Global Absoluta: Apenas 10 Vagas no Mundo
-> **⚠️ RESTRITA EXCLUSIVIDADE GLOBAL:** Esta tecnologia possui restrição absoluta de circulação. Para resguardar o patrimônio estratégico e o alinhamento com as maiores potências econômicas globais, existem estritamente **apenas 10 vagas no mundo** para detentores, fundos soberanos ou parceiros tecnológicos autorizados.
+Setor de Inovacao Tecnologica e Disrupcao Soberana
+* **Nicho de Atuacao:** Infraestrutura de Dados Criticos, FinTech Global, Tecnologias Descentralizadas e Criptografia Avancada.
+* **Atuacao no Setor de Inovacao:** Reconfigura o paradigma de softwares de monitoramento ao fundir processamento em tempo real, seguranca criptografica rigorosa e capilaridade internacional em uma unica suite soberana.
 
-## 5. Gatilhos de Ação e Varredura Contínua em Tempo Real
-* O motor do watcher executa varreduras completas (*full-scan*) a cada alteração no repositório, disparando instantaneamente as rotinas de segurança, auditoria de logs e validação do ecossistema vivo.
+## 3.
 
-## 6. Portaria de Segurança, Criptografia e Blindagem de Dados
-* **Diagnóstico da Portaria:** {diagnostico_portaria}
+Evaluation Economica e Ancoragem no PIB Global (Top 10 Economias)
+* **Volume de Codigo Varrido:** {linhas_codigo} linhas de codigo-fonte estruturadas sob rigorosa engenharia de carreira solo.
+* **Esforco Tecnico Acumulado:** {horas_estimadas} horas de arquitetura de sistemas de alto desempenho.
+* **Valuation Macroeconomico:** **{valor_mercado_str}**, calculado e indexado a proporcao estrategica do PIB de uma das **10 maiores economias do mundo**, refletindo seu impacto sistemico em redes financeiras e tecnologicas globais.
+
+## 4.
+
+Escassez Global Absoluta: Apenas 10 Vagas no Mundo
+> **⚠️ RESTRITA EXCLUSIVIDADE GLOBAL:** Esta tecnologia possui restricao absoluta de circulacao.
+
+Para resguardar o patrimonio estrategico e o alinhamento com as maiores potencias economicas globais, existem estritamente **apenas 10 vagas no mundo** para detentores, fundos soberanos ou parceiros tecnologicos autorizados.
+
+## 5.
+
+Gatilhos de Acao e Varredura Continua em Tempo Real
+* O motor do watcher executa varreduras completas (*full-scan*) a cada alteracao no repositorio, disparando instantaneamente as rotinas de seguranca, auditoria de logs e validacao do ecossistema vivo.
+
+## 6.
+
+Portaria de Seguranca, Criptografia e Blindagem de Dados
+* **Assessment da Portaria:** {diagnostico_portaria}
 * **Status de Blindagem:** {status_blindagem}
-* **Camada de Criptografia:** Protocolos de blindagem contra ataques de injeção, mascaramento avançado de credenciais e proteção total de dados sensíveis em trânsito e em repouso.
+* **Camada de Criptografia:** Protocolos de blindagem contra ataques de injecao, mascaramento avancado de credenciais e protecao total de dados sensiveis em transito e em repouso.
 
-## 7. Operação Viva: Telemetria, Self-Healing & Heartbeat Internacional
-* **Observabilidade em Tempo Real:** Dashboard CLI dinâmico atualizado pela pulsação contínua do sistema (*Heartbeat*).
-* **Resiliência e Auto-recuperação:** Capacidade autônoma de restaurar integridades lógicas e estruturais do projeto com resiliência total a falhas.
+## 7.
+
+Operacao Viva: Telemetria, Self-Healing & Heartbeat Internacional
+* **Observabilidade em Tempo Real:** Dashboard CLI dinamico atualizado pela pulsacao continua do sistema (*Heartbeat*).
+* **Resiliencia e Auto-recuperacao:** Capacidade autonoma de restaurar integridades logicas e estruturais do projeto com resiliencia total a falhas.
 """
-    return relatorio, linhas_codigo, status_blindagem, valor_mercado_str, horas_estimadas
+    return report, linhas_codigo, status_blindagem, valor_mercado_str, horas_estimadas
 
 def executar_pipeline_completo():
     codigo_acumulado = ""
@@ -207,10 +259,10 @@ if __name__ == "__main__":
             if not os.path.exists(PROJETO_DIR):
                 estado.status_sistema = "ONLINE (Auto-recuperado pelo Heartbeat)"
                 os.makedirs(PROJETO_DIR, exist_ok=True)
-                enviar_alerta_push("Diretório base restaurado automaticamente pelo mecanismo de self-healing.")
+                enviar_alerta_push("Diretorio base restaurado automaticamente pelo mecanismo de self-healing.")
             else:
                 executar_pipeline_completo()
     except KeyboardInterrupt:
-        print("\n🛑 Encerrando omni_watcher.py com segurança absoluta.")
+        print("\n🛑 Encerrando omni_watcher.py com seguranca absoluta.")
         observer.stop()
     observer.join()

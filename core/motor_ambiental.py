@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -13,15 +49,15 @@ agreement is strictly prohibited under international copyright frameworks.
 
 # -*- coding: utf-8 -*-
 """
-Módulo: motor_ambiental.py
+Modulo: motor_ambiental.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 1.2.1 - Análise de Estrato Córneo, Manto Hidrolipídico e TEWL
+Versao: 1.2.1 - Analysis de Estrato Corneo, Manto Hidrolipidico e TEWL
 """
 
 import sys
 import os
 
-# --- BLOCO DE CONEXÃO ESTRUTURAL ---
+# --- BLOCO DE CONEXAO ESTRUTURAL ---
 ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 if ROOT_DIR not in sys.path:
     sys.path.append(ROOT_DIR)
@@ -48,8 +84,8 @@ except ImportError:
 
 class MotorAmbiental:
     """
-    Motor de análise ambiental e biológica para o THIERRY_TECH_CORE_2026.
-    Avalia estresse climático, integridade do estrato córneo e retenção hídrica cutânea.
+    Motor de analysis ambiental e biologica para o THIERRY_TECH_CORE_2026.
+    Avalia estresse climatico, integridade do estrato corneo e retencao hidrica cutanea.
     """
     def __init__(self, temperatura=26.6, umidade=45.0, lang: str = "PT"):
         self.temp = temperatura
@@ -57,18 +93,18 @@ class MotorAmbiental:
         
     def avaliar_estrato_corneo(self):
         """
-        Estima a hidratação do estrato córneo e a Perda Transepidérmica de Água (TEWL)
-        com base nos índices ambientais de temperatura e umidade.
+        Estima a hydration do estrato corneo e a Perda Transepidermica de Agua (TEWL)
+        com base nos indices ambientais de temperatura e umidade.
         """
         if self.umidade < 35.0:
-            agua_estrato_corneo = "38.2% (Ressecamento do Estrato Córneo / TEWL Elevada)"
-            manto_hidrolipidico = "Comprometido (Desequilíbrio de Lípides/Barreira)"
+            agua_estrato_corneo = "38.2% (Ressecamento do Estrato Corneo / TEWL Elevada)"
+            manto_hidrolipidico = "Comprometido (Desequilibrio de Lipides/Barreira)"
         elif 35.0 <= self.umidade <= 60.0:
-            agua_estrato_corneo = "58.0% (Turgor Ótimo / Retenção Hídrica Equilibrada)"
+            agua_estrato_corneo = "58.0% (Turgor Otimo / Retencao Hidrica Equilibrada)"
             manto_hidrolipidico = "Intacto e Bio-Protegido"
         else:
-            agua_estrato_corneo = "65.4% (Hiperidratação / Vulnerabilidade Cuticular)"
-            manto_hidrolipidico = "Manto Lipídico Ativo"
+            agua_estrato_corneo = "65.4% (Hiperidratacao / Vulnerabilidade Cuticular)"
+            manto_hidrolipidico = "Manto Lipidico Ativo"
 
         return {
             "agua_estrato_corneo": agua_estrato_corneo,
@@ -92,11 +128,11 @@ class MotorAmbiental:
         dados_corneo = self.avaliar_estrato_corneo()
 
         protocolos = {
-            1: {"acao": "Manutenção", "tecnologia": "Hidratação profunda basal"},
-            2: {"acao": "Blindagem Preditiva", "tecnologia": "Intervenção osteométrica e neuro-olfativa de efeito gravitacional ao sistema límbico, parassimpático e regenerativo para longevidade"},
-            3: {"acao": "Blindagem Ativa", "tecnologia": "Peptídeos Biomiméticos + Barreira Lipídica Restauradora"},
-            4: {"acao": "Regeneração Avançada", "tecnologia": "Infusão de Exossomos + Selagem da Barreira Córnea"},
-            5: {"acao": "Protocolo de Choque", "tecnologia": "Terapia Autóloga + Exossomos Concentrados + Sovereign Biomimetic Shield"}
+            1: {"acao": "Manutencao", "tecnologia": "Hydration profunda basal"},
+            2: {"acao": "Blindagem Preditiva", "tecnologia": "Intervencao osteometrica e neuro-olfativa de efeito gravitacional ao sistema limbico, parassimpatico e regenerativo para longevity"},
+            3: {"acao": "Blindagem Ativa", "tecnologia": "Peptideos Biomimeticos + Barreira Lipidica Restauradora"},
+            4: {"acao": "Regeneracao Avancada", "tecnologia": "Infusao de Exossomos + Selagem da Barreira Cornea"},
+            5: {"acao": "Protocolo de Choque", "tecnologia": "Terapia Autologa + Exossomos Concentrados + Sovereign Biomimetic Shield"}
         }
 
         protocolo_final = protocolos[nivel]
@@ -105,7 +141,7 @@ class MotorAmbiental:
 
     def executar(self):
         """
-        Executa o protocolo, salva na memória e retorna o resultado.
+        Executa o protocolo, salva na memoria e retorna o resultado.
         """
         resultado = self.definir_protocolo()
         memoria.salvar_dados("BLINDAGEM_AMBIENTAL", resultado)
@@ -113,7 +149,7 @@ class MotorAmbiental:
 
 def processar(frame=None, temperatura=26.6, umidade=45.0):
     """
-    Função de compatibilidade direta para o orquestrador (main.py).
+    Funcao de compatibilidade direta para o orquestrador (main.py).
     """
     motor = MotorAmbiental(temperatura=temperatura, umidade=umidade)
     resultado = motor.executar()
@@ -126,8 +162,8 @@ def processar(frame=None, temperatura=26.6, umidade=45.0):
         
     return resultado
 
-# Exemplo de execução via terminal
+# Exemplo de execucao via terminal
 if __name__ == "__main__":
     res = processar(temperatura=26.6, umidade=45.0)
-    print(f"[MÔNACA NÚCLEO] Ação: {res['acao']} | Tecnologia: {res['tecnologia']}")
-    print(f"[BARREIRA CUTÂNEA] Estrato Córneo: {res['agua_estrato_corneo']} | Manto Lipídico: {res['manto_hidrolipidico']}")
+    print(f"[MONACA NUCLEO] Acao: {res['acao']} | Tecnologia: {res['tecnologia']}")
+    print(f"[BARREIRA CUTANEA] Estrato Corneo: {res['agua_estrato_corneo']} | Manto Lipidico: {res['manto_hidrolipidico']}")

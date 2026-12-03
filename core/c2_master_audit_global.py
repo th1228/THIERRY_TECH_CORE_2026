@@ -1,4 +1,38 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 C2 MASTER AUDIT GLOBAL - SOVEREIGN INTELLIGENCE ENGINE
@@ -14,7 +48,7 @@ from typing import Any, Dict, List, Optional
 
 
 def _validar_entrada(raiz_projeto: Optional[str], contexto: Optional[Dict[str, Any]]) -> Dict[str, Any]:
-    """(1) Validação de entrada do motor C2 Master Audit Global."""
+    """(1) Validacao de entrada do motor C2 Master Audit Global."""
     caminho_base = Path(raiz_projeto).resolve() if raiz_projeto else Path(__file__).resolve().parent
     if not caminho_base.exists() or not caminho_base.is_dir():
         return {
@@ -36,9 +70,9 @@ def _validar_entrada(raiz_projeto: Optional[str], contexto: Optional[Dict[str, A
 def _carregar_motor_c2(raiz: Path) -> Optional[Any]:
     """Localiza e carrega o motor C2 se existir na pasta core ou na raiz."""
     candidatos = [
-        raiz / "core" / "C2_sovereign_inteligência.py",
+        raiz / "core" / "C2_sovereign_inteligencia.py",
         raiz / "core" / "c2_sovereign_intelligence.py",
-        raiz / "C2_sovereign_inteligência.py",
+        raiz / "C2_sovereign_inteligencia.py",
         raiz / "c2_sovereign_intelligence.py",
     ]
     for caminho in candidatos:
@@ -98,7 +132,7 @@ def executar_motor_c2_master(
     raiz_projeto: Optional[str] = None,
     contexto: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """Executa validação, rotina principal e devolve o retorno estruturado dict com status/resultado."""
+    """Executa validacao, rotina principal e devolve o retorno estruturado dict com status/resultado."""
     validacao = _validar_entrada(raiz_projeto, contexto)
     if not validacao["valida"]:
         return {

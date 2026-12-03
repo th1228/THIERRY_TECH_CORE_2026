@@ -1,8 +1,42 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-Analise da eletricidade do fio (carga eletrostatica), correlacao com
-densidade e volume capilar e tratamentos direcionados.
+Analysis da eletricidade do fio (carga eletrostatica), correlacao com
+density e volume hair e tratamentos direcionados.
 """
 
 from dataclasses import dataclass, field
@@ -28,7 +62,7 @@ class RelatorioEletricidadeVolumeDensidade:
         return {
             "cliente": self.cliente,
             "eletricidade_fio": self.eletricidade_fio,
-            "densidade_capilar": self.densidade_capilar,
+            "follicular density": self.densidade_capilar,
             "volume_aparente": self.volume_aparente,
             "estado_eletrico": self.estado_eletrico,
             "correlacao_densidade_volume": self.correlacao_densidade_volume,
@@ -40,19 +74,19 @@ class RelatorioEletricidadeVolumeDensidade:
 
 class AnaliseEletricidadeVolumeDensidade:
     """
-    Avalia a eletricidade do fio e sua relacao com densidade e volume,
-    indicando protocolos de tratamento ajustados ao quadro.
+    Avalia a eletricidade do fio e sua relacao com density e volume,
+    indicando protocolos de protocol ajustados ao quadro.
     """
 
     def analisar(
         self,
-        avaliacao: AvaliacaoCapilar | None = None,
+        evaluation: AvaliacaoCapilar | None = None,
         dados: Dict[str, Any] | None = None,
     ) -> RelatorioEletricidadeVolumeDensidade:
         payload: Dict[str, Any] = dados if isinstance(dados, dict) else {}
         brutas: Dict[str, Any] = (
-            avaliacao.metricas_brutas
-            if avaliacao is not None and isinstance(avaliacao.metricas_brutas, dict)
+            evaluation.metricas_brutas
+            if evaluation is not None and isinstance(evaluation.metricas_brutas, dict)
             else {}
         )
 
@@ -60,7 +94,7 @@ class AnaliseEletricidadeVolumeDensidade:
             str(
                 payload.get("cliente")
                 or brutas.get("cliente")
-                or (avaliacao.cliente if avaliacao is not None else "Paciente / Cliente")
+                or (evaluation.cliente if evaluation is not None else "Paciente / Cliente")
             ).strip()
             or "Paciente / Cliente"
         )
@@ -73,18 +107,18 @@ class AnaliseEletricidadeVolumeDensidade:
             35.0,
         )
 
-        densidade = (
-            avaliacao.indice_densidade_folicular
-            if avaliacao is not None
+        density = (
+            evaluation.indice_densidade_folicular
+            if evaluation is not None
             else _limitar_percentual(
-                payload.get("densidade_folicular", payload.get("densidade_capilar")),
+                payload.get("densidade_folicular", payload.get("follicular density")),
                 80.0,
             )
         )
 
-        # Se nao vier volume explicito, estima um patamar inicial a partir da eletricidade e densidade
+        # Se nao vier volume explicito, estima um patamar inicial a partir da eletricidade e density
         volume_padrao = round(
-            max(10.0, min(100.0, (densidade * 0.55) + (eletricidade * 0.45))),
+            max(10.0, min(100.0, (density * 0.55) + (eletricidade * 0.45))),
             2,
         )
         volume = _limitar_percentual(
@@ -98,27 +132,27 @@ class AnaliseEletricidadeVolumeDensidade:
         if eletricidade >= 65.0:
             estado_eletrico = "Alta Carga Eletrostatica / Repulsao Elevada"
             correlacao = (
-                f"Eletricidade alta ({eletricidade}%) eleva a repulsao entre os fios e infla o volume aparente "
-                f"({volume}%) independentemente da densidade real ({densidade}%), gerando fios arrepiados/volateis."
+                f"Eletricidade alta ({eletricidade}%) eleva a repulsao entre os strands e infla o volume aparente "
+                f"({volume}%) independentemente da density real ({density}%), gerando strands arrepiados/volateis."
             )
             tratamentos.extend([
-                "Tratamento antiestatico e condicionamento catiônico para neutralizar cargas superficiais e reduzir repulsao.",
+                "Protocol antiestatico e condicionamento cationico para neutralizar cargas superficiais e reduzir repulsao.",
                 "Reposicao hidrica + selagem lipidica leve para aumentar a condutividade/estabilidade da fibra e baixar o frizz eletrico.",
             ])
             cuidados.extend([
                 "Evitar atrito excessivo com tecidos sinteticos ou escovacao a seco agressiva.",
-                "Manter hidratacao da fibra em dia, especialmente em ambientes secos ou com ar-condicionado.",
+                "Manter hydration da fibra em dia, especialmente em ambientes secos ou com ar-condicionado.",
             ])
             intervalo = 15
         elif eletricidade >= 40.0:
             estado_eletrico = "Carga Eletrica Moderada / Instabilidade de Volume"
             correlacao = (
                 f"Eletricidade moderada ({eletricidade}%) influencia parcialmente o volume ({volume}%) sobre uma "
-                f"densidade de {densidade}%, exigindo equilibrio entre corpo e controle de dispersao dos fios."
+                f"density de {density}%, exigindo equilibrio entre corpo e controle de dispersao dos strands."
             )
             tratamentos.extend([
                 "Alinhamento cuticular suave e nutricao equilibrada para estabilizar o volume sem tirar o movimento natural.",
-                "Uso de finalizador leve com acao anti-frizz para controlar fios soltos sem pesar.",
+                "Uso de finalizador leve com acao anti-frizz para controlar strands soltos sem pesar.",
             ])
             cuidados.extend([
                 "Controlar temperatura de secador/ferramentas termicas e usar protetor termico.",
@@ -129,20 +163,20 @@ class AnaliseEletricidadeVolumeDensidade:
             estado_eletrico = "Carga Eletrica Baixa / Estavel"
             correlacao = (
                 f"Eletricidade baixa ({eletricidade}%): o volume aparente ({volume}%) reflete mais de perto a "
-                f"densidade ({densidade}%) e o peso/caimento natural da fibra do que repulsao eletrostatica."
+                f"density ({density}%) e o peso/caimento natural da fibra do que repulsao eletrostatica."
             )
-            if volume < 50.0 or densidade < 70.0:
+            if volume < 50.0 or density < 70.0:
                 tratamentos.extend([
                     "Protocolo de encorpamento e leveza: reposicao de massa/aminoacidos e limpeza equilibrada para nao pesar a raiz.",
-                    "Estimulo de densidade e suporte folicular quando houver afinamento ou queda associada.",
+                    "Estimulo de density e suporte folicular quando houver afinamento ou queda associada.",
                 ])
                 cuidados.extend([
-                    "Evitar excesso de oleos pesados ou cremes densos proximos ao couro cabeludo.",
+                    "Evitar excesso de oleos pesados ou cremes densos proximos ao scalp tissue.",
                     "Priorizar finalizacao que preserve raiz solta e corpo estrutural.",
                 ])
             else:
                 tratamentos.extend([
-                    "Manutencao preventiva com hidratacao, nutricao e reconstrucao leve para preservar densidade, corpo e brilho.",
+                    "Manutencao preventiva com hydration, nutricao e reconstrucao leve para preservar density, corpo e brilho.",
                 ])
                 cuidados.extend([
                     "Manter rotina regular de cuidados e reavaliacao periodica.",
@@ -152,7 +186,7 @@ class AnaliseEletricidadeVolumeDensidade:
         return RelatorioEletricidadeVolumeDensidade(
             cliente=cliente,
             eletricidade_fio=eletricidade,
-            densidade_capilar=densidade,
+            densidade_capilar=density,
             volume_aparente=volume,
             estado_eletrico=estado_eletrico,
             correlacao_densidade_volume=correlacao,

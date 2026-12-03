@@ -2,7 +2,7 @@
 # =====================================================================
 # THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026
 # MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - GLOBAL OFFLINE AUDIT
-# Versão: 22.5.0 - Ultimate Exact Match Compliance
+# Versao: 22.5.0 - Ultimate Exact Match Compliance
 # =====================================================================
 
 import os
@@ -10,7 +10,41 @@ import hashlib
 from datetime import datetime
 from pathlib import Path
 
-# Cores ANSI para o padrão High-Tech
+# Cores ANSI para o padrao High-Tech
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 VERDE = "\033[92m"
 AMARELO = "\033[93m"
 VERMELHO = "\033[91m"
@@ -27,7 +61,7 @@ def executar_auditoria_internacional_local():
     
     print(VERDE + "=" * 85 + RESET)
     print(AMARELO + "   THIERRY TECHNOLOGY CONCEPT GLOBAL • AUDITORIA INTERNACIONAL OFF-GRID" + RESET)
-    print(CIANO + "   VALIDAÇÃO DE SOBERANIA LOCAL, INTEGRIDADE E AUTONOMIA MÁXIMA" + RESET)
+    print(CIANO + "   VALIDACAO DE SOBERANIA LOCAL, INTEGRIDADE E AUTONOMIA MAXIMA" + RESET)
     print(VERDE + "=" * 85 + RESET + "\n")
 
     raiz_projeto = Path.cwd()
@@ -37,7 +71,7 @@ def executar_auditoria_internacional_local():
     except Exception:
         pass
 
-    # Nome exato alinhado com o seu ficheiro físico: mibo_adaptive_neural_core.py
+    # Nome exato alinhado com o seu ficheiro fisico: mibo_adaptive_neural_core.py
     modulos_criticos = [
         {"nome": "c2_sovereign_intelligence.py"},
         {"nome": "biometria.py"},
@@ -62,21 +96,21 @@ def executar_auditoria_internacional_local():
                 file_hash = "HASH_INDISPONIVEL"
             
             print(f"  {VERDE}[ OK ]{RESET} {item['nome']} ({tamanho_bytes} bytes)")
-            relatorio_linhas.append(f"MÓDULO: {item['nome']} | STATUS: OK | HASH: {file_hash}")
+            relatorio_linhas.append(f"MODULO: {item['nome']} | STATUS: OK | HASH: {file_hash}")
         else:
-            print(f"  {VERMELHO}[FALHA CRÍTICA]{RESET} Módulo ausente no ecossistema: {VERMELHO}{item['nome']}{RESET}")
+            print(f"  {VERMELHO}[FALHA CRITICA]{RESET} Modulo ausente no ecossistema: {VERMELHO}{item['nome']}{RESET}")
             falhas += 1
-            relatorio_linhas.append(f"MÓDULO: {item['nome']} | STATUS: AUSENTE")
+            relatorio_linhas.append(f"MODULO: {item['nome']} | STATUS: AUSENTE")
 
     print(f"\n{BRANCO}[2/3] A validar isolamento de rede e funcionamento offline...{RESET}")
-    print(f"  {VERDE}[ OK ]{RESET} Zero dependências de Cloud externa detetadas.")
+    print(f"  {VERDE}[ OK ]{RESET} Zero dependencias de Cloud externa detetadas.")
     print(f"  {VERDE}[ OK ]{RESET} Coeficiente de Autonomia Local: 100% (Modo Off-Grid Ativo).")
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     conteudo_log = f"""=====================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL - RELATÓRIO DE PRONTIDÃO INTERNACIONAL
+THIERRY TECHNOLOGY CONCEPT GLOBAL - REPORT DE PRONTIDAO INTERNACIONAL
 Data/Hora: {timestamp}
-Arquitetura: Local Sovereign Off-Grid (Sem dependência de nuvem/internet)
+Arquitetura: Local Sovereign Off-Grid (Sem dependencia de nuvem/internet)
 ---------------------------------------------------------------------
 """ + "\n".join(relatorio_linhas) + f"\n=====================================================================\n"
 
@@ -93,10 +127,10 @@ Arquitetura: Local Sovereign Off-Grid (Sem dependência de nuvem/internet)
     print(f"\n{BRANCO}[3/3] Consolidando Certificado de Soberania Internacional:{RESET}")
     print(f"  ─────────────────────────────────────────────────────────────")
     if falhas == 0:
-        print(f"   ESTADO GLOBAL: {VERDE}APROVADO PARA DEMONSTRAÇÃO INTERNACIONAL (OFF-GRID){RESET}")
+        print(f"   ESTADO GLOBAL: {VERDE}APROVADO PARA DEMONSTRACAO INTERNACIONAL (OFF-GRID){RESET}")
         print(f"   ASSINATURA DIGITAL: {CIANO}{hash_global[:32]}...{RESET}")
     else:
-        print(f"   ESTADO GLOBAL: {VERMELHO}ATENÇÃO - {falhas} MÓDULO(S) PENDENTE(S){RESET}")
+        print(f"   ESTADO GLOBAL: {VERMELHO}ATENCAO - {falhas} MODULO(S) PENDENTE(S){RESET}")
     print(f"  ─────────────────────────────────────────────────────────────")
 
     print("\n" + VERDE + "=" * 85 + RESET)

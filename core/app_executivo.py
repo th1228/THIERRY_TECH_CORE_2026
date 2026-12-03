@@ -1,18 +1,54 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
 """
 
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+# --- PONTE DE MEMORIA AUTOMATICA (THIERRY TECH) ---
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -111,9 +147,9 @@ str.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# Inicialização do Fluxo de Estados do Protocolo TTC Global
+# Inicializacao do Fluxo de Estados do Protocolo TTC Global
 if "fluxo_etapa" not in str.session_state:
-    str.session_state.fluxo_etapa = 0  # 0: Início/Repouso, 1: Coleta de Dados, 2: Security & Stripe, 3: Câmera Biométrica, 4: Relatório PDF Pronto
+    str.session_state.fluxo_etapa = 0  # 0: Inicio/Repouso, 1: Coleta de Dados, 2: Security & Stripe, 3: Camera Biometrica, 4: Report PDF Pronto
 
 if "paciente" not in str.session_state:
     str.session_state.paciente = ""
@@ -122,7 +158,7 @@ if "medico" not in str.session_state:
 if "empresa" not in str.session_state:
     str.session_state.empresa = ""
 
-# Cabeçalho corporativo compactado
+# Cabecalho corporativo compactado
 str.markdown(
     '<div class="imperial-title" style="font-size: 11px; text-align: center; padding: 2px 0 10px 0;">'
     'TTC GLOBAL // MONACO & DUBAI ELITE PROTOCOL'
@@ -137,24 +173,24 @@ with col1:
     str.markdown('<div class="quantum-card">'
                  '<div class="quantum-tag">🧠 Neurogenomic Index</div>'
                  '<div class="quantum-value">94.8 SQ</div>'
-                 '<div class="quantum-status">[ Ápice Homeostático ]</div>'
+                 '<div class="quantum-status">[ Apice Homeostatico ]</div>'
                  '</div>', unsafe_allow_html=True)
     
     str.markdown('<div class="quantum-card">'
                  '<div class="quantum-tag">⚡ Neuroplasticity Rate</div>'
                  '<div class="quantum-value">4.82 Hz</div>'
-                 '<div class="quantum-status">[ Potencial Sináptico Elevado ]</div>'
+                 '<div class="quantum-status">[ Potencial Sinaptico Elevado ]</div>'
                  '</div>', unsafe_allow_html=True)
     
-    str.markdown('<div class="imperial-title" style="font-size:9px; opacity:0.8; margin-bottom:2px; margin-left:2px;">📊 Telemetria Sináptica</div>', unsafe_allow_html=True)
+    str.markdown('<div class="imperial-title" style="font-size:9px; opacity:0.8; margin-bottom:2px; margin-left:2px;">📊 Telemetria Sinaptica</div>', unsafe_allow_html=True)
     
     fig_neuro = go.Figure()
     fig_neuro.add_trace(go.Scatterpolar(
         r=[85, 90, 75, 88, 92],
-        theta=['Vascularização', 'Dopamina', 'Simetria', 'Serotonina', 'Cognição'],
+        theta=['Vascularizacao', 'Dopamina', 'Simetria', 'Serotonina', 'Cognicao'],
         mode='markers',
         marker=dict(size=6, color='#D4AF37', symbol='diamond', line=dict(color='#FFFFFF', width=0.5)),
-        name='HUD Neurosináptico'
+        name='HUD Neurosinaptico'
     ))
     fig_neuro.update_layout(
         polar=dict(
@@ -171,9 +207,9 @@ with col1:
     str.plotly_chart(fig_neuro, config={'displayModeBar': False}, use_container_width=True)
 
 with col2:
-    # ELEMENTO CENTRAL: Máquina de Estados do Protocolo Lógico
+    # ELEMENTO CENTRAL: Maquina de Estados do Protocolo Logico
     
-    # ETAPA 0: Tela Inicial com o Rosto Holográfico e Gatilho de Clique
+    # ETAPA 0: Tela Inicial com o Rosto Holografico e Gatilho de Clique
     if str.session_state.fluxo_etapa == 0:
         scanner_html = """
         <div style="display: flex; justify-content: center; align-items: center; height: 320px; background: transparent;">
@@ -219,46 +255,46 @@ with col2:
         """
         str.components.v1.html(scanner_html, height=320)
         
-        if str.button("🚀 INICIAR PROTOCOLO HOLOGRÁFICO", use_container_width=True):
+        if str.button("🚀 INICIAR PROTOCOLO HOLOGRAFICO", use_container_width=True):
             str.session_state.fluxo_etapa = 1
             str.rerun()
 
-    # ETAPA 1: Coleta de Dados (Pessoa, Médico, Empresa)
+    # ETAPA 1: Coleta de Dados (Pessoa, Medico, Empresa)
     elif str.session_state.fluxo_etapa == 1:
         str.markdown('<div class="quantum-card">', unsafe_allow_html=True)
         str.markdown('<div class="quantum-tag">CREDENCIMENTO EXECUTIVO</div>', unsafe_allow_html=True)
         
         str.session_state.paciente = str.text_input("Nome da Pessoa / Paciente", str.session_state.paciente)
-        str.session_state.medico = str.text_input("Nome do Médico / Especialista", str.session_state.medico)
-        str.session_state.empresa = str.text_input("Empresa / Instituição", str.session_state.empresa)
+        str.session_state.medico = str.text_input("Nome do Medico / Especialista", str.session_state.medico)
+        str.session_state.empresa = str.text_input("Empresa / Instituicao", str.session_state.empresa)
         
         if str.button("VALIDAR & ACIONAR SECURITY ENGINE", use_container_width=True):
             if str.session_state.paciente and str.session_state.medico:
                 str.session_state.fluxo_etapa = 2
                 str.rerun()
             else:
-                str.warning("Por favor, preencha os campos obrigatórios.")
+                str.warning("Por favor, preencha os campos obrigatorios.")
         str.markdown('</div>', unsafe_allow_html=True)
 
     # ETAPA 2: Acordar Security & Abrir Licenciamento Stripe
     elif str.session_state.fluxo_etapa == 2:
         str.markdown('<div class="quantum-card" style="text-align: center; padding: 40px 20px;">', unsafe_allow_html=True)
         str.markdown('<div class="quantum-tag">[ SECURITY & STRIPE GATEWAY ]</div>', unsafe_allow_html=True)
-        str.markdown('<div class="quantum-value" style="font-size: 16px; margin: 15px 0;">Sistemas de Segurança Despertados. Conectando Licenciamento Monaco Tier...</div>', unsafe_allow_html=True)
+        str.markdown('<div class="quantum-value" style="font-size: 16px; margin: 15px 0;">Sistemas de Seguranca Despertados. Conectando Licenciamento Monaco Tier...</div>', unsafe_allow_html=True)
         str.markdown('<div class="quantum-status">Status: Pagamento Aprovado via Stripe API.</div>', unsafe_allow_html=True)
         
-        if str.button("⏩ AVANÇAR PARA CÂMERA BIOMÉTRICA", use_container_width=True):
+        if str.button("⏩ AVANCAR PARA CAMERA BIOMETRICA", use_container_width=True):
             str.session_state.fluxo_etapa = 3
             str.rerun()
         str.markdown('</div>', unsafe_allow_html=True)
 
-    # ETAPA 3: Câmera com Motor Biométrico
+    # ETAPA 3: Camera com Motor Biometrico
     elif str.session_state.fluxo_etapa == 3:
         str.markdown('<div class="quantum-card" style="text-align: center; padding: 30px 20px;">', unsafe_allow_html=True)
-        str.markdown('<div class="quantum-tag">[ MOTOR BIOMÉTRICO ATIVO ]</div>', unsafe_allow_html=True)
+        str.markdown('<div class="quantum-tag">[ MOTOR BIOMETRICO ATIVO ]</div>', unsafe_allow_html=True)
         str.markdown('<div style="color: #FFF; font-size: 12px; margin: 15px 0;">Processando malha facial, osteometria e telemetria em tempo real...</div>', unsafe_allow_html=True)
         
-        # Simulação visual da captura da câmera biométrica
+        # Simulacao visual da captura da camera biometrica
         scanner_cam = """
         <div style="display: flex; justify-content: center; align-items: center; height: 180px; background: rgba(0,0,0,0.6); border: 1px solid #D4AF37; border-radius: 8px;">
             <div style="font-family: 'Cinzel', serif; color: #D4AF37; font-size: 11px; letter-spacing: 2px;">[ WEBCAM / MEDIAPIPE CONECTADO ]</div>
@@ -274,11 +310,11 @@ with col2:
     # ETAPA 4: Exibir Resultado PDF em Tempo Real
     elif str.session_state.fluxo_etapa == 4:
         str.markdown('<div class="quantum-card" style="padding: 20px;">', unsafe_allow_html=True)
-        str.markdown('<div class="quantum-tag">[ RELATÓRIO EXECUTIVO GERADO ]</div>', unsafe_allow_html=True)
+        str.markdown('<div class="quantum-tag">[ REPORT EXECUTIVO GERADO ]</div>', unsafe_allow_html=True)
         str.markdown(f'<div class="quantum-value" style="font-size: 15px; margin-top: 10px;">Paciente: {str.session_state.paciente}</div>', unsafe_allow_html=True)
-        str.markdown(f'<div class="quantum-status">Médico: {str.session_state.medico} | Empresa: {str.session_state.empresa}</div>', unsafe_allow_html=True)
+        str.markdown(f'<div class="quantum-status">Medico: {str.session_state.medico} | Empresa: {str.session_state.empresa}</div>', unsafe_allow_html=True)
         str.markdown('<hr style="border-color: rgba(212,175,55,0.2);">', unsafe_allow_html=True)
-        str.markdown('<div style="font-size: 11px; color: #E5D3B3; margin-bottom: 15px;">PDF estruturado com sucesso e validado pelo motor biométrico Monaco & Dubai Protocol.</div>', unsafe_allow_html=True)
+        str.markdown('<div style="font-size: 11px; color: #E5D3B3; margin-bottom: 15px;">PDF estruturado com sucesso e validado pelo motor biometrico Monaco & Dubai Protocol.</div>', unsafe_allow_html=True)
         
         if str.button("🔄 REINICIAR NOVO PROTOCOLO", use_container_width=True):
             str.session_state.fluxo_etapa = 0
@@ -292,21 +328,21 @@ with col3:
     str.markdown('<div class="quantum-card">'
                  '<div class="quantum-tag">🧬 Regenerative Medicine</div>'
                  '<div class="quantum-value">91.4%</div>'
-                 '<div class="quantum-status">[ Telômeros Estabilizados ]</div>'
+                 '<div class="quantum-status">[ Telomeros Estabilizados ]</div>'
                  '</div>', unsafe_allow_html=True)
     
     str.markdown('<div class="quantum-card">'
                  '<div class="quantum-tag">⏳ Cellular Longevity</div>'
                  '<div class="quantum-value">1.18 yrs</div>'
-                 '<div class="quantum-status">[ Desaceleração Epigenética ]</div>'
+                 '<div class="quantum-status">[ Desaceleracao Epigenetica ]</div>'
                  '</div>', unsafe_allow_html=True)
     
-    str.markdown('<div class="imperial-title" style="font-size:9px; opacity:0.8; margin-bottom:2px; margin-left:2px;">📊 Densidade Celular</div>', unsafe_allow_html=True)
+    str.markdown('<div class="imperial-title" style="font-size:9px; opacity:0.8; margin-bottom:2px; margin-left:2px;">📊 Density Celular</div>', unsafe_allow_html=True)
     
     fig_regen = go.Figure()
     fig_regen.add_trace(go.Scatterpolar(
         r=[89, 94, 82, 91, 88],
-        theta=['Colágeno IV', 'Fibroblastos', 'Melanina', 'Mitocôndria', 'Oxigenação'],
+        theta=['Colageno IV', 'Fibroblastos', 'Melanina', 'Mitocondria', 'Oxigenacao'],
         mode='markers',
         marker=dict(size=6, color='#D4AF37', symbol='diamond', line=dict(color='#FFFFFF', width=0.5)),
         name='HUD Regenerativo'

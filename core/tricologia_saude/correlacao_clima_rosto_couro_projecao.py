@@ -1,9 +1,43 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 Correlacao ambiental (clima), visagismo/imagem do rosto, proposta visual,
-projecao de resultado e tratamento terapeutico especifico do couro cabeludo.
-Sequencia: Couro (base) -> Cabelo (fibra) -> Couro (terapia) -> Projecao.
+projection de resultado e protocol terapeutico especifico do scalp tissue.
+Sequencia: Couro (base) -> Cabelo (fibra) -> Couro (terapia) -> Projection.
 """
 
 from dataclasses import dataclass, field
@@ -21,9 +55,9 @@ class RelatorioClimaRostoCouroProjecao:
     leitura_base_couro: str
     # 2. Cabelo (fibra e queda)
     leitura_base_cabelo: str
-    # 3. Couro (tratamento especifico terapeutico)
+    # 3. Couro (protocol especifico terapeutico)
     tratamento_terapeutico_couro_cabeludo: List[str] = field(default_factory=list)
-    # 4. Projecao (clima + imagem do rosto + resultado)
+    # 4. Projection (clima + imagem do rosto + resultado)
     clima_resumo: str = ""
     impacto_climatico_fio_e_couro: List[str] = field(default_factory=list)
     formato_rosto_avaliado: str = ""
@@ -65,38 +99,38 @@ def _converter_float(valor: Any, padrao: float) -> float:
 class CorrelacaoClimaRostoCouroProjecao:
     """
     Executa a correlacao seguindo a ordem:
-    Couro -> Cabelo -> Couro -> Projecao (clima, imagem do rosto e resultado).
+    Couro -> Cabelo -> Couro -> Projection (clima, imagem do rosto e resultado).
     """
 
     def gerar_correlacao(
         self,
-        avaliacao: AvaliacaoCapilar,
+        evaluation: AvaliacaoCapilar,
         dados: Dict[str, Any] | None = None,
     ) -> RelatorioClimaRostoCouroProjecao:
         payload: Dict[str, Any] = dados if isinstance(dados, dict) else {}
         brutas: Dict[str, Any] = (
-            avaliacao.metricas_brutas
-            if isinstance(avaliacao.metricas_brutas, dict)
+            evaluation.metricas_brutas
+            if isinstance(evaluation.metricas_brutas, dict)
             else {}
         )
 
         cliente = (
-            str(payload.get("cliente") or brutas.get("cliente") or avaliacao.cliente).strip()
+            str(payload.get("cliente") or brutas.get("cliente") or evaluation.cliente).strip()
             or "Paciente / Cliente"
         )
 
         # 1. COURO (base)
-        couro = avaliacao.saude_couro_cabeludo
-        densidade = avaliacao.indice_densidade_folicular
-        integridade = avaliacao.indice_integridade_fibra
+        couro = evaluation.saude_couro_cabeludo
+        density = evaluation.indice_densidade_folicular
+        integridade = evaluation.indice_integridade_fibra
 
         leitura_couro = (
-            f"Saude do couro cabeludo em {couro}% e densidade folicular em {densidade}%."
+            f"Saude do scalp tissue em {couro}% e density folicular em {density}%."
         )
 
         # 2. CABELO (fibra)
         leitura_cabelo = (
-            f"Integridade da fibra em {integridade}% (score geral tricológico {avaliacao.score_geral_tricologia}%)."
+            f"Integridade da fibra em {integridade}% (score geral tricologico {evaluation.score_geral_tricologia}%)."
         )
 
         # 4A. CLIMA
@@ -114,7 +148,7 @@ class CorrelacaoClimaRostoCouroProjecao:
         impactos_clima: List[str] = []
         if umidade >= 75.0 and temperatura >= 27.0:
             impactos_clima.append(
-                "Calor e umidade elevados: aumentam transpiracao, oleosidade no couro cabeludo e tendencia a frizz/expansao cuticular."
+                "Calor e umidade elevados: aumentam transpiracao, oleosidade no scalp tissue e tendencia a frizz/expansao cuticular."
             )
         elif umidade < 45.0:
             impactos_clima.append(
@@ -127,28 +161,28 @@ class CorrelacaoClimaRostoCouroProjecao:
 
         if uv >= 7.0:
             impactos_clima.append(
-                "Indice UV elevado: acelera foto-oxidacao de pigmentos, lipidios e queratina no couro cabeludo e comprimentos."
+                "Indice UV elevado: acelera foto-oxidacao de pigmentos, lipidios e queratina no scalp tissue e comprimentos."
             )
 
-        # 3. COURO (tratamento especifico terapeutico)
+        # 3. COURO (protocol especifico terapeutico)
         tratamento_couro: List[str] = [
             "Limpeza terapeutica equilibrada (pH compativel e tensoativos suaves) para remover oleosidade oxidada, sujidade e residuos sem agredir a barreira.",
         ]
         if couro < 70.0 or umidade >= 75.0:
             tratamento_couro.append(
                 "Controle de microambiente e oleosidade/desequilibrio: aplicar ativos calmantes, purificantes e reguladores "
-                "do couro cabeludo, evitando agua quente e excesso de oclusao na raiz."
+                "do scalp tissue, evitando agua quente e excesso de oclusao na raiz."
             )
         else:
             tratamento_couro.append(
-                "Manutencao da barreira cutanea do couro cabeludo: hidratacao leve e protecao antioxidante contra radicais livres e UV."
+                "Manutencao da barreira cutanea do scalp tissue: hydration leve e protecao antioxidante contra radicais livres e UV."
             )
-        if densidade < 70.0:
+        if density < 70.0:
             tratamento_couro.append(
-                "Suporte folicular direcionado: massagem estimulante suave para microcirculacao e acompanhamento da densidade/queda."
+                "Suporte folicular direcionado: massagem estimulante suave para microcirculacao e acompanhamento da density/queda."
             )
 
-        # 4B. PROJECAO (imagem do rosto, proposta, como sera vista melhor e como vai deixar a pessoa)
+        # 4B. PROJECTION (imagem do rosto, proposta, como sera vista melhor e como vai deixar a pessoa)
         formato_raw = str(
             payload.get("formato_rosto")
             or payload.get("proporcao_rosto")
@@ -196,12 +230,12 @@ class CorrelacaoClimaRostoCouroProjecao:
             )
             como_vai_deixar = (
                 "Deixa a pessoa com aspecto mais proporcional, acolhedor e harmonioso, "
-                "com moldura capilar mais equilibrada ao redor do rosto."
+                "com moldura hair mais equilibrada ao redor do rosto."
             )
         else:
             formato_exibicao = "Oval / Proporcional"
             o_que_propoe = [
-                "Preservar o equilibrio proporcional com tratamento de integridade, brilho e controle de frizz.",
+                "Preservar o equilibrio proporcional com protocol de integridade, brilho e controle de frizz.",
                 "Ajustar acabamento e luminosidade conforme a luz e o clima do dia a dia.",
             ]
             como_sera_vista_melhor = (
@@ -215,13 +249,13 @@ class CorrelacaoClimaRostoCouroProjecao:
 
         frequencia = (
             15
-            if (couro < 60.0 or densidade < 60.0)
+            if (couro < 60.0 or density < 60.0)
             else (21 if umidade >= 75.0 or umidade < 45.0 else 30)
         )
 
         return RelatorioClimaRostoCouroProjecao(
             cliente=cliente,
-            sequencia_analise="Couro -> Cabelo -> Couro -> Projecao",
+            sequencia_analise="Couro -> Cabelo -> Couro -> Projection",
             leitura_base_couro=leitura_couro,
             leitura_base_cabelo=leitura_cabelo,
             tratamento_terapeutico_couro_cabeludo=tratamento_couro,

@@ -10,7 +10,41 @@ import hashlib
 from datetime import datetime
 from pathlib import Path
 
-# Cores ANSI para o padrão High-Tech de status unificado
+# Cores ANSI para o padrao High-Tech de status unificado
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 VERDE = "\033[92m"
 AMARELO = "\033[93m"
 VERMELHO = "\033[91m"
@@ -24,19 +58,19 @@ def executar_master_control_real() -> None:
     
     print(VERDE + "=" * 85 + RESET)
     print(AMARELO + "   THIERRY TECHNOLOGY CONCEPT GLOBAL • MASTER CONTROL CONSOLIDATOR REAL" + RESET)
-    print(CIANO + "   VARREDURA, AUDITORIA E BLINDAGEM DE RESILIÊNCIA DO ECSSISTEMA" + RESET)
+    print(CIANO + "   VARREDURA, AUDITORIA E BLINDAGEM DE RESILIENCIA DO ECSSISTEMA" + RESET)
     print(VERDE + "=" * 85 + RESET + "\n")
 
     raiz_projeto = Path(__file__).parent
     pasta_storage = raiz_projeto / "core" / "storage"
     pasta_storage.mkdir(parents=True, exist_ok=True)
     
-    print(f"{BRANCO}[1/3] A rastrear ficheiros reais e diretórios do ecossistema...{RESET}")
+    print(f"{BRANCO}[1/3] A rastrear ficheiros reais e diretorios do ecossistema...{RESET}")
     
-    # Alvos críticos incluindo os motores essenciais e o novo módulo de resiliência
+    # Alvos criticos incluindo os motores essenciais e o novo modulo de resiliencia
     alvos_criticos = [
         {"nome": "C2 Sovereign Intelligence", "caminho": raiz_projeto / "core" / "c2_sovereign_intelligence.py"},
-        {"nome": "Módulo de Resiliência (Circuit Breaker)", "caminho": raiz_projeto / "core" / "mibo_resilience.py"},
+        {"nome": "Modulo de Resiliencia (Circuit Breaker)", "caminho": raiz_projeto / "core" / "mibo_resilience.py"},
         {"nome": "Deep Valuation Engine", "caminho": raiz_projeto / "mibo_deep_valuation_engine.py"},
         {"nome": "Adaptive Neural Core", "caminho": raiz_projeto / "mibo_adaptive_neural_core.py"},
         {"nome": "Quantum Shield (PQC)", "caminho": raiz_projeto / "mibo_quantum_shield.py"},
@@ -47,10 +81,10 @@ def executar_master_control_real() -> None:
 
     total_logs = len(list(pasta_storage.glob("*.log"))) if pasta_storage.exists() else 0
 
-    print(f"  {VERDE}[ OK ]{RESET} Diretório Core Validado: {CIANO}{raiz_projeto / 'core'}{RESET}")
+    print(f"  {VERDE}[ OK ]{RESET} Diretorio Core Validado: {CIANO}{raiz_projeto / 'core'}{RESET}")
     print(f"  {VERDE}[ OK ]{RESET} Laudos e Registos em Storage: {CIANO}{total_logs} ficheiros{RESET}")
 
-    print(f"\n{BRANCO}[2/3] Relatório Unificado de Estado por Módulo:{RESET}")
+    print(f"\n{BRANCO}[2/3] Report Unificado de Estado por Modulo:{RESET}")
     print(f"  ─────────────────────────────────────────────────────────────")
 
     pendencias_criticas = 0
@@ -60,10 +94,10 @@ def executar_master_control_real() -> None:
         path_mod = alvo["caminho"]
         
         if path_mod.exists():
-            status_txt = f"{VERDE}[ OK - ESTÁVEL & BLINDADO ]{RESET}"
+            status_txt = f"{VERDE}[ OK - ESTAVEL & BLINDADO ]{RESET}"
         else:
             pendencias_criticas += 1
-            status_txt = f"{VERMELHO}[ CORREÇÃO NECESSÁRIA: ARQUIVO AUSENTE ]{RESET}"
+            status_txt = f"{VERMELHO}[ CORRECAO NECESSARIA: ARQUIVO AUSENTE ]{RESET}"
 
         print(f"   - {nome_mod:<38} : {status_txt}")
 
@@ -75,20 +109,20 @@ def executar_master_control_real() -> None:
         estado_global = "SISTEMA 100% SOBERANO, BLINDADO E OPERACIONAL"
         cor_global = VERDE
     else:
-        estado_global = f"ATENÇÃO REQUERIDA ({pendencias_criticas} pendências localizadas)"
+        estado_global = f"ATENCAO REQUERIDA ({pendencias_criticas} pendencias localizadas)"
         cor_global = VERMELHO
 
-    print(f"\n{BRANCO}[3/3] Diagnóstico Geral do Sistema Master Unificado:{RESET}")
+    print(f"\n{BRANCO}[3/3] Assessment Geral do Sistema Master Unificado:{RESET}")
     print(f"   ESTADO GLOBAL: {cor_global}{estado_global}{RESET}")
 
-    # Gravação do laudo master real unificado com assinatura SHA-256
+    # Gravacao do laudo master real unificado com assinatura SHA-256
     laudo_master = f"""=====================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL - LAUDO MASTER CONSOLIDADO REAL
 Data/Hora: {timestamp}
-Módulo Consolidador: mibo_master_control.py
-Pendências Críticas: {pendencias_criticas}
+Modulo Consolidador: mibo_master_control.py
+Pendencias Criticas: {pendencias_criticas}
 Estado Global: {estado_global}
-Mecanismo de Resiliência: Ativo (Circuit Breaker com Cooldown)
+Mecanismo de Resiliencia: Ativo (Circuit Breaker com Cooldown)
 =====================================================================
 """
     
@@ -101,7 +135,7 @@ Mecanismo de Resiliência: Ativo (Circuit Breaker com Cooldown)
 
     print(f"   LAUDO SHA-256 GUARDADO EM: {CINZA}core/storage/{RESET}")
     print("\n" + VERDE + "=" * 85 + RESET)
-    print(CIANO + " [MASTER CONTROL] VARREDURA E BLINDAGEM DE RESILIÊNCIA CONCLUÍDAS." + RESET)
+    print(CIANO + " [MASTER CONTROL] VARREDURA E BLINDAGEM DE RESILIENCIA CONCLUIDAS." + RESET)
     print(VERDE + "=" * 85 + RESET + "\n")
 
 if __name__ == "__main__":

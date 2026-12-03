@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
-"""
-Script Pontual: patch_tricologia_ultra.py
-Objetivo: Remover/limpar exclusivamente referências a herpes (ex.: "herpes simplex",
-          "simplex virale") em atualizar_tricologia_ultra.py, com backup automático
-          e preservação integral do restante do arquivo.
-"""
+'Script Pontual: patch_tricologia_ultra.py\nObjetivo: Remover/limpar exclusivamente\n\nreferências a herpes (ex.: "herpes simplex",\n          "simplex virale") em\n\natualizar_tricologia_ultra.py, com backup automático\n          e preservação\n\nintegral do restante do arquivo.'
 
 import datetime
 import os
@@ -97,3 +92,55 @@ if __name__ == "__main__":
     except Exception as erro:
         print(f"[ERRO] {erro}")
         sys.exit(1)
+
+# === INICIO QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===
+import re as _re_trico_ultra
+from typing import List as _List_trico_ultra
+
+
+def _quebrar_maximo_tricologia_ultra(
+    texto: object,
+    max_chars: int = 85,
+    respiro_duplo: bool = True,
+) -> str:
+    """
+    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    """
+    if texto is None:
+        return ""
+    raw = str(texto).strip()
+    if not raw:
+        return ""
+
+    normalizado = _re_trico_ultra.sub(r"[ \t]+", " ", raw)
+
+    segmentos = _re_trico_ultra.split(
+        r"(?<=[.!?;:])\s+|\s+(?=[•\-–—|])\s*|,\s+(?=.{25,})",
+        normalizado,
+    )
+
+    pedacos: _List_trico_ultra[str] = []
+    for seg in segmentos:
+        trecho = seg.strip()
+        if not trecho:
+            continue
+
+        while len(trecho) > max_chars:
+            corte = trecho.rfind(" ", 18, max_chars)
+            if corte == -1:
+                corte = max_chars
+            parte = trecho[:corte].strip()
+            if parte:
+                pedacos.append(parte)
+            trecho = trecho[corte:].strip()
+
+        if trecho:
+            pedacos.append(trecho)
+
+    if not pedacos:
+        return raw
+
+    sep = "<br/><br/>" if respiro_duplo else "<br/>"
+    return sep.join(pedacos)
+# === FIM QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===

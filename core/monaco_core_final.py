@@ -6,14 +6,48 @@ import sys
 from datetime import datetime
 from typing import Dict, Any, Optional
 
-# Força o terminal a suportar UTF-8 e cores ANSI no Windows
+# Forca o terminal a suportar UTF-8 e cores ANSI no Windows
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 if hasattr(sys.stdout, 'reconfigure'):
     try:
         sys.stdout.reconfigure(encoding='utf-8')
     except (AttributeError, ValueError, OSError):
         pass
 
-# Códigos ANSI para cores no terminal
+# Codigos ANSI para cores no terminal
 C_RESET = "\033[0m"
 C_BLUE = "\033[94m"
 C_GREEN = "\033[92m"
@@ -33,7 +67,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib import colors
 
 # ==========================================
-# 1. PIPELINE DE INGESTÃO VIVA (MonacoDataPipeline)
+# 1. PIPELINE DE INGESTAO VIVA (MonacoDataPipeline)
 # ==========================================
 class MonacoDataPipeline:
     def __init__(self) -> None:
@@ -54,7 +88,7 @@ class MonacoDataPipeline:
         }
 
 # ==========================================
-# 2. MOTOR CRIPTOGRÁFICO ASSIMÉTRICO (RSA + SHA-256)
+# 2. MOTOR CRIPTOGRAFICO ASSIMETRICO (RSA + SHA-256)
 # ==========================================
 class MonacoCryptoEngine:
     def __init__(self) -> None:
@@ -158,9 +192,9 @@ def generate_monaco_pdf(
 
     data_sec1 = [
         [Paragraph("<b>PARAMETRO DE GOVERNANCA</b>", body_style), Paragraph("<b>VALOR / METRICA REGISTRADA</b>", body_style)],
-        [Paragraph("Titular da Conta / Ativo", body_style), Paragraph(str(telemetry["holder"]), body_style)],
+        [Paragraph("Holder da Conta / Ativo", body_style), Paragraph(str(telemetry["holder"]), body_style)],
         [Paragraph("Base Operacional", body_style), Paragraph(str(telemetry["location"]), body_style)],
-        [Paragraph("Timestamp de Emissao", body_style), Paragraph(str(telemetry["timestamp"]), body_style)],
+        [Paragraph("Timestamp de Issuance", body_style), Paragraph(str(telemetry["timestamp"]), body_style)],
         [Paragraph("Valuation Patrimonial", body_style), Paragraph(str(metrics["asset_valuation"]), body_style)]
     ]
     t1 = Table(data_sec1, colWidths=[200, 304])
@@ -267,4 +301,4 @@ if __name__ == "__main__":
         signature_b64=signature_b64,
         sha_hash=sha_hash
     )
-    print(f"{C_GREEN}[+] Relatorio PDF gerado com sucesso: monaco_modelagem_platinum.pdf{C_RESET}")
+    print(f"{C_GREEN}[+] Report PDF gerado com sucesso: monaco_modelagem_platinum.pdf{C_RESET}")

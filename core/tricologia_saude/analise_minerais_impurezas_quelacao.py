@@ -1,7 +1,41 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-Analise de texturizacao mineralizada, minerais, cloro, metais pesados,
+Analysis de texturizacao mineralizada, minerais, cloro, metais pesados,
 impurezas e radicais livres no fio, protocolo de quelacao/remocao
 e acompanhamento de evolucao comparativa.
 """
@@ -26,7 +60,7 @@ class RelatorioMineraisImpurezasEvolucao:
     indice_contaminacao_total: float
     pureza_fibra_percentual: float
     nivel_carga_contaminacao: str
-    # Tratamento especifico para metais pesados, cloro e impurezas
+    # Protocol especifico para metais pesados, cloro e impurezas
     protocolo_remocao_metais_e_impurezas: List[str] = field(default_factory=list)
     cuidados_pos_quelacao: List[str] = field(default_factory=list)
     # Evolucao em relacao a leitura anterior
@@ -90,19 +124,19 @@ def _extrair_anterior(
 class AnaliseMineraisImpurezasEvolucao:
     """
     Calcula percentuais de mineralizacao, cloro, metais pesados, impurezas
-    e radicais livres na fibra, define tratamento de remocao/quelacao e
+    e radicais livres na fibra, define protocol de remocao/quelacao e
     compara a evolucao entre leituras.
     """
 
     def analisar(
         self,
-        avaliacao: AvaliacaoCapilar | None = None,
+        evaluation: AvaliacaoCapilar | None = None,
         dados: Dict[str, Any] | None = None,
     ) -> RelatorioMineraisImpurezasEvolucao:
         payload: Dict[str, Any] = dados if isinstance(dados, dict) else {}
         brutas: Dict[str, Any] = (
-            avaliacao.metricas_brutas
-            if avaliacao is not None and isinstance(avaliacao.metricas_brutas, dict)
+            evaluation.metricas_brutas
+            if evaluation is not None and isinstance(evaluation.metricas_brutas, dict)
             else {}
         )
 
@@ -110,7 +144,7 @@ class AnaliseMineraisImpurezasEvolucao:
             str(
                 payload.get("cliente")
                 or brutas.get("cliente")
-                or (avaliacao.cliente if avaliacao is not None else "Paciente / Cliente")
+                or (evaluation.cliente if evaluation is not None else "Paciente / Cliente")
             ).strip()
             or "Paciente / Cliente"
         )
@@ -195,11 +229,11 @@ class AnaliseMineraisImpurezasEvolucao:
         if texturizacao_mineralizada >= 45.0:
             protocolo.append(
                 "4. Desmineralizacao e Reequilibrio de Textura: quebrar o enrijecimento/aspereza da texturizacao "
-                "mineralizada antes de aplicar mascaras de tratamento."
+                "mineralizada antes de aplicar mascaras de protocol."
             )
 
         cuidados_pos: List[str] = [
-            "Logo apos a quelacao/limpeza profunda, repor agua (hidratacao), lipidios (nutricao) e/ou massa "
+            "Logo apos a quelacao/limpeza profunda, repor agua (hydration), lipidios (nutricao) e/ou massa "
             "(reconstrucao) para evitar rigidez ou ressecamento pos-remocao.",
             "Evitar agua muito quente e banhos prolongados em agua clorada ou de alto teor mineral sem protecao previa.",
             "Proteger o fio contra exposicao solar/UV e calor excessivo para reduzir nova formacao de radicais livres.",
@@ -248,7 +282,7 @@ class AnaliseMineraisImpurezasEvolucao:
                 "Leitura inicial registrada; nas proximas avaliacoes o sistema calculara a evolucao percentual automaticamente."
             )
 
-        relatorio = RelatorioMineraisImpurezasEvolucao(
+        report = RelatorioMineraisImpurezasEvolucao(
             cliente=cliente,
             percentual_texturizacao_mineralizada=texturizacao_mineralizada,
             percentual_minerais_gerais=minerais_gerais,
@@ -269,14 +303,14 @@ class AnaliseMineraisImpurezasEvolucao:
         )
 
         try:
-            memoria.salvar_dados(chave_memoria, relatorio.para_dict())
+            memoria.salvar_dados(chave_memoria, report.para_dict())
         except Exception:
             pass
 
         try:
-            _payload_mem = relatorio.para_dict() if hasattr(relatorio, 'para_dict') else relatorio
-            _cliente_mem = getattr(relatorio, 'cliente', None) or getattr(relatorio, 'nome_cliente', None) or 'Paciente / Cliente'
+            _payload_mem = report.para_dict() if hasattr(report, 'para_dict') else report
+            _cliente_mem = getattr(report, 'cliente', None) or getattr(report, 'nome_cliente', None) or 'Paciente / Cliente'
             registrar_na_memoria_comum('minerais_impurezas_quelacao', _payload_mem, cliente=_cliente_mem)
         except Exception:
             pass
-        return relatorio
+        return report

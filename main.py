@@ -697,6 +697,9 @@ def compilar_pdf_especifico(
     return str(caminho_final)
 
 
+# --- PATCH CACHE GERAR_PDF MAIN ---
+_CACHE_PDF_MAIN: dict[tuple, tuple[float, Path]] = {}
+
 app = FastAPI(title="Thierry Technology Concept - Sovereign Master & Gateway Orquestrador")
 security_bearer = HTTPBearer()
 
@@ -1282,14 +1285,29 @@ async def gerar_pdf_direto_painel(
 
         tipo_limpo = tipo.lower().strip()
 
-        caminho_gerado = Path(compilar_pdf_especifico(
+        # --- PATCH CACHE GERAR_PDF MAIN ---
+        _chave_cache = (
             tipo_limpo,
-            nome_cliente_real,
-            empresa_cliente_real,
-            operador or "THIERRY (TCC SOBERANO)",
-            lang=idioma_escolhido,
-            dados_orquestrador_llm=payload_llm
-        ))
+            idioma_escolhido,
+            nome_cliente_real or "",
+            empresa_cliente_real or "",
+            bool(inline),
+        )
+        _agora_cache = time.monotonic()
+        _item_cache = _CACHE_PDF_MAIN.get(_chave_cache)
+        if _item_cache and (_agora_cache - _item_cache[0]) <= 600 and _item_cache[1].exists():
+            caminho_gerado = _item_cache[1]
+        else:
+            caminho_gerado = Path(compilar_pdf_especifico(
+                        tipo_limpo,
+                        nome_cliente_real,
+                        empresa_cliente_real,
+                        operador or "THIERRY (TCC SOBERANO)",
+                        lang=idioma_escolhido,
+                        dados_orquestrador_llm=payload_llm
+                    ))
+            if caminho_gerado.exists():
+                _CACHE_PDF_MAIN[_chave_cache] = (_agora_cache, caminho_gerado)
         nome_arquivo = caminho_gerado.name
 
         if caminho_gerado.exists():

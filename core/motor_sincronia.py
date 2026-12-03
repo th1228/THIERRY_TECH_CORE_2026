@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -15,7 +51,7 @@ agreement is strictly prohibited under international copyright frameworks.
 import sys
 import os
 
-# --- BLOCO DE CONEXÃO ESTRUTURAL (NÃO MEXER) ---
+# --- BLOCO DE CONEXAO ESTRUTURAL (NAO MEXER) ---
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:
     from memoria_comum import instancia_memoria
@@ -40,27 +76,27 @@ except ImportError:
 
 """
 MOTOR SINCRONIA
-Responsável pela harmonização dos dados entre os sensores e a malha central.
+Responsavel pela harmonizacao dos dados entre os sensores e a malha central.
 """
 
 def executar_coleta_inicial():
     """
-    Função principal de sincronização. 
-    Esta é a função que o seu main.py espera encontrar.
+    Funcao principal de sincronizacao. 
+    Esta e a funcao que o seu main.py espera encontrar.
     """
-    print("[MOTOR SINCRONIA] Iniciando fase de sincronização...")
+    print("[MOTOR SINCRONIA] Iniciando fase de sincronizacao...")
     
     try:
-        # Lógica de coleta
+        # Logica de coleta
         dados = coleta_dados_sensores()
         integridade = verificar_integridade_malha(dados)
         
-        # AQUI A CONEXÃO: Salva o status na Memória Comum
+        # AQUI A CONEXAO: Salva o status na Memoria Comum
         instancia_memoria.salvar_dados("STATUS_SINCRONIA", "CONCLUIDO")
         instancia_memoria.salvar_dados("DADOS_SINCRONIZADOS", dados)
         instancia_memoria.salvar_dados("INTEGRIDADE_MALHA", integridade)
         
-        print("[MOTOR SINCRONIA] Sincronia concluída com sucesso.")
+        print("[MOTOR SINCRONIA] Sincronia concluida com sucesso.")
         return True
         
     except Exception as e:
@@ -94,7 +130,7 @@ def verificar_integridade_malha(dados=None):
 
 def processar(frame=None):
     """
-    Função de compatibilidade direta com o orquestrador (main.py).
+    Funcao de compatibilidade direta com o orquestrador (main.py).
     Executa a coleta e adiciona HUD visual opcional se houver frame.
     """
     sucesso = executar_coleta_inicial()

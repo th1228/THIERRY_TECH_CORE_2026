@@ -1,16 +1,16 @@
 {
-  "gerado_em": "2026-11-27T23:18:46.066908",
+  "gerado_em": "2026-12-02T22:00:20.673194",
   "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
-  "total_arquivos_py": 416,
-  "total_linhas": 58766,
+  "total_arquivos_py": 461,
+  "total_linhas": 74612,
   "nota_media_1_a_10": 10.0,
   "pilares_concluidos": "8/8",
   "conclusao": "PRONTO PARA ENCERRAR SEM PENDENCIAS",
   "pilares": {
     "Nucleo & Memoria": {
-      "arquivos": 125,
-      "linhas": 18068,
-      "com_libs_reais": 47,
+      "arquivos": 131,
+      "linhas": 24753,
+      "com_libs_reais": 51,
       "arquivos_teste": 1,
       "stubs": 0,
       "erros_sintaxe": 0,
@@ -20,7 +20,7 @@
     },
     "Biometria & Visao 3D": {
       "arquivos": 25,
-      "linhas": 3598,
+      "linhas": 4912,
       "com_libs_reais": 11,
       "arquivos_teste": 1,
       "stubs": 0,
@@ -30,9 +30,9 @@
       "o_que_falta": "Nada pendente"
     },
     "Biogemeos & IA": {
-      "arquivos": 102,
-      "linhas": 15177,
-      "com_libs_reais": 32,
+      "arquivos": 109,
+      "linhas": 17644,
+      "com_libs_reais": 33,
       "arquivos_teste": 5,
       "stubs": 0,
       "erros_sintaxe": 0,
@@ -41,9 +41,9 @@
       "o_que_falta": "Nada pendente"
     },
     "Tricologia & Saude": {
-      "arquivos": 21,
-      "linhas": 5749,
-      "com_libs_reais": 6,
+      "arquivos": 29,
+      "linhas": 6426,
+      "com_libs_reais": 7,
       "arquivos_teste": 1,
       "stubs": 0,
       "erros_sintaxe": 0,
@@ -53,7 +53,7 @@
     },
     "Seguranca & Soberania": {
       "arquivos": 56,
-      "linhas": 5270,
+      "linhas": 5376,
       "com_libs_reais": 20,
       "arquivos_teste": 6,
       "stubs": 0,
@@ -63,10 +63,10 @@
       "o_que_falta": "Nada pendente"
     },
     "Relatorios & Auditoria": {
-      "arquivos": 14,
-      "linhas": 1875,
-      "com_libs_reais": 4,
-      "arquivos_teste": 3,
+      "arquivos": 19,
+      "linhas": 2967,
+      "com_libs_reais": 6,
+      "arquivos_teste": 4,
       "stubs": 0,
       "erros_sintaxe": 0,
       "nota_1_a_10": 10.0,
@@ -75,7 +75,7 @@
     },
     "Comercial & Vendas": {
       "arquivos": 6,
-      "linhas": 808,
+      "linhas": 916,
       "com_libs_reais": 2,
       "arquivos_teste": 1,
       "stubs": 0,
@@ -85,9 +85,9 @@
       "o_que_falta": "Nada pendente"
     },
     "Utilidades & Testes": {
-      "arquivos": 67,
-      "linhas": 8221,
-      "com_libs_reais": 18,
+      "arquivos": 86,
+      "linhas": 11618,
+      "com_libs_reais": 20,
       "arquivos_teste": 20,
       "stubs": 0,
       "erros_sintaxe": 0,

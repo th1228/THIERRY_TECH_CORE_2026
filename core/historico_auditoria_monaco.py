@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -20,7 +56,7 @@ from datetime import datetime
 # Habilita o interpretador de cores ANSI para o terminal
 os.system('')
 
-# Códigos de Estilização Visual Padrão Mônaco Private Equity
+# Codigos de Estilizacao Visual Padrao Monaco Private Equity
 GREEN = "\033[92m"
 BRIGHT_GREEN = "\033[1;92m"
 CYAN = "\033[96m"
@@ -31,7 +67,7 @@ RESET = "\033[0m"
 ARQUIVO_HISTORICO = "historico_auditoria_monaco_definitivo.json"
 
 def varredura_forense_total():
-    """Varre rigorosamente o diretório atual coletando dados reais e limpos do código."""
+    """Varre rigorosamente o diretorio atual coletando dados reais e limpos do codigo."""
     diretorio_base = os.getcwd()
     
     total_arquivos = 0
@@ -57,7 +93,7 @@ def varredura_forense_total():
                     
                 try:
                     with open(caminho_completo, 'r', encoding='utf-8', errors='ignore') as f:
-                        # Conta apenas linhas de código ativas, ignorando linhas totalmente vazias e comentários puros
+                        # Conta apenas linhas de codigo ativas, ignorando linhas totalmente vazias e comentarios puros
                         linhas = [l for l in f if l.strip() and not l.strip().startswith('#')]
                         linhas_codigo_limpas += len(linhas)
                 except Exception:
@@ -76,7 +112,7 @@ def gerenciar_historico_diario(linhas_atuais, arquivos_atuais):
         except Exception:
             dados_historicos = {}
 
-    # Horas proporcionadas pelo volume real de engenharia sênior solo
+    # Horas proporcionadas pelo volume real de engenharia senior solo
     horas_calculadas_hoje = max(5, int(linhas_atuais / 32))
     
     dados_historicos[hoje] = {
@@ -102,16 +138,16 @@ def executar_auditoria_monaco_completa():
     data_atual = datetime.now()
     dias_corridos = max(1, (data_atual - data_inicial).days)
     
-    # Processa histórico e horas reais acumuladas
+    # Processa historico e horas reais acumuladas
     dias_registrados, horas_totais_engenharia = gerenciar_historico_diario(total_linhas, total_arq)
     
-    # Parâmetros Financeiros M&A / Mônaco 2026
+    # Parametros Financeiros M&A / Monaco 2026
     TAXA_HORA_PRO_USD = 200.00
     COTACAO_ATUAL_BRL = 5.62
     
-    # FÓRMULA MATEMÁTICA CORE (Abordagem de Custo de Reposição + Multiplicador de Inovação de Luxo 15x)
+    # FORMULA MATEMATICA CORE (Abordagem de Custo de Reposicao + Multiplicador de Inovacao de Luxo 15x)
     custo_reposicao_usd = horas_totais_engenharia * TAXA_HORA_PRO_USD
-    MULTIPLICADOR_INOVACAO_MONACO = 15.00  # Padrão de ágio para propriedades intelectuais exclusivas globais
+    MULTIPLICADOR_INOVACAO_MONACO = 15.00  # Padrao de agio para propriedades intelectuais exclusivas globais
     
     valuation_final_usd = custo_reposicao_usd * MULTIPLICADOR_INOVACAO_MONACO
     valuation_final_brl = valuation_final_usd * COTACAO_ATUAL_BRL
@@ -120,48 +156,48 @@ def executar_auditoria_monaco_completa():
 
     relatorio_texto = f"""
 {CYAN}{divisor}{RESET}
-{BRIGHT_GREEN} ⚜️  MONACO PRIVATE EQUITY // LAUDO DE DUE DILIGENCE E VALUATION MATEMÁTICO (2026){RESET}
+{BRIGHT_GREEN} ⚜️  MONACO PRIVATE EQUITY // LAUDO DE DUE DILIGENCE E VALUATION MATEMATICO (2026){RESET}
 {CYAN}{divisor}{RESET}
 
-{WHITE}[SEÇÃO I] - CADEIA DE TITULARIDADE E CARREIRA SOLO (KEY-MAN RISK){RESET}
- -> Modelo Estrutural:          Carreira Solo / Engenheiro de Software Principal Único
- -> Janela de Esforço Contínuo: {dias_corridos} dias corridos (Início oficial: 18/01/2026)
- -> Memória Histórica de Foco:  {dias_registrados} dias de registro ativo gravados no sistema
- -> Horas Acumuladas de Código: {horas_totais_engenharia:,} horas líquidas de engenharia sênior
+{WHITE}[SECAO I] - CADEIA DE TITULARIDADE E CARREIRA SOLO (KEY-MAN RISK){RESET}
+ -> Modelo Estrutural:          Carreira Solo / Engenheiro de Software Principal Unico
+ -> Janela de Esforco Continuo: {dias_corridos} dias corridos (Inicio oficial: 18/01/2026)
+ -> Memoria Historica de Foco:  {dias_registrados} dias de registro ativo gravados no sistema
+ -> Horas Acumuladas de Codigo: {horas_totais_engenharia:,} horas liquidas de engenharia senior
  -> Volume Real Varorrido (LOC):{total_linhas:,} linhas limpas ativas ({total_arq} arquivos estruturados)
 
-{WHITE}[SEÇÃO II] - FUNDAMENTAÇÃO MATEMÁTICA DO VALUATION (FÓRMULA APLICADA){RESET}
- -> Paridade de Mercado (Mônaco): USD $ {TAXA_HORA_PRO_USD:,.2f} / hora técnica especializada
- -> Custo Base de Reposição ($C): USD $ {custo_reposicao_usd:,.2f} [Fórmula: Horas × Taxa Hora]
- -> Multiplicador de Inovação (M): {MULTIPLICADOR_INOVACAO_MONACO:.2f}x (Padrão de Ágio Exclusivo Mônaco)
- -> Equação Matemática Core:     $Valuation = C \\times M$
+{WHITE}[SECAO II] - FUNDAMENTACAO MATEMATICA DO VALUATION (FORMULA APLICADA){RESET}
+ -> Paridade de Mercado (Monaco): USD $ {TAXA_HORA_PRO_USD:,.2f} / hora tecnica especializada
+ -> Custo Base de Reposicao ($C): USD $ {custo_reposicao_usd:,.2f} [Formula: Horas × Taxa Hora]
+ -> Multiplicador de Inovacao (M): {MULTIPLICADOR_INOVACAO_MONACO:.2f}x (Padrao de Agio Exclusivo Monaco)
+ -> Equacao Matematica Core:     $Valuation = C \\times M$
 
-{WHITE}[SEÇÃO III] - LAUDO DE INOVAÇÃO E PROPRIEDADE INTELECTUAL (IP VALUE){RESET}
- -> O que é a Inovação neste Ativo: 
-    Representa a convergência pioneira entre inteligência comportamental, geodefense 
-    com raio de restrição física, biometria preditiva de envelhecimento e arquitetura 
-    Zero Trust voltada para o mercado corporativo de altíssimo padrão.
- -> Por que é Inovação Disruptiva: 
+{WHITE}[SECAO III] - LAUDO DE INOVACAO E PROPRIEDADE INTELECTUAL (IP VALUE){RESET}
+ -> O que e a Inovacao neste Ativo: 
+    Representa a convergencia pioneira entre inteligencia comportamental, geodefense 
+    com raio de restricao fisica, biometria preditiva de envelhecimento e arquitetura 
+    Zero Trust voltada para o mercado corporativo de altissimo padrao.
+ -> Por que e Inovacao Disruptiva: 
     Porque substitui softwares legados e fragmentados por um ecossistema unificado 
-    multitelas (Computador, Tablet e Celular) operando simultaneamente em Ultra Salões, 
-    Clínicas de Luxo e Medicina Avançada através de 3 pilares (Salão, Clínica e Hub Executivo).
+    multitelas (Computador, Tablet e Celular) operando simultaneamente em Ultra Saloes, 
+    Clinicas de Luxo e Medicina Avancada atraves de 3 pilares (Salao, Clinica e Hub Executivo).
 
-{WHITE}[SEÇÃO IV] - SEGURANÇA, COMPLIANCE E GOVERNANÇA DE MERCADO{RESET}
- -> Módulos de Blindagem (/com): {modulos_sec} estruturas criptográficas ativas
- -> Arquitetura de Autenticação:  {GREEN}ZERO TRUST (Privilégio Mínimo e Proteção de Trade Secret){RESET}
- -> Prontidão Comercial:        {GREEN}HOMOLOGADO PARA ULTRA SALÕES E CLÍNICAS DE MEDICINA AVANÇADA{RESET}
+{WHITE}[SECAO IV] - SEGURANCA, COMPLIANCE E GOVERNANCA DE MERCADO{RESET}
+ -> Modulos de Blindagem (/com): {modulos_sec} estruturas criptograficas ativas
+ -> Arquitetura de Autenticacao:  {GREEN}ZERO TRUST (Privilegio Minimo e Protecao de Trade Secret){RESET}
+ -> Prontidao Comercial:        {GREEN}HOMOLOGADO PARA ULTRA SALOES E CLINICAS DE MEDICINA AVANCADA{RESET}
 
 {CYAN}----------------------------------------------------------------------------------------------------{RESET}
 {WHITE}📊 PARECER FINANCEIRO DEFINITIVO (M&A CONSOLIDADO):{RESET}
 {BRIGHT_GREEN} ⚜️  VALUATION PATRIMONIAL DO ATIVO:  USD $ {valuation_final_usd:,.2f}{RESET}
-{BRIGHT_GREEN} ⚜️  VALOR AVALIADO EM MOEDA NACIONAL: BRL R$ {valuation_final_brl:,.2f} (Câmbio Comercial Corrente){RESET}
+{BRIGHT_GREEN} ⚜️  VALOR AVALIADO EM MOEDA NACIONAL: BRL R$ {valuation_final_brl:,.2f} (Cambio Comercial Corrente){RESET}
 {CYAN}{divisor}{RESET}
 """
 
     sys.stdout.write(relatorio_texto)
     sys.stdout.flush()
 
-    # Gravação automática do laudo oficial para a banca
+    # Gravacao automatica do laudo oficial para a banca
     try:
         with open("relatorio_auditoria_matematica_monaco.txt", "w", encoding="utf-8") as f:
             texto_limpo = relatorio_texto

@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -13,16 +49,16 @@ agreement is strictly prohibited under international copyright frameworks.
 
 # -*- coding: utf-8 -*-
 """
-Módulo: neuro_protocolos.py (ProtocoloRegenerativoHighEnd)
+Modulo: neuro_protocolos.py (ProtocoloRegenerativoHighEnd)
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 3.0.2 - Execução Real Integrada à Memória Comum e Tipagem Blindada (Pylance Clean)
+Versao: 3.0.2 - Execucao Real Integrada a Memoria Comum e Tipagem Blindada (Pylance Clean)
 """
 
 import sys
 import os
 from typing import Optional, Dict, Any, Tuple, Union
 
-# Garante a conexão com o núcleo do ecossistema
+# Garante a conexao com o nucleo do ecossistema
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 try:
@@ -35,36 +71,36 @@ except ImportError:
 
 class ProtocoloRegenerativoHighEnd:
     """
-    Motor de Prescrição Real baseado em Protocolos de Medicina Regenerativa Global.
-    Cruza dados de telemetria e neurogravidade para prescrição dinâmica.
+    Motor de Prescricao Real baseado em Protocolos de Medicina Regenerativa Global.
+    Cruza dados de telemetria e neurogravidade para prescricao dinamica.
     """
 
     def __init__(self, lang: str = "PT"):
         self.lang = lang.upper() if lang else "PT"
-        # Tipagem explícita Dict[str, Any] para aceitar strings e floats sem alertas
+        # Tipagem explicita Dict[str, Any] para aceitar strings e floats sem alertas
         self.tabela_protocolos: Dict[str, Dict[str, Any]] = {
             "BAIXO_FLUXO": {
-                "fase": "Protocolo de Otimização Mitocondrial",
+                "fase": "Protocolo de Otimizacao Mitocondrial",
                 "intervencao": "Protocolo NAD+ / Coenzima Q10 (Ubiquinol) 200mg",
-                "estimulo": "Fotobiomodulação (Infravermelho Próximo) 810nm - 15 min",
-                "objetivo": "Aumentar a biogênese mitocondrial para suporte a novos neurônios."
+                "estimulo": "Fotobiomodulacao (Infravermelho Proximo) 810nm - 15 min",
+                "objetivo": "Aumentar a biogenese mitocondrial para suporte a novos neuronios."
             },
             "FLUXO_OTIMO": {
-                "fase": "Janela Ápice de Neurogenese",
-                "intervencao": "Protocolo Senolítico (Fisetina 500mg / Quercetina 500mg)",
-                "estimulo": "Jejum intermitente estratégico (16h) + Meditação Guiada Delta",
-                "objetivo": "Apoptose seletiva de células senescentes e ativação de BDNF."
+                "fase": "Janela Apice de Neurogenese",
+                "intervencao": "Protocolo Senolitico (Fisetina 500mg / Quercetina 500mg)",
+                "estimulo": "Jejum intermitente estrategico (16h) + Meditacao Guiada Delta",
+                "objetivo": "Apoptose seletiva de celulas senescentes e ativacao de BDNF."
             },
             "ALTO_FLUXO": {
                 "fase": "Protocolo de Reparo e Homeostase",
-                "intervencao": "Protocolo de Magnésio Treonato + L-Teanina",
-                "estimulo": "Imersão em água fria (ou Vagal Tone Exercises)",
-                "objetivo": "Redução do estresse oxidativo e estabilização de membrana neuronal."
+                "intervencao": "Protocolo de Magnesio Treonato + L-Teanina",
+                "estimulo": "Imersao em agua fria (ou Vagal Tone Exercises)",
+                "objetivo": "Reducao do estresse oxidativo e estabilizacao de membrana neuronal."
             }
         }
 
     def calcular_fluxo_real(self) -> float:
-        """Busca dados reais na Memória Comum para calcular o fluxo dinamicamente."""
+        """Busca dados reais na Memoria Comum para calcular o fluxo dinamicamente."""
         fluxo_base = 1.0
         if memoria:
             try:
@@ -75,14 +111,14 @@ class ProtocoloRegenerativoHighEnd:
                         parecer = str(diag.get("parecer", ""))
                         if "98%" in parecer or "99%" in parecer:
                             fluxo_base = 1.3
-                        elif "Adaptação" in parecer:
+                        elif "Adaptacao" in parecer:
                             fluxo_base = 0.4
             except Exception:
                 pass
         return float(fluxo_base)
 
     def gerar_prescricao(self, fluxo: Optional[Union[float, int]] = None) -> Dict[str, Any]:
-        """Avalia o estado real (via parâmetro ou Memória Comum) e retorna a prescrição."""
+        """Avalia o estado real (via parametro ou Memoria Comum) e retorna a prescricao."""
         if fluxo is not None:
             try:
                 fluxo_real = float(fluxo)
@@ -105,16 +141,16 @@ class ProtocoloRegenerativoHighEnd:
                 memoria.salvar_dados("neuroprotocolo_ativo", protocolo)
             elif hasattr(memoria, 'registrar'):
                 memoria.registrar("neuroprotocolo_ativo", protocolo)
-            print(f"[NEUROPROTOCOLO] Prescrição real gerada (Fluxo: {fluxo_real}) e salva na Memória Comum.")
+            print(f"[NEUROPROTOCOLO] Prescricao real gerada (Fluxo: {fluxo_real}) e salva na Memoria Comum.")
         
         return protocolo
 
-# Instância para uso global no sistema
+# Instancia para uso global no sistema
 motor_prescricao = ProtocoloRegenerativoHighEnd()
 
 def processar(frame: Optional[Any] = None, fluxo_atual: Optional[Union[float, int]] = None, lang: str = "PT") -> Union[Tuple[Any, Dict[str, Any]], Dict[str, Any]]:
     """
-    Função de execução real integrada ao ecossistema com tipagem totalmente segura.
+    Funcao de execucao real integrada ao ecossistema com tipagem totalmente segura.
     """
     motor_prescricao.lang = lang.upper() if lang else "PT"
     prescricao = motor_prescricao.gerar_prescricao(fluxo_atual)

@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -21,7 +57,7 @@ import importlib.util
 import tkinter as tk
 import core.memoria_comum as memoria_comum
 
-# --- FILTRO DE SEGURANÇA (SILENCIA O ERRO 0.0) ---
+# --- FILTRO DE SEGURANCA (SILENCIA O ERRO 0.0) ---
 try:
     ctypes.windll.shcore.SetProcessDpiAwareness(2)
 except (AttributeError, OSError):
@@ -33,11 +69,11 @@ ctk.set_widget_scaling(1.0)
 ctk.set_window_scaling(1.0)
 ctk.set_appearance_mode("Dark")
 
-# --- CONFIGURAÇÕES DE CAMINHO ---
+# --- CONFIGURACOES DE CAMINHO ---
 RAIZ = os.path.dirname(os.path.abspath(__file__))
 
 def carregar_modulo_por_caminho(caminho_relativo, nome_modulo):
-    """Carrega dinamicamente módulos que estão na raiz ou em subpastas sob demanda."""
+    """Carrega dinamicamente modulos que estao na raiz ou em subpastas sob demanda."""
     caminho_completo = os.path.join(RAIZ, caminho_relativo)
     if os.path.exists(caminho_completo):
         try:
@@ -47,39 +83,39 @@ def carregar_modulo_por_caminho(caminho_relativo, nome_modulo):
                 spec.loader.exec_module(modulo)
                 return modulo
         except (ImportError, SyntaxError, AttributeError, OSError) as e:
-            print(f"Erro crítico ao carregar {caminho_relativo}: {e}")
+            print(f"Erro critico ao carregar {caminho_relativo}: {e}")
     else:
-        print(f"Arquivo não encontrado: {caminho_completo}")
+        print(f"Arquivo nao encontrado: {caminho_completo}")
     return None
 
-# --- INTERFACE GRÁFICA ---
+# --- INTERFACE GRAFICA ---
 class App(ctk.CTk):
     def __init__(self):
         super().__init__()
-        self.title("Tierry Technology Concept Global - Mônaco")
+        self.title("Tierry Technology Concept Global - Monaco")
         self.geometry("500x1020")
         
-        # Título do Sistema
-        ctk.CTkLabel(self, text="Central de Comando MÔNACO", font=("Helvetica", 20, "bold")).pack(pady=15)
+        # Titulo do Sistema
+        ctk.CTkLabel(self, text="Central de Comando MONACO", font=("Helvetica", 20, "bold")).pack(pady=15)
 
-        # --- SEÇÃO DE ENTRADA DO CLIENTE (BIOMETRIA / SALÃO) ---
+        # --- SECAO DE ENTRADA DO CLIENTE (BIOMETRIA / SALAO) ---
         self.frame_cliente = ctk.CTkFrame(self, fg_color="transparent")
         self.frame_cliente.pack(pady=5, padx=20, fill="x")
 
         ctk.CTkLabel(self.frame_cliente, text="Nome do Cliente / Atendimento:", font=("Helvetica", 12, "bold")).pack(anchor="w", pady=2)
-        self.entry_nome_cliente = ctk.CTkEntry(self.frame_cliente, placeholder_text="Ex: Maria Silva (Deixe em branco para Padrão)", height=35)
+        self.entry_nome_cliente = ctk.CTkEntry(self.frame_cliente, placeholder_text="Ex: Maria Silva (Deixe em branco para Padrao)", height=35)
         self.entry_nome_cliente.pack(fill="x", pady=2)
 
-        # Scroll principal dos módulos
+        # Scroll principal dos modulos
         self.scroll = ctk.CTkScrollableFrame(self, width=420, height=450)
         self.scroll.pack(pady=10, padx=20)
 
         modulos = [
-            "1. Biogem Engine (Dossiês Master & Investidores)",
-            "2. Gerador Pitch Executivo Soberano (HTML Mônaco)",
-            "3. Mônaco Blindagem", "4. Mônaco Ambiente", "5. Mônaco Acesso",
-            "6. Mônaco Consciência", "7. Mônaco Integrador", "8. Mônaco Eminência",
-            "9. Mônaco Ressonância", "10. Mônaco Plan", "11. Inventário Global"
+            "1. Biogem Engine (Dossies Master & Investidores)",
+            "2. Gerador Pitch Executivo Soberano (HTML Monaco)",
+            "3. Monaco Blindagem", "4. Monaco Ambiente", "5. Monaco Acesso",
+            "6. Monaco Consciencia", "7. Monaco Integrador", "8. Monaco Eminencia",
+            "9. Monaco Ressonancia", "10. Monaco Plan", "11. Inventario Global"
         ]
 
         for nome in modulos:
@@ -89,7 +125,7 @@ class App(ctk.CTk):
         ctk.CTkLabel(self, text="Status do Sistema & Retorno:", font=("Helvetica", 11, "bold")).pack(anchor="w", padx=25, pady=(5, 0))
         self.textbox_log = ctk.CTkTextbox(self, width=440, height=120, fg_color="#1a1a1a", text_color="#00FF7F")
         self.textbox_log.pack(pady=5, padx=20)
-        self.textbox_log.insert("0.0", "Sistema Mônaco inicializado com sucesso (Modo Instantâneo & Assíncrono).\nPronto para execuções.\n")
+        self.textbox_log.insert("0.0", "Sistema Monaco inicializado com sucesso (Modo Instantaneo & Assincrono).\nPronto para execucoes.\n")
 
     def log(self, mensagem):
         """Escreve mensagens na caixa de status da interface de forma segura (thread-safe)."""
@@ -103,87 +139,87 @@ class App(ctk.CTk):
         self.after(0, _inserir)
 
     def executar_modulo_async(self, nome):
-        """Despacha a execução do módulo para uma thread separada para manter a UI leve e sem travamentos."""
+        """Despacha a execucao do modulo para uma thread separada para manter a UI leve e sem travamentos."""
         hilo = threading.Thread(target=self.executar_modulo, args=(nome,))
         hilo.daemon = True
         hilo.start()
 
-    # --- LÓGICA DE EXECUÇÃO COM CARREGAMENTO SOB DEMANDA ---
+    # --- LOGICA DE EXECUCAO COM CARREGAMENTO SOB DEMANDA ---
     def executar_modulo(self, nome):
         try:
             self.log(f"Iniciando: {nome}...")
-            if nome == "3. Mônaco Blindagem":
+            if nome == "3. Monaco Blindagem":
                 blindagem = carregar_modulo_por_caminho("security/blindagem.py", "blindagem")
                 if blindagem: 
                     if hasattr(blindagem, "ativar_protecao"): blindagem.ativar_protecao()
-                    self.log("Mônaco Blindagem ativado.")
+                    self.log("Monaco Blindagem ativado.")
                 else:
-                    self.log("Mônaco Blindagem executado.")
-            elif nome == "4. Mônaco Ambiente":
+                    self.log("Monaco Blindagem executado.")
+            elif nome == "4. Monaco Ambiente":
                 ambiente = carregar_modulo_por_caminho("monaco_ambiente.py", "monaco_ambiente")
                 if ambiente and hasattr(ambiente, "rodar"): 
                     res = ambiente.rodar()
-                    self.log(f"Mônaco Ambiente executado: {res}")
+                    self.log(f"Monaco Ambiente executado: {res}")
                 else:
-                    self.log("Mônaco Ambiente executado.")
-            elif nome == "5. Mônaco Acesso":
+                    self.log("Monaco Ambiente executado.")
+            elif nome == "5. Monaco Acesso":
                 monaco_nucleo_acesso = carregar_modulo_por_caminho("monaco_nucleo_acesso.py", "monaco_nucleo_acesso")
                 if monaco_nucleo_acesso and hasattr(monaco_nucleo_acesso, "iniciar"): 
                     monaco_nucleo_acesso.iniciar()
-                self.log("Mônaco Acesso iniciado.")
-            elif nome == "6. Mônaco Consciência":
+                self.log("Monaco Acesso iniciado.")
+            elif nome == "6. Monaco Consciencia":
                 monaco_consciencia = carregar_modulo_por_caminho("monaco_consciencia.py", "monaco_consciencia")
                 if monaco_consciencia: 
                     if hasattr(monaco_consciencia, "iniciar"): monaco_consciencia.iniciar()
                     elif hasattr(monaco_consciencia, "rodar"): monaco_consciencia.rodar()
                     elif hasattr(monaco_consciencia, "processar"): monaco_consciencia.processar()
-                self.log("Mônaco Consciência executado.")
-            elif nome == "7. Mônaco Integrador":
+                self.log("Monaco Consciencia executado.")
+            elif nome == "7. Monaco Integrador":
                 monaco_integrador = carregar_modulo_por_caminho("monaco_integrador.py", "monaco_integrador")
                 if monaco_integrador: 
                     if hasattr(monaco_integrador, "sincronizar"): monaco_integrador.sincronizar()
                     elif hasattr(monaco_integrador, "iniciar"): monaco_integrador.iniciar()
                     elif hasattr(monaco_integrador, "rodar"): monaco_integrador.rodar()
-                self.log("Mônaco Integrador sincronizado.")
-            elif nome == "8. Mônaco Eminência":
+                self.log("Monaco Integrador sincronizado.")
+            elif nome == "8. Monaco Eminencia":
                 monaco_eminencia = carregar_modulo_por_caminho("monaco_eminencia.py", "monaco_eminencia")
                 if monaco_eminencia and hasattr(monaco_eminencia, "ativar"): 
                     monaco_eminencia.ativar()
-                self.log("Mônaco Eminência ativado.")
-            elif nome == "9. Mônaco Ressonância":
+                self.log("Monaco Eminencia ativado.")
+            elif nome == "9. Monaco Ressonancia":
                 monaco_ressonancia = carregar_modulo_por_caminho("monaco_ressonancia.py", "monaco_ressonancia")
                 if monaco_ressonancia and hasattr(monaco_ressonancia, "sintonizar"): 
                     monaco_ressonancia.sintonizar()
-                self.log("Mônaco Ressonância sintonizado.")
-            elif nome == "10. Mônaco Plan":
+                self.log("Monaco Ressonancia sintonizado.")
+            elif nome == "10. Monaco Plan":
                 monaco_plan = carregar_modulo_por_caminho("monaco_plan.py", "monaco_plan")
                 if monaco_plan and hasattr(monaco_plan, "iniciar"): 
                     monaco_plan.iniciar()
-                self.log("Mônaco Plan executado.")
-            elif nome == "11. Inventário Global":
+                self.log("Monaco Plan executado.")
+            elif nome == "11. Inventario Global":
                 inventario_global = carregar_modulo_por_caminho("inventario_global.py", "inventario_global")
                 if inventario_global and hasattr(inventario_global, "gerar_inventario_completo"): 
                     inventario_global.gerar_inventario_completo()
-                self.log("Inventário Global gerado.")
-            elif nome == "1. Biogem Engine (Dossiês Master & Investidores)":
+                self.log("Inventario Global gerado.")
+            elif nome == "1. Biogem Engine (Dossies Master & Investidores)":
                 biogem_engine = carregar_modulo_por_caminho("core/biogem_engine.py", "biogem_engine")
                 if biogem_engine:
                     nome_cliente = self.entry_nome_cliente.get().strip()
                     if not nome_cliente:
-                        nome_cliente = "CLIENTE SALÃO"
+                        nome_cliente = "CLIENTE SALAO"
                     
-                    self.log(f"=== Gerando Dossiê Master para {nome_cliente} ===")
+                    self.log(f"=== Gerando Dossie Master para {nome_cliente} ===")
                     engine = biogem_engine.BiogemEngine(tipo_relatorio="monaco", nome_cliente=nome_cliente)
                     engine.gerar_relatorio_pdf()
-                    self.log(f"OK: Dossiê Clínico salvo em core/pdfs_finais/!")
+                    self.log(f"OK: Dossie Clinico salvo em core/pdfs_finais/!")
                     
-                    self.log(f"=== Gerando Dossiê de Governança & Investidores ===")
+                    self.log(f"=== Gerando Dossie de Governanca & Investidores ===")
                     engine.gerar_relatorio_roi_clinica()
-                    self.log(f"OK: Dossiê de Investidores salvo em core/pdfs_finais/!")
+                    self.log(f"OK: Dossie de Investidores salvo em core/pdfs_finais/!")
                     self.log("SUCESSO TOTAL!")
                 else:
-                    self.log("Erro: core/biogem_engine.py não encontrado.")
-            elif nome == "2. Gerador Pitch Executivo Soberano (HTML Mônaco)":
+                    self.log("Erro: core/biogem_engine.py nao encontrado.")
+            elif nome == "2. Gerador Pitch Executivo Soberano (HTML Monaco)":
                 try:
                     self.log("=== Compilando Gerador Pitch Executivo Soberano ===")
                     
@@ -198,7 +234,7 @@ class App(ctk.CTk):
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Thierry Technology Concept Global - Dossiê Soberano Monaco</title>
+    <title>Thierry Technology Concept Global - Dossie Soberano Monaco</title>
     <style>
         :root {
             --bg-primary: #0a0b0e;
@@ -261,30 +297,38 @@ class App(ctk.CTk):
         <div class="header-top">
             <div class="logo-area">
                 <h1>Thierry Technology Concept Global</h1>
-                <p>Terminal Soberano de Auditoria & Visagismo de Precisão</p>
+                <p>Terminal Soberano de Auditoria & Visagismo de Precisao</p>
             </div>
-            <div class="seal-badge">[ SELO MÔNACO TIER-1 VALIDATED ]</div>
+            <div class="seal-badge">[ SELO MONACO TIER-1 VALIDATED ]</div>
         </div>
         <section>
-            <h2>1. A Gênese e a História do Sistema</h2>
-            <p>O <strong>Thierry Technology Concept Global</strong> foi concebido e arquitetado para romper com o amadorismo digital, unindo alta performance estética voltada para o luxo (UHNW) e engenharia de software de nível militar.</p>
+            <h2>1.
+
+A Genese e a Historia do Sistema</h2>
+            <p>O <strong>Thierry Technology Concept Global</strong> foi concebido e arquitetado para romper com o amadorismo digital, unindo alta performance estetica voltada para o luxo (UHNW) e engenharia de software de nivel militar.</p>
         </section>
         <section>
-            <h2>6. Tabela Estruturada de Investimento e ROI</h2>
+            <h2>6.
+
+Tabela Estruturada de Investimento e ROI</h2>
             <div class="table-container">
                 <table>
                     <thead>
-                        <tr><th>Modalidade de Aquisição / Investimento</th><th>Valor / Condição Estrutural</th></tr>
+                        <tr><th>Modalidade de Aquisicao / Investimento</th><th>Valor / Condicao Estrutural</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td><strong>1. Aquisição Total de IP</strong></td><td>US$ 20.000.000 (Buyout Estratégico Global)</td></tr>
-                        <tr><td><strong>2. Licenciamento Exclusivo (Joint Venture)</strong></td><td>Exclusividade regional por rede de luxo</td></tr>
+                        <tr><td><strong>1.
+
+Aquisicao Total de IP</strong></td><td>US$ 20.000.000 (Buyout Estrategico Global)</td></tr>
+                        <tr><td><strong>2.
+
+Licenciamento Exclusivo (Joint Venture)</strong></td><td>Exclusividade regional por rede de luxo</td></tr>
                     </tbody>
                 </table>
             </div>
         </section>
         <div class="footer-note">
-            <span>STATUS DO SISTEMA: ATIVO • GOVERNANÇA 100% TIER-1</span>
+            <span>STATUS DO SISTEMA: ATIVO • GOVERNANCA 100% TIER-1</span>
             <span>AUTENTICIDADE VERIFICADA VIA TERMINAL SOBERANO</span>
         </div>
     </div>

@@ -1,12 +1,48 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - BIOMETRIC & DIGITAL TWIN ENGINE
-Versão: 16.2.2 - Vectorized & RAM Sanitized (PQC Secure Edition)
+Versao: 16.2.2 - Vectorized & RAM Sanitized (PQC Secure Edition)
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -24,7 +60,7 @@ raiz_projeto = os.path.abspath(os.path.join(script_dir, ".."))
 if raiz_projeto not in sys.path:
     sys.path.append(raiz_projeto)
 
-# Conexão com a memória protegida contra erros de diretório
+# Conexao com a memoria protegida contra erros de diretorio
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -49,8 +85,8 @@ class DigitalTwin:
         self.genero = genero.lower()
         self.clima = clima.lower()
         
-        # --- VETORIZAÇÃO DE MATRIZES (ALTA PERFORMANCE) ---
-        # Conversão dos inputs biométricos para vetores otimizados em NumPy
+        # --- VETORIZACAO DE MATRIZES (ALTA PERFORMANCE) ---
+        # Conversao dos inputs biometricos para vetores otimizados em NumPy
         self._vetor_biometrico = np.array([largura_testa, largura_macas, largura_mandibula, altura_rosto], dtype=np.float64)
         
         self.testa = float(self._vetor_biometrico[0])
@@ -58,19 +94,19 @@ class DigitalTwin:
         self.mandibula = float(self._vetor_biometrico[2])
         self.altura = float(self._vetor_biometrico[3])
         
-        # Cálculo vetorizado e instantâneo das proporções faciais
+        # Calculo vetorizado e instantaneo das proporcoes faciais
         self.indice_afilamento = float(np.divide(self.mandibula, self.testa))
         self.indice_proporcao_total = float(np.divide(self.altura, self.macas))
         self.tipo_rosto = self._classificar_precisamente()
 
         self.matriz_tratamentos = {
-            "Triangulo": {"ouro": "Preenchimento Mandibular Estrutural", "pele_seda": "Skinbooster + Exossomos (Nutrição Celular) + Hidratação via Bio-estimulação Autóloga"},
-            "Quadrado": {"ouro": "Botox em Masseter + Harmonização de Queixo", "pele_seda": "Sculptra + Infusão de Nutrientes Via Microagulhamento Robotizado"},
-            "Oval": {"ouro": "Bioestimuladores (Radiesse/Sculptra)", "pele_seda": "Skinbooster + Terapia de Luz LED (Bio-fotomodulação)"},
-            "Oblongo": {"ouro": "Preenchimento de Maçãs do Rosto", "pele_seda": "Skinbooster + Radiofrequência Fracionada + Nutrição de Barreira"},
-            "Redondo": {"ouro": "Bichectomia + Contorno Mandibular", "pele_seda": "Ultherapy (Lifting) + Hidratação de Barreira Cutânea"},
-            "Diamante": {"ouro": "Preenchimento de Têmporas", "pele_seda": "Bioestimuladores + Terapia de Exossomos (Rejuvenescimento Avançado)"},
-            "Retangular": {"ouro": "Botox para Suavização de Ângulos", "pele_seda": "Peeling de Superfície + Hidratação Molecular Inteligente"}
+            "Triangulo": {"ouro": "Preenchimento Mandibular Estrutural", "pele_seda": "Skinbooster + Exossomos (Nutricao Celular) + Hydration via Bio-estimulacao Autologa"},
+            "Quadrado": {"ouro": "Botox em Masseter + Harmonizacao de Queixo", "pele_seda": "Sculptra + Infusao de Nutrientes Via Microagulhamento Robotizado"},
+            "Oval": {"ouro": "Bioestimuladores (Radiesse/Sculptra)", "pele_seda": "Skinbooster + Terapia de Luz LED (Bio-fotomodulacao)"},
+            "Oblongo": {"ouro": "Preenchimento de Macas do Rosto", "pele_seda": "Skinbooster + Radiofrequencia Fracionada + Nutricao de Barreira"},
+            "Redondo": {"ouro": "Bichectomia + Contorno Mandibular", "pele_seda": "Ultherapy (Lifting) + Hydration de Barreira Cutanea"},
+            "Diamante": {"ouro": "Preenchimento de Temporas", "pele_seda": "Bioestimuladores + Terapia de Exossomos (Rejuvenescimento Avancado)"},
+            "Retangular": {"ouro": "Botox para Suavizacao de Angulos", "pele_seda": "Peeling de Superficie + Hydration Molecular Inteligente"}
         }
 
     def _classificar_precisamente(self) -> str:
@@ -96,10 +132,10 @@ class DigitalTwin:
         
         laudo = {
             "TIPO DE ROSTO": self.tipo_rosto,
-            "DADOS TÉCNICOS": f"Afilamento: {self.indice_afilamento:.2f} | Proporção: {self.indice_proporcao_total:.2f} [Vetorizado NumPy]",
-            "TRATAMENTO OURO": info.get("ouro"),
+            "DADOS TECNICOS": f"Afilamento: {self.indice_afilamento:.2f} | Proporcao: {self.indice_proporcao_total:.2f} [Vetorizado NumPy]",
+            "PROTOCOL OURO": info.get("ouro"),
             "PROTOCOLO PELE SEDA": info.get("pele_seda"),
-            "LONGEVIDADE BOTULÍNICA": f"{round(180 * sust)} dias",
+            "LONGEVITY BOTULINICA": f"{round(180 * sust)} dias",
             "JANELA REGENERATIVA": f"{round(28 * (1 + (1.0 - sust)), 1)} dias"
         }
         
@@ -111,14 +147,14 @@ class DigitalTwin:
         return laudo
 
     def purgar_dados_ram(self):
-        """Sobrescreve e limpa os vetores sensíveis da memória RAM imediatamente após o processamento."""
+        """Sobrescreve e limpa os vetores sensiveis da memoria RAM imediatamente apos o processamento."""
         try:
             if hasattr(self, '_vetor_biometrico'):
-                # Preenche o array NumPy com zeros na memória
+                # Preenche o array NumPy com zeros na memoria
                 self.vetor_biometrico_limpo = np.zeros_like(self._vetor_biometrico)
                 del self._vetor_biometrico
             
-            # Limpeza adicional de variáveis sensíveis
+            # Limpeza adicional de variaveis sensiveis
             self.testa = 0.0
             self.macas = 0.0
             self.mandibula = 0.0

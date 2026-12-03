@@ -8,7 +8,41 @@ import os
 import ast
 from pathlib import Path
 
-# Cores ANSI para o padrão High-Tech
+# Cores ANSI para o padrao High-Tech
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 VERDE = "\033[92m"
 AMARELO = "\033[93m"
 VERMELHO = "\033[91m"
@@ -35,20 +69,20 @@ def executar_migracao_e_diagnostico() -> None:
     
     print(VERDE + "=" * 85 + RESET)
     print(AMARELO + "   THIERRY TECHNOLOGY CONCEPT GLOBAL • MIGRADOR & AUDITOR DE INTEGRIDADE" + RESET)
-    print(CIANO + "   ORGANIZAÇÃO SEGURA PARA PASTA CORE & VALIDAÇÃO COMPLETA DO SISTEMA" + RESET)
+    print(CIANO + "   ORGANIZACAO SEGURA PARA PASTA CORE & VALIDACAO COMPLETA DO SISTEMA" + RESET)
     print(VERDE + "=" * 85 + RESET + "\n")
 
     raiz = Path(".").resolve()
     pasta_core = raiz / "core"
     
-    # 1. Criação segura da pasta core e pacote Python
+    # 1. Criacao segura da pasta core e pacote Python
     try:
         pasta_core.mkdir(parents=True, exist_ok=True)
         init_core = pasta_core / "__init__.py"
         if not init_core.exists():
             init_core.write_text("# Pacote Core do Ecossistema Thierry Technology Concept Global\n", encoding="utf-8")
     except Exception as e:
-        print(f"{VERMELHO}[ERRO CRÍTICO]{RESET} Falha ao preparar a pasta 'core/': {e}")
+        print(f"{VERMELHO}[ERRO CRITICO]{RESET} Falha ao preparar a pasta 'core/': {e}")
         return
 
     modulos_para_mover = [
@@ -71,7 +105,7 @@ def executar_migracao_e_diagnostico() -> None:
         "monaco_ressonancia.py"
     ]
 
-    print(f"{BRANCO}[1/3] A mover módulos soltos da raiz para a pasta 'core/'...{RESET}")
+    print(f"{BRANCO}[1/3] A mover modulos soltos da raiz para a pasta 'core/'...{RESET}")
     movidos = 0
     ja_no_lugar = 0
     erros_movimentacao = []
@@ -91,35 +125,35 @@ def executar_migracao_e_diagnostico() -> None:
         elif destino.exists():
             ja_no_lugar += 1
         else:
-            print(f"  {CINZA}[NÃO ENCONTRADO]{RESET} {nome_arq} (não existe na raiz nem em core/)")
+            print(f"  {CINZA}[NAO ENCONTRADO]{RESET} {nome_arq} (nao existe na raiz nem em core/)")
 
-    print(f"\n{BRANCO}[2/3] A verificar o módulo de segurança (Quantum Shield)...{RESET}")
+    print(f"\n{BRANCO}[2/3] A verificar o modulo de seguranca (Quantum Shield)...{RESET}")
     shield_correto = (raiz / "security" / "mibo_quantum_shield.py").exists()
     if shield_correto:
         print(f"  {VERDE}[ OK ]{RESET} security/mibo_quantum_shield.py confirmado e blindado.")
     else:
-        print(f"  {AMARELO}[AVISO]{RESET} security/mibo_quantum_shield.py não encontrado no caminho esperado.")
+        print(f"  {AMARELO}[AVISO]{RESET} security/mibo_quantum_shield.py nao encontrado no caminho esperado.")
 
     print(f"\n{BRANCO}[3/3] A executar varredura de sintaxe em todo o ecossistema...{RESET}")
     erros_sintaxe = verificar_sintaxe_projeto(raiz)
 
     # =====================================================================
-    # RELATÓRIO FINAL CONSOLIDADO NO TERMINAL
+    # REPORT FINAL CONSOLIDADO NO TERMINAL
     # =====================================================================
     tudo_ok = (len(erros_movimentacao) == 0) and (len(erros_sintaxe) == 0) and shield_correto
 
     print("\n" + VERDE + "=" * 85 + RESET)
-    print(AMARELO + "                    RESULTADO FINAL E SITUAÇÃO DO PROGRAMA" + RESET)
+    print(AMARELO + "                    RESULTADO FINAL E SITUACAO DO PROGRAMA" + RESET)
     print(VERDE + "=" * 85 + RESET)
-    print(f" • Módulos movidos agora para 'core/'      : {VERDE}{movidos}{RESET}")
-    print(f" • Módulos que já estavam em 'core/'      : {CIANO}{ja_no_lugar}{RESET}")
-    print(f" • Erros durante a movimentação           : {VERMELHO if erros_movimentacao else VERDE}{len(erros_movimentacao)}{RESET}")
+    print(f" • Modulos movidos agora para 'core/'      : {VERDE}{movidos}{RESET}")
+    print(f" • Modulos que ja estavam em 'core/'      : {CIANO}{ja_no_lugar}{RESET}")
+    print(f" • Erros durante a movimentacao           : {VERMELHO if erros_movimentacao else VERDE}{len(erros_movimentacao)}{RESET}")
     print(f" • Quantum Shield em 'security/'          : {VERDE + 'OK (Ativo)' if shield_correto else VERMELHO + 'Pendente'}{RESET}")
     print(f" • Erros de sintaxe nos arquivos Python   : {VERMELHO if erros_sintaxe else VERDE}{len(erros_sintaxe)}{RESET}")
     print(VERDE + "-" * 85 + RESET)
 
     if erros_movimentacao:
-        print(VERMELHO + " [!] DETALHES DOS ERROS DE MOVIMENTAÇÃO:" + RESET)
+        print(VERMELHO + " [!] DETALHES DOS ERROS DE MOVIMENTACAO:" + RESET)
         for err in erros_movimentacao:
             print(f"   - {err}")
 
@@ -129,14 +163,14 @@ def executar_migracao_e_diagnostico() -> None:
             print(f"   - {err}")
 
     if tudo_ok:
-        print(f"\n {VERDE}✅ SITUAÇÃO DO PROGRAMA: TUDO OK! SISTEMA ÍNTEGRO E ORGANIZADO.{RESET}")
+        print(f"\n {VERDE}✅ SITUACAO DO PROGRAMA: TUDO OK! SISTEMA INTEGRO E ORGANIZADO.{RESET}")
     else:
-        print(f"\n {AMARELO}⚠️ SITUAÇÃO DO PROGRAMA: ATENÇÃO NECESSÁRIA NOS PONTOS ACIMA.{RESET}")
+        print(f"\n {AMARELO}⚠️ SITUACAO DO PROGRAMA: ATENCAO NECESSARIA NOS PONTOS ACIMA.{RESET}")
     print(VERDE + "=" * 85 + RESET + "\n")
 
 if __name__ == "__main__":
-    resp = input("Deseja iniciar a organização segura e o diagnóstico final do sistema? (s/n): ")
+    resp = input("Deseja iniciar a organizacao segura e o assessment final do sistema? (s/n): ")
     if resp.strip().lower() == 's':
         executar_migracao_e_diagnostico()
     else:
-        print("Operação cancelada.")
+        print("Operacao cancelada.")

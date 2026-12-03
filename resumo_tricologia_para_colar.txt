@@ -1,0 +1,196 @@
+=== RESUMO PARA REESCRITA DE TRICOLOGIA_ULTRA_AVANCADA.PY ===
+Arquivo: C:\projetos python\THIERRY_TECHNOLOGY_CORE\THIERRY_TECH_CORE_2026\core\tricologia_ultra_avancada.py
+Total de linhas atual: 769
+
+--- CLASSES E MÉTODOS ---
+Classe: SovereignSecureCanvas [L292-L336]
+  - __init__(self) [L295-L299]
+  - showPage(self) [L301-L303]
+  - save(self) [L305-L311]
+  - draw_security_infrastructure(self, pagina_atual, total_paginas) [L313-L336]
+
+Classe: C2UltraAdvancedTrichologyEngine [L339-L754]
+  - __init__(self, ceo_name, company_name, market_segment, horizon_years, operador, frame_capturado_rgb, densidade_fios_estimada, miniaturizacao_pct, umidade_ar_pct, temp_externa_c, net_worth_eur, fator_estresse_biologico, telemetria, lang) [L342-L372]
+  - formatar_moeda_eur(self, valor) [L374-L376]
+  - _analisar_biometria_optica(self, frame) [L378-L385]
+  - calcular_telemetria_capilar(self) [L387-L412]
+  - _calcular_linha_tempo_medo(self) [L414-L429]
+  - _estilo_tabela_limpa(self, tem_cabecalho) [L431-L449]
+  - _secao_tabela(self, titulo, cabecalhos, linhas, larguras, estilos_par) [L451-L471]
+  - gerar_pdf_tricologia_avancada(self, caminho_salvamento, lang) [L473-L736]
+  - gerar_dossie(self, caminho_salvamento, lang) [L738-L745]
+  - gerar_pdf(self, caminho_salvamento, lang) [L747-L754]
+
+--- FUNÇÕES NO NÍVEL DO MÓDULO ---
+- _ttc_extrair_numero(valor, padrao) [L117-L133]
+- _ttc_buscar_numero(d, chaves, padrao) [L136-L142]
+- puxar_dados_tricologia_memoria(cliente, dados_iniciais, memoria_instancia) [L145-L169]
+- _garantir_pngs_tricologia(telemetria, pasta_saida) [L172-L215]
+- anexar_graficos_tricologia(dados_tricologia, pasta_saida) [L218-L227]
+- _elementos_graficos_tricologia_pdf(telemetria, largura_util, lang) [L230-L289]
+
+--- LINHAS CHAVE (BUILD / IMAGENS / STORY) ---
+  27: Image as RLImage,
+  36: from gerar_graficos_tricologia import gerar_pacote_tricologia
+ 180: graficos_atuais = dados.get("graficos_tricologia")
+ 218: def anexar_graficos_tricologia(
+ 226: resultado["graficos_tricologia"] = caminhos
+ 230: def _elementos_graficos_tricologia_pdf(
+ 281: img = RLImage(str(caminho), width=largura_util, height=largura_util * 0.56)
+ 473: def gerar_pdf_tricologia_avancada(
+ 483: telemetria_com_graficos = anexar_graficos_tricologia(telemetria)
+ 555: story: List[Flowable] = [
+ 576: story.extend([meta_tab, Spacer(1, 4 * mm)])
+ 578: story.extend(
+ 594: story.extend(
+ 605: story.extend(
+ 620: story.extend(
+ 633: story.extend(
+ 647: story.extend(
+ 662: story.extend(
+ 675: story.extend(
+ 688: story.extend(
+ 701: story.append(PageBreak())
+ 702: story.append(Paragraph(txt["anexo_titulo"], estilos_par["titulo"]))
+ 703: story.extend(
+ 717: story.extend(
+ 718: _elementos_graficos_tricologia_pdf(
+ 734: doc.build(story, canvasmaker=_CanvasAudit)
+ 745: return self.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento, lang=lang)
+ 747: def gerar_pdf(
+ 754: return self.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento, lang=lang)
+ 768: saida = motor.gerar_pdf_tricologia_avancada(str(caminho_teste))
+
+--- TRECHO FINAL (LINHAS 639 A 769) ---
+ 639:                     ["Precursores Celulares (NAD+/NMN)", "Ativa", "Suporte metabólico e resiliência oxidativa"],
+ 640:                     ["Modulação Enzimática & Barreira", "Contínua", "Proteção contra miniaturização progressiva"],
+ 641:                 ],
+ 642:                 [largura_util * 0.34, largura_util * 0.18, largura_util * 0.48],
+ 643:                 estilos_par,
+ 644:             )
+ 645:         )
+ 646: 
+ 647:         story.extend(
+ 648:             self._secao_tabela(
+ 649:                 txt["sec_05"],
+ 650:                 ["Módulo", "Alocação Referencial", "Finalidade"],
+ 651:                 [
+ 652:                     ["Módulo I — Diagnóstico e Estabilização", self.formatar_moeda_eur(self.net_worth_eur * 0.002), "Baseline óptico e protocolo inicial"],
+ 653:                     ["Módulo II — Blindagem e Manutenção", self.formatar_moeda_eur(self.net_worth_eur * 0.004), "Acompanhamento evolutivo e ajustes"],
+ 654:                     ["Módulo III — Governança Contínua", self.formatar_moeda_eur(self.net_worth_eur * 0.006), "Auditoria periódica e consolidação de dados"],
+ 655:                 ],
+ 656:                 [largura_util * 0.36, largura_util * 0.24, largura_util * 0.40],
+ 657:                 estilos_par,
+ 658:             )
+ 659:         )
+ 660: 
+ 661:         coa_total = telemetria_com_graficos.get("coa_eur", 0.0)
+ 662:         story.extend(
+ 663:             self._secao_tabela(
+ 664:                 txt["sec_06"],
+ 665:                 ["Métrica Financeira", "Valor", "Interpretação"],
+ 666:                 [
+ 667:                     ["Custo de Inação (COA)", self.formatar_moeda_eur(float(coa_total)), "Impacto estimado por postergação de protocolo"],
+ 668:                     ["Fator de Estresse Biológico", f"{self.fator_estresse_biologico:.2f}x", "Multiplicador aplicado ao cenário base"],
+ 669:                 ],
+ 670:                 [largura_util * 0.32, largura_util * 0.24, largura_util * 0.44],
+ 671:                 estilos_par,
+ 672:             )
+ 673:         )
+ 674: 
+ 675:         story.extend(
+ 676:             self._secao_tabela(
+ 677:                 txt["sec_07"] + " / " + txt["sec_08"],
+ 678:                 ["Dimensão", "Status", "Diretriz Técnica"],
+ 679:                 [
+ 680:                     [txt["sec_07"], "Avaliado", "Priorizar condutas conservadoras e mensuráveis antes de intervenções invasivas"],
+ 681:                     [txt["sec_08"], "Monitorado", "Controle de umidade, pH/acidez de superfície e janela circadiana"],
+ 682:                 ],
+ 683:                 [largura_util * 0.34, largura_util * 0.18, largura_util * 0.48],
+ 684:                 estilos_par,
+ 685:             )
+ 686:         )
+ 687: 
+ 688:         story.extend(
+ 689:             self._secao_tabela(
+ 690:                 txt["sec_09"] + " / " + txt["sec_10"],
+ 691:                 ["Governança", "Deliberação"],
+ 692:                 [
+ 693:                     [txt["sec_09"], "Validação de integridade documental e conformidade de registro habilitada"],
+ 694:                     [txt["sec_10"], "Aprovação do plano de acompanhamento e emissão de dossiê consolidado"],
+ 695:                 ],
+ 696:                 [largura_util * 0.34, largura_util * 0.66],
+ 697:                 estilos_par,
+ 698:             )
+ 699:         )
+ 700: 
+ 701:         story.append(PageBreak())
+ 702:         story.append(Paragraph(txt["anexo_titulo"], estilos_par["titulo"]))
+ 703:         story.extend(
+ 704:             self._secao_tabela(
+ 705:                 "PARÂMETRO / ANEXO TÉCNICO",
+ 706:                 ["Bloco", "Status", "Parecer Consolidado"],
+ 707:                 [
+ 708:                     ["1. Diagnóstico Estrutural", "HOMOLOGADO", "Parâmetros de densidade e miniaturização consolidados para acompanhamento."],
+ 709:                     ["2. Análise Dérmica e Ambiental", "HOMOLOGADO", "Leituras térmicas e ambientais vinculadas ao protocolo de execução."],
+ 710:                     ["3. Projeção Temporal", "HOMOLOGADO", "Curva evolutiva e marcos de revisão definidos para o horizonte selecionado."],
+ 711:                 ],
+ 712:                 [largura_util * 0.28, largura_util * 0.20, largura_util * 0.52],
+ 713:                 estilos_par,
+ 714:             )
+ 715:         )
+ 716: 
+ 717:         story.extend(
+ 718:             _elementos_graficos_tricologia_pdf(
+ 719:                 telemetria=telemetria_com_graficos,
+ 720:                 largura_util=largura_util * 0.92,
+ 721:                 lang=self.lang,
+ 722:             )
+ 723:         )
+ 724: 
+ 725:         idioma_canvas = self.lang
+ 726:         hash_canvas = hash_sha256
+ 727: 
+ 728:         class _CanvasAudit(SovereignSecureCanvas):
+ 729:             def __init__(self, *c_args, **c_kwargs):
+ 730:                 super().__init__(*c_args, **c_kwargs)
+ 731:                 self._trico_lang = idioma_canvas
+ 732:                 self._trico_hash = hash_canvas
+ 733: 
+ 734:         doc.build(story, canvasmaker=_CanvasAudit)
+ 735:         print(f"[TRICOLOGIA ENGINE] PDF gerado com sucesso em: {destino} [SHA-256: {hash_sha256}]")
+ 736:         return str(destino)
+ 737: 
+ 738:     def gerar_dossie(
+ 739:         self,
+ 740:         caminho_salvamento: str = "03_Dossie_Tricologia_Avancada.pdf",
+ 741:         lang: Optional[str] = None,
+ 742:         *args,
+ 743:         **kwargs,
+ 744:     ) -> str:
+ 745:         return self.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento, lang=lang)
+ 746: 
+ 747:     def gerar_pdf(
+ 748:         self,
+ 749:         caminho_salvamento: str = "03_Dossie_Tricologia_Avancada.pdf",
+ 750:         lang: Optional[str] = None,
+ 751:         *args,
+ 752:         **kwargs,
+ 753:     ) -> str:
+ 754:         return self.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento, lang=lang)
+ 755: 
+ 756: 
+ 757: if __name__ == "__main__":
+ 758:     pasta_finais = Path(ROOT_DIR) / "pdfs_finais"
+ 759:     pasta_finais.mkdir(parents=True, exist_ok=True)
+ 760:     caminho_teste = pasta_finais / "03_Dossie_Tricologia_Avancada.pdf"
+ 761: 
+ 762:     motor = C2UltraAdvancedTrichologyEngine(
+ 763:         ceo_name="Cliente Executivo",
+ 764:         market_segment="Tecnologia, Inovação e Longevidade",
+ 765:         net_worth_eur=4500000.0,
+ 766:         lang="PT",
+ 767:     )
+ 768:     saida = motor.gerar_pdf_tricologia_avancada(str(caminho_teste))
+ 769:     print(f"Gerador executado! Salvo em: {saida}")
+=== FIM DO RESUMO ===

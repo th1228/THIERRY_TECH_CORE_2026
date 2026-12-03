@@ -1,11 +1,15 @@
 {
-  "criado_em": "2026-11-27T23:37:29.634946",
+  "criado_em": "2026-11-30T08:00:15.028414",
   "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
-  "total_arquivos": 896,
+  "total_arquivos": 899,
   "arquivos": {
     ".auditoria_integridade.json": {
       "tamanho": 86614,
       "sha256": "764c8de2c02e5dcfac533e1294fc735113663ff075ebd94270393f7d270c0dce"
+    },
+    ".auditoria_painéis_estado.json": {
+      "tamanho": 979,
+      "sha256": "955a7f6a4cb2b8a7534849b1877b5d1bc6e880d7e3d380a64da802c53f68fbd5"
     },
     ".bandit": {
       "tamanho": 86,
@@ -52,8 +56,8 @@
       "sha256": "587117fba6cc47616fe726db571db63247eb5e5737c3e345e0be31a91f1890cb"
     },
     "REGISTRO_P388.md": {
-      "tamanho": 646,
-      "sha256": "c3b5b3eef87fec3ec5239c0c0eb219e0233c81adbd52ecda296b7b168392af6b"
+      "tamanho": 683,
+      "sha256": "86cf57e5fc06e0c529003b6ed0ceec523f0c117f15c67e67c21b7cd3f839591a"
     },
     "RELATORIO_ESTRATEGICO_7_PONTOS.md": {
       "tamanho": 3292,
@@ -552,8 +556,8 @@
       "sha256": "1b6b25e09b16d77a9c5478b1a707f05f9e7453faa30c5d0b15de2c97a75ee961"
     },
     "ajustes_auditoria/auditoria_temp.py": {
-      "tamanho": 17523,
-      "sha256": "91d658122a49f4c821807c774962f9ca363b251e9d7ee66998ae30700326fafd"
+      "tamanho": 24881,
+      "sha256": "6b3b80e12b9cc9bdbecaeea1d33bbc78c4cc71a8c2a2d72153ac94e067c8ce70"
     },
     "ajustes_auditoria/auditoria_total.py": {
       "tamanho": 2376,
@@ -599,9 +603,17 @@
       "tamanho": 3336,
       "sha256": "91f5e041758f7dd52501d3d587208c807641d5e58b23f9d46c7ef447ad2bea69"
     },
+    "ajustes_auditoria/ultima_auditoria.json": {
+      "tamanho": 267106,
+      "sha256": "0d7ff242fc2df380eb60b83e1b334673bf07399e03863abdfe03ce120039312b"
+    },
     "ajustes_auditoria/verificador_nuvem.py": {
       "tamanho": 2494,
       "sha256": "06f0fbe12f6ef0ae06d94c9c7221158d33ccb88799afc1e03887346f30476ea6"
+    },
+    "ajustes_auditoria/relatorios_json/auditoria_20261127_234901.json": {
+      "tamanho": 267106,
+      "sha256": "0d7ff242fc2df380eb60b83e1b334673bf07399e03863abdfe03ce120039312b"
     },
     "Arquivos_TTC/diagnostico_FRAME_CAPTURA_BIOMETRICA.jpg": {
       "tamanho": 43701,
@@ -2188,8 +2200,8 @@
       "sha256": "50e21698c81632e3c6eea06cd813932088169856748243e1cf0e046c559fe319"
     },
     "monaco_security_vault/compliance_ledger_tier1.sec": {
-      "tamanho": 462493,
-      "sha256": "b3137743d1a72b61b5333d9e02f9ac820dcf58c8aab79dab1d55f7478f87b59f"
+      "tamanho": 464030,
+      "sha256": "329b7c8d089870648bff95025559f3869019bb7812fbbeace0155a33419f88ae"
     },
     "monaco_security_vault/node_private_key.pem": {
       "tamanho": 241,
@@ -2524,8 +2536,8 @@
       "sha256": "d56662b5f22c84fc8073c0e97cc075e1092ee752fa0b30cd43eb655938366eef"
     },
     "security/vault_internal_audit.log": {
-      "tamanho": 233575,
-      "sha256": "00898ff621768c2afb978e4d6955fb15837f6fd7599bf939ad9c0abe0a73bacb"
+      "tamanho": 233726,
+      "sha256": "9ded59b4b8d9d822cb2215a7a293e6bab8647143afcbd1ae1e3f81a9a2354b73"
     },
     "security/vault_manager.py": {
       "tamanho": 8079,

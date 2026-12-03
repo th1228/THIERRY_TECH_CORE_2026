@@ -1,13 +1,13 @@
 {
-  "inscrito_em": "2026-11-27T23:37:24.894080",
-  "codigo_inscricao": "42285c03bd3e2e31",
-  "hash_ledger": "2c942a86305d4b186a8b8f3a60af0f08c9df73af717ab3e7610f5ed866c9d5f7",
+  "inscrito_em": "2026-11-30T08:00:08.114916",
+  "codigo_inscricao": "ecd43a235b14d2a6",
+  "hash_ledger": "8ff4574d21dc393694f6a8f5eb994616a38259f7b989da4d78f2df7594173cc8",
   "git": {
     "disponivel": "sim",
     "branch": "main",
-    "commit_curto": "affb0c8",
-    "commit_hash": "affb0c856cb5e0cb9c8144e887294fb80c046a69",
-    "mensagem": "docs: registra abertura P388 e rota /painel",
+    "commit_curto": "56c49be",
+    "commit_hash": "56c49bebc1487c162c0537b3d2888e159f06eaeb",
+    "mensagem": "chore: atualiza auditoria_temp com registro JSON e rastreamento real dos paineis",
     "limpo": "nao"
   },
   "artefatos_chave": {

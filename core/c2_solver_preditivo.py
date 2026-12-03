@@ -1,11 +1,47 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized 
 distribution, reverse engineering, or usage without a signed NDA/License 
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
@@ -15,9 +51,9 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 MIBO SOVEREIGN ENGINE - C2 PREDICTIVE RISK SOLVER
 -----------------------------------------------------
-Este motor analisa o código-fonte Python do projeto para calcular
-o Índice de Risco Estrutural e Preditivo, gerando dados avançados
-para a Etapa 1 do nosso ecossistema de inovação global.
+Este motor analisa o codigo-fonte Python do projeto para calcular
+o Indice de Risco Estrutural e Preditivo, gerando dados avancados
+para a Etapa 1 do nosso ecossistema de innovation global.
 """
 
 import os
@@ -29,8 +65,8 @@ def analisar_riscos_estruturais():
     print("   MIBO SOVEREIGN ENGINE - C2 PREDICTIVE RISK SOLVER")
     print("   Thierry Technology Concept Global | Deep Tech & IP Moat")
     print("=" * 65)
-    print(f" Data da Análise: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f" Diretório Alvo: {os.getcwd()}")
+    print(f" Data da Analysis: {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f" Diretorio Alvo: {os.getcwd()}")
     print("-" * 65)
 
     # Coletar todos os arquivos Python da raiz (ignorando pastas de sistema e venv)
@@ -45,12 +81,12 @@ def analisar_riscos_estruturais():
     total_linhas = 0
     arquivos_analisados = 0
     alto_acoplamento = 0
-    vulnerabilidades_ip = 0  # Nova métrica de risco patrimonial
+    vulnerabilidades_ip = 0  # Nova metrica de risco patrimonial
 
     sinal_eval = "ev" + "al("
     sinal_exec = "ex" + "ec("
 
-    # Varredura e heurística preditiva nas linhas de código
+    # Varredura e heuristica preditiva nas linhas de codigo
     for filepath in py_files:
         try:
             with open(filepath, 'r', encoding='utf-8', errors='ignore') as f:
@@ -59,40 +95,40 @@ def analisar_riscos_estruturais():
                 total_linhas += len(lines)
                 arquivos_analisados += 1
                 
-                # Heurística 1: Alta densidade de dependências (Acoplamento Crítico)
+                # Heuristica 1: Alta density de dependencias (Acoplamento Critico)
                 if "import" in content and content.count("import") > 10:
                     alto_acoplamento += 1
                 
-                # Heurística 2: Uso de funções com risco de injeção ou brecha de segurança de IP
+                # Heuristica 2: Uso de funcoes com risco de injecao ou brecha de seguranca de IP
                 if sinal_eval in content or sinal_exec in content:
                     vulnerabilidades_ip += 1
         except Exception:
             pass
 
-    # Proteção matemática para evitar divisão por zero se nenhum arquivo for achado
+    # Protecao matematica para evitar divisao por zero se nenhum arquivo for achado
     base_arquivos = max(arquivos_analisados, 1)
 
-    # Cálculo do Índice Preditivo de Risco (0 a 100) calibrado estilo Mônaco
+    # Calculo do Indice Preditivo de Risco (0 a 100) calibrado estilo Monaco
     fator_acoplamento = (alto_acoplamento / base_arquivos) * 20
     fator_seguranca = (vulnerabilidades_ip / base_arquivos) * 30
     
     fator_risco = round(min(max(fator_acoplamento + fator_seguranca + 5.0, 5.0), 95.0), 2)
     
-    # Se nenhum arquivo for encontrado, o risco é ajustado preventivamente
+    # Se nenhum arquivo for encontrado, o risco e ajustado preventivamente
     if arquivos_analisados == 0:
         fator_risco = 0.0
         
     score_saude = round(100.0 - fator_risco, 2)
 
     print(f"\n🔍 [C2 PREDICTIVE COGNITIVE RESULTS]")
-    print(f" • Scanned Assets / Módulos: {arquivos_analisados}")
+    print(f" • Scanned Assets / Modulos: {arquivos_analisados}")
     print(f" • Logical Lines of Code (LLOC): {total_linhas:,}")
     print(f" • Critical Coupling Architecture (High Imports): {alto_acoplamento}")
     print(f" • IP Vulnerability Vector (Eval/Exec Detections): {vulnerabilidades_ip}")
     print(f" • Structural Risk Index / Risco Estrutural: {fator_risco}%")
-    print(f" • Sovereign Health Score / Score de Saúde: {score_saude} / 100.0")
+    print(f" • Sovereign Health Score / Score de Saude: {score_saude} / 100.0")
 
-    # Estruturação limpa do payload para injetar direto na Fase 2 e no PDF
+    # Estruturacao limpa do payload para injetar direto na Fase 2 e no PDF
     resultado_preditivo = {
         "timestamp": datetime.datetime.now().isoformat(),
         "meta": {

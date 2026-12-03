@@ -14,15 +14,18 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 Módulo Mestre: gerador_dossies_master.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.9.6 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
+Versão: 6.9.9 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
 Descrição: Orquestrador Mestre dinâmico com integração direta à memória comum,
-           telemetria/LLM, roteamento isolado por motor (executivo/cronoestética,
-           financeiro, tricologia e diplomacia) e evolução longitudinal (5, 10 e 15 anos).
+           telemetria/LLM, roteamento isolado por motor, blindagem internacional
+           e carimbo de marca d'água integral em todas as páginas.
 """
 
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import copy
 import datetime
+import io
 import os
+from pathlib import Path
 import re
 import sys
 import traceback
@@ -179,9 +182,32 @@ _REGEX_REMOVER_HERPES = re.compile(
     flags=re.IGNORECASE,
 )
 
+_MAPA_TRADUCAO_EN = (
+    (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+    (r"\bcouro cabeludo\b", "scalp tissue"),
+    (r"\bqueda capilar\b", "hair shedding"),
+    (r"\bdensidade capilar\b", "follicular density"),
+    (r"\bselamento de fios\b", "cuticle sealing"),
+    (r"\bdiagn[óo]stico\b", "assessment"),
+    (r"\bproje[çc][ãa]o\b", "projection"),
+    (r"\brecomenda[çc][ãa]o\b", "recommendation"),
+    (r"\bhidrata[çc][ãa]o\b", "hydration"),
+    (r"\brefra[çc][ãa]o\b", "refraction"),
+    (r"\bancoragem\b", "anchoring"),
+    (r"\blongevidade\b", "longevity"),
+    (r"\bdensidade\b", "density"),
+    (r"\bor[çc]amento\b", "budget"),
+    (r"\bpatrim[ôo]nio\b", "equity"),
+    (r"\brelat[óo]rio\b", "report"),
+    (r"\btitular\b", "holder"),
+    (r"\bemiss[ãa]o\b", "issuance"),
+    (r"\bcapilar\b", "hair"),
+    (r"\bfios\b", "strands"),
+    (r"\befl[úu]vio\b", "effluvium"),
+)
+
 
 def _ler_memoria_segura(chave: Optional[str] = None, destino: Optional[str] = None) -> Any:
-    """Lê diretamente da memória comum usando o roteamento por destino quando disponível."""
     try:
         if destino and hasattr(memoria, "obter_para_destino"):
             return memoria.obter_para_destino(destino, chave)
@@ -198,10 +224,42 @@ def _sanitizar_sem_herpes(texto: str) -> str:
     if not isinstance(texto, str) or not texto.strip():
         return texto
     limpo = _REGEX_REMOVER_HERPES.sub("", texto)
+    limpo = re.sub(r"\b(?:herpes|simplex\s+vir(?:al|ale))\b", "", limpo, flags=re.IGNORECASE)
     limpo = re.sub(r"\s*-\s*-\s*", " - ", limpo)
     limpo = re.sub(r"[ \t]{2,}", " ", limpo)
     limpo = re.sub(r"\n{3,}", "\n\n", limpo)
     return limpo.strip()
+
+
+def _normalizar_idioma_en_texto(texto: str) -> str:
+    if not isinstance(texto, str) or not texto.strip():
+        return texto
+    out = texto
+    for padrao, substituto in _MAPA_TRADUCAO_EN:
+        def _repl(match: re.Match) -> str:
+            orig = match.group(0)
+            if orig.isupper():
+                return substituto.upper()
+            if orig[0].isupper():
+                return substituto[0].upper() + substituto[1:]
+            return substituto
+        out = re.sub(padrao, _repl, out, flags=re.IGNORECASE)
+    return out
+
+
+def _sanitizar_estrutura_recursiva(obj: Any, lang: str = "PT") -> Any:
+    if isinstance(obj, str):
+        limpo = _sanitizar_sem_herpes(obj)
+        if lang.upper() == "EN":
+            limpo = _normalizar_idioma_en_texto(limpo)
+        return limpo
+    if isinstance(obj, dict):
+        return {k: _sanitizar_estrutura_recursiva(v, lang=lang) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitizar_estrutura_recursiva(item, lang=lang) for item in obj]
+    if isinstance(obj, tuple):
+        return tuple(_sanitizar_estrutura_recursiva(item, lang=lang) for item in obj)
+    return obj
 
 
 def limpar_markdown_para_pdf(texto_cru: str) -> str:
@@ -262,10 +320,8 @@ def _extrair_secoes_json_seguras(contexto: Dict[str, Any]) -> Dict[str, str]:
     return resultado
 
 
-def _remover_chaves_llm_e_secoes(pacote: Dict[str, Any]) -> Dict[str, Any]:
-    for chave in CHAVES_LLM_E_SECOES:
-        pacote.pop(chave, None)
-    return pacote
+def _clonar_sem_chaves_llm(session_data: Dict[str, Any]) -> Dict[str, Any]:
+    return {k: copy.deepcopy(v) for k, v in session_data.items() if k not in CHAVES_LLM_E_SECOES}
 
 
 def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[str, Dict[str, Any]]:
@@ -343,12 +399,11 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
     pacote_m1.pop("secao_tricologia", None)
     pacote_m1.pop("resumo_diplomatico", None)
 
-    pacote_m2 = copy.deepcopy(session_data)
-    _remover_chaves_llm_e_secoes(pacote_m2)
+    pacote_m2 = _clonar_sem_chaves_llm(session_data)
     pacote_m2["secao_financeiro"] = texto_financeiro
     pacote_m2.pop("resumo_diplomatico", None)
 
-    pacote_m3 = copy.deepcopy(session_data)
+    pacote_m3 = _clonar_sem_chaves_llm(session_data)
     pacote_m3["secao_tricologia"] = texto_tricologia
     pacote_m3["dados_tricologia_isolados"] = texto_tricologia
     secoes_m3: Dict[str, str] = {}
@@ -370,17 +425,13 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
         pacote_m3.pop("analise_gemini_recente", None)
         pacote_m3.pop("analise_gemini", None)
 
-    pacote_m4 = copy.deepcopy(session_data)
-    _remover_chaves_llm_e_secoes(pacote_m4)
+    pacote_m4 = _clonar_sem_chaves_llm(session_data)
     pacote_m4["anexo_diplomatico_limpo"] = True
 
-    pacote_m5 = copy.deepcopy(session_data)
-    _remover_chaves_llm_e_secoes(pacote_m5)
+    pacote_m5 = _clonar_sem_chaves_llm(session_data)
+    pacote_m6 = _clonar_sem_chaves_llm(session_data)
 
-    pacote_m6 = copy.deepcopy(session_data)
-    _remover_chaves_llm_e_secoes(pacote_m6)
-
-    return {
+    pacotes = {
         "motor_1": pacote_m1,
         "motor_2": pacote_m2,
         "motor_3": pacote_m3,
@@ -388,6 +439,79 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
         "motor_5": pacote_m5,
         "motor_6": pacote_m6,
     }
+    return _sanitizar_estrutura_recursiva(pacotes, lang=lang)
+
+
+def _garantir_marca_agua_integral(caminho_pdf: str, cor_marca_dagua: str = "#046A38") -> None:
+    """Garante presença de marca d'água institucional em 3 faixas diagonais em 100% das páginas do PDF."""
+    if not caminho_pdf or not os.path.exists(caminho_pdf):
+        return
+    try:
+        try:
+            from pypdf import PdfReader, PdfWriter
+        except ImportError:
+            from PyPDF2 import PdfReader, PdfWriter  # type: ignore
+        from reportlab.lib import colors as rl_colors
+        from reportlab.pdfgen import canvas as rl_canvas
+
+        reader = PdfReader(caminho_pdf)
+        if not reader.pages:
+            return
+
+        precisa_carimbar = False
+        for page in reader.pages:
+            txt = (page.extract_text() or "").lower()
+            if "global thierry" not in txt and "thierry technology" not in txt:
+                precisa_carimbar = True
+                break
+
+        if not precisa_carimbar:
+            return
+
+        cor_hex = str(cor_marca_dagua or "#046A38").strip()
+        eh_ouro = cor_hex.lower() in ("#8c6d3f", "#b89b5e", "#b8860b", "#a16207", "ouro", "ouro_champanhe")
+        cor_base = rl_colors.HexColor("#8C6D3F" if eh_ouro else cor_hex)
+        alpha_titulo = 0.070 if eh_ouro else 0.060
+        alpha_sub = 0.085 if eh_ouro else 0.075
+
+        writer = PdfWriter()
+        for page in reader.pages:
+            txt = (page.extract_text() or "").lower()
+            if "global thierry" not in txt and "thierry technology" not in txt:
+                largura = float(page.mediabox.width)
+                altura = float(page.mediabox.height)
+                buf = io.BytesIO()
+                c = rl_canvas.Canvas(buf, pagesize=(largura, altura))
+                for pos_y in (altura * 0.77, altura * 0.50, altura * 0.23):
+                    c.saveState()
+                    c.translate(largura * 0.5, pos_y)
+                    c.rotate(35)
+                    c.setFillColor(cor_base)
+                    try:
+                        c.setFillAlpha(alpha_titulo)
+                    except Exception:
+                        pass
+                    c.setFont("Helvetica-Bold", 16)
+                    c.drawCentredString(0, 8, "THIERRY TECHNOLOGY CONCEPT GLOBAL")
+                    try:
+                        c.setFillAlpha(alpha_sub)
+                    except Exception:
+                        pass
+                    c.setFont("Helvetica-Bold", 9)
+                    c.drawCentredString(0, -7, "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •")
+                    c.restoreState()
+                c.save()
+                buf.seek(0)
+                overlay_page = PdfReader(buf).pages[0]
+                page.merge_page(overlay_page)
+            writer.add_page(page)
+
+        tmp_path = caminho_pdf + ".wm.tmp"
+        with open(tmp_path, "wb") as f_out:
+            writer.write(f_out)
+        os.replace(tmp_path, caminho_pdf)
+    except Exception as e:
+        print(f"[AVISO MARCA D'ÁGUA] {os.path.basename(caminho_pdf)}: {e}")
 
 
 def _montar_contexto_memoria_e_llm(
@@ -432,6 +556,336 @@ def _anexar_evolucao_longitudinal(contexto: Dict[str, Any], titular: str, empres
         print(f"[AVISO EVOLUÇÃO MASTER] Falha ao carregar histórico: {e}")
 
 
+def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str) -> Dict[str, Any]:
+    dados = copy.deepcopy(pacote) if isinstance(pacote, dict) else {}
+    pasta_graficos = Path(pasta_finais) / "tricologia"
+    pasta_graficos.mkdir(parents=True, exist_ok=True)
+
+    try:
+        from core.tricologia_ultra_avancada import anexar_graficos_tricologia as _anexar  # type: ignore
+        if callable(_anexar):
+            dados = _anexar(dados, pasta_saida=pasta_graficos)
+    except Exception as e:
+        print(f"[AVISO ANEXAR TRICOLOGIA] {e}")
+
+    graficos_atuais = dados.get("graficos_tricologia") if isinstance(dados, dict) else None
+    arquivos_ok = (
+        isinstance(graficos_atuais, dict)
+        and {"radar", "curva", "nutraceutica"}.issubset(graficos_atuais.keys())
+        and all(
+            graficos_atuais.get(k) and Path(str(graficos_atuais[k])).is_file()
+            for k in ("radar", "curva", "nutraceutica")
+        )
+    )
+
+    if not arquivos_ok:
+        try:
+            from gerar_graficos_tricologia import gerar_pacote_tricologia  # type: ignore
+            caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos)
+            dados["graficos_tricologia"] = {k: str(v) for k, v in caminhos.items()}
+        except Exception as e:
+            print(f"[AVISO GRÁFICOS TRICOLOGIA] {e}")
+            traceback.print_exc()
+
+    return dados
+
+
+def _executar_motor_1(
+    nome_titular_efetivo: str,
+    company_name: str,
+    market_segment: str,
+    horizon_years: int,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[1/6] Compilando Inteligência Soberana C2 [{idioma_limpo}]...")
+        try:
+            engine_1 = C2SovereignIntelligenceEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                telemetria=pacote,
+                lang=idioma_limpo,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_1 = C2SovereignIntelligenceEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                telemetria=pacote,
+                lang=idioma_limpo,
+            )
+
+        caminho_1 = os.path.join(pasta_finais, "01_Dossie_Sovereign_Intelligence.pdf")
+        if hasattr(engine_1, "gerar_pdf_defensivo_soberano"):
+            try:
+                engine_1.gerar_pdf_defensivo_soberano(caminho_1, lang=idioma_limpo)
+            except TypeError:
+                engine_1.gerar_pdf_defensivo_soberano(caminho_1)
+        elif hasattr(engine_1, "gerar_dossie"):
+            try:
+                engine_1.gerar_dossie(caminho_1, lang=idioma_limpo)
+            except TypeError:
+                engine_1.gerar_dossie(caminho_1)
+
+        print(f" -> Sucesso: {caminho_1}")
+        return ("01_Sovereign_Intelligence", caminho_1)
+    except Exception as e:
+        print(f" -> Erro na execução do Motor 1: {e}")
+        traceback.print_exc()
+        return None
+
+
+def _executar_motor_2(
+    nome_titular_efetivo: str,
+    market_segment: str,
+    horizon_years: int,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[2/6] Compilando Super Retorno Financeiro [{idioma_limpo}]...")
+        try:
+            engine_2 = C2SovereignROIEngine(  # type: ignore
+                titular=nome_titular_efetivo,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                telemetria=pacote,
+                lang=idioma_limpo,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_2 = C2SovereignROIEngine(  # type: ignore
+                titular=nome_titular_efetivo,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                telemetria=pacote,
+                lang=idioma_limpo,
+            )
+
+        caminho_2 = os.path.join(pasta_finais, "02_Super_Retorno_Financeiro.pdf")
+        if hasattr(engine_2, "gerar_dossie"):
+            try:
+                engine_2.gerar_dossie(caminho_2, lang=idioma_limpo)
+            except TypeError:
+                engine_2.gerar_dossie(caminho_2)
+        elif hasattr(engine_2, "gerar_pdf"):
+            try:
+                engine_2.gerar_pdf(caminho_2, lang=idioma_limpo)
+            except TypeError:
+                engine_2.gerar_pdf(caminho_2)
+
+        print(f" -> Sucesso: {caminho_2}")
+        return ("02_Super_Retorno_Financeiro", caminho_2)
+    except Exception as e:
+        print(f" -> Erro na execução do Motor 2: {e}")
+        traceback.print_exc()
+        return None
+
+
+def _executar_motor_3(
+    nome_titular_efetivo: str,
+    company_name: str,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[3/6] Compilando Tricologia Ultra Avançada [{idioma_limpo}]...")
+        pacote_com_graficos = _preparar_pacote_motor_3(pacote, pasta_finais)
+        try:
+            engine_3 = C2UltraAdvancedTrichologyEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                telemetria=pacote_com_graficos,
+                lang=idioma_limpo,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_3 = C2UltraAdvancedTrichologyEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                telemetria=pacote_com_graficos,
+                lang=idioma_limpo,
+            )
+
+        caminho_3 = os.path.join(pasta_finais, "03_Dossie_Tricologia_Avancada.pdf")
+        if hasattr(engine_3, "gerar_dossie"):
+            try:
+                engine_3.gerar_dossie(caminho_3, lang=idioma_limpo)
+            except TypeError:
+                engine_3.gerar_dossie(caminho_3)
+        elif hasattr(engine_3, "gerar_pdf"):
+            try:
+                engine_3.gerar_pdf(caminho_3, lang=idioma_limpo)
+            except TypeError:
+                engine_3.gerar_pdf(caminho_3)
+
+        print(f" -> Sucesso: {caminho_3}")
+        return ("03_Tricologia_Avancada", caminho_3)
+    except Exception as e:
+        print(f" -> Erro na execução do Motor 3: {e}")
+        traceback.print_exc()
+        return None
+
+
+def _executar_motor_4(
+    nome_titular_efetivo: str,
+    operador: str,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[4/6] Compilando Carta Internacional UHNW [{idioma_limpo}]...")
+        try:
+            engine_4 = CartaInternacionalEngine(  # type: ignore
+                nome_cliente=nome_titular_efetivo,
+                operador=operador,
+                telemetria=pacote,
+                lang=idioma_limpo,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_4 = CartaInternacionalEngine(  # type: ignore
+                nome_cliente=nome_titular_efetivo,
+                operador=operador,
+                telemetria=pacote,
+                lang=idioma_limpo,
+            )
+
+        caminho_4 = os.path.join(pasta_finais, "04_Carta_Internacional_UHNW.pdf")
+        if hasattr(engine_4, "gerar_carta_apresentacao"):
+            try:
+                engine_4.gerar_carta_apresentacao(caminho_salvamento=caminho_4, lang=idioma_limpo)
+            except TypeError:
+                engine_4.gerar_carta_apresentacao(caminho_salvamento=caminho_4)
+        elif hasattr(engine_4, "gerar_dossie"):
+            try:
+                engine_4.gerar_dossie(caminho_4, lang=idioma_limpo)
+            except TypeError:
+                engine_4.gerar_dossie(caminho_4)
+
+        print(f" -> Sucesso: {caminho_4}")
+        return ("04_Carta_UHNW", caminho_4)
+    except Exception as e:
+        print(f" -> Erro na execução do Motor 4: {e}")
+        traceback.print_exc()
+        return None
+
+
+def _executar_motor_5(
+    nome_titular_efetivo: str,
+    company_name: str,
+    market_segment: str,
+    horizon_years: int,
+    operador: str,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[5/6] Compilando Modelagem Computacional & Valuación Mônaco [{idioma_limpo}]...")
+        try:
+            engine_5 = C2MonacoModelingEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                operador=operador,
+                telemetria=pacote,
+                lang=idioma_limpo,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_5 = C2MonacoModelingEngine(  # type: ignore
+                ceo_name=nome_titular_efetivo,
+                company_name=company_name,
+                market_segment=market_segment,
+                horizon_years=horizon_years,
+                operador=operador,
+                telemetria=pacote,
+                lang=idioma_limpo,
+            )
+
+        caminho_5 = os.path.join(pasta_finais, "05_Dossie_Modelagem_Computacional.pdf")
+        if hasattr(engine_5, "gerar_dossie_modelagem"):
+            try:
+                engine_5.gerar_dossie_modelagem(caminho_5, lang=idioma_limpo)
+            except TypeError:
+                engine_5.gerar_dossie_modelagem(caminho_5)
+        elif hasattr(engine_5, "gerar_dossie"):
+            try:
+                engine_5.gerar_dossie(caminho_5, lang=idioma_limpo)
+            except TypeError:
+                engine_5.gerar_dossie(caminho_5)
+
+        print(f" -> Sucesso: {caminho_5}")
+        return ("05_Modelagem_Computacional", caminho_5)
+    except Exception as e:
+        print(f" -> Erro na execução do Motor 5: {e}")
+        traceback.print_exc()
+        return None
+
+
+def _executar_motor_6(
+    licenciado_alvo: str,
+    pacote: Dict[str, Any],
+    idioma_limpo: str,
+    pasta_finais: str,
+    cor_marca_dagua: str = "#046A38",
+) -> Optional[tuple]:
+    try:
+        print(f"[6/6] Compilando Contrato de Licenciamento Global [{idioma_limpo}]...")
+        try:
+            engine_contrato = C2GlobalContractEngine(  # type: ignore
+                licenciado_nome=licenciado_alvo,
+                pais_destino="MC",
+                plano_escolhido="Monaco_Supremacy",
+                lang=idioma_limpo,
+                telemetria=pacote,
+                cor_marca_dagua=cor_marca_dagua,
+            )
+        except TypeError:
+            engine_contrato = C2GlobalContractEngine(  # type: ignore
+                licenciado_nome=licenciado_alvo,
+                pais_destino="MC",
+                plano_escolhido="Monaco_Supremacy",
+                lang=idioma_limpo,
+                telemetria=pacote,
+            )
+
+        caminho_contrato = os.path.join(pasta_finais, "06_Contrato_Licenciamento_Global.pdf")
+        if hasattr(engine_contrato, "gerar_pdf"):
+            try:
+                engine_contrato.gerar_pdf(caminho_contrato, lang=idioma_limpo)
+            except TypeError:
+                engine_contrato.gerar_pdf(caminho_contrato)
+        elif hasattr(engine_contrato, "gerar_contrato"):
+            try:
+                engine_contrato.gerar_contrato(caminho_contrato, lang=idioma_limpo)
+            except TypeError:
+                engine_contrato.gerar_contrato(caminho_contrato)
+
+        print(f" -> Sucesso: {caminho_contrato}")
+        return ("06_Contrato_Licenciamento_Global", caminho_contrato)
+    except Exception as e:
+        print(f" -> Erro na execução do Contrato Global: {e}")
+        traceback.print_exc()
+        return None
+
+
 def compilar_dossies_master(
     ceo_name: Optional[str] = None,
     company_name: str = "Thierry Technology Concept Global",
@@ -440,21 +894,29 @@ def compilar_dossies_master(
     operador: str = "THIERRY (TCC SOBERANO)",
     telemetria_dinamica: Optional[Dict[str, Any]] = None,
     lang: str = "PT",
+    cor_marca_dagua: str = "#046A38",
 ) -> Dict[str, str]:
+    idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
+    if idioma_limpo not in ("PT", "EN"):
+        idioma_limpo = "PT"
+
     session_data: Dict[str, Any] = _montar_contexto_memoria_e_llm(telemetria_dinamica, destino="motor_1")
+    session_data = _sanitizar_estrutura_recursiva(session_data, lang=idioma_limpo)
+    cor_wm = str(
+        cor_marca_dagua
+        or session_data.get("cor_marca_dagua")
+        or _ler_memoria_segura(chave="cor_marca_dagua", destino="motor_1")
+        or "#046A38"
+    ).strip()
 
     c_name = str(ceo_name) if ceo_name else ""
     s_cli = str(session_data.get("nome_cliente", "")) if session_data.get("nome_cliente") else ""
     s_nom = str(session_data.get("nome", "")) if session_data.get("nome") else ""
-    m_cli = str(_ler_memoria_segura(chave="nome_cliente", destino="motor_1") or "")
-    m_tit = str(_ler_memoria_segura(chave="titular", destino="motor_1") or "")
+    m_cli = str(session_data.get("nome_cliente") or _ler_memoria_segura(chave="nome_cliente", destino="motor_1") or "")
+    m_tit = str(session_data.get("titular") or _ler_memoria_segura(chave="titular", destino="motor_1") or "")
 
     nome_titular_efetivo: str = c_name or s_cli or s_nom or m_cli or m_tit or "CLIENTE UHNW"
     _anexar_evolucao_longitudinal(session_data, titular=nome_titular_efetivo, empresa=company_name)
-
-    idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
-    if idioma_limpo not in ("PT", "EN"):
-        idioma_limpo = "PT"
 
     pacotes_motor = _montar_pacotes_por_motor(session_data, lang=idioma_limpo)
     timestamp_autentico = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
@@ -471,182 +933,96 @@ def compilar_dossies_master(
     resultados_geracao: Dict[str, str] = {}
     pasta_finais = os.path.join(ROOT_DIR, "pdfs_finais")
     os.makedirs(pasta_finais, exist_ok=True)
+    licenciado_alvo = str(session_data.get("licenciado_nome") or nome_titular_efetivo)
 
-    if "OK" in MOTORES_STATUS.get("Motor 1", ""):
-        try:
-            print(f"[1/6] Compilando Inteligência Soberana C2 [{idioma_limpo}]...")
-            engine_1 = C2SovereignIntelligenceEngine(  # type: ignore
-                ceo_name=nome_titular_efetivo,
-                company_name=company_name,
-                market_segment=market_segment,
-                horizon_years=horizon_years,
-                telemetria=pacotes_motor["motor_1"],
-                lang=idioma_limpo,
+    tarefas = []
+    max_workers = min(4, max(1, os.cpu_count() or 2))
+
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        if "OK" in MOTORES_STATUS.get("Motor 1", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_1,
+                    nome_titular_efetivo,
+                    company_name,
+                    market_segment,
+                    horizon_years,
+                    pacotes_motor["motor_1"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
+            )
+        if "OK" in MOTORES_STATUS.get("Motor 2", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_2,
+                    nome_titular_efetivo,
+                    market_segment,
+                    horizon_years,
+                    pacotes_motor["motor_2"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
+            )
+        if "OK" in MOTORES_STATUS.get("Motor 3", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_3,
+                    nome_titular_efetivo,
+                    company_name,
+                    pacotes_motor["motor_3"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
+            )
+        if "OK" in MOTORES_STATUS.get("Motor 4", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_4,
+                    nome_titular_efetivo,
+                    operador,
+                    pacotes_motor["motor_4"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
+            )
+        if "OK" in MOTORES_STATUS.get("Motor 5", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_5,
+                    nome_titular_efetivo,
+                    company_name,
+                    market_segment,
+                    horizon_years,
+                    operador,
+                    pacotes_motor["motor_5"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
+            )
+        if "OK" in MOTORES_STATUS.get("Motor 6", ""):
+            tarefas.append(
+                pool.submit(
+                    _executar_motor_6,
+                    licenciado_alvo,
+                    pacotes_motor["motor_6"],
+                    idioma_limpo,
+                    pasta_finais,
+                    cor_wm,
+                )
             )
 
-            caminho_1 = os.path.join(pasta_finais, "01_Dossie_Sovereign_Intelligence.pdf")
-            if hasattr(engine_1, "gerar_pdf_defensivo_soberano"):
-                try:
-                    engine_1.gerar_pdf_defensivo_soberano(caminho_1, lang=idioma_limpo)
-                except TypeError:
-                    engine_1.gerar_pdf_defensivo_soberano(caminho_1)
-            elif hasattr(engine_1, "gerar_dossie"):
-                try:
-                    engine_1.gerar_dossie(caminho_1, lang=idioma_limpo)
-                except TypeError:
-                    engine_1.gerar_dossie(caminho_1)
-
-            resultados_geracao["01_Sovereign_Intelligence"] = caminho_1
-            print(f" -> Sucesso: {caminho_1}")
-        except Exception as e:
-            print(f" -> Erro na execução do Motor 1: {e}")
-            traceback.print_exc()
-
-    if "OK" in MOTORES_STATUS.get("Motor 2", ""):
-        try:
-            print(f"[2/6] Compilando Super Retorno Financeiro [{idioma_limpo}]...")
-            engine_2 = C2SovereignROIEngine(  # type: ignore
-                titular=nome_titular_efetivo,
-                market_segment=market_segment,
-                horizon_years=horizon_years,
-                telemetria=pacotes_motor["motor_2"],
-                lang=idioma_limpo,
-            )
-
-            caminho_2 = os.path.join(pasta_finais, "02_Super_Retorno_Financeiro.pdf")
-            if hasattr(engine_2, "gerar_dossie"):
-                try:
-                    engine_2.gerar_dossie(caminho_2, lang=idioma_limpo)
-                except TypeError:
-                    engine_2.gerar_dossie(caminho_2)
-            elif hasattr(engine_2, "gerar_pdf"):
-                try:
-                    engine_2.gerar_pdf(caminho_2, lang=idioma_limpo)
-                except TypeError:
-                    engine_2.gerar_pdf(caminho_2)
-
-            resultados_geracao["02_Super_Retorno_Financeiro"] = caminho_2
-            print(f" -> Sucesso: {caminho_2}")
-        except Exception as e:
-            print(f" -> Erro na execução do Motor 2: {e}")
-            traceback.print_exc()
-
-    if "OK" in MOTORES_STATUS.get("Motor 3", ""):
-        try:
-            print(f"[3/6] Compilando Tricologia Ultra Avançada [{idioma_limpo}]...")
-            engine_3 = C2UltraAdvancedTrichologyEngine(  # type: ignore
-                ceo_name=nome_titular_efetivo,
-                company_name=company_name,
-                telemetria=pacotes_motor["motor_3"],
-                lang=idioma_limpo,
-            )
-
-            caminho_3 = os.path.join(pasta_finais, "03_Dossie_Tricologia_Avancada.pdf")
-            if hasattr(engine_3, "gerar_dossie"):
-                try:
-                    engine_3.gerar_dossie(caminho_3, lang=idioma_limpo)
-                except TypeError:
-                    engine_3.gerar_dossie(caminho_3)
-            elif hasattr(engine_3, "gerar_pdf"):
-                try:
-                    engine_3.gerar_pdf(caminho_3, lang=idioma_limpo)
-                except TypeError:
-                    engine_3.gerar_pdf(caminho_3)
-
-            resultados_geracao["03_Tricologia_Avancada"] = caminho_3
-            print(f" -> Sucesso: {caminho_3}")
-        except Exception as e:
-            print(f" -> Erro na execução do Motor 3: {e}")
-            traceback.print_exc()
-
-    if "OK" in MOTORES_STATUS.get("Motor 4", ""):
-        try:
-            print(f"[4/6] Compilando Carta Internacional UHNW [{idioma_limpo}]...")
-            engine_4 = CartaInternacionalEngine(  # type: ignore
-                nome_cliente=nome_titular_efetivo,
-                operador=operador,
-                telemetria=pacotes_motor["motor_4"],
-                lang=idioma_limpo,
-            )
-
-            caminho_4 = os.path.join(pasta_finais, "04_Carta_Internacional_UHNW.pdf")
-            if hasattr(engine_4, "gerar_carta_apresentacao"):
-                try:
-                    engine_4.gerar_carta_apresentacao(caminho_salvamento=caminho_4, lang=idioma_limpo)
-                except TypeError:
-                    engine_4.gerar_carta_apresentacao(caminho_salvamento=caminho_4)
-            elif hasattr(engine_4, "gerar_dossie"):
-                try:
-                    engine_4.gerar_dossie(caminho_4, lang=idioma_limpo)
-                except TypeError:
-                    engine_4.gerar_dossie(caminho_4)
-
-            resultados_geracao["04_Carta_UHNW"] = caminho_4
-            print(f" -> Sucesso: {caminho_4}")
-        except Exception as e:
-            print(f" -> Erro na execução do Motor 4: {e}")
-            traceback.print_exc()
-
-    if "OK" in MOTORES_STATUS.get("Motor 5", ""):
-        try:
-            print(f"[5/6] Compilando Modelagem Computacional & Valuación Mônaco [{idioma_limpo}]...")
-            engine_5 = C2MonacoModelingEngine(  # type: ignore
-                ceo_name=nome_titular_efetivo,
-                company_name=company_name,
-                market_segment=market_segment,
-                horizon_years=horizon_years,
-                operador=operador,
-                telemetria=pacotes_motor["motor_5"],
-                lang=idioma_limpo,
-            )
-
-            caminho_5 = os.path.join(pasta_finais, "05_Dossie_Modelagem_Computacional.pdf")
-            if hasattr(engine_5, "gerar_dossie_modelagem"):
-                try:
-                    engine_5.gerar_dossie_modelagem(caminho_5, lang=idioma_limpo)
-                except TypeError:
-                    engine_5.gerar_dossie_modelagem(caminho_5)
-            elif hasattr(engine_5, "gerar_dossie"):
-                try:
-                    engine_5.gerar_dossie(caminho_5, lang=idioma_limpo)
-                except TypeError:
-                    engine_5.gerar_dossie(caminho_5)
-
-            resultados_geracao["05_Modelagem_Computacional"] = caminho_5
-            print(f" -> Sucesso: {caminho_5}")
-        except Exception as e:
-            print(f" -> Erro na execução do Motor 5: {e}")
-            traceback.print_exc()
-
-    if "OK" in MOTORES_STATUS.get("Motor 6", ""):
-        try:
-            print(f"[6/6] Compilando Contrato de Licenciamento Global [{idioma_limpo}]...")
-            licenciado_alvo = str(session_data.get("licenciado_nome") or nome_titular_efetivo)
-            engine_contrato = C2GlobalContractEngine(  # type: ignore
-                licenciado_nome=licenciado_alvo,
-                pais_destino="MC",
-                plano_escolhido="Monaco_Supremacy",
-                lang=idioma_limpo,
-                telemetria=pacotes_motor["motor_6"],
-            )
-
-            caminho_contrato = os.path.join(pasta_finais, "06_Contrato_Licenciamento_Global.pdf")
-            if hasattr(engine_contrato, "gerar_pdf"):
-                try:
-                    engine_contrato.gerar_pdf(caminho_contrato, lang=idioma_limpo)
-                except TypeError:
-                    engine_contrato.gerar_pdf(caminho_contrato)
-            elif hasattr(engine_contrato, "gerar_contrato"):
-                try:
-                    engine_contrato.gerar_contrato(caminho_contrato, lang=idioma_limpo)
-                except TypeError:
-                    engine_contrato.gerar_contrato(caminho_contrato)
-
-            resultados_geracao["06_Contrato_Licenciamento_Global"] = caminho_contrato
-            print(f" -> Sucesso: {caminho_contrato}")
-        except Exception as e:
-            print(f" -> Erro na execução do Contrato Global: {e}")
-            traceback.print_exc()
+        for futuro in as_completed(tarefas):
+            item = futuro.result()
+            if item:
+                chave_res, caminho_res = item
+                _garantir_marca_agua_integral(caminho_res, cor_marca_dagua=cor_wm)
+                resultados_geracao[chave_res] = caminho_res
 
     try:
         if hasattr(memoria, "salvar_dados"):
@@ -673,6 +1049,18 @@ def compilar_dossies_master(
 
     print(f"PIPELINE CONCLUÍDO ÀS {timestamp_autentico}. TODOS OS RELATÓRIOS FORAM PROCESSADOS.")
     print("=" * 65)
+
+    if idioma_limpo == "EN":
+        try:
+            from core.copias_en_dossies import gerar_copias_en_pdfs
+            copias_en = gerar_copias_en_pdfs(resultados_geracao, lang=idioma_limpo)
+            if copias_en:
+                resultados_geracao.update(copias_en)
+                for chave_en, caminho_en in copias_en.items():
+                    print(f" 📄 [CÓPIA EN] {chave_en} -> {caminho_en}")
+        except Exception as e_copias:
+            print(f"[AVISO CÓPIAS EN] {e_copias}")
+
     return resultados_geracao
 
 
@@ -683,6 +1071,7 @@ def compilar_dossies_bilingue(
     horizon_years: int = 10,
     operador: str = "THIERRY (TCC SOBERANO)",
     telemetria_dinamica: Optional[Dict[str, Any]] = None,
+    cor_marca_dagua: str = "#046A38",
 ) -> Dict[str, Dict[str, str]]:
     return {
         "PT": compilar_dossies_master(
@@ -693,6 +1082,7 @@ def compilar_dossies_bilingue(
             operador=operador,
             telemetria_dinamica=telemetria_dinamica,
             lang="PT",
+            cor_marca_dagua=cor_marca_dagua,
         ),
         "EN": compilar_dossies_master(
             ceo_name=ceo_name,
@@ -702,6 +1092,7 @@ def compilar_dossies_bilingue(
             operador=operador,
             telemetria_dinamica=telemetria_dinamica,
             lang="EN",
+            cor_marca_dagua=cor_marca_dagua,
         ),
     }
 
@@ -749,6 +1140,7 @@ def compilar_dossies_com_biometria_e_json(
     operador: str = "THIERRY (TCC SOBERANO)",
     lang: str = "PT",
     telemetria_dinamica: Optional[Dict[str, Any]] = None,
+    cor_marca_dagua: str = "#046A38",
 ) -> Dict[str, Any]:
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
     if idioma_limpo not in ("PT", "EN"):
@@ -803,6 +1195,7 @@ def compilar_dossies_com_biometria_e_json(
         operador=operador,
         telemetria_dinamica=telemetria_extra if telemetria_extra else None,
         lang=idioma_limpo,
+        cor_marca_dagua=cor_marca_dagua,
     )
 
     return {

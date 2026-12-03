@@ -1,592 +1,677 @@
 # -*- coding: utf-8 -*-
-"""
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-NOTICE: This software source code and its mathematical algorithms are the 
-intellectual property of Thierry Technology Concept Global. Unauthorized 
-distribution, reverse engineering, or usage without a signed NDA/License 
-agreement is strictly prohibited under international copyright frameworks.
-===========================================================================
-"""
+import re
+import unicodedata
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+
+def _remover_acentos(texto: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", texto)
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+            (r"\btitular\b", "holder"),
+            (r"\bemissao\b", "issuance"),
+            (r"\bpatrimonio\b", "equity"),
+            (r"\brelat[oó]rio\b", "report"),
+            (r"\bor[cç]amento\b", "budget"),
+            (r"\banos\b", "years"),
+            (r"\bano\b", "year"),
+            (r"\btecnologia\b", "technology"),
+            (r"\binovacao\b", "innovation"),
+            (r"\bexecutivo\b", "executive"),
+            (r"\bexecutiva\b", "executive"),
+            (r"\bcliente\b", "client"),
+            (r"\bauditoria\b", "audit"),
+            (r"\b governanca\b", " governance"),
+            (r"\bgovernanca\b", "governance"),
+            (r"\bseguranca\b", "security"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+        txt = _remover_acentos(txt)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 
 """
-Módulo: super_retorno_financeiro.py
-Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.8.6 - MONACO EXECUTIVE PLATINUM EDITION (Alinhamento Geométrico Perfeito)
-Descrição: Motor de Alta Performance de Auditoria Preditiva e Valuation de Ativos Biométricos.
-           Aplica Geometria Diferencial, Amortização Exponencial e Bloco Mestre Platina Clean.
+Motor 2 (Completo - Formato A4): core/super_retorno_financeiro.py
+C2SovereignROIEngine — Dossie de Gestao e Super Retorno Financeiro (Thierry Technology Concept Global).
+Fundo claro clean com metricas em verde-esmeralda (#065F46) e ardosia (#475569).
 """
 
+import io
 import os
-import datetime
 import hashlib
-import math
-from reportlab.lib.pagesizes import A4
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, PageBreak
-from reportlab.platypus.flowables import Flowable
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-from reportlab.lib import colors
-from reportlab.pdfgen import canvas
-from typing import List, Optional, Dict, Any
+from datetime import datetime
+from typing import Dict, Any, Optional, List, Callable
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.pdfgen.canvas import Canvas
+from reportlab.platypus import (
+    SimpleDocTemplate,
+    Paragraph,
+    Spacer,
+    Table,
+    TableStyle,
+    PageBreak,
+)
+
 try:
-    from memoria_comum import instancia_memoria as memoria
+    from padrao_pdf import aplicar_marca_dagua_padrao as _padrao_wm_fn  # type: ignore[import-not-found]
 except ImportError:
     try:
-        from core.memoria_comum import instancia_memoria as memoria
+        from core.padrao_pdf import aplicar_marca_dagua_padrao as _padrao_wm_fn  # type: ignore[import-not-found]
     except ImportError:
-        class MemoriaMock:
-            def __init__(self):
-                self._dados = {}
+        _padrao_wm_fn = None
 
-            def salvar_dados(self, chave, valor):
-                self._dados[chave] = valor
-                return True
+try:
+    from core.dicionario_retorno_financeiro import (
+        TEXTOS_ROI,
+        PILARES_AUDITORIA_ROI,
+        obter_textos_roi,
+        obter_pilar_roi,
+    )
+except ImportError:
+    from dicionario_retorno_financeiro import (
+        TEXTOS_ROI,
+        PILARES_AUDITORIA_ROI,
+        obter_textos_roi,
+        obter_pilar_roi,
+    )
 
-            def registrar(self, chave, valor):
-                self._dados[chave] = valor
-                return True
+_grafico_fn: Optional[Callable[..., List[Any]]] = None
+try:
+    from core.retorno_financeiro import gerar_grafico_retorno_financeiro as _imported_grafico
+    _grafico_fn = _imported_grafico
+except ImportError:
+    try:
+        from retorno_financeiro import gerar_grafico_retorno_financeiro as _imported_grafico_local
+        _grafico_fn = _imported_grafico_local
+    except ImportError:
+        _grafico_fn = None
 
-            def ler_dados(self, chave):
-                return self._dados.get(chave)
-        memoria = MemoriaMock()
-# ---------------------------------------------------
 
-# =====================================================================
-# DICIONÁRIO DE TRADUÇÕES BILINGUE (PT / EN) - TÓPICOS 1 A 8
-# =====================================================================
-TEXTOS_ROI = {
+A4_LARGURA_PT, A4_ALTURA_PT = A4
+MARGEM_ESQUERDA_PT = 55.14
+MARGEM_DIREITA_PT = 55.14
+MARGEM_SUPERIOR_PT = 42.0
+MARGEM_INFERIOR_PT = 42.0
+LARGURA_UTIL_A4_PT = round(A4_LARGURA_PT - MARGEM_ESQUERDA_PT - MARGEM_DIREITA_PT, 1)
+
+TITULO_CLARO = colors.HexColor("#0F172A")
+TEXTO_CLARO = colors.HexColor("#1E293B")
+SUBTEXTO_CLARO = colors.HexColor("#475569")
+VERDE_METRICA = colors.HexColor("#065F46")
+ARDOSIA_METRICA = colors.HexColor("#475569")
+OURO_DETALHE = colors.HexColor("#B8860B")
+FUNDO_TABELA_CLARO = colors.HexColor("#F1F5F9")
+LINHA_CLARA_1 = colors.HexColor("#FFFFFF")
+LINHA_CLARA_2 = colors.HexColor("#F8FAFC")
+BORDA_CLARA = colors.HexColor("#CBD5E1")
+
+CHAVES_VERDE = {
+    "t1_l1_nome",
+    "t2_l2_nome",
+    "t4_l2_nome",
+    "t4_l3_nome",
+    "t5_l1_nome",
+    "t7_l1_nome",
+    "t7_l2_nome",
+    "t8_l1_nome",
+    "t8_l2_nome",
+    "t8_l3_nome",
+}
+
+CHAVES_ARDOSIA = {
+    "t1_l2_nome",
+    "t2_l3_nome",
+    "t3_l1_nome",
+    "t3_l3_nome",
+    "t5_l2_nome",
+    "t5_l3_nome",
+}
+
+_TEXTOS_MOTOR = {
     "PT": {
-        "marca_agua": "MONACO TIER-1 • EXECUTIVE PLATINUM",
-        "doc_titulo": "SUPER RETORNO FINANCEIRO • MANAGEMENT AUDIT DOSSIER MAXIMA",
-        "doc_subtitulo": "SOVEREIGN WEALTH & NON-LINEAR BIOMETRIC ASSET PRESERVATION • MONACO TIER-1 COMPLIANCE",
-        "meta_emissao": "DATA DE EMISSÃO:",
-        "meta_titular": "TITULAR DO ATIVO:",
-        "meta_idade": "Idade:",
-        "meta_auditor": "AUDITOR LÍDER:",
-        "block_auth": "SYSTEM BLOCK AUTH:",
-        "integrity_hash": "INTEGRITY BLOCK HASH (SHA-256):",
-        "public_key": "SOVEREIGN SYSTEM PUBLIC KEY:",
-        "audit_metric": "AUDIT METRIC: STOCHASTIC DECAY MODEL",
-        
-        "sec1_titulo": "1. INPUTS DE TELEMETRIA FISIOLÓGICA E FADIGA (REAL-TIME C2)",
-        "t1_l1_nome": "Score de Fadiga CDE (Sensor)",
-        "t1_l1_desc": "Índice dinâmico acoplado à cronobiologia, temperatura e micro-movimentos faciais.",
-        "t1_l2_nome": "Modulador Circadiano / Estresse",
-        "t1_l2_desc": "Fator multiplicador exógeno extraído diretamente do motor de fadiga Tier-1.",
-        "t1_l3_nome": "Condições Ambientais (Temp / UR)",
-        "t1_l3_desc": "Telemetria térmica e higrométrica recolhida em tempo real pelo ecossistema.",
-        
-        "sec2_titulo": "2. MATRIZ DE DEFORMAÇÃO GEOMÉTRICA E VETOR DE QUEDA (CDE NON-LINEAR)",
-        "sec2_desc": "Mapeamento por geometria diferencial de linhas de tensão miofacial profunda e perda de ancoragem volumétrica.",
-        "t2_l1_nome": "Distância Euclidiana Malar-Mandíbula",
-        "t2_l1_desc": "Mapeamento tridimensional absoluto de vetores de sustentação osteofacial e coxins profundos.",
-        "t2_l2_nome": "Coeficiente Estrutural Preditivo (CDE)",
-        "t2_l2_desc": "Índice rigoroso de integridade elástica calculado via modelo exponencial não-linear.",
-        "t2_l3_nome": "Déficit de Sustentação Crítico",
-        "t2_l3_desc": "Vetor ativo de ptose gravitacional avançada sem governança preventiva atuarial.",
-        
-        "sec3_titulo": "3. ANÁLISE DE DEPRECIAÇÃO E VALUATION DO CAPITAL DE IMAGEM (ASSET DECAY)",
-        "sec3_desc": "Quantificação atuarial da erosão de valor sobre ativos intangíveis e presença executiva de mercado.",
-        "t3_l1_nome": "Taxa de Depreciação Geométrica Anual",
-        "t3_l1_desc": "Velocidade de perda de capital estético sob fator multiplicador de estresse corpóreo.",
-        "t3_l2_nome": "Valuation do Capital de Imagem",
-        "t3_l2_desc": "Ativo intangível estimado com base no patrimônio líquido corporativo global sob gestão.",
-        "t3_l3_nome": "Risco de Perda Patrimonial (15 Anos)",
-        "t3_l3_desc": "Erosão projetada de valor reputacional decorrente do envelhecimento biológico sem blindagem.",
-        
-        "sec4_titulo": "4. ENGENHARIA DE VALUATION E RETORNO DE BLINDAGEM ATIVA (ROI)",
-        "t4_l1_nome": "Custo de Setup da Estrutura C2",
-        "t4_l1_desc": "Alocação para engenharia celular regenerativa e protocolos de alta performance Tier-1.",
-        "t4_l2_nome": "Perda Mitigada e Evitada",
-        "t4_l2_desc": "Proteção de ativos intangíveis garantida pelo modelo preditivo soberano em 15 anos.",
-        "t4_l3_nome": "Taxa de Retorno Absoluto (ROI)",
-        "t4_l3_desc": "Retorno financeiro líquido gerado pela preservação soberana do capital de imagem.",
-
-        "sec5_titulo": "5. ANÁLISE DE SENSIBILIDADE E TESTE DE ESTRESSE PATRIMONIAL (STOCHASTIC RISK)",
-        "sec5_desc": "Simulação algorítmica em tempo real da volatilidade do capital de imagem sob vetores de estresse circadiano.",
-        "t5_l1_nome": "Cenário Amortecido (Blindagem C2)",
-        "t5_l1_desc": "Preservação máxima de ativos intangíveis decorrente da estabilização celular imediata.",
-        "t5_l2_nome": "Cenário Projetado (Caso Base)",
-        "t5_l2_desc": "Erosão patrimonial padrão calculada com base na telemetria atual.",
-        "t5_l3_nome": "Estresse Crítico (Colapso Biológico)",
-        "t5_l3_desc": "Degradação severa e acelerada por privação de sono e pico inflamatório de cortisol.",
-
-        "sec6_titulo": "6. DIRETIVAS DE GOVERNANÇA INTEGRADA E CRONOGRAMA DE ALOCAÇÃO TIER-1",
-        "sec6_desc": "Valores de ativação imediata para retenção de valor reputacional e mitigação de perdas atuarial.",
-        "t6_l1_nome": "Módulo I: Calibração Circadiana Base",
-        "t6_l1_desc": "Estabilização inicial dos vetores de ptose e fadiga microvascular em tempo real.",
-        "t6_l2_nome": "Módulo II: Blindagem Ativa Platinum",
-        "t6_l2_desc": "Protocolo Premium de engenharia celular profunda e otimização mitocondrial Tier-1.",
-        "t6_l3_nome": "Módulo III: Governança Perpétua C2",
-        "t6_l3_desc": "Monitoramento computacional contínuo 24/7 com proteção algorítmica de integridade.",
-
-        "sec7_titulo": "7. ANCORAGEM DE SEGURANÇA E GARANTIAS ATUARIAIS (SLAS)",
-        "sec7_desc": "Níveis de serviço garantidos contratualmente para preservação da estabilidade biométrica.",
-        "t7_l1_nome": "SLA de Retenção Estrutural",
-        "t7_l1_desc": "Garantia matemática de ancoragem elástica e prevenção de ptose avançada.",
-        "t7_l2_nome": "Valor Total Assegurado (15 Anos)",
-        "t7_l2_desc": "Montante global sob apólice preditiva soberana Tier-1.",
-        "t7_l3_nome": "Indedutível de Criptografia PQC",
-        "t7_l3_desc": "Segurança de dados e imutabilidade de registros em padrão pós-quântico.",
-
-        "sec8_titulo": "8. PRÓXIMOS PASSOS E CALL TO ACTION OPERACIONAL",
-        "sec8_desc": "Diretrizes imediatas para ativação do protocolo executivo UHNW.",
-        "t8_l1_nome": "Homologação de Identidade C2",
-        "t8_l1_desc": "Confirmação de credenciais soberanas e liberação de acesso ao dashboard.",
-        "t8_l2_nome": "Setup da Infraestrutura Local",
-        "t8_l2_desc": "Instalamento dos módulos offline e calibragem de sensores térmicos.",
-        "t8_l3_nome": "Ratificação Executiva",
-        "t8_l3_desc": "Assinatura digital e início imediato do monitoramento 24/7."
+        "th_indicador": "INDICADOR / PARÂMETRO",
+        "th_valor": "VALOR / STATUS",
+        "th_analise": "ANÁLISE TÉCNICA",
+        "sufixo_aa": "a.a.",
+        "status_ativo": "ATIVO / C2",
+        "status_pronto": "PRONTO",
+        "status_aprovado": "APROVADO",
+        "doc_titulo_pdf": "Super Retorno Financeiro (A4)",
+        "marca_principal": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
+        "marca_subtitulo": "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •",
     },
     "EN": {
-        "marca_agua": "MONACO TIER-1 • EXECUTIVE PLATINUM",
-        "doc_titulo": "SUPER FINANCIAL RETURN • MANAGEMENT AUDIT DOSSIER MAXIMA",
-        "doc_subtitulo": "SOVEREIGN WEALTH & NON-LINEAR BIOMETRIC ASSET PRESERVATION • MONACO TIER-1 COMPLIANCE",
-        "meta_emissao": "ISSUANCE DATE:",
-        "meta_titular": "ASSET HOLDER:",
-        "meta_idade": "Age:",
-        "meta_auditor": "LEAD AUDITOR:",
-        "block_auth": "SYSTEM BLOCK AUTH:",
-        "integrity_hash": "INTEGRITY BLOCK HASH (SHA-256):",
-        "public_key": "SOVEREIGN SYSTEM PUBLIC KEY:",
-        "audit_metric": "AUDIT METRIC: STOCHASTIC DECAY MODEL",
-        
-        "sec1_titulo": "1. PHYSIOLOGICAL TELEMETRY & FATIGUE INPUTS (REAL-TIME C2)",
-        "t1_l1_nome": "CDE Fatigue Score (Sensor)",
-        "t1_l1_desc": "Dynamic index coupled with chronobiology, temperature, and facial micro-movements.",
-        "t1_l2_nome": "Circadian Modulator / Stress",
-        "t1_l2_desc": "Exogenous multiplying factor extracted directly from the Tier-1 fatigue engine.",
-        "t1_l3_nome": "Environmental Conditions (Temp / RH)",
-        "t1_l3_desc": "Thermal and hygrometric telemetry collected in real time by the ecosystem.",
-        
-        "sec2_titulo": "2. GEOMETRIC DEFORMATION MATRIX & FALL VECTOR (NON-LINEAR CDE)",
-        "sec2_desc": "Differential geometry mapping of deep myofascial tension lines and loss of volumetric anchoring.",
-        "t2_l1_nome": "Malar-Mandible Euclidean Distance",
-        "t2_l1_desc": "Absolute 3D mapping of osteofacial support vectors and deep fat pads.",
-        "t2_l2_nome": "Predictive Structural Coefficient (CDE)",
-        "t2_l2_desc": "Rigorous elastic integrity index calculated via a non-linear exponential model.",
-        "t2_l3_nome": "Critical Support Deficit",
-        "t2_l3_desc": "Active gravitational ptosis vector without preventive actuarial governance.",
-        
-        "sec3_titulo": "3. DEPRECIATION ANALYSIS & IMAGE CAPITAL VALUATION (ASSET DECAY)",
-        "sec3_desc": "Actuarial quantification of value erosion on intangible assets and executive market presence.",
-        "t3_l1_nome": "Annual Geometric Depreciation Rate",
-        "t3_l1_desc": "Speed of aesthetic capital loss under a bodily stress multiplying factor.",
-        "t3_l2_nome": "Image Capital Valuation",
-        "t3_l2_desc": "Estimated intangible asset based on global corporate net worth under management.",
-        "t3_l3_nome": "15-Year Asset Loss Risk",
-        "t3_l3_desc": "Projected erosion of reputational value resulting from biological aging without shielding.",
-        
-        "sec4_titulo": "4. VALUATION ENGINEERING & ACTIVE SHIELDING RETURN (ROI)",
-        "t4_l1_nome": "C2 Structure Setup Cost",
-        "t4_l1_desc": "Allocation for regenerative cellular engineering and Tier-1 high-performance protocols.",
-        "t4_l2_nome": "Mitigated & Avoided Loss",
-        "t4_l2_desc": "Intangible asset protection guaranteed by the sovereign predictive model over 15 years.",
-        "t4_l3_nome": "Absolute Return Rate (ROI)",
-        "t4_l3_desc": "Net financial return generated by the sovereign preservation of image capital.",
-
-        "sec5_titulo": "5. SENSITIVITY ANALYSIS & PATRIMONIAL STRESS TESTING (STOCHASTIC RISK)",
-        "sec5_desc": "Real-time algorithmic simulation of image capital volatility under circadian stress vectors.",
-        "t5_l1_nome": "Buffered Scenario (C2 Shielding)",
-        "t5_l1_desc": "Maximum preservation of intangible assets resulting from immediate cellular stabilization.",
-        "t5_l2_nome": "Projected Scenario (Base Case)",
-        "t5_l2_desc": "Standard asset erosion computed based on current telemetry data.",
-        "t5_l3_nome": "Critical Stress (Biological Collapse)",
-        "t5_l3_desc": "Severe accelerated degradation driven by sleep deprivation and cortisol inflammatory peaks.",
-
-        "sec6_titulo": "6. INTEGRATED GOVERNANCE DIRECTIVES & TIER-1 ALLOCATION SCHEDULE",
-        "sec6_desc": "Immediate activation values for reputational asset retention and actuarial loss mitigation.",
-        "t6_l1_nome": "Module I: Base Circadian Calibration",
-        "t6_l1_desc": "Initial stabilization of ptosis vectors and microvascular fatigue in real time.",
-        "t6_l2_nome": "Module II: Active Platinum Shielding",
-        "t6_l2_desc": "Premium deep cellular engineering protocol and Tier-1 mitochondrial optimization.",
-        "t6_l3_nome": "Module III: Perpetual C2 Governance",
-        "t6_l3_desc": "Continuous 24/7 computational monitoring with cryptographic integrity protection.",
-
-        "sec7_titulo": "7. SECURITY ANCHORING & ACTUARIAL GUARANTEES (SLAS)",
-        "sec7_desc": "Contractually guaranteed service levels for biometric stability preservation.",
-        "t7_l1_nome": "Structural Retention SLA",
-        "t7_l1_desc": "Mathematical guarantee of elastic anchoring and advanced ptosis prevention.",
-        "t7_l2_nome": "Total Insured Value (15 Years)",
-        "t7_l2_desc": "Global amount under Tier-1 sovereign predictive policy.",
-        "t7_l3_nome": "PQC Cryptography Indeductible",
-        "t7_l3_desc": "Data security and record immutability in post-quantum standard.",
-
-        "sec8_titulo": "8. PRÓXIMOS PASSOS E CALL TO ACTION OPERACIONAL",
-        "sec8_desc": "Immediate guidelines for activating the UHNW executive protocol.",
-        "t8_l1_nome": "C2 Identity Homologation",
-        "t8_l1_desc": "Confirmation of sovereign credentials and dashboard access release.",
-        "t8_l2_nome": "Setup da Infraestrutura Local",
-        "t8_l2_desc": "Installation of offline modules and thermal sensor calibration.",
-        "t8_l3_nome": "Executive Ratification",
-        "t8_l3_desc": "Digital signature and immediate start of 24/7 monitoring."
-    }
+        "th_indicador": "INDICATOR / PARAMETER",
+        "th_valor": "VALUE / STATUS",
+        "th_analise": "TECHNICAL ANALYSIS",
+        "sufixo_aa": "p.a.",
+        "status_ativo": "ACTIVE / C2",
+        "status_pronto": "READY",
+        "status_aprovado": "APPROVED",
+        "doc_titulo_pdf": "Executive ROI & Capital Valuation (A4)",
+        "marca_principal": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
+        "marca_subtitulo": "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •",
+    },
 }
 
 
-class SovereignSecureCanvas(canvas.Canvas):
-    def __init__(self, *args, **kwargs):
-        super(SovereignSecureCanvas, self).__init__(*args, **kwargs)
-        self._saved_page_states = []
+def _num(valor: Any, padrao: float = 0.0) -> float:
+    try:
+        v = float(valor)
+        if v != v:
+            return float(padrao)
+        return v
+    except Exception:
+        return float(padrao)
 
-    def showPage(self):
-        self._saved_page_states.append(dict(self.__dict__))
-        self._startPage()
 
-    def save(self):
-        for state in self._saved_page_states:
-            self.__dict__.update(state)
-            self.draw_security_infrastructure()
-            super(SovereignSecureCanvas, self).showPage()
-        super(SovereignSecureCanvas, self).save()
-
-    def draw_security_infrastructure(self):
-        self.saveState()
-        self.setFont("Helvetica-Bold", 36)
-        self.setFillColor(colors.HexColor("#B8860B"), alpha=0.03) 
-        self.translate(300, 400)
-        self.rotate(45)
-        self.drawCentredString(0, 0, "MONACO TIER-1 • EXECUTIVE PLATINUM")
-        self.restoreState()
+def _formatar_eur(valor: Any, lang: str = "PT") -> str:
+    v = _num(valor, 0.0)
+    if str(lang).upper().startswith("EN"):
+        return f"€ {v:,.2f}"
+    return f"€ {v:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
 
 class C2SovereignROIEngine:
-    def __init__(self, 
-                 chave_publica_sistema: str = "TTC-KEY-MONACO-SECURE-9948", 
-                 titular: Optional[str] = None, 
-                 idade: int = 35, 
-                 patrimonio_liquido_eur: float = 1000000.0, 
-                 fator_estresse_biologico: Optional[float] = None, 
-                 custo_setup_estrutura_eur: float = 75000.0,
-                 auditor_lider: str = "THIERRY TCC",
-                 market_segment: str = "Tecnologia e Inovação",
-                 horizon_years: int = 10,
-                 telemetria: Optional[dict] = None,
-                 lang: str = "PT"):
-        
-        self.telemetria_externa = telemetria or {}
-        
-        resolvedor_nome = titular or self.telemetria_externa.get('nome_cliente') or self.telemetria_externa.get('nome') or memoria.ler_dados("nome_cliente") or memoria.ler_dados("titular") or "CLIENTE UHNW"
-        self.titular = resolvedor_nome.upper()
-        
-        self.auditor = auditor_lider.upper()
-        self.public_key = chave_publica_sistema
-        self.idade = idade
-        self.net_worth = patrimonio_liquido_eur
-        self.custo_setup = custo_setup_estrutura_eur
-        self.market_segment = market_segment
-        self.horizon_years = horizon_years
-        self.lang = lang.upper() if lang and isinstance(lang, str) else "PT"
-        if self.lang not in TEXTOS_ROI:
-            self.lang = "PT"
-            
-        dados_fadiga_memoria = memoria.ler_dados("dados_fadiga") or memoria.ler_dados(f"historico_fadiga_{self.titular}") or {}
-        
-        if fator_estresse_biologico is not None:
-            self.estresse = min(1.0, max(0.0, fator_estresse_biologico))
-            self.score_fadiga_sensor = dados_fadiga_memoria.get("score_fadiga", self.estresse * 100.0)
-            self.fator_circadiano = dados_fadiga_memoria.get("fator_circadiano", 1.0)
-        else:
-            score_sensor = dados_fadiga_memoria.get("score_fadiga", 25.0)
-            self.score_fadiga_sensor = score_sensor
-            self.estresse = min(1.0, max(0.0, score_sensor / 100.0))
-            self.fator_circadiano = dados_fadiga_memoria.get("fator_circadiano", 1.0)
-            
-        self.temp_ambiente = dados_fadiga_memoria.get("clima_referencia", {}).get("temp", 27.0)
-        self.umi_ambiente = dados_fadiga_memoria.get("clima_referencia", {}).get("umi", 60.0)
-        self.hash_fadiga_sensor = dados_fadiga_memoria.get("integrity_hash", "PENDING-SYNC")
+    """Motor de auditoria financeira e preservacao de capital de imagem (Motor 2 - A4 - Fundo Claro)."""
 
-        self.timestamp = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S UTC")
-        
-        fator_aceleracao = 0.012 * (1.0 + self.estresse * 1.5)
-        self.cde = 100.0 * math.exp(-fator_aceleracao * max(0, self.idade - 25))
-        self.cde = max(35.0, min(100.0, self.cde))
-        self.deficit_sustentacao = 100.0 - self.cde
-        
-        self.asset_decay_rate = (self.deficit_sustentacao / 10.0) * (1.0 + (self.estresse * 0.8))
-        percentual_imagem = 0.03 + (0.04 * (1.0 - (self.idade / 100.0)))
-        self.image_capital = self.net_worth * percentual_imagem
-        
-        self.perda_capital_15_anos = self.image_capital * (1.0 - math.exp(-0.05 * self.deficit_sustentacao))
-        self.perda_mitigada_evitada = self.perda_capital_15_anos * 0.92
-        self.roi_absoluto = ((self.perda_mitigada_evitada - self.custo_setup) / self.custo_setup) * 100.0
-        
-        payload_dados = f"{self.titular}|{self.net_worth:.2f}|{self.cde:.4f}|{self.perda_capital_15_anos:.2f}|{self.public_key}"
-        self.audit_hash = hashlib.sha256(payload_dados.encode('utf-8')).hexdigest().upper()
+    def __init__(
+        self,
+        holder: str = "CLIENTE UHNW",
+        idade: int = 45,
+        lang: str = "PT",
+        dados_caso: Optional[Dict[str, Any]] = None,
+        market_segment: Optional[str] = None,
+        cor_marca_dagua: str = "#046A38",
+        **kwargs: Any,
+    ):
+        dados: Dict[str, Any] = dict(dados_caso or {})
+        if market_segment is not None and "market_segment" not in dados:
+            dados["market_segment"] = market_segment
+        for chave, valor in kwargs.items():
+            if valor is not None and chave not in dados:
+                dados[chave] = valor
 
-    def formatar_moeda_eur(self, valor: float) -> str:
-        return f"€ {valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+        idioma_raw: str = str(lang or dados.get("lang") or "PT").strip().upper()
+        self.lang: str = "EN" if idioma_raw.startswith("EN") else "PT"
+        self.t: Dict[str, str] = obter_textos_roi(self.lang)
+        self.ui: Dict[str, str] = _TEXTOS_MOTOR[self.lang]
+        self.cor_marca_dagua: str = str(dados.get("cor_marca_dagua") or cor_marca_dagua or "#046A38")
 
-    def _obter_texto_comparativo_final(self) -> str:
-        if self.lang == "EN":
-            return f"""
-            <b>Comparative Executive Audit Summary ({self.titular}):</b> Integrating real-time biometric fatigue telemetry (Score: {self.score_fadiga_sensor:.1f}%, Circadian Factor: {self.fator_circadiano}x) and complete Tier-1 governance, the compliance framework deployed for <i>{self.titular}</i> secures multi-faceted capital preservation across <i>{self.market_segment}</i>, guaranteeing absolute market dominance.
-            """
-        else:
-            return f"""
-            <b>Síntese Comparativa de Auditoria Executiva ({self.titular}):</b> Integrando a telemetria de fadiga em tempo real (Score: {self.score_fadiga_sensor:.1f}%, Fator Circadiano: {self.fator_circadiano}x) e a governança Tier-1 completa, o modelo aplicado a <i>{self.titular}</i> assegura uma blindagem patrimonial sem precedentes no setor de <i>{self.market_segment}</i>, consolidando liderança perpétua.
-            """
+        titular_bruto = str(dados.get("holder") or holder or ("UHNW CLIENT" if self.lang == "EN" else "CLIENTE UHNW")).strip()
+        self.holder: str = self._txt(titular_bruto)
+        self.idade: int = int(_num(dados.get("idade", idade), 45))
 
-    def gerar_relatorio_roi(self, caminho_pdf: str, lang: str = "PT") -> str:
-        if lang:
-            self.lang = lang.upper()
-            if self.lang not in TEXTOS_ROI:
-                self.lang = "PT"
-
-        txt = TEXTOS_ROI[self.lang]
-        
-        # Margens otimizadas de 45pt para dar folga exata na folha A4
-        doc = SimpleDocTemplate(
-            caminho_pdf,
-            pagesize=A4,
-            rightMargin=45, leftMargin=45, topMargin=45, bottomMargin=45
+        segmento_padrao = "Technology & Innovation" if self.lang == "EN" else "Tecnologia e Inovação"
+        self.market_segment: str = self._txt(str(dados.get("market_segment") or segmento_padrao).strip())
+        self.auditor: str = self._txt(
+            str(dados.get("auditor") or "Thierry Technology Concept Global").strip()
         )
-        
-        styles = getSampleStyleSheet()
-        
-        MONACO_NAVY = colors.HexColor('#0A1128')
-        SOVEREIGN_GOLD = colors.HexColor('#B8860B')   
-        EXCELENCIA_VERDE = colors.HexColor('#00875A') 
-        DARK_TEXT = colors.HexColor('#1E293B')        
-        CARD_BG = colors.HexColor('#F8FAFC')          
-        CARD_BORDER = colors.HexColor('#CBD5E1')      
-        TABLE_HEADER_BG = colors.HexColor('#F1F5F9')  
-        
-        estilo_titulo_solto = ParagraphStyle('MaxTitleSolto', parent=styles['Heading1'], fontName='Helvetica-Bold', fontSize=12, leading=14, textColor=MONACO_NAVY, alignment=1, spaceAfter=2)
-        estilo_sub_solto = ParagraphStyle('MaxSubSolto', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=7, leading=9, textColor=SOVEREIGN_GOLD, alignment=1, spaceAfter=2)
-        estilo_meta_solto = ParagraphStyle('MaxMetaSolto', parent=styles['Normal'], fontName='Helvetica', fontSize=6.5, leading=8.5, textColor=colors.HexColor('#333333'), alignment=1, spaceAfter=4)
-        
-        estilo_secao = ParagraphStyle('MaxSec', parent=styles['Heading2'], fontName='Helvetica-Bold', fontSize=7, textColor=MONACO_NAVY, spaceBefore=3, spaceAfter=2)
-        estilo_texto = ParagraphStyle('MaxText', parent=styles['Normal'], fontName='Helvetica', fontSize=5.5, leading=7.5, textColor=DARK_TEXT, spaceAfter=2)
-        
-        # Estilos de texto com fonte reduzida cirurgicamente para não estourar as caixas
-        estilo_tabela = ParagraphStyle('MaxTab', parent=styles['Normal'], fontName='Helvetica', fontSize=4.8, textColor=DARK_TEXT, leading=6.5)
-        estilo_tabela_bold = ParagraphStyle('MaxTabBold', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=4.8, textColor=MONACO_NAVY, leading=6.5)
-        estilo_tabela_verde = ParagraphStyle('MaxTabGreen', parent=styles['Normal'], fontName='Helvetica-Bold', fontSize=4.8, textColor=EXCELENCIA_VERDE, leading=6.5)
-        estilo_comparativo = ParagraphStyle('MaxComp', parent=styles['Normal'], fontName='Helvetica', fontSize=5.8, textColor=DARK_TEXT, leading=8, spaceBefore=3, spaceAfter=2)
 
-        story: List[Flowable] = []
+        self.cde: float = _num(dados.get("cde"), 78.5)
+        self.estresse: float = _num(dados.get("estresse"), 0.22)
+        self.temperatura: float = _num(dados.get("temperatura"), 24.5)
+        self.umidade: float = _num(dados.get("umidade"), 58.0)
 
-        story.append(Paragraph(txt["doc_titulo"], estilo_titulo_solto))
-        story.append(Paragraph(txt["doc_subtitulo"], estilo_sub_solto))
-        story.append(Paragraph(f"<b>{txt['meta_emissao']}</b> {self.timestamp} | <b>{txt['meta_titular']}</b> {self.titular} ({txt['meta_idade']} {self.idade}) | <b>{txt['meta_auditor']}</b> {self.auditor}", estilo_meta_solto))
-        story.append(Spacer(1, 2))
+        self.distancia_malar_mandibula: float = _num(dados.get("distancia_malar_mandibula"), 46.8)
+        self.deficit_sustentacao: float = _num(
+            dados.get("deficit_sustentacao"),
+            max(4.0, round(100.0 - self.cde, 1)),
+        )
 
-        elementos_bloco_total = [
-            Paragraph(f"<b>{txt['block_auth']}</b> SYSTEM_SEC_C2_PREDICTIVE_V4 // <b>{txt['integrity_hash']}</b> <font color='#00875A'>{self.audit_hash}</font><br/>"
-                      f"<b>{txt['public_key']}</b> {self.public_key} // <b>Sensor Hash:</b> {self.hash_fadiga_sensor[:16]}...", 
-                      ParagraphStyle('CryptoLight', parent=styles['Normal'], fontName='Courier-Bold', fontSize=4.5, textColor=MONACO_NAVY, leading=6, spaceAfter=2)),
-            Spacer(1, 2),
-            
-            Paragraph(txt["sec1_titulo"], estilo_secao),
+        self.asset_decay_rate: float = _num(dados.get("asset_decay_rate"), 8.4)
+        self.image_capital: float = _num(dados.get("image_capital"), 1250000.0)
+        self.perda_capital_15_anos: float = _num(
+            dados.get("perda_capital_15_anos"),
+            self.image_capital * min(0.85, (self.asset_decay_rate / 100.0) * 6.5),
+        )
+
+        self.custo_setup: float = _num(dados.get("custo_setup"), 75000.0)
+        self.perda_mitigada_evitada: float = _num(
+            dados.get("perda_mitigada_evitada"),
+            max(self.custo_setup * 2.5, self.perda_capital_15_anos * 0.72),
+        )
+        self.roi_absoluto: float = _num(
+            dados.get("roi_absoluto"),
+            ((self.perda_mitigada_evitada - self.custo_setup) / max(1.0, self.custo_setup)) * 100.0,
+        )
+
+        self.cenario_amortecido: float = _num(
+            dados.get("cenario_amortecido"),
+            self.perda_capital_15_anos * 0.25,
+        )
+        self.cenario_base: float = _num(
+            dados.get("cenario_base"),
+            self.perda_capital_15_anos * 0.65,
+        )
+        self.cenario_critico: float = _num(
+            dados.get("cenario_critico"),
+            self.perda_capital_15_anos * (1.0 + self.estresse),
+        )
+
+        self.modulo_1: float = _num(dados.get("modulo_1"), 18000.0)
+        self.modulo_2: float = _num(dados.get("modulo_2"), 32000.0)
+        self.modulo_3: float = _num(dados.get("modulo_3"), 25000.0)
+
+        self.sla_retencao: float = _num(
+            dados.get("sla_retencao"),
+            max(90.0, 100.0 - self.deficit_sustentacao * 0.12),
+        )
+        self.valor_assegurado_15a: float = _num(
+            dados.get("valor_assegurado_15a"),
+            self.perda_mitigada_evitada,
+        )
+        self.dedutivel_pqc: float = _num(dados.get("dedutivel_pqc"), 0.0)
+
+        base_hash: str = f"{self.holder}|{self.idade}|{self.cde}|{self.roi_absoluto}|{self.market_segment}"
+        self.audit_hash: str = str(
+            dados.get("audit_hash") or hashlib.sha256(base_hash.encode("utf-8")).hexdigest()
+        )
+        self.public_key: str = str(
+            dados.get("public_key") or f"PUB-C2-{self.audit_hash[:16].upper()}"
+        )
+        self.block_auth: str = str(
+            dados.get("block_auth") or f"AUTH-GLOBAL-{self.audit_hash[16:28].upper()}"
+        )
+
+    def _txt(self, valor: Any) -> str:
+        if valor is None:
+            return ""
+        s = str(valor)
+        if self.lang == "EN":
+            s = _ttc_limpar_texto(s, lang="EN")
+        return s
+
+    def _get_t(self, chave: str) -> str:
+        return self._txt(self.t.get(chave, chave))
+
+    def _desenhar_marca_dagua(self, canvas: Canvas, doc: SimpleDocTemplate) -> None:
+        titulo_principal = self._txt(self.ui["marca_principal"])
+        subtitulo = self._txt(self.ui["marca_subtitulo"])
+
+        if callable(_padrao_wm_fn):
+            try:
+                _padrao_wm_fn(
+                    canvas,
+                    doc,
+                    titulo=titulo_principal,
+                    subtitulo=subtitulo,
+                    cor_hex=self.cor_marca_dagua,
+                )
+                return
+            except TypeError:
+                try:
+                    _padrao_wm_fn(canvas, doc)
+                    return
+                except Exception:
+                    pass
+            except Exception:
+                pass
+
+        cor_base = colors.HexColor(self.cor_marca_dagua or "#046A38")
+        eh_ouro = str(self.cor_marca_dagua or "").strip().lower() in ("#8c6d3f", "ouro", "ouro_champanhe")
+        alpha_titulo = 0.070 if eh_ouro else 0.060
+        alpha_sub = 0.085 if eh_ouro else 0.075
+
+        for pos_y in (A4_ALTURA_PT * 0.77, A4_ALTURA_PT * 0.50, A4_ALTURA_PT * 0.23):
+            canvas.saveState()
+            canvas.translate(A4_LARGURA_PT / 2.0, pos_y)
+            canvas.rotate(35)
+            canvas.setFillColor(cor_base)
+            if hasattr(canvas, "setFillAlpha"):
+                canvas.setFillAlpha(alpha_titulo)
+            canvas.setFont("Helvetica-Bold", 16)
+            canvas.drawCentredString(0, 8, titulo_principal)
+            if hasattr(canvas, "setFillAlpha"):
+                canvas.setFillAlpha(alpha_sub)
+            canvas.setFont("Helvetica-Bold", 9)
+            canvas.drawCentredString(0, -7, subtitulo)
+            canvas.restoreState()
+
+    def _estilos(self) -> Dict[str, ParagraphStyle]:
+        base = getSampleStyleSheet()
+        return {
+            "titulo": ParagraphStyle(
+                "ROI_A4_Titulo",
+                parent=base["Heading1"],
+                fontName="Helvetica-Bold",
+                fontSize=12.5,
+                leading=15.5,
+                textColor=TITULO_CLARO,
+                spaceAfter=2,
+            ),
+            "subtitulo": ParagraphStyle(
+                "ROI_A4_Subtitulo",
+                parent=base["Normal"],
+                fontName="Helvetica",
+                fontSize=7.2,
+                leading=9.8,
+                textColor=SUBTEXTO_CLARO,
+                spaceAfter=6,
+            ),
+            "meta": ParagraphStyle(
+                "ROI_A4_Meta",
+                parent=base["Normal"],
+                fontName="Helvetica",
+                fontSize=7.2,
+                leading=9.8,
+                textColor=TEXTO_CLARO,
+                spaceAfter=3,
+            ),
+            "secao": ParagraphStyle(
+                "ROI_A4_Secao",
+                parent=base["Heading2"],
+                fontName="Helvetica-Bold",
+                fontSize=8.8,
+                leading=11.5,
+                textColor=TITULO_CLARO,
+                spaceBefore=8,
+                spaceAfter=2,
+            ),
+            "desc": ParagraphStyle(
+                "ROI_A4_Desc",
+                parent=base["Normal"],
+                fontName="Helvetica",
+                fontSize=7.2,
+                leading=9.6,
+                textColor=SUBTEXTO_CLARO,
+                spaceAfter=4,
+            ),
+            "th": ParagraphStyle(
+                "ROI_A4_TH",
+                parent=base["Normal"],
+                fontName="Helvetica-Bold",
+                fontSize=7.1,
+                leading=9.2,
+                textColor=TITULO_CLARO,
+            ),
+            "td_b": ParagraphStyle(
+                "ROI_A4_TDB",
+                parent=base["Normal"],
+                fontName="Helvetica-Bold",
+                fontSize=7.0,
+                leading=9.2,
+                textColor=TITULO_CLARO,
+            ),
+            "td_verde": ParagraphStyle(
+                "ROI_A4_TDVerde",
+                parent=base["Normal"],
+                fontName="Helvetica-Bold",
+                fontSize=7.0,
+                leading=9.2,
+                textColor=VERDE_METRICA,
+            ),
+            "td_ardosia": ParagraphStyle(
+                "ROI_A4_TDArdosia",
+                parent=base["Normal"],
+                fontName="Helvetica-Bold",
+                fontSize=7.0,
+                leading=9.2,
+                textColor=ARDOSIA_METRICA,
+            ),
+            "td": ParagraphStyle(
+                "ROI_A4_TD",
+                parent=base["Normal"],
+                fontName="Helvetica",
+                fontSize=7.0,
+                leading=9.2,
+                textColor=TEXTO_CLARO,
+            ),
+        }
+
+    def _estilo_valor(self, chave_metrica: str, est: Dict[str, ParagraphStyle]) -> ParagraphStyle:
+        if chave_metrica in CHAVES_VERDE:
+            return est["td_verde"]
+        if chave_metrica in CHAVES_ARDOSIA:
+            return est["td_ardosia"]
+        return est["td_b"]
+
+    def _tabela_secao(
+        self,
+        titulo_key: str,
+        desc_key: Optional[str],
+        linhas: List[tuple],
+        est: Dict[str, ParagraphStyle],
+    ) -> List[Any]:
+        blocos: List[Any] = [Paragraph(self._get_t(titulo_key), est["secao"])]
+        if desc_key and self.t.get(desc_key):
+            blocos.append(Paragraph(self._get_t(desc_key), est["desc"]))
+
+        col_indicador: float = round(LARGURA_UTIL_A4_PT * 0.34, 1)
+        col_valor: float = round(LARGURA_UTIL_A4_PT * 0.20, 1)
+        col_analise: float = round(LARGURA_UTIL_A4_PT - col_indicador - col_valor, 1)
+
+        dados_tab: List[List[Any]] = [
+            [
+                Paragraph(self._txt(self.ui["th_indicador"]), est["th"]),
+                Paragraph(self._txt(self.ui["th_valor"]), est["th"]),
+                Paragraph(self._txt(self.ui["th_analise"]), est["th"]),
+            ]
         ]
-        
-        # LARGURAS GEOMETRICAMENTE CALIBRADAS: 120 + 75 + 285 = 480 pt (Encaixe perfeito na caixa de 485 pt)
-        COL_W1, COL_W2, COL_W3 = 120, 75, 285
+        for nome_k, valor_txt, desc_k in linhas:
+            estilo_val = self._estilo_valor(nome_k, est)
+            dados_tab.append(
+                [
+                    Paragraph(self._get_t(nome_k), est["td_b"]),
+                    Paragraph(self._txt(valor_txt), estilo_val),
+                    Paragraph(self._get_t(desc_k), est["td"]),
+                ]
+            )
 
-        tabela_1_data = [
-            [Paragraph(txt["t1_l1_nome"], estilo_tabela_bold), Paragraph(f"{self.score_fadiga_sensor:.1f}%", estilo_tabela_verde), Paragraph(txt["t1_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t1_l2_nome"], estilo_tabela_bold), Paragraph(f"{self.fator_circadiano}x (Estresse: {self.estresse*100:.1f}%)", estilo_tabela), Paragraph(txt["t1_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t1_l3_nome"], estilo_tabela_bold), Paragraph(f"{self.temp_ambiente}°C | UR {self.umi_ambiente}%", estilo_tabela), Paragraph(txt["t1_l3_desc"], estilo_tabela)]
+        tabela = Table(dados_tab, colWidths=[col_indicador, col_valor, col_analise])
+        tabela.setStyle(
+            TableStyle(
+                [
+                    ("BACKGROUND", (0, 0), (-1, 0), FUNDO_TABELA_CLARO),
+                    ("ROWBACKGROUNDS", (0, 1), (-1, -1), [LINHA_CLARA_1, LINHA_CLARA_2]),
+                    ("BOX", (0, 0), (-1, -1), 0.5, BORDA_CLARA),
+                    ("INNERGRID", (0, 0), (-1, -1), 0.35, BORDA_CLARA),
+                    ("LINEBELOW", (0, 0), (-1, 0), 1.0, OURO_DETALHE),
+                    ("TOPPADDING", (0, 0), (-1, -1), 3.5),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 5.0),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 5.0),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                ]
+            )
+        )
+        blocos.append(tabela)
+        return blocos
+
+    def construir_story(self) -> List[Any]:
+        est = self._estilos()
+        data_emissao: str = datetime.now().strftime("%d/%m/%Y %H:%M")
+        fmt = lambda v: _formatar_eur(v, self.lang)
+
+        story: List[Any] = [
+            Paragraph(self._get_t("doc_titulo"), est["titulo"]),
+            Paragraph(self._get_t("doc_subtitulo"), est["subtitulo"]),
+            Paragraph(
+                self._txt(
+                    f"<b>{self._get_t('meta_titular')}</b> <font color='#065F46'><b>{self.holder.upper()}</b></font> • "
+                    f"<b>{self._get_t('meta_idade')}</b> {self.idade} • "
+                    f"<b>{self._get_t('meta_emissao')}</b> {data_emissao} • "
+                    f"<b>{self._get_t('meta_auditor')}</b> {self.auditor}"
+                ),
+                est["meta"],
+            ),
+            Paragraph(
+                self._txt(
+                    f"<b>{self._get_t('block_auth')}</b> {self.block_auth} • "
+                    f"<b>{self._get_t('integrity_hash')}</b> {self.audit_hash[:24]}... • "
+                    f"<b>{self._get_t('public_key')}</b> {self.public_key}"
+                ),
+                est["desc"],
+            ),
         ]
-        t1 = Table(tabela_1_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t1.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t1)
-        
-        elementos_bloco_total.append(Paragraph(txt["sec2_titulo"], estilo_secao))
-        elementos_bloco_total.append(Paragraph(txt["sec2_desc"], estilo_texto))
-        
-        tabela_2_data = [
-            [Paragraph(txt["t2_l1_nome"], estilo_tabela_bold), Paragraph("78.2624 mm", estilo_tabela), Paragraph(txt["t2_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t2_l2_nome"], estilo_tabela_bold), Paragraph(f"{self.cde:.2f}%", estilo_tabela_verde), Paragraph(txt["t2_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t2_l3_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>{self.deficit_sustentacao:.2f}%</font>", estilo_tabela), Paragraph(txt["t2_l3_desc"], estilo_tabela)]
+
+        secoes: List[tuple] = [
+            (
+                "sec1_titulo",
+                None,
+                [
+                    ("t1_l1_nome", f"{self.cde:.1f} pts", "t1_l1_desc"),
+                    ("t1_l2_nome", f"{self.estresse * 100:.1f}%", "t1_l2_desc"),
+                    ("t1_l3_nome", f"{self.temperatura:.1f}°C / {self.umidade:.0f}%", "t1_l3_desc"),
+                ],
+            ),
+            (
+                "sec2_titulo",
+                "sec2_desc",
+                [
+                    ("t2_l1_nome", f"{self.distancia_malar_mandibula:.1f} mm", "t2_l1_desc"),
+                    ("t2_l2_nome", f"{self.cde:.1f}%", "t2_l2_desc"),
+                    ("t2_l3_nome", f"{self.deficit_sustentacao:.1f}%", "t2_l3_desc"),
+                ],
+            ),
+            (
+                "sec3_titulo",
+                "sec3_desc",
+                [
+                    ("t3_l1_nome", f"{self.asset_decay_rate:.2f}% {self._txt(self.ui['sufixo_aa'])}", "t3_l1_desc"),
+                    ("t3_l2_nome", fmt(self.image_capital), "t3_l2_desc"),
+                    ("t3_l3_nome", fmt(self.perda_capital_15_anos), "t3_l3_desc"),
+                ],
+            ),
+            (
+                "sec4_titulo",
+                None,
+                [
+                    ("t4_l1_nome", fmt(self.custo_setup), "t4_l1_desc"),
+                    ("t4_l2_nome", fmt(self.perda_mitigada_evitada), "t4_l2_desc"),
+                    ("t4_l3_nome", f"{self.roi_absoluto:+.1f}%", "t4_l3_desc"),
+                ],
+            ),
+            (
+                "sec5_titulo",
+                "sec5_desc",
+                [
+                    ("t5_l1_nome", fmt(self.cenario_amortecido), "t5_l1_desc"),
+                    ("t5_l2_nome", fmt(self.cenario_base), "t5_l2_desc"),
+                    ("t5_l3_nome", fmt(self.cenario_critico), "t5_l3_desc"),
+                ],
+            ),
+            (
+                "sec6_titulo",
+                "sec6_desc",
+                [
+                    ("t6_l1_nome", fmt(self.modulo_1), "t6_l1_desc"),
+                    ("t6_l2_nome", fmt(self.modulo_2), "t6_l2_desc"),
+                    ("t6_l3_nome", fmt(self.modulo_3), "t6_l3_desc"),
+                ],
+            ),
+            (
+                "sec7_titulo",
+                "sec7_desc",
+                [
+                    ("t7_l1_nome", f"{self.sla_retencao:.2f}%", "t7_l1_desc"),
+                    ("t7_l2_nome", fmt(self.valor_assegurado_15a), "t7_l2_desc"),
+                    ("t7_l3_nome", fmt(self.dedutivel_pqc), "t7_l3_desc"),
+                ],
+            ),
+            (
+                "sec8_titulo",
+                "sec8_desc",
+                [
+                    ("t8_l1_nome", self._txt(self.ui["status_ativo"]), "t8_l1_desc"),
+                    ("t8_l2_nome", self._txt(self.ui["status_pronto"]), "t8_l2_desc"),
+                    ("t8_l3_nome", self._txt(self.ui["status_aprovado"]), "t8_l3_desc"),
+                ],
+            ),
         ]
-        t2 = Table(tabela_2_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t2.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t2)
 
-        elementos_bloco_total.append(Paragraph(txt["sec3_titulo"], estilo_secao))
-        elementos_bloco_total.append(Paragraph(txt["sec3_desc"], estilo_texto))
-        
-        tabela_3_data = [
-            [Paragraph(txt["t3_l1_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>{self.asset_decay_rate:.2f}% a.a.</font>", estilo_tabela), Paragraph(txt["t3_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t3_l2_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>{self.formatar_moeda_eur(self.image_capital)}</font>", estilo_tabela), Paragraph(txt["t3_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t3_l3_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>{self.formatar_moeda_eur(self.perda_capital_15_anos)}</font>", estilo_tabela), Paragraph(txt["t3_l3_desc"], estilo_tabela)]
-        ]
-        t3 = Table(tabela_3_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t3.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t3)
+        for sec_k, desc_k, linhas in secoes:
+            story.extend(self._tabela_secao(sec_k, desc_k, linhas, est))
 
-        elementos_bloco_total.append(Paragraph(txt["sec4_titulo"], estilo_secao))
-        
-        tabela_4_data = [
-            [Paragraph(txt["t4_l1_nome"], estilo_tabela_bold), Paragraph(self.formatar_moeda_eur(self.custo_setup), estilo_tabela), Paragraph(txt["t4_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t4_l2_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>{self.formatar_moeda_eur(self.perda_mitigada_evitada)}</font>", estilo_tabela), Paragraph(txt["t4_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t4_l3_nome"], estilo_tabela_bold), Paragraph(f"{self.roi_absoluto:.2f}%", estilo_tabela_verde), Paragraph(txt["t4_l3_desc"], estilo_tabela)]
-        ]
-        t4 = Table(tabela_4_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t4.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t4)
+        if _grafico_fn is not None:
+            try:
+                payload_caso: Dict[str, Any] = {
+                    "holder": self.holder,
+                    "idade": self.idade,
+                    "lang": self.lang,
+                    "market_segment": self.market_segment,
+                    "cde": self.cde,
+                    "deficit_sustentacao": self.deficit_sustentacao,
+                    "asset_decay_rate": self.asset_decay_rate,
+                    "image_capital": self.image_capital,
+                    "perda_capital_15_anos": self.perda_capital_15_anos,
+                    "perda_mitigada_evitada": self.perda_mitigada_evitada,
+                    "custo_setup": self.custo_setup,
+                    "roi_absoluto": self.roi_absoluto,
+                    "estresse": self.estresse,
+                    "audit_hash": self.audit_hash,
+                }
+                blocos_grafico: List[Any] = _grafico_fn(
+                    indice_potencial=min(100.0, max(20.0, self.cde)),
+                    fator_conversao=max(0.8, min(1.5, 1.0 + (self.roi_absoluto / 1000.0))),
+                    largura_pt=LARGURA_UTIL_A4_PT,
+                    altura_pt=205.0,
+                    espaco_antes_pt=4.0,
+                    identificador=self.holder,
+                    dados_caso=payload_caso,
+                    lang=self.lang,
+                )
+                if blocos_grafico:
+                    story.append(PageBreak())
+                    story.extend(blocos_grafico)
+            except Exception:
+                pass
 
-        elementos_bloco_total.append(Paragraph(txt["sec5_titulo"], estilo_secao))
-        elementos_bloco_total.append(Paragraph(txt["sec5_desc"], estilo_texto))
-        
-        tabela_5_data = [
-            [Paragraph(txt["t5_l1_nome"], estilo_tabela_bold), Paragraph(f"<font color='#00875A'>Perda Reduzida (8%)</font>", estilo_tabela_verde), Paragraph(txt["t5_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t5_l2_nome"], estilo_tabela_bold), Paragraph(f"Perda Projetada (40%)", estilo_tabela), Paragraph(txt["t5_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t5_l3_nome"], estilo_tabela_bold), Paragraph(f"<font color='#C0392B'>Colapso Severo (75%)</font>", estilo_tabela), Paragraph(txt["t5_l3_desc"], estilo_tabela)]
-        ]
-        t5 = Table(tabela_5_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t5.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t5)
+        return story
 
-        elementos_bloco_total.append(Paragraph(txt["sec6_titulo"], estilo_secao))
-        elementos_bloco_total.append(Paragraph(txt["sec6_desc"], estilo_texto))
-        
-        tabela_6_data = [
-            [Paragraph(txt["t6_l1_nome"], estilo_tabela_bold), Paragraph("€ 25.000,00", estilo_tabela), Paragraph(txt["t6_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t6_l2_nome"], estilo_tabela_bold), Paragraph(self.formatar_moeda_eur(self.custo_setup), estilo_tabela_verde), Paragraph(txt["t6_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t6_l3_nome"], estilo_tabela_bold), Paragraph("€ 12.500,00 / a.a.", estilo_tabela), Paragraph(txt["t6_l3_desc"], estilo_tabela)]
-        ]
-        t6 = Table(tabela_6_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t6.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t6)
+    def gerar_pdf_bytes(self) -> bytes:
+        buffer = io.BytesIO()
+        doc = SimpleDocTemplate(
+            buffer,
+            pagesize=A4,
+            leftMargin=MARGEM_ESQUERDA_PT,
+            rightMargin=MARGEM_DIREITA_PT,
+            topMargin=MARGEM_SUPERIOR_PT,
+            bottomMargin=MARGEM_INFERIOR_PT,
+            title=self._txt(f"{self.ui['doc_titulo_pdf']} - {self.holder}"),
+        )
+        doc.build(
+            self.construir_story(),
+            onFirstPage=self._desenhar_marca_dagua,
+            onLaterPages=self._desenhar_marca_dagua,
+        )
+        return buffer.getvalue()
 
-        sla_retencao = max(85.0, 100.0 - (self.deficit_sustentacao * 0.15))
-        valor_total_protegido = self.perda_mitigada_evitada
-
-        elementos_bloco_total.append(Paragraph(txt["sec7_titulo"], estilo_secao))
-        tabela_7_data = [
-            [Paragraph(txt["t7_l1_nome"], estilo_tabela_bold), Paragraph(f"{sla_retencao:.2f}% SLA", estilo_tabela_verde), Paragraph(txt["t7_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t7_l2_nome"], estilo_tabela_bold), Paragraph(self.formatar_moeda_eur(valor_total_protegido), estilo_tabela), Paragraph(txt["t7_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t7_l3_nome"], estilo_tabela_bold), Paragraph("99.9999%", estilo_tabela), Paragraph(txt["t7_l3_desc"], estilo_tabela)]
-        ]
-        t7 = Table(tabela_7_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t7.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t7)
-
-        elementos_bloco_total.append(Paragraph(txt["sec8_titulo"], estilo_secao))
-        tabela_8_data = [
-            [Paragraph(txt["t8_l1_nome"], estilo_tabela_bold), Paragraph("Imediato", estilo_tabela), Paragraph(txt["t8_l1_desc"], estilo_tabela)],
-            [Paragraph(txt["t8_l2_nome"], estilo_tabela_bold), Paragraph("D+1 Técnico", estilo_tabela), Paragraph(txt["t8_l2_desc"], estilo_tabela)],
-            [Paragraph(txt["t8_l3_nome"], estilo_tabela_bold), Paragraph("Aprovação", estilo_tabela_verde), Paragraph(txt["t8_l3_desc"], estilo_tabela)]
-        ]
-        t8 = Table(tabela_8_data, colWidths=[COL_W1, COL_W2, COL_W3])
-        t8.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('ROWBACKGROUNDS', (0,0), (-1,-1), [TABLE_HEADER_BG, CARD_BG]),
-            ('BOX', (0,0), (-1,-1), 0.5, CARD_BORDER),
-            ('INNERGRID', (0,0), (-1,-1), 0.3, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 2.0),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 2.0),
-            ('LEFTPADDING', (0,0), (-1,-1), 4.0),
-            ('RIGHTPADDING', (0,0), (-1,-1), 4.0),
-            ('VALIGN', (0,0), (-1,-1), 'MIDDLE'),
-        ]))
-        elementos_bloco_total.append(t8)
-        elementos_bloco_total.append(Spacer(1, 3))
-
-        elementos_bloco_total.append(Paragraph(self._obter_texto_comparativo_final().strip(), estilo_comparativo))
-
-        # BLOCO MESTRE TOTAL COM LARGURA EXATA DE 485 pt (Alinhado com as margens de 45pt da página A4)
-        bloco_mestre_total = Table([[elementos_bloco_total]], colWidths=[485])
-        bloco_mestre_total.setStyle(TableStyle([
-            ('BACKGROUND', (0,0), (-1,-1), CARD_BG),
-            ('BOX', (0,0), (-1,-1), 1.0, CARD_BORDER),
-            ('TOPPADDING', (0,0), (-1,-1), 5),
-            ('BOTTOMPADDING', (0,0), (-1,-1), 5),
-            ('LEFTPADDING', (0,0), (-1,-1), 5),
-            ('RIGHTPADDING', (0,0), (-1,-1), 5),
-        ]))
-
-        story.append(bloco_mestre_total)
-        
-        doc.build(story, canvasmaker=SovereignSecureCanvas)
-        return caminho_pdf
-
-    def gerar_dossie(self, caminho_pdf: str, lang: str = "PT") -> str:
-        return self.gerar_relatorio_roi(caminho_pdf, lang)
-
-    def gerar_pdf(self, caminho_pdf: str, lang: str = "PT") -> str:
-        return self.gerar_relatorio_roi(caminho_pdf, lang)
-
-
-if __name__ == "__main__":
-    print("Testando motor Super Retorno Financeiro com Tópicos 1 a 8 integrados perfeitamente...")
-    engine = C2SovereignROIEngine(lang="PT")
-    saida = engine.gerar_pdf("super_retorno_financeiro_clean.pdf")
-    print(f"Relatório gerado com sucesso em: {saida}")
+    def gerar_pdf(self, caminho_saida: str) -> str:
+        os.makedirs(os.path.dirname(os.path.abspath(caminho_saida)), exist_ok=True)
+        pdf_bytes = self.gerar_pdf_bytes()
+        with open(caminho_saida, "wb") as f:
+            f.write(pdf_bytes)
+        return caminho_saida

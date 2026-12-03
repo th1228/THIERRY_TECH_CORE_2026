@@ -1,7 +1,41 @@
 # -*- coding: utf-8 -*-
+
+# _TTC_HOOK_SANITIZADOR_V2
+import re as _ttc_re
+
+def _ttc_limpar_texto(txt, lang="EN"):
+    if not isinstance(txt, str):
+        return txt
+    subs_bloq = [
+        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation", "cutaneous irritation"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    if str(lang).upper().startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomendacao\b", "recommendation"),
+            (r"\bdiagnostico\b", "assessment"),
+            (r"\bhidratacao\b", "hydration"),
+            (r"\bprojecao\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+            (r"\bcouro cabeludo\b", "scalp tissue"),
+            (r"\bqueda hair\b", "hair shedding"),
+        ]
+        for pat, rep in subs_en:
+            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
+    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
+    return txt
+
 """
-Módulo Oficial de Compliance e Auditoria - Thierry Technology Concept Global
-Validação Estrutural, Volumétrica e Relatório Consolidado Alinhado
+Modulo Oficial de Compliance e Auditoria - Thierry Technology Concept Global
+Validacao Estrutural, Volumetrica e Report Consolidado Alinhado
 """
 
 import os
@@ -12,7 +46,7 @@ import subprocess
 REPORT_FILE = "relatorio_compliance.txt"
 
 def obter_arquivos_producao():
-    """Identifica apenas os ficheiros de produção reais do projeto."""
+    """Identifica apenas os ficheiros de producao reais do projeto."""
     arquivos_alvo = []
     for root, dirs, files in os.walk('.'):
         if any(p in root for p in ['.git', '__pycache__', 'venv', '.vscode']):
@@ -26,13 +60,13 @@ def obter_arquivos_producao():
     return arquivos_alvo
 
 def auditar_ativos(arquivos, output):
-    """Executa a análise estrutural e volumetria dos ativos de código."""
+    """Executa a analysis estrutural e volumetria dos ativos de codigo."""
     output.write("="*80 + "\n")
-    output.write("1. ANÁLISE ESTRUTURAL E VOLUMETRIA DE ATIVOS (PRODUÇÃO)\n")
+    output.write("1. ANALYSIS ESTRUTURAL E VOLUMETRIA DE ATIVOS (PRODUCAO)\n")
     output.write("="*80 + "\n")
     
     if not arquivos:
-        output.write("\n[-] Nenhum ativo de produção localizado para análise.\n")
+        output.write("\n[-] Nenhum ativo de producao localizado para analysis.\n")
         return
 
     for arq in arquivos:
@@ -47,8 +81,8 @@ def auditar_ativos(arquivos, output):
         linhas_codigo = total_linhas - linhas_vazias - comentarios
         
         output.write(f"    - Total de Linhas: {total_linhas}\n")
-        output.write(f"    - Linhas de Código Efetivo: {linhas_codigo}\n")
-        output.write(f"    - Linhas de Comentários: {comentarios}\n")
+        output.write(f"    - Linhas de Codigo Efetivo: {linhas_codigo}\n")
+        output.write(f"    - Linhas de Comentarios: {comentarios}\n")
         
         with open(arq, "r", encoding="utf-8", errors="ignore") as f:
             origem = f.read()
@@ -58,10 +92,10 @@ def auditar_ativos(arquivos, output):
             classes = [n for n in ast.walk(arvore) if isinstance(n, ast.ClassDef)]
             
             output.write(f"    - Classes Mapeadas: {len(classes)}\n")
-            output.write(f"    - Funções Extraídas: {len(funcoes)}\n")
+            output.write(f"    - Funcoes Extraidas: {len(funcoes)}\n")
             
             res = subprocess.run([sys.executable, "-m", "py_compile", arq], capture_output=True, text=True)
-            status = "OK (Integridade Confirmada)" if res.returncode == 0 else "FALHA NA COMPILAÇÃO"
+            status = "OK (Integridade Confirmada)" if res.returncode == 0 else "FALHA NA COMPILACAO"
             output.write(f"    - Status de Integridade: {status}\n")
             
         except SyntaxError as e:
@@ -69,16 +103,16 @@ def auditar_ativos(arquivos, output):
         output.write("-" * 50 + "\n")
 
 def executar_seguranca(arquivos, output):
-    """Executa a verificação estática de segurança utilizando a lista limpa."""
+    """Executa a verificacao estatica de seguranca utilizando a lista limpa."""
     output.write("\n" + "="*80 + "\n")
-    output.write("2. AUDITORIA DE SEGURANÇA E COMPLIANCE INTERNACIONAL\n")
+    output.write("2. AUDITORIA DE SEGURANCA E COMPLIANCE INTERNACIONAL\n")
     output.write("="*80 + "\n")
     
     if not arquivos:
-        output.write("[*] Nenhum ficheiro para análise de segurança.\n")
+        output.write("[*] Nenhum ficheiro para analysis de seguranca.\n")
         return
 
-    output.write(f"[*] Executando varredura estática em {len(arquivos)} módulos limpos...\n\n")
+    output.write(f"[*] Executando varredura estatica em {len(arquivos)} modulos limpos...\n\n")
     
     try:
         comando = ["bandit"] + arquivos
@@ -88,18 +122,18 @@ def executar_seguranca(arquivos, output):
             if resultado.stdout.strip():
                 output.write(resultado.stdout)
             else:
-                output.write("[+] Status: Nenhuma violação detectada nos módulos auditados.\n")
+                output.write("[+] Status: Nenhuma violacao detectada nos modulos auditados.\n")
         else:
-            output.write("[-] A ferramenta retornou um aviso de execução.\n")
+            output.write("[-] A ferramenta retornou um aviso de execucao.\n")
             output.write(resultado.stderr)
             
     except FileNotFoundError:
-        output.write("[-] Ferramenta 'bandit' não localizada no ambiente Python.\n")
+        output.write("[-] Ferramenta 'bandit' nao localizada no ambiente Python.\n")
 
 def gerar_sumario_alinhado(arquivos):
-    """Gera um sumário executivo formatado em colunas alinhadas no terminal."""
+    """Gera um sumario executivo formatado em colunas alinhadas no terminal."""
     print("\n" + "="*85)
-    print("                    SUMÁRIO EXECUTIVO DE ATIVOS DE PRODUÇÃO")
+    print("                    SUMARIO EXECUTIVO DE ATIVOS DE PRODUCAO")
     print("="*85)
     print(f"{'FICHEIRO DE ATIVO':<50} | {'STATUS DE INTEGRIDADE':<30}")
     print("-" * 85)
@@ -113,7 +147,7 @@ def gerar_sumario_alinhado(arquivos):
             else:
                 status = "[!] FALHA DE SINTAXE"
         except (subprocess.SubprocessError, OSError):
-            status = "[X] ERRO CRÍTICO"
+            status = "[X] ERRO CRITICO"
             
         print(f"{arq:<50} | {status:<30}")
         status_lista.append((arq, status))
@@ -126,22 +160,22 @@ if __name__ == "__main__":
     
     ativos = obter_arquivos_producao()
     
-    with open(REPORT_FILE, "w", encoding="utf-8") as relatorio:
-        relatorio.write("="*80 + "\n")
-        relatorio.write("   RELATÓRIO OFICIAL DE COMPLIANCE - THIERRY TECHNOLOGY CONCEPT GLOBAL\n")
-        relatorio.write("="*80 + "\n")
+    with open(REPORT_FILE, "w", encoding="utf-8") as report:
+        report.write("="*80 + "\n")
+        report.write("   REPORT OFICIAL DE COMPLIANCE - THIERRY TECHNOLOGY CONCEPT GLOBAL\n")
+        report.write("="*80 + "\n")
         
-        auditar_ativos(ativos, relatorio)
-        executar_seguranca(ativos, relatorio)
+        auditar_ativos(ativos, report)
+        executar_seguranca(ativos, report)
         
-        relatorio.write("\n" + "="*80 + "\n")
-        relatorio.write("               FIM DO RELATÓRIO - AUDITORIA CONCLUÍDA COM SUCESSO\n")
-        relatorio.write("="*80 + "\n")
+        report.write("\n" + "="*80 + "\n")
+        report.write("               FIM DO REPORT - AUDITORIA CONCLUIDA COM SUCESSO\n")
+        report.write("="*80 + "\n")
 
-    # Exibe o relatório detalhado e logo abaixo o sumário alinhado no terminal
-    with open(REPORT_FILE, "r", encoding="utf-8") as relatorio:
-        print(relatorio.read())
+    # Exibe o report detalhado e logo abaixo o sumario alinhado no terminal
+    with open(REPORT_FILE, "r", encoding="utf-8") as report:
+        print(report.read())
         
     gerar_sumario_alinhado(ativos)
     
-    print(f"\n[+] SUCESSO! Relatório consolidado guardado em: {os.path.abspath(REPORT_FILE)}")
+    print(f"\n[+] SUCESSO! Report consolidado guardado em: {os.path.abspath(REPORT_FILE)}")

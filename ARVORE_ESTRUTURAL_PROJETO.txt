@@ -1,9 +1,10 @@
 ARVORE DO PROJETO: THIERRY_TECH_CORE_2026
-Gerado em: 2026-11-27 23:18:44
+Gerado em: 2026-12-02 22:00:19
 ============================================================================
 
 [DIR] THIERRY_TECH_CORE_2026/
     |-- .auditoria_integridade.json
+    |-- .auditoria_painéis_estado.json
     |-- .bandit
     |-- .env
     |-- .env.example
@@ -21,9 +22,16 @@ Gerado em: 2026-11-27 23:18:44
     |-- RELATORIO_ESTRATEGICO_7_PONTOS.md
     |-- Relatorio_Master_TCC.md
     |-- abertura_index.html
+    |-- achar_defense.py
     |-- apicar_memoria_mock.py
+    |-- aplicar_ajuste_final_trinca.py
+    |-- aplicar_cache_gerar_pdf.py
+    |-- arrumar_sovereign_en.py
+    |-- arrumar_tricologia.py
+    |-- arrumar_tricologia.py.bak_trico_ultra
+    |-- auditar_pdfs_bilinguis.py
     |-- auditar_pdfs_condicao.py
-    |-- auditoria_temp.py
+    |-- auditar_visual.py
     |-- biometria_resultado.json
     |-- blindagem_global.py
     |-- c2_async_wal_core.db
@@ -37,21 +45,42 @@ Gerado em: 2026-11-27 23:18:44
     |-- checklist_15_dias.json
     |-- config_pagamentos.py
     |-- contexto_biometrico.py
+    |-- contexto_biometrico.py.bak_trico_ultra
     |-- converter_prints_logging
+    |-- corrigir_e_embutir_tricologia.py
+    |-- corrigir_trinca_dossies.py
+    |-- corrigir_tudo_trico.py
+    |-- corrigir_tudo_trico.py.bak_trico_ultra
     |-- dados_biometricos.json
+    |-- diag_trico.py
+    |-- diag_trico.py.bak_trico_ultra
+    |-- diagnostico_fontes_pdfs.py
     |-- diagnostico_modulos_ttc.json
     |-- dossie_arquitetura.md
     |-- dossie_final.json
+    |-- dossie_modelagem_computacional_e_juridico.pdf
     |-- dossie_pitch_completo_global.txt
     |-- email_picth_envestidores.txt
     |-- engenheiro_senio_arvore_fechamento.py
     |-- estado_preditivo.json
     |-- estado_sistema.json
     |-- estilo_silicio-exato.py
+    |-- fechar_carta_modelagem_trico.py
+    |-- fechar_carta_modelagem_trico.py.bak_trico_ultra
+    |-- fechar_dossies_100.py
+    |-- fechar_idioma_espaco_trico.py
+    |-- fechar_idioma_espaco_trico.py.bak_trico_ultra
     |-- fechar_p2p_roi.py
     |-- fechar_p2p_tricologia.py
+    |-- fechar_p2p_tricologia.py.bak_trico_ultra
+    |-- fechar_trico_en.py
+    |-- fechar_trico_en.py.bak_trico_ultra
+    |-- focar_tricologia.py
+    |-- focar_tricologia.py.bak_trico_ultra
+    |-- gerador_pdf.py
     |-- gerar_dossie_advogado.py
     |-- gerar_env_exemple.py
+    |-- gerar_graficos_tricologia.py
     |-- glossario_tecnico.md
     |-- guardiao_organizador.py
     |-- historico_analises.csv
@@ -61,15 +90,24 @@ Gerado em: 2026-11-27 23:18:44
     |-- index_otimizado.html
     |-- ingestao_motor.py
     |-- iniciar.bat
+    |-- inpecionar_p1_trico.py
+    |-- inpecionar_p1_trico.py.bak_trico_ultra
+    |-- inspecionar_dic_tricologia.py
+    |-- inspecionar_dic_tricologia.py.bak_trico_ultra
     |-- investigar_zerados.py
     |-- joia_tecnologica.py
     |-- laudo_Paciente_Padrao.json
     |-- laudo_Thierry_Cliente.json
+    |-- limpar_escapes_tricologia.py
+    |-- limpar_escapes_tricologia.py.bak_trico_ultra
+    |-- limpeza_seguro_hnw.py
     |-- listar_nivel3_pendente.py
     |-- listar_stubs.py
+    |-- localizar_motor_dossies.py
     |-- log_hub.txt
     |-- log_performance.txt
     |-- main.py
+    |-- main.py.bak_cache
     |-- manifest.json
     |-- mapeamento_avaliação_real.txt
     |-- mapear_e_traduzir_10_cards.py
@@ -82,34 +120,55 @@ Gerado em: 2026-11-27 23:18:44
     |-- monitoramento_sistema.log
     |-- motor_biometrico_dados.json
     |-- organizador_biogemios.py
+    |-- organizador_c2_patches.py
     |-- organizador_classe_aa.py
     |-- organizador_mestre.py
+    |-- organizador_tricologia.py
+    |-- organizador_tricologia.py.bak_trico_ultra
+    |-- organizar_matriz.py
     |-- orquestrador_json.py
+    |-- padrao_pdf.py
     |-- parecer_avalista_mercado.json
+    |-- pdfs_test_scenario.py
     |-- protocolo_388.json
     |-- protocolo_monaco_log.txt
     |-- pyproject.toml
     |-- pyrightconfig.json
+    |-- recuperar_tricologia.py
+    |-- recuperar_tricologia.py.bak_trico_ultra
     |-- refinamento_executivo_final.py
     |-- relatorio_auditoria.txt
     |-- relatorio_i18n_cards.txt
     |-- relatorio_radar_completo.txt
     |-- reparador_pdf-iso.py
     |-- reparador_pdf_iso.py
+    |-- reparar_c2_solver_en.py
+    |-- reparar_layout_trico.py
+    |-- reparar_layout_trico.py.bak_trico_ultra
     |-- reparar_painel_visual.py
     |-- reparar_tricologia_ultra_avancada.py
+    |-- reparar_tudo_definitivo.py
     |-- requirements.txt
+    |-- restaurar_e_reparar_limpo.py
+    |-- resumo_tricologia_para_colar.txt
+    |-- saida_teste_super_roi_a4.pdf
     |-- sessao.json
     |-- sintese_executiva_mibo.json
     |-- sistema_en.mp3
     |-- sistema_pt.mp3
+    |-- super_reparador_dossies.py
     |-- super_retorno_financeiro_clean.pdf
     |-- thierry_tech_core.db
     |-- trocar nome.py
+    |-- validar_dossies_100.py
     |-- varredura_sistema_pdf.py
     |-- verificacao_final_programa.py
+    |-- verificar_latencia_pdf.py
     |-- verificar_tudo.py
-    |-- visagismo_estetica_roi.pdf
+    [DIR] .backup_limpeza/
+        |-- c2_sovereign_intelligence.py.20261201_205712.bak
+        |-- c2_sovereign_intelligence.py.20261201_205904.bak
+        |-- c2_sovereign_intelligence.py.20261201_205951.bak
     [DIR] Arquivos_TTC/
         |-- diagnostico_FRAME_CAPTURA_BIOMETRICA.jpg
         |-- diagnostico_Teste_Thierry.jpg
@@ -154,6 +213,9 @@ Gerado em: 2026-11-27 23:18:44
         |-- ttc_biometrics.sqbpro
     [DIR] _archive/
         |-- nivel5_arquivos_gigantes.json
+        [DIR] alertas_backup/
+            |-- index.html
+            |-- index_otimizado.html
         [DIR] nivel2_backups_testes/
             |-- atualizar_tricologia_ultra.py.bak_20261126_185659
             |-- auditor_conteudo_profundidade.py.bak
@@ -173,6 +235,7 @@ Gerado em: 2026-11-27 23:18:44
             |-- test_comercial_vendas.py
             |-- test_relatorios_auditoria.py
             |-- teste_p2p_tricologia_ultra.py
+            |-- teste_p2p_tricologia_ultra.py.bak_trico_ultra
             |-- teste_seguro_zerados.py
             |-- teste_seguro_zerados.py.bak
             [DIR] Documentos/
@@ -291,10 +354,13 @@ Gerado em: 2026-11-27 23:18:44
         |-- ajustar_4_fallbacks.py
         |-- aplicar_global_mercado.py
         |-- aplicar_i18n_cards.py
+        |-- aplicar_marca_dagua_c2.py
         |-- aplicar_memoria_tricologia.py
+        |-- aplicar_memoria_tricologia.py.bak_trico_ultra
         |-- aplicar_patch_auditor.py
         |-- aplicar_patch_c2.py
         |-- atualizar_tricologia_ultra.py
+        |-- atualizar_tricologia_ultra.py.bak_trico_ultra
         |-- auditor__monaco_ master.py
         |-- auditor_conteudo_profundidade.py
         |-- auditor_documentacao_mibo.py
@@ -321,6 +387,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- auditoria_seguranca_security.py
         |-- auditoria_sistema.py
         |-- auditoria_sistema_auditoria_global.py
+        |-- auditoria_temp.py
         |-- auditoria_total.py
         |-- auditoria_total_profundo.py
         |-- corrigir_import_visagismo_roi.py
@@ -332,7 +399,11 @@ Gerado em: 2026-11-27 23:18:44
         |-- limpeza_profissional.py
         |-- limpeza_segura_zerados.py
         |-- patch_tricologia_ultra.py
+        |-- patch_tricologia_ultra.py.bak_trico_ultra
+        |-- ultima_auditoria.json
         |-- verificador_nuvem.py
+        [DIR] relatorios_json/
+            |-- auditoria_20261127_234901.json
     [DIR] assets/
         |-- apresentacao.mp4
         |-- apresentacao_en.mp4
@@ -425,18 +496,26 @@ Gerado em: 2026-11-27 23:18:44
         |-- blindar_codigo.py
         |-- c2_async_wal_queue.py
         |-- c2_audit_inspector.py
+        |-- c2_audit_inspector.py.bak
+        |-- c2_bilingue.py
         |-- c2_deep_audit_scanner.py
         |-- c2_defense_validator.py
+        |-- c2_defense_validator.py.bak
+        |-- c2_graficos_soberanos.py
         |-- c2_ledger_crypto.py
+        |-- c2_ledger_crypto.py.bak
         |-- c2_ledger_sha256.py
         |-- c2_master_audit_global.py
         |-- c2_math_formal_engine.py
         |-- c2_math_showcase.py
         |-- c2_network_guard.py
         |-- c2_progress_traker.py
+        |-- c2_progress_traker.py.bak
         |-- c2_reality_engine_validator.py
         |-- c2_solver_preditivo.py
+        |-- c2_solver_preditivo.py.bak
         |-- c2_sovereign_intelligence.py
+        |-- c2_sovereign_intelligence.py.bak
         |-- c2_ui_silicon_valley_inspectron.py
         |-- camera_engine.py
         |-- camera_hub.py
@@ -448,6 +527,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- check_prontidao_comercial.py
         |-- checkout_ui.py
         |-- compliance_global.py
+        |-- copias_en_dossies.py
         |-- core_reconstrucao.py
         |-- coreia_engine.py
         |-- dashboard_global.py
@@ -457,6 +537,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- debug_dossie.py
         |-- detector_erros.py
         |-- diagnosticar_footer.py
+        |-- dicionario_retorno_financeiro.py
         |-- encontrar _origem_nome.py
         |-- encontrar_data_inicio.py
         |-- engine.py
@@ -498,6 +579,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- mapeador_ontogenetico.py
         |-- mapeamento_internacional.py
         |-- mapeamento_soberano.py
+        |-- matriz_nutraceutica.py
         |-- memoria_comum.py
         |-- metrics.py
         |-- mibo_adaptive_neural_core.py
@@ -528,6 +610,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- motor_ao_ vivo.py
         |-- motor_biogemeos_neuro.py
         |-- motor_biometrico.py
+        |-- motor_biometrico.py.bak_trico_ultra
         |-- motor_dados.py
         |-- motor_olhar_store.py
         |-- motor_performance.py
@@ -551,6 +634,7 @@ Gerado em: 2026-11-27 23:18:44
         |-- recrar_audit.py
         |-- recriar_audit.py
         |-- resgatar_historico_passiente.py
+        |-- retorno_financeiro.py
         |-- rodar_sistema.bat
         |-- run_all.py
         |-- scanner.txt
@@ -562,15 +646,22 @@ Gerado em: 2026-11-27 23:18:44
         |-- servidor_local.py
         |-- setup_seguranca.py
         |-- sovereign_due-diligence_simulator.py.py
+        |-- sovereign_due-diligence_simulator.py.py.bak
         |-- sovereign_gate.py
+        |-- sovereign_gate.py.bak
         |-- stress_core_engine.py
         |-- stripe_service.py
         |-- super_retorno_financeiro.py
         |-- synapse_core.py
+        |-- termos_clinicos.py
         |-- traducoes_ttc.py
         |-- tradutor.py
         |-- tricologia_disruptiva_engine.py
+        |-- tricologia_disruptiva_engine.py.bak_trico_ultra
+        |-- tricologia_ultra_avancada.pre_restore_20261130_194255.bak
         |-- tricologia_ultra_avancada.py
+        |-- tricologia_ultra_avancada.py.bak
+        |-- tricologia_ultra_avancada.py.bak_trico_ultra
         |-- validador_internacional.py
         |-- validador_monaco.py
         |-- validador_sistema.py
@@ -689,6 +780,7 @@ Gerado em: 2026-11-27 23:18:44
             |-- correlacao_clima_rosto_couro_projecao.py
             |-- detector_queda_capilar.py
             |-- memoria_tricologia_helper.py
+            |-- memoria_tricologia_helper.py.bak_trico_ultra
             |-- protocolo_plasma_fadiga.py
             |-- protocolo_reconstrucao.py
     [DIR] dados/
@@ -743,7 +835,6 @@ Gerado em: 2026-11-27 23:18:44
         |-- MANIFESTO.md
     [DIR] laudos/
     [DIR] legal/
-        |-- Contrato_Global_Original.pdf
         |-- contrato_global_engine.py
         |-- licenca.py
         |-- licenca_ativa.json
@@ -765,28 +856,61 @@ Gerado em: 2026-11-27 23:18:44
         |-- neural_visage_engine.py
     [DIR] pdfs_finais/
         |-- 01_Dossie_Sovereign_Intelligence.pdf
+        |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
         |-- 02_Super_Retorno_Financeiro.pdf
+        |-- 02_Super_Retorno_Financeiro_EN.pdf
         |-- 03_Dossie_Tricologia_Avancada.pdf
+        |-- 03_Dossie_Tricologia_Avancada_EN.pdf
         |-- 04_Carta_Internacional_UHNW.pdf
+        |-- 04_Carta_Internacional_UHNW_EN.pdf
         |-- 05_Dossie_Modelagem_Computacional.pdf
+        |-- 05_Dossie_Modelagem_Computacional_EN.pdf
         |-- 06_Contrato_Licenciamento_Global.pdf
-        |-- check_rapido_tricologia.pdf
-        [DIR] Genilson_Rodrigues/
-            [DIR] 01_Mensal/
-                |-- Dossie_Sovereign_01_Mensal_20261021_230031.pdf
-                |-- Dossie_Sovereign_01_Mensal_20261021_235004.pdf
-                |-- Dossie_Sovereign_01_Mensal_20261021_235821.pdf
-            [DIR] 01_Semanal/
-                |-- Dossie_Sovereign_01_Semanal_20261022_191704.pdf
-                |-- Dossie_Sovereign_01_Semanal_20261022_191738.pdf
-                |-- Dossie_Sovereign_01_Semanal_20261022_191754.pdf
-            [DIR] 03_Mensal/
-                |-- Dossie_Sovereign_03_Mensal_20261117_210045.pdf
-        [DIR] Pedro_Henrique/
-            [DIR] 01_Semanal/
-                |-- Dossie_Sovereign_01_Semanal_20261022_221856.pdf
-            [DIR] 02_Quinzenal/
-                |-- Dossie_Sovereign_02_Quinzenal_20261104_204330.pdf
+        |-- 06_Contrato_Licenciamento_Global_EN.pdf
+        |-- cenario_04_carta_EN.pdf
+        |-- cenario_04_carta_PT.pdf
+        |-- cenario_05_modelagem_EN.pdf
+        |-- cenario_05_modelagem_PT.pdf
+        |-- cenario_06_contrato_EN.pdf
+        |-- cenario_06_contrato_PT.pdf
+        [DIR] _graficos_c2/
+            [DIR] CLIENTE_UHNW/
+                |-- 01_erosao_sv_v6_ebdc6c9a08.png
+                |-- 01_erosao_sv_v6_ebdc6c9a08.svg
+                |-- 02_eixos_valuation_sv_v6_3abeb29fe0.png
+                |-- 02_eixos_valuation_sv_v6_3abeb29fe0.svg
+                |-- 03_consolidado_plurianual_sv_v6_ec3865acca.png
+                |-- 03_consolidado_plurianual_sv_v6_ec3865acca.svg
+            [DIR] Genilson_Rodrigues/
+                |-- 01_erosao_sv_v6_56d9f77618.png
+                |-- 01_erosao_sv_v6_56d9f77618.svg
+                |-- 01_erosao_sv_v6_a10beab557.png
+                |-- 01_erosao_sv_v6_a10beab557.svg
+                |-- 02_eixos_valuation_sv_v6_3ce45f67e6.png
+                |-- 02_eixos_valuation_sv_v6_3ce45f67e6.svg
+                |-- 02_eixos_valuation_sv_v6_8fa3be368e.png
+                |-- 02_eixos_valuation_sv_v6_8fa3be368e.svg
+                |-- 03_consolidado_plurianual_sv_v6_019139e9be.png
+                |-- 03_consolidado_plurianual_sv_v6_019139e9be.svg
+                |-- 03_consolidado_plurianual_sv_v6_169cb09581.png
+                |-- 03_consolidado_plurianual_sv_v6_169cb09581.svg
+        [DIR] tricologia/
+            |-- trico_curva.png
+            |-- trico_nutraceutica.png
+            |-- trico_radar.png
+            [DIR] en/
+                |-- trico_curva.png
+                |-- trico_nutraceutica.png
+                |-- trico_radar.png
+    [DIR] pdfs_teste_cenarios/
+        [DIR] run_20261202_171607/
+            [DIR] C1/
+            [DIR] C2/
+            [DIR] C3/
+            [DIR] C4/
+        [DIR] run_20261202_191944/
+            [DIR] C1/
+            [DIR] C2/
     [DIR] relatorios/
         |-- Laudo_Supremacy.pdf
     [DIR] security/
@@ -952,9 +1076,6 @@ Gerado em: 2026-11-27 23:18:44
         |-- c2_ui_audit_report.json
         |-- certificado_auditoria_thierry.json
         |-- diagnostico.py
-        |-- diagnostico_Thierry.png
-        |-- diagnostico_Thierry_1783480020.png
-        |-- diagnostico_UsuÃ¡rio Thierry.jpg
         |-- diagnostico_ante_gravidade_neural.py
         |-- diagnostico_backend.py
         |-- diagnostico_conexao.py
