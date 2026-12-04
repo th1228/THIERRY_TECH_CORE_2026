@@ -14,7 +14,7 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 Módulo Unificado: monaco_modelagem_engine.py
 System: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.6.2 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinâmico & A4 Harmonizado)
+Versão: 6.6.3 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinâmico & A4 Harmonizado)
 Descrição: Motor unificado formatado no Padrão Executive Platinum (Fundo Claro / Clean),
            bordas douradas, métricas numéricas, quatro gráficos vetoriais distintos com linha pontilhada,
            projeção dinâmica a partir do momento do pedido (ex.: 3 meses, 5, 10 ou 15 anos) e laudo estruturado.
@@ -69,6 +69,11 @@ _REGEX_PROIBIDOS = re.compile(
 
 _MAPA_EN = (
     (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+    (r"\ban[aá]lise de lideran[cç]a facial e elite tier-1\b", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
+    (r"\ban[aá]lise d[eé]rmica\b", "dermal analysis"),
+    (r"\blicen[cç]a exclusiva c2\b", "Exclusive C2 License"),
+    (r"\be-inpi\s*/\s*nda ativo\b", "e-INPI / NDA Active"),
+    (r"\bprotocolo ativo\b", "Active Protocol"),
     (r"\bdossi[êe]\b", "dossier"),
     (r"\bmodelagem\b", "modeling"),
     (r"\bproje[çc][ãa]o\b", "projection"),
@@ -93,12 +98,40 @@ _MAPA_EN = (
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
     (r"\befl[úu]vio\b", "effluvium"),
+    (r"\blicen[cç]a\b", "license"),
+    (r"\blicenciamento\b", "licensing"),
+    (r"\ban[aá]lise\b", "analysis"),
+    (r"\ban[aá]lises\b", "analyses"),
+    (r"\bd[eé]rmica\b", "dermal"),
+    (r"\blideran[cç]a\b", "leadership"),
+    (r"\btecnologia\b", "technology"),
+    (r"\binova[çc][ãa]o\b", "innovation"),
+    (r"\bpara\b", "for"),
+    (r"\bcom\b", "with"),
+    (r"\bsem\b", "without"),
+    (r"\bsob\b", "under"),
+    (r"\bcontra\b", "against"),
+    (r"\bentre\b", "between"),
+    (r"\bdos\b", "of"),
+    (r"\bdas\b", "of"),
+    (r"\bpelo\b", "by"),
+    (r"\bpela\b", "by"),
+    (r"\bpelos\b", "by"),
+    (r"\bpelas\b", "by"),
+    (r"\baos\b", "to"),
+    (r"\bao\b", "to"),
+    (r"\banos\b", "years"),
+    (r"\bano\b", "year"),
+    (r"\bmeses\b", "months"),
+    (r"\bm[êe]s\b", "month"),
+    (r"\brpm\b", "bpm"),
 )
 
 
 def _remover_acentos(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", texto)
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return sem_acento.replace("°", "")
 
 
 def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
@@ -116,6 +149,8 @@ def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
         for padrao, substituto in _MAPA_EN:
             def _repl(match: re.Match) -> str:
                 orig = match.group(0)
+                if re.search(rf"\b{re.escape(orig)}\.py\b", limpo, flags=re.IGNORECASE):
+                    return orig
                 if orig.isupper():
                     return substituto.upper()
                 if orig and orig[0].isupper():
@@ -572,6 +607,9 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "b4_m3_nome": "Cadeia de Custódia e Hash Criptográfico SHA-256",
         "b4_m3_desc": "Validação imutável de sessão e rastreabilidade de ativos.<br/><b>Hash SHA-256:</b> <font name='Courier' size=6 color='#065F46'>{hash_sha}</font>",
         "col_metrica": "<b>MÉTRICA / FORMULAÇÃO LEGAL</b>",
+        "formula_licenca": "Licença Exclusiva C2",
+        "formula_einpi": "e-INPI / NDA Ativo",
+        "formula_protocolo": "<font color='#065F46'><b>Protocolo Ativo</b></font>",
         "anexo_titulo": "<b>[ SEÇÃO II: ANEXO DE INTELIGÊNCIA DINÂMICA & BLINDAGEM JURÍDICA ]</b>",
         "laudo_col_param": "PARÂMETRO / SEÇÃO JURÍDICA",
         "laudo_col_parecer": "PARECER E DIRETRIZ TÉCNICA UHNW",
@@ -640,6 +678,9 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "b4_m3_nome": "Custody Chain and SHA-256 Cryptographic Hash",
         "b4_m3_desc": "Immutable session validation and asset traceability.<br/><b>SHA-256 Hash:</b> <font name='Courier' size=6 color='#065F46'>{hash_sha}</font>",
         "col_metrica": "<b>METRIC / LEGAL FORMULATION</b>",
+        "formula_licenca": "Exclusive C2 License",
+        "formula_einpi": "e-INPI / NDA Active",
+        "formula_protocolo": "<font color='#065F46'><b>Active Protocol</b></font>",
         "anexo_titulo": "<b>[ SECTION II: DYNAMIC INTELLIGENCE ANNEX & LEGAL SHIELDING ]</b>",
         "laudo_col_param": "PARAMETER / LEGAL SECTION",
         "laudo_col_parecer": "UHNW TECHNICAL OPINION AND GUIDELINE",
@@ -798,13 +839,13 @@ class C2MonacoModelingEngine:
 
         txt = TEXTOS_MONACO[self.lang]
         anos_efetivos = float(self.horizon_info.get("anos_efetivos", 10.0))
-        horizon_texto = str(self.horizon_info.get("texto_curto", f"{self.horizon} Anos"))
-        badge_curto = str(self.horizon_info.get("badge_curto", f"{self.horizon}A"))
+        horizon_texto = str(self.horizon_info.get("texto_curto", f"{self.horizon} {'Years' if self.lang == 'EN' else 'Anos'}"))
+        badge_curto = str(self.horizon_info.get("badge_curto", f"{self.horizon}{'Y' if self.lang == 'EN' else 'A'}"))
 
         margem_x = 45.0
         margem_top = 46.0
         margem_bottom = 52.0
-        largura_util = A4[0] - (2 * margem_x)  # 505.28 pt
+        largura_util = A4[0] - (2 * margem_x)
 
         def desenhar_fundo_monaco(canvas, doc):
             titulo_wm = _sanitizar_texto_monaco(txt["marca_agua"], self.lang)
@@ -858,10 +899,10 @@ class C2MonacoModelingEngine:
         self.emissao = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S UTC")
         calc = self.calcular_geometria_espacial_3d()
 
-        temp_amb = _sanitizar_texto_monaco(str(self.telemetria.get("temperatura_ambiente", "28.5 °C")), self.lang)
+        temp_amb = _sanitizar_texto_monaco(str(self.telemetria.get("temperatura_ambiente", "28.5 C")), self.lang)
         umid_amb = _sanitizar_texto_monaco(str(self.telemetria.get("umidade_relativa", "74%")), self.lang)
         oximetria = _sanitizar_texto_monaco(str(self.telemetria.get('oximetria', '98%')), self.lang)
-        diafragma = _sanitizar_texto_monaco(str(self.telemetria.get('ritmo_diafragma', '14 RPM')), self.lang)
+        diafragma = _sanitizar_texto_monaco(str(self.telemetria.get('ritmo_diafragma', '14 BPM')), self.lang)
 
         custo_evitado_str = f"<font color='#065F46'><b>€ {calc['custo_evitado']:,.2f}</b></font>".replace(",", "X").replace(".", ",").replace("X", ".")
         valuation_str = f"<font color='#065F46'><b>€ {calc['valuation']:,.2f}</b></font>".replace(",", "X").replace(".", ",").replace("X", ".")
@@ -1046,19 +1087,19 @@ class C2MonacoModelingEngine:
                 (
                     txt["b2_m3_nome"],
                     _sanitizar_texto_monaco(txt["b2_m3_desc"].format(diretriz=calc['diretriz_alinhamento']), self.lang),
-                    "<font color='#065F46'><b>Protocolo Ativo</b></font>"
+                    txt["formula_protocolo"]
                 ),
             ]),
             (txt["bloco3_titulo"], [
                 (
                     txt["b3_m1_nome"],
                     _sanitizar_texto_monaco(txt["b3_m1_desc"], self.lang),
-                    "Art. 1º - PI Soberana"
+                    "Art. 1 - Sovereign IP" if self.lang == "EN" else "Art. 1º - PI Soberana"
                 ),
                 (
                     txt["b3_m2_nome"],
                     _sanitizar_texto_monaco(txt["b3_m2_desc"], self.lang),
-                    "e-INPI / NDA Ativo"
+                    txt["formula_einpi"]
                 ),
                 (
                     txt["b3_m3_nome"],
@@ -1070,7 +1111,7 @@ class C2MonacoModelingEngine:
                 (
                     txt["b4_m1_nome"],
                     _sanitizar_texto_monaco(txt["b4_m1_desc"], self.lang),
-                    "Licença Exclusiva C2"
+                    txt["formula_licenca"]
                 ),
                 (
                     txt["b4_m2_nome"],

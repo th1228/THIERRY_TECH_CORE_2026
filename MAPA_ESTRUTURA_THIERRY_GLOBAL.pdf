@@ -1,0 +1,120 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 2430 >>
+stream
+BT
+/F1 10 Tf
+45 755 Td
+14 TL
+(# MAPA DE ESTRUTURA ? THIERRY TECHNOLOGY CONCEPT GLOBAL \(THIERRY GLOBAL\)) Tj
+T* (**Gerado em:** `2026-12-03 20:47:38` | **Raiz:** `C:\\projetos) Tj
+T* (python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026`) Tj
+T* () Tj
+T* (## 1. Resumo de arquivos e integridade Python) Tj
+T* (- **Total de arquivos inspecionados:** `532`) Tj
+T* (- **Arquivos Python \(.py\):** `386` | **Erros de sintaxe detectados:** `0`) Tj
+T* (- **Arquivos HTML \(.html/.htm\):** `3`) Tj
+T* (- **Arquivos de países/enclaves \(`config/paises/*.json`\):** `17` | **Referências Geo) Tj
+T* (Filter/Jurisdições/Enclaves/Licença:** `106`) Tj
+T* () Tj
+T* (## 2. Países / Enclaves e Geo Filter) Tj
+T* (- `[config/paises/AE.json] AE -> Emirados Árabes Unidos, AED, GDPR_UAE`) Tj
+T* (- `[config/paises/BR.json] BR -> Brasil, BRL, LGPD_BRASIL`) Tj
+T* (- `[config/paises/CH.json] CH -> Suíça, CHF, FADP_SUICA`) Tj
+T* (- `[config/paises/DE.json] DE -> Alemanha, EUR, GDPR_ALEMANHA`) Tj
+T* (- `[config/paises/FR.json] FR -> França, EUR, GDPR_FRANCA`) Tj
+T* (- `[config/paises/KR.json] KR -> KR, KRW`) Tj
+T* (- `[config/paises/MC.json] MC -> Mônaco, EUR, GDPR_MONACO`) Tj
+T* (- `[config/paises/QA.json] QA -> Catar, QAR, GDPR_QATAR`) Tj
+T* (- `[config/paises/SG.json] SG -> Singapura, SGD, PDPA_SINGAPURA`) Tj
+T* (- `[config/paises/UK.json] UK -> Reino Unido, GBP, UK_GDPR`) Tj
+T* (- `[config/paises/US-AS.json] US-AS -> US-AS`) Tj
+T* (- `[config/paises/US-AT.json] US-AT -> US-AT`) Tj
+T* (- `[config/paises/US-BH.json] US-BH -> US-BH`) Tj
+T* (- `[config/paises/US-HB.json] US-HB -> US-HB`) Tj
+T* (- `[config/paises/US-PB.json] US-PB -> US-PB`) Tj
+T* (- `[config/paises/US-RH.json] US-RH -> US-RH`) Tj
+T* (- `[config/paises/US.json] US -> Estados Unidos, USD, GDPR_USA`) Tj
+T* () Tj
+T* (## 3. Painéis HTML encontrados) Tj
+T* (- `abertura_index.html`) Tj
+T* (- `index.html`) Tj
+T* (- `index_otimizado.html`) Tj
+T* () Tj
+T* (## 4. Módulos Python mapeados \(amostra de até 30\)) Tj
+T* (- `achar_defense.py`) Tj
+T* (- `apicar_memoria_mock.py`) Tj
+T* (- `aplicar_ajuste_final_trinca.py`) Tj
+T* (- `aplicar_cache_gerar_pdf.py`) Tj
+T* (- `aplicar_melhoria_e_simular.py`) Tj
+T* (- `arrumar_sovereign_en.py`) Tj
+T* (- `arrumar_tricologia.py`) Tj
+T* (- `audit/architecture_auditor.py`) Tj
+T* (- `audit/develops_readiness.py`) Tj
+T* (- `audit/privacy_auditor.py`) Tj
+T* (- `audit/sovereign_auditor.py`) Tj
+T* (- `audit/verificar_integridade.py`) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 779 >>
+stream
+BT
+/F1 10 Tf
+45 755 Td
+14 TL
+(- `auditar_pdfs_bilinguis.py`) Tj
+T* (- `auditar_pdfs_condicao.py`) Tj
+T* (- `auditar_visual.py`) Tj
+T* (- `blindagem_global.py`) Tj
+T* (- `c2_master_audit_global.py`) Tj
+T* (- `certificacao_soberana.py`) Tj
+T* (- `config_pagamentos.py`) Tj
+T* (- `contexto_biometrico.py`) Tj
+T* (- `core/0rquestrador_camadas.py`) Tj
+T* (- `core/acao_mestre.py`) Tj
+T* (- `core/analisador_MIBO_inovação.py`) Tj
+T* (- `core/analise.py`) Tj
+T* (- `core/analise_cabelo.py`) Tj
+T* (- `core/analise_colorimetria.py`) Tj
+T* (- `core/analise_rosto.py`) Tj
+T* (- `core/analizador_conectividade.py`) Tj
+T* (- `core/analizar_fluxo.py`) Tj
+T* (- `core/api_server.py`) Tj
+T* () Tj
+T* (## 5. Diagnóstico de sintaxe Python) Tj
+T* (- Nenhum erro de sintaxe Python detectado.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000002700 00000 n 
+0000002826 00000 n 
+0000003656 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3782
+%%EOF

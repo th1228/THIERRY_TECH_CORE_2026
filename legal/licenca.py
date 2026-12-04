@@ -14,7 +14,7 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 Módulo: Gerenciador de Licenciamento & Tokens Soberanos • Padrão Global UHNW
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 22.2.0 - Escopo Global Multiterritorial (10 Vagas | 12 Meses)
+Versão: 22.3.0 - Escopo Global Multiterritorial (10 Vagas | 1 Nó/Vaga | Raio 100 km)
 """
 
 import json
@@ -50,7 +50,7 @@ except ImportError:
         "us_premium": "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206",
     }
 
-# Protocolo de Blindagem, Geodefesa e Multa Global (gancho para o contrato)
+# Protocolo de Blindagem, Geodefesa e Multa Global
 PROTOCOLOS_SEGURANCA = {
     "MULTA_GLOBAL_USD": 5000000.00,
     "ACAO_VIOLACAO": "SUSPENDED_BY_GEO_VIOLATION",
@@ -83,43 +83,49 @@ def aplicar_multa(categoria_mercado, territorio=None):
 # CONFIGURAÇÃO DO ECOSSISTEMA TTC GLOBAL - ESCOPO MULTITERRITORIAL (10 VAGAS NO MUNDO)
 CONFIGURACAO = {
     "BR_COMERCIAL": {
-        "descricao": "Operação Nacional & Internacional UHNW - Restrição por Nó (12 Meses)",
+        "descricao": "Operação Nacional & Internacional UHNW - 1 Nó por Vaga (12 Meses)",
         "moeda": "R$",
         "planos": {
             "global_estrategica": {
                 "valor": 999999.00,
                 "meses": 12,
-                "nos_permitidos": 2,
+                "nos_permitidos": 1,
                 "libera": ["salao_biometria", "clinica", "forense", "core_global"],
                 "link_stripe": PAYMENT_LINKS.get("global_estrategica", "https://buy.stripe.com/3cI6oHehIfm05Ri98neZ207"),
             },
             "global_supremacy": {
                 "valor": 999999.00,
                 "meses": 12,
-                "nos_permitidos": 2,
+                "nos_permitidos": 1,
                 "libera": ["salao_biometria", "clinica", "forense", "core_global"],
                 "link_stripe": PAYMENT_LINKS.get("global_supremacy", "https://buy.stripe.com/eVq4gz7Tkgq44Ne2JZeZ205"),
             },
             "us_premium": {
                 "valor": 999999.00,
                 "meses": 12,
-                "nos_permitidos": 2,
+                "nos_permitidos": 1,
                 "libera": ["salao_biometria", "clinica", "forense", "core_global"],
                 "link_stripe": PAYMENT_LINKS.get("us_premium", "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206"),
             },
         },
     },
     "GLOBAL_SOVEREIGN_TIERS": {
-        "descricao": "Hubs Globais & Praças Selecionadas (Apenas 10 Licenças no Mundo) - Ajuste por PIB Regional",
-        "paises_suportados": ["US", "MC", "AE", "EU", "CH", "DE", "FR", "UK", "SG", "QA", "KR", "BR"],
+        "descricao": "Hubs Globais & Enclaves Selecionados (Apenas 10 Vagas no Mundo | 1 Nó/Vaga | Raio 100 km)",
+        "paises_suportados": [
+            "US", "MC", "AE", "EU", "CH", "DE", "FR", "UK", "SG", "QA", "KR", "BR",
+            "JP", "NO", "LU", "HK", "AU",
+        ],
         "limite_total_vagas_mundo": 10,
         "valor_base_unitario_usd": 1000000.00,
         "raio_exclusividade_km": 100,
-        "nos_por_licenca": 2,
+        "nos_por_licenca": 1,
+        "bloqueio_definitivo_apos_ativacao": True,
         "observacao_flexibilidade_regional": (
-            "REGRA DE ESCASSEZ GLOBAL & PIB REGIONAL: Limitado a 10 licenças/nós globais. "
+            "REGRA DE ESCASSEZ GLOBAL & ENCLAVES: Limitado estritamente a 10 vagas/nós no mundo, "
+            "com 1 nó por vaga e bloqueio territorial definitivo de 100 km após ativação "
+            "(sem abertura de segundo nó na área, mesmo mediante proposta superior, salvo autorização expressa). "
             "Valor base de referência de USD $ 1.000.000,00 (ou R$ 999.999,00 estruturado), "
-            "ajustado conforme o território/praça licenciada e a vigência de 12 meses prevista no contrato."
+            "com vigência de 12 meses prevista no contrato."
         ),
     },
 }
@@ -136,16 +142,20 @@ class GerenciadorLicenciamentoForensico:
         linhas_codigo_limpas = 0
         modulos_com_seguranca = 0
         extensoes_validas = [".py", ".html", ".js", ".css", ".json"]
+        pastas_ignoradas = {".git", "__pycache__", "venv", ".venv", ".vscode", "build", "dist"}
+        termos_seguranca = ("seguranca", "security", "cripto", "crypt", "auth", "blindagem", "cofre", "ledger")
 
         for root, dirs, files in os.walk(self.diretorio_base):
-            if any(exc in root for exc in [".git", "__pycache__", "venv", ".vscode"]):
+            dirs[:] = [d for d in dirs if d not in pastas_ignoradas]
+            if any(exc in root.split(os.sep) for exc in pastas_ignoradas):
                 continue
             for file in files:
                 ext = os.path.splitext(file)[1].lower()
                 if ext in extensoes_validas:
                     total_arquivos += 1
                     caminho_completo = os.path.join(root, file)
-                    if "com" in root.lower() or "sec" in root.lower() or "auth" in file.lower():
+                    caminho_lower = caminho_completo.lower()
+                    if any(termo in caminho_lower for termo in termos_seguranca):
                         modulos_com_seguranca += 1
                     try:
                         with open(caminho_completo, "r", encoding="utf-8", errors="ignore") as f:
@@ -211,15 +221,15 @@ class GerenciadorLicenciamentoForensico:
  -> Multiplicador de Inovação (M): {MULTIPLICADOR_INOVACAO_GLOBAL:.2f}x (Ágio de Inovação Exclusiva)
  -> Valor Técnico do IP ($C x M):  USD$ {valuation_tecnico_usd:,.2f}
 
-{WHITE}[SEÇÃO III] - VGV COMERCIAL DE ESCASSEZ GLOBAL (APENAS 10 NÓS NO PLANETA){RESET}
- -> Mapeamento de Países (JSON): MC, US, AE, CH, DE, FR, UK, SG, QA, KR, BR (Pasta config/paises/)
- -> Valor Base por Licença:     USD $ {valor_unitario_base_usd:,.2f} (Ajustado conforme praça/PIB e contrato)
- -> Regra de Escassez Absoluta:  RESTRIÇÃO MUNDIAL A 10 UNIDADES COM AJUSTE ECONÔMICO DE PRAÇA.
- -> Licenças Globais Restritas: {licencas_globais_exclusivas} nós autorizados (Hubs e Clínicas Selecionadas)
- -> VGV Comercial Consolidado:  USD $ {vgv_licenciamento_usd:,.2f} (Faturamento bruto das 10 licenças base)
+{WHITE}[SEÇÃO III] - VGV COMERCIAL DE ESCASSEZ GLOBAL (APENAS 10 VAGAS / 1 NÓ POR VAGA){RESET}
+ -> Mapeamento de Praças:       17 países-alvo / enclaves selecionados (Raio de Exclusividade: 100 km)
+ -> Valor Base por Vaga/Nó:     USD $ {valor_unitario_base_usd:,.2f} (Mesmo valor unitário; bloqueio definitivo pós-ativação)
+ -> Regra de Escassez Absoluta:  10 VAGAS GLOBAIS | 1 NÓ POR VAGA | BLOQUEIO DEFINITIVO DE 100 KM APÓS ATIVAÇÃO.
+ -> Vagas Globais Restritas:    {licencas_globais_exclusivas} vagas (1 nó cada)
+ -> VGV Comercial Consolidado:  USD $ {vgv_licenciamento_usd:,.2f} (Faturamento bruto das 10 vagas base)
 
 {WHITE}[SEÇÃO IV] - SEGURANÇA, COMPLIANCE E GOVERNANÇA DE MERCADO{RESET}
- -> Módulos de Blindagem (/com): {modulos_sec} estruturas criptográficas ativas
+ -> Módulos de Blindagem:       {modulos_sec} estruturas relacionadas a segurança/criptografia detectadas
  -> Arquitetura de Autenticação:  {GREEN}ZERO TRUST (Privilégio Mínimo e Proteção de Trade Secret){RESET}
  -> Prontidão Comercial:        {GREEN}HOMOLOGADO PARA HUBS GLOBAIS (VIGÊNCIA DE 12 MESES){RESET}
 
@@ -242,13 +252,14 @@ def obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_lic
     if categoria_mercado == "BR":
         config = CONFIGURACAO["BR_COMERCIAL"]["planos"].get(plano_nome)
         if config:
+            nos_por_vaga = config.get("nos_permitidos", 1)
             valor_total = config["valor"] * quantidade_licencas
             return {
                 "mercado": "BR_COMERCIAL",
                 "quantidade_licencas": quantidade_licencas,
                 "valor_unitario": config["valor"],
                 "valor_total": valor_total,
-                "nos_totais": quantidade_licencas * 2,
+                "nos_totais": quantidade_licencas * nos_por_vaga,
                 "vigencia_meses": 12,
                 "status": "sucesso",
             }
@@ -265,13 +276,13 @@ def obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_lic
 
         valor_total_usd = valor_unitario_efetivo * quantidade_licencas
         nos_totais = quantidade_licencas * global_conf["nos_por_licenca"]
-        raio_total_km = quantidade_licencas * global_conf["raio_exclusividade_km"]
+        raio_exclusividade_km = global_conf["raio_exclusividade_km"]
 
         beneficios = []
         if quantidade_licencas >= 5:
             beneficios.append("Direito a Assento Consultivo no Comitê de Expansão Global")
         if quantidade_licencas == 10:
-            beneficios.append("Cobertura Global Máxima: Alocação do limite de 10 licenças previstas")
+            beneficios.append("Cobertura Global Máxima: Alocação do limite de 10 vagas previstas")
 
         return {
             "mercado": f"GLOBAL_{categoria_mercado}",
@@ -279,7 +290,8 @@ def obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_lic
             "valor_unitario_usd": valor_unitario_efetivo,
             "valor_total_usd": valor_total_usd,
             "nos_totais": nos_totais,
-            "raio_exclusividade_km": raio_total_km,
+            "raio_exclusividade_km": raio_exclusividade_km,
+            "bloqueio_definitivo_apos_ativacao": global_conf["bloqueio_definitivo_apos_ativacao"],
             "cotas_indicacao": quantidade_licencas,
             "vigencia_meses": 12,
             "observacao_pib": global_conf["observacao_flexibilidade_regional"],
@@ -295,10 +307,18 @@ def carregar_banco_tokens():
         if os.path.exists(caminho):
             try:
                 with open(caminho, "r", encoding="utf-8") as f:
-                    return json.load(f)
+                    banco = json.load(f)
+                    banco.setdefault("tokens_ativos", {})
+                    banco.setdefault("total_vagas_ocupadas", 0)
+                    banco.setdefault("areas_seladas_100km", [])
+                    return banco
             except Exception:
                 pass
-    return {"tokens_ativos": {}, "total_vagas_ocupadas": 0}
+    return {
+        "tokens_ativos": {},
+        "total_vagas_ocupadas": 0,
+        "areas_seladas_100km": [],
+    }
 
 
 def salvar_banco_tokens(banco):
@@ -314,6 +334,21 @@ def salvar_banco_tokens(banco):
             except Exception:
                 pass
         raise IOError(f"Falha na escrita atômica do banco de tokens: {e}")
+
+
+def autorizar_terceiro_na_area(banco, area_selada, token_solicitante, hardware_id_atual, autorizacao_proprietario_code=None):
+    """Permite acesso dentro da área selada de 100 km apenas com autorização expressa."""
+    if not autorizacao_proprietario_code or not str(autorizacao_proprietario_code).strip():
+        return False, "Acesso negado: área de 100 km selada e sem autorização expressa do titular."
+
+    autorizacoes = area_selada.setdefault("autorizacoes_expressas", [])
+    autorizacoes.append({
+        "token": token_solicitante,
+        "hwid": hardware_id_atual,
+        "codigo_autorizacao": str(autorizacao_proprietario_code).strip(),
+        "data_autorizacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    })
+    return True, "Autorização expressa validada para operação na área."
 
 
 def gerar_tokens_soberanos(comprador_nome, categoria_mercado, plano_nome, quantidade_licencas=1, pib_regiao_usd=None):
@@ -348,6 +383,7 @@ def gerar_tokens_soberanos(comprador_nome, categoria_mercado, plano_nome, quanti
             "nos_permitidos": nos_por_licenca,
             "nos_registrados": [],
             "raio_km": CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"],
+            "fechado_definitivamente": False,
             "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "status": "ATIVO",
         }
@@ -381,7 +417,14 @@ def calcular_distancia_haversine_km(lat1, lon1, lat2, lon2):
     return R * c
 
 
-def validar_e_vincular_no(token_soberano, hardware_id_atual, categoria_mercado, latitude_atual=None, longitude_atual=None):
+def validar_e_vincular_no(
+    token_soberano,
+    hardware_id_atual,
+    categoria_mercado,
+    latitude_atual=None,
+    longitude_atual=None,
+    autorizacao_proprietario_code=None,
+):
     banco = carregar_banco_tokens()
 
     if token_soberano not in banco["tokens_ativos"]:
@@ -393,14 +436,57 @@ def validar_e_vincular_no(token_soberano, hardware_id_atual, categoria_mercado, 
         return {"status": "negado", "mensagem": "Token suspenso ou revogado por violação contratual."}
 
     nos_registrados = dados_token["nos_registrados"]
-    limite_nos = dados_token["nos_permitidos"]
+    limite_nos = dados_token.get("nos_permitidos", 1)
+    raio_limite_permitido = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"]
 
+    # Se o nó já está registrado neste hardware, valida se o deslocamento excede o raio de 100 km do nó
     for no_existente in nos_registrados:
         if no_existente.get("hwid") == hardware_id_atual:
+            lat_base = no_existente.get("lat")
+            lon_base = no_existente.get("lon")
+            if (
+                lat_base is not None
+                and lon_base is not None
+                and latitude_atual is not None
+                and longitude_atual is not None
+            ):
+                dist_perimetro = calcular_distancia_haversine_km(lat_base, lon_base, latitude_atual, longitude_atual)
+                if dist_perimetro > raio_limite_permitido:
+                    return {
+                        "status": "bloqueado_por_perimetro",
+                        "mensagem": (
+                            f"Nó fora do perímetro autorizado de {raio_limite_permitido} km "
+                            f"(distância atual do nó base: {dist_perimetro:.2f} km)."
+                        ),
+                    }
             return {"status": "liberado", "mensagem": "Nó autenticado com sucesso via Token Soberano (12 Meses)."}
 
-    if categoria_mercado != "BR" and latitude_atual is not None and longitude_atual is not None:
-        raio_limite_permitido = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"]
+    # Verifica colisão com áreas já seladas de 100 km ou outros nós registrados
+    if latitude_atual is not None and longitude_atual is not None:
+        for area in banco.get("areas_seladas_100km", []):
+            lat_area = area.get("lat")
+            lon_area = area.get("lon")
+            if lat_area is not None and lon_area is not None:
+                dist_area = calcular_distancia_haversine_km(latitude_atual, longitude_atual, lat_area, lon_area)
+                if dist_area <= raio_limite_permitido:
+                    if area.get("token_titular") == token_soberano:
+                        permitido, msg_aut = autorizar_terceiro_na_area(
+                            banco, area, token_soberano, hardware_id_atual, autorizacao_proprietario_code
+                        )
+                        if not permitido:
+                            return {
+                                "status": "bloqueado_area_selada",
+                                "mensagem": msg_aut,
+                            }
+                    else:
+                        # Área selada definitivamente: nem mesmo proposta financeira maior abre novo nó aqui
+                        return {
+                            "status": "bloqueado_definitivo_100km",
+                            "mensagem": (
+                                f"ÁREA DEFINITIVAMENTE SELADA ({dist_area:.2f} km do centro protegido de {raio_limite_permitido} km). "
+                                "Não é permitida nova ativação nesta área, independentemente de oferta superior."
+                            ),
+                        }
 
         for t_key, t_val in banco["tokens_ativos"].items():
             if t_key == token_soberano:
@@ -419,7 +505,10 @@ def validar_e_vincular_no(token_soberano, hardware_id_atual, categoria_mercado, 
 
                         return {
                             "status": "bloqueado_por_geodefesa",
-                            "mensagem": f"VIOLAÇÃO CRÍTICA DE TERRITÓRIO! O nó está a {distancia_km:.2f} km de um Hub protegido (Raio mínimo: {raio_limite_permitido} km).",
+                            "mensagem": (
+                                f"VIOLAÇÃO CRÍTICA DE TERRITÓRIO! O nó está a {distancia_km:.2f} km de um Hub protegido "
+                                f"(Raio mínimo: {raio_limite_permitido} km)."
+                            ),
                             "multa_aplicada": aplicar_multa(categoria_mercado, categoria_mercado),
                             "kill_switch": PROTOCOLOS_SEGURANCA["KILL_SWITCH"],
                         }
@@ -433,19 +522,37 @@ def validar_e_vincular_no(token_soberano, hardware_id_atual, categoria_mercado, 
         }
         nos_registrados.append(novo_no_registro)
         banco["tokens_ativos"][token_soberano]["nos_registrados"] = nos_registrados
+        banco["tokens_ativos"][token_soberano]["fechado_definitivamente"] = True
+
+        if latitude_atual is not None and longitude_atual is not None:
+            banco["areas_seladas_100km"].append({
+                "token_titular": token_soberano,
+                "titular": dados_token.get("titular"),
+                "lat": latitude_atual,
+                "lon": longitude_atual,
+                "raio_km": raio_limite_permitido,
+                "fechado_definitivamente": True,
+                "autorizacoes_expressas": [],
+                "data_selagem": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            })
+
         salvar_banco_tokens(banco)
 
         return {
             "status": "liberado",
-            "mensagem": f"Novo nó registrado com sucesso! (Nó {len(nos_registrados)} de {limite_nos} - Vigência de 12 Meses).",
+            "mensagem": (
+                f"Nó único registrado e área de {raio_limite_permitido} km selada definitivamente! "
+                f"(Nó {len(nos_registrados)} de {limite_nos} - Vigência de 12 Meses)."
+            ),
             "nos_ativos": len(nos_registrados),
             "nos_limite": limite_nos,
+            "area_selada_km": raio_limite_permitido,
         }
-    else:
-        return {
-            "status": "bloqueado",
-            "mensagem": f"Limite máximo de {limite_nos} nós atingido para este token soberano de escassez.",
-        }
+
+    return {
+        "status": "bloqueado",
+        "mensagem": f"Limite máximo de {limite_nos} nó por vaga já atingido para este token soberano.",
+    }
 
 
 if __name__ == "__main__":

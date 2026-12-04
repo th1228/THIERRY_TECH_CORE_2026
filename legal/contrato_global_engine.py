@@ -2,7 +2,7 @@
 """
 Módulo: contrato_global_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 22.18.0 - Global Executive Platinum Edition (Bilingue Blindado PT/EN)
+Versão: 22.19.0 - Global Executive Platinum Edition (Bilingue Blindado PT/EN)
 Descrição: Motor mestre de contrato jurídico com EULA na abertura,
            cláusulas fluidas em PT/EN e cartões aplicados estritamente nos componentes tabulares.
 """
@@ -69,16 +69,36 @@ _MAPA_EN_CONTRATO: Tuple[Tuple[str, str], ...] = (
     (r"\balopecia\b", "alopecia"),
     (r"\blinhas\b", "lines"),
     (r"\blinha\b", "line"),
+    (r"\ban[áa]lises\b", "analyses"),
+    (r"\ban[áa]lise\b", "analysis"),
+    (r"\bd[eé]rmica\b", "dermal"),
+    (r"\blicenciamento\b", "licensing"),
+    (r"\blicen[çc]a\b", "license"),
+    (r"\bpara\b", "for"),
+    (r"\bcom\b", "with"),
+    (r"\bsem\b", "without"),
+    (r"\bsob\b", "under"),
+    (r"\bcontra\b", "against"),
+    (r"\bentre\b", "between"),
+    (r"\bdos\b", "of"),
+    (r"\bdas\b", "of"),
+    (r"\bpelos\b", "by"),
+    (r"\bpelas\b", "by"),
+    (r"\bpelo\b", "by"),
+    (r"\bpela\b", "by"),
+    (r"\baos\b", "to"),
+    (r"\bao\b", "to"),
     (r"\b\u00e0s\b", "at"),
 )
 
 
 def _remover_acentos(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", texto)
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return sem_acento.replace("°", "")
 
 
-def _limpar_texto_contrato(texto: Any, lang: str = "PT") -> str:
+def _limpar_texto_contrato(texto: Any, lang: str = "PT", preservar_py: bool = True) -> str:
     if texto is None:
         return ""
     s = texto if isinstance(texto, str) else str(texto)
@@ -89,6 +109,8 @@ def _limpar_texto_contrato(texto: Any, lang: str = "PT") -> str:
         for padrao, substituto in _MAPA_EN_CONTRATO:
             def _repl(match: re.Match[str]) -> str:
                 orig = match.group(0)
+                if preservar_py and re.search(rf"\b{re.escape(orig)}\.py\b", s, flags=re.IGNORECASE):
+                    return orig
                 if orig.isupper():
                     return substituto.upper()
                 if orig and orig[0].isupper():
@@ -127,10 +149,11 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "eula_c4_txt": "Todos os impostos regionais, Impostos sobre o Valor Agregado (VAT/IVA) e taxas de processamento digital são calculados e coletados automaticamente no ponto de venda via Stripe, atuando como Merchant of Record. Quaisquer disputas decorrentes deste contrato serão submetidas ao foro e às regras aplicáveis definidas na Cláusula 11, observadas as normas de proteção de dados e direito comercial aplicáveis. O uso não autorizado de marcas ou infração de direitos autorais fora do território licenciado sujeita o infrator às sanções e indenizações cabíveis na forma da lei e deste instrumento.",
         "idioma_prevalecente": "<b>IDIOMA PREVALECENTE:</b> Quando este contrato ou dossiê for emitido ou assinado em versões em Português (PT) e Inglês (EN), a versão em <b>Inglês (EN)</b> prevalecerá em caso de divergência de interpretação, salvo disposição expressa em contrário exigida por lei local imperativa.",
         "lbl_fundamentacao": "FUNDAMENTAÇÃO ESTRATÉGICA E ANÁLISE DE LIDERANÇA FACIAL",
-        "c5_titulo": "CLÁUSULA 5 — ESCASSEZ MUNDIAL DE 10 VAGAS E VIGÊNCIA SOBERANA DE 12 MESES",
-        "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) licenças/nós ativos em todo o planeta Terra</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante auditoria de conformidade.",
+        "c5_titulo": "CLÁUSULA 5 — ESCASSEZ MUNDIAL DE 10 VAGAS, 1 NÓ POR VAGA E BLOQUEIO DE 100 KM",
+        "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) vagas/licenças em todo o planeta Terra</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante auditoria de conformidade.",
         "c5_p2": "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO E ANÁLISE PERCENTUAL SOBERANA):</b> O motor soberano realiza análises preditivas contínuas, detalhando a curva de valorização percentual do ativo para o ciclo de 12 meses.",
-        "c5_p3": "<b>PARÁGRAFO 5.3 (CONCESSÃO DE 2 NÓS E FILIAIS NO PERÍMETRO):</b> A unidade licenciada recebe inicialmente <b>02 (dois) nós operacionais</b>. A implantação de filial no raio de 100 km só pode ocorrer mediante <b>indicação própria e exclusiva do comprador original</b>.",
+        "c5_p3": "<b>PARÁGRAFO 5.3 (CONCESSÃO ESTRITA DE 1 NÓ POR VAGA E MESMO VALOR INTEGRAL):</b> Cada vaga adquirida dá direito a <b>estritamente 01 (um) nó operacional</b> dentro da área autorizada. Caso o licenciado deseje um nó adicional, deverá adquirir uma nova vaga disponível dentro do limite global de 10, pelo <b>mesmo valor integral da licença principal</b>, sem desconto por volume.",
+        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO DEFINITIVO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo franqueado/licenciado titular. Qualquer outra pessoa ou operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>. Após a ativação do nó na área, o perímetro de 100 km fica <b>definitivamente selado</b>, sendo expressamente vedada a abertura de novo nó ali — <b>mesmo que terceiros ou o próprio licenciado ofereçam valor superior (como R$ 5 milhões ou equivalente)</b>.",
         "anexo_titulo": "CLÁUSULA 6 — ANEXO TÉCNICO A: PILARES TECNOLÓGICOS E AUDITORIA DE MÓDULOS",
         "pilar_intro": "<b>Pilares Tecnológicos de Destaque:</b>",
         "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Avaliação métrica da estrutura e liderança facial.",
@@ -155,7 +178,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c9_titulo": "CLÁUSULA 9 — PROPRIEDADE INTELECTUAL E DOCUMENTOS EXECUTIVOS ANEXOS",
         "c9_txt": "Fazem parte integrante deste instrumento os documentos institucionais de M&A e Compliance: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; e <b>3. PDF Enterprise Report</b>.",
         "c10_titulo": "CLÁUSULA 10 — GOVERNANÇA PERIMETRAL, RESPOSTA A INCIDENTES E CONFORMIDADE APEX",
-        "c10_txt": "O ecossistema opera sob salvaguardas rigorosas de controle perimetral, estrito limite de 10 nós globais, integridade sistêmica ativa e cumprimento estrito das diretrizes globais de conformidade. Violações resultam em revogação imediata.",
+        "c10_txt": "O ecossistema opera sob salvaguardas rigorosas de controle perimetral de 100 km, bloqueio definitivo pós-ativação, autorização expressa para terceiros na área, estrito limite de 10 vagas globais (1 nó por vaga), integridade sistêmica ativa e cumprimento estrito das diretrizes globais de conformidade. Violações resultam em revogação imediata.",
         "c11_titulo": "CLÁUSULA 11 — FORO DE ELEIÇÃO E DISPOSIÇÕES GERAIS",
         "c11_txt": "As partes elegem o foro e as diretrizes regulatórias aplicáveis para resolução de litígios decorrentes deste instrumento, respeitadas as normas imperativas de proteção de dados e ordem pública de cada jurisdição aplicável. Em caso de emissão ou assinatura em versões bilíngues (PT/EN), prevalece o texto em Inglês (EN), salvo exigência legal local em contrário.",
         "c12_titulo": "CLÁUSULA 12 — PRIVACIDADE GLOBAL, GOVERNANÇA DE DADOS BIOMÉTRICOS E SEGURANÇA ON-PREMISE",
@@ -204,10 +227,11 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "eula_c4_txt": "All regional taxes, Value Added Taxes (VAT/IVA), and digital processing fees are calculated and collected automatically at the point of sale via Stripe acting as the Merchant of Record. Any legal disputes arising under this agreement shall be governed by the forum and applicable rules set forth in Clause 11, subject to applicable data protection and commercial laws. Unauthorized trademark deployment or copyright infringement outside the licensed territory triggers remedies and damages as provided by law and this agreement.",
         "idioma_prevalecente": "<b>PREVAILING LANGUAGE:</b> Whenever this agreement or dossier is issued or executed in both Portuguese (PT) and English (EN) versions, the <b>English (EN)</b> version shall prevail in the event of any conflict or discrepancy in interpretation, except where otherwise required by mandatory local law.",
         "lbl_fundamentacao": "STRATEGIC FOUNDATION AND FACIAL LEADERSHIP ANALYSIS",
-        "c5_titulo": "CLAUSE 5 — WORLDWIDE SCARCITY OF 10 EXCLUSIVE SLOTS & 12-MONTH SOVEREIGN TERM",
-        "c5_p1": "<b>PARAGRAPH 5.1 (WORLDWIDE SCARCITY OF 10 SLOTS & ANNUAL DURATION):</b> This licensing is governed by the principle that the ecosystem is restricted to a maximum ceiling of <b>only 10 (ten) active licenses/nodes globally</b>, with a <b>12-month</b> contractual duration renewable upon compliance audit.",
+        "c5_titulo": "CLAUSE 5 — WORLDWIDE SCARCITY OF 10 SLOTS, 1 NODE PER SLOT & 100 KM LOCK",
+        "c5_p1": "<b>PARAGRAPH 5.1 (WORLDWIDE SCARCITY OF 10 SLOTS & ANNUAL DURATION):</b> This licensing is governed by the principle that the ecosystem is restricted to a maximum ceiling of <b>only 10 (ten) active slots/licenses globally</b>, with a <b>12-month</b> contractual duration renewable upon compliance audit.",
         "c5_p2": "<b>PARAGRAPH 5.2 (PROJECTION CURVE AND SOVEREIGN PERCENTAGE ANALYSIS):</b> The sovereign engine performs continuous predictive analysis detailing the asset percentage valuation curve for the 12-month cycle.",
-        "c5_p3": "<b>PARAGRAPH 5.3 (CONCESSION OF 2 NODES AND REGIONAL BRANCHES):</b> The licensed entity initially receives <b>02 (two) operational nodes</b>. Branch deployment within a 100 km radius can only occur upon <b>direct recommendation of the original purchaser</b>.",
+        "c5_p3": "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired slot grants <b>strictly 01 (one) operational node</b> within the authorized area. Any additional node requires acquiring another available slot within the 10-slot global cap at the <b>exact same full price as the primary license</b>, with no volume discount.",
+        "c5_p4": "<b>PARAGRAPH 5.4 (DEFINITIVE 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/franchisee may operate. Any other person or operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>. Once activated within the area, the 100 km perimeter becomes <b>definitively sealed</b>, and opening another node there is strictly prohibited — <b>even if a third party or the licensee itself offers a higher amount (such as BRL 5 million or equivalent)</b>.",
         "anexo_titulo": "CLAUSE 6 — TECHNICAL ANNEX A: TECHNOLOGICAL PILLARS AND MODULE AUDIT",
         "pilar_intro": "<b>Key Technological Pillars:</b>",
         "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Metric evaluation of facial structure and leadership.",
@@ -232,7 +256,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c9_titulo": "CLAUSE 9 — INTELLECTUAL PROPERTY AND EXECUTIVE ANNEX DOCUMENTS",
         "c9_txt": "An integral part of this instrument are the M&A and Compliance institutional documents: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; and <b>3. PDF Enterprise Report</b>.",
         "c10_titulo": "CLAUSE 10 — PERIMETER GOVERNANCE, INCIDENT RESPONSE AND APEX COMPLIANCE",
-        "c10_txt": "The ecosystem operates under rigorous perimeter control safeguards, strict 10 global node limits, active systemic integrity, and strict compliance with global governance guidelines. Violations result in immediate revocation.",
+        "c10_txt": "The ecosystem operates under rigorous 100 km perimeter control safeguards, definitive post-activation lock, express authorization for third parties within the area, strict 10-slot global cap (1 node per slot), active systemic integrity, and strict compliance with global governance guidelines. Violations result in immediate revocation.",
         "c11_titulo": "CLAUSE 11 — JURISDICTION AND GENERAL PROVISIONS",
         "c11_txt": "The parties elect the applicable forum and regulatory standards for dispute resolution under this agreement, subject to mandatory data protection and public policy rules in each applicable jurisdiction. Where issued or signed in bilingual (PT/EN) versions, the English (EN) text prevails unless otherwise required by mandatory local law.",
         "c12_titulo": "CLAUSE 12 — GLOBAL PRIVACY, BIOMETRIC DATA GOVERNANCE & ON-PREMISE COMPLIANCE",
@@ -271,11 +295,15 @@ except ImportError:
     APDPMonacoApexEngine = None
     APEX_DISPONIVEL = False
 
-PROTOCOLOS_SEGURANCA: Dict[str, Any] = {
+PARAMETROS_LICENCA_CONTRATO: Dict[str, Any] = {
     "VALOR_REFERENCIA_BRL": 999999.00,
     "VIGENCIA_MESES": 12,
+    "LIMITE_VAGAS_GLOBAIS": 10,
+    "NOS_POR_VAGA": 1,
+    "RAIO_EXCLUSIVIDADE_KM": 100,
+    "BLOQUEIO_DEFINITIVO_POS_ATIVACAO": True,
     "CONFORMIDADE_ALVO": "Thierry Technology Concept Global Apex Technical Compliance / LGPD / GDPR Art. 9",
-    "PROTOCOLO_DESCARTE": "Purge efêmero imediato em memória volátil via ephemeral.py",
+    "PROTOCOLO_DESCARTE": "Ephemeral immediate purge in volatile memory via ephemeral.py",
 }
 
 TABELA_PIB: Dict[str, float] = {
@@ -326,8 +354,8 @@ def _estilo_tabela_platinum() -> TableStyle:
             ("TEXTCOLOR", (0, 0), (-1, 0), COR_ESMERALDA),
             ("LINEBELOW", (0, 0), (-1, 0), 1.0, COR_ESMERALDA),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
-            ("TOPPADDING", (0, 0), (-1, -1), 3),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ("TOPPADDING", (0, 0), (-1, -1), 4),
             ("GRID", (0, 0), (-1, -1), 0.5, COR_BORDA),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, COR_ZEBRADO]),
         ]
@@ -512,7 +540,7 @@ class C2GlobalContractEngine:
             except Exception:
                 pass
 
-        self.valor_base_brl: float = float(PROTOCOLOS_SEGURANCA["VALOR_REFERENCIA_BRL"])
+        self.valor_base_brl: float = float(PARAMETROS_LICENCA_CONTRATO["VALOR_REFERENCIA_BRL"])
         self.fator_pib: float = float(TABELA_PIB.get(self.pais, 1.00))
         self.valor_final_brl: float = self.valor_base_brl * self.fator_pib
 
@@ -532,8 +560,8 @@ class C2GlobalContractEngine:
     def formatar_brl(self, valor: float) -> str:
         return f"BRL R$ {valor:,.2f}"
 
-    def _p(self, texto: Any) -> str:
-        return _limpar_texto_contrato(texto, self.lang)
+    def _p(self, texto: Any, preservar_py: bool = True) -> str:
+        return _limpar_texto_contrato(texto, self.lang, preservar_py=preservar_py)
 
     def gerar_contrato_pdf(self, caminho_salvamento: str, lang: Optional[str] = None) -> str:
         if lang:
@@ -557,8 +585,8 @@ class C2GlobalContractEngine:
             pagesize=A4,
             rightMargin=40,
             leftMargin=40,
-            topMargin=45,
-            bottomMargin=50,
+            topMargin=46,
+            bottomMargin=52,
         )
 
         estilo_titulo = ParagraphStyle(
@@ -582,8 +610,8 @@ class C2GlobalContractEngine:
             fontName="Helvetica-Bold",
             fontSize=9,
             textColor=COR_ESMERALDA,
-            spaceBefore=9,
-            spaceAfter=3,
+            spaceBefore=10,
+            spaceAfter=4,
             keepWithNext=True,
         )
         estilo_h2 = ParagraphStyle(
@@ -591,8 +619,8 @@ class C2GlobalContractEngine:
             fontName="Helvetica-Bold",
             fontSize=8,
             textColor=COR_ESMERALDA,
-            spaceBefore=6,
-            spaceAfter=2,
+            spaceBefore=7,
+            spaceAfter=3,
             keepWithNext=True,
         )
         estilo_txt = ParagraphStyle(
@@ -600,39 +628,39 @@ class C2GlobalContractEngine:
             fontName="Helvetica",
             fontSize=7.5,
             textColor=COR_TEXTO,
-            leading=11.5,
+            leading=12.5,
             alignment=TA_JUSTIFY,
-            spaceAfter=5,
+            spaceAfter=6.5,
         )
         estilo_bullet = ParagraphStyle(
             "Bu_Platinum",
             fontName="Helvetica",
             fontSize=7.5,
             textColor=COR_TEXTO,
-            leftIndent=12,
-            leading=10.5,
-            spaceAfter=2.5,
+            leftIndent=14,
+            leading=11.5,
+            spaceAfter=3.5,
         )
         estilo_cel_head = ParagraphStyle(
             "CHd_Platinum",
             fontName="Helvetica-Bold",
             fontSize=7.5,
             textColor=COR_ESMERALDA,
-            leading=10,
+            leading=10.5,
         )
         estilo_cel = ParagraphStyle(
             "Cl_Platinum",
             fontName="Helvetica",
             fontSize=7,
             textColor=COR_TEXTO,
-            leading=10,
+            leading=10.5,
         )
         estilo_cel_bold = ParagraphStyle(
             "Cl_PlatinumB",
             fontName="Helvetica-Bold",
             fontSize=7,
             textColor=COR_ESMERALDA,
-            leading=10,
+            leading=10.5,
         )
 
         def _secao_com_inicio(titulo_chave: str, primeiro_texto_chave: str) -> List[Flowable]:
@@ -647,7 +675,7 @@ class C2GlobalContractEngine:
         # =====================================================================
         story.append(Paragraph(self._p(txt["titulo_contrato"]), estilo_titulo))
         story.append(Paragraph(self._p(txt["eula_licenciador"]), estilo_sub))
-        story.append(Spacer(1, 6))
+        story.append(Spacer(1, 7))
 
         story.extend(_secao_com_inicio("eula_c1_titulo", "eula_c1_txt"))
         story.extend(_secao_com_inicio("eula_c2_titulo", "eula_c2_txt"))
@@ -664,7 +692,6 @@ class C2GlobalContractEngine:
 
         # =====================================================================
         # 2. METADADOS E CLÁUSULAS CONTÍNUAS (CLÁUSULAS 5 A 12)
-        #    Inicia direto nos metadados/token, sem repetir cabeçalho da pág. 1
         # =====================================================================
         assinatura_exibicao: str = (
             str(self.certificado_apex["assinatura_do_guardiao"])
@@ -679,7 +706,7 @@ class C2GlobalContractEngine:
             f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} (Thierry Technology Concept Global)"
         )
         story.append(Paragraph(self._p(meta_intro), estilo_txt))
-        story.append(Spacer(1, 4))
+        story.append(Spacer(1, 5))
 
         story.extend(_secao_com_inicio("lbl_fundamentacao", "considerando_1"))
         story.append(Paragraph(self._p(txt["considerando_2"]), estilo_txt))
@@ -687,13 +714,14 @@ class C2GlobalContractEngine:
         story.extend(_secao_com_inicio("c5_titulo", "c5_p1"))
         story.append(Paragraph(self._p(txt["c5_p2"]), estilo_txt))
         story.append(Paragraph(self._p(txt["c5_p3"]), estilo_txt))
+        story.append(Paragraph(self._p(txt["c5_p4"]), estilo_txt))
 
         story.extend(_secao_com_inicio("anexo_titulo", "pilar_intro"))
         story.append(Paragraph(self._p(txt["pilar_1"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["pilar_2"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["pilar_3"]), estilo_bullet))
 
-        story.append(Spacer(1, 4))
+        story.append(Spacer(1, 5))
         story.append(Paragraph(self._p(txt["inventario_titulo"]), estilo_h2))
 
         filas_inventario: List[List[Paragraph]] = [
@@ -708,7 +736,7 @@ class C2GlobalContractEngine:
         for arq, info in self.dados_auditoria.get("modulos_security", {}).items():
             filas_inventario.append(
                 [
-                    Paragraph(self._p(f"[SEC] {arq}"), estilo_cel),
+                    Paragraph(self._p(f"[SEC] {arq}", preservar_py=True), estilo_cel),
                     Paragraph(str(info["linhas"]), estilo_cel),
                     Paragraph(f"<font name='Courier'>{info['hash']}</font>", estilo_cel),
                     Paragraph(self._p(txt["status_sec"]), estilo_cel_bold),
@@ -717,7 +745,7 @@ class C2GlobalContractEngine:
         for arq, info in self.dados_auditoria.get("modulos_core", {}).items():
             filas_inventario.append(
                 [
-                    Paragraph(self._p(f"[CORE] {arq}"), estilo_cel),
+                    Paragraph(self._p(f"[CORE] {arq}", preservar_py=True), estilo_cel),
                     Paragraph(str(info["linhas"]), estilo_cel),
                     Paragraph(f"<font name='Courier'>{info['hash']}</font>", estilo_cel),
                     Paragraph(self._p(txt["status_core"]), estilo_cel_bold),
@@ -727,7 +755,7 @@ class C2GlobalContractEngine:
         t_inv = Table(filas_inventario, colWidths=[170, 45, 120, largura_util - 335])
         t_inv.setStyle(_estilo_tabela_platinum())
         story.append(t_inv)
-        story.append(Spacer(1, 5))
+        story.append(Spacer(1, 6))
 
         story.append(Paragraph(self._p(txt["c7_titulo"]), estilo_h1))
 
@@ -761,7 +789,7 @@ class C2GlobalContractEngine:
         tabela_meta = Table(dados_tabela, colWidths=[200, largura_util - 200])
         tabela_meta.setStyle(_estilo_tabela_platinum())
         story.append(tabela_meta)
-        story.append(Spacer(1, 5))
+        story.append(Spacer(1, 6))
 
         story.extend(_secao_com_inicio("c8_titulo", "c8_intro"))
         story.append(Paragraph(self._p(txt["c8_b1"]), estilo_bullet))
@@ -775,12 +803,12 @@ class C2GlobalContractEngine:
         story.append(Paragraph(self._p(txt["c12_p2"]), estilo_txt))
         story.append(Paragraph(self._p(txt["c12_p3"]), estilo_txt))
 
-        story.append(Spacer(1, 8))
+        story.append(Spacer(1, 9))
         story.append(Paragraph(self._p(txt["cert_titulo"]), estilo_h2))
         story.append(
             Paragraph(self._p(txt["cert_chancela"].format(chancela=assinatura_exibicao)), estilo_txt)
         )
-        story.append(Spacer(1, 10))
+        story.append(Spacer(1, 11))
 
         tabela_assinaturas = Table(
             [

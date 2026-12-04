@@ -1,0 +1,39 @@
+{
+  "gerado_em": "2026-12-03 07:50:38",
+  "pasta_finais": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais",
+  "copia_base": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\_simulacao_cenario\\20261203_075037\\copia_base",
+  "total_arquivos_com_pendencia": 3,
+  "itens": [
+    {
+      "lang": "EN",
+      "chave": "01_Dossie_Sovereign_Intelligence_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\01_Dossie_Sovereign_Intelligence_EN.pdf",
+      "score_atual": 92.5,
+      "acoes": [
+        "Pag. 4 [EN]: traduzir termos PT -> anexo | trecho: ...AL - PAGE 4 - PQC SECURED [ ANEXO TECNICO: TELEMETRIA, ASSESS...",
+        "Pag. 5 [EN]: traduzir termos PT -> contratos | trecho: ...tegral do GLOBAL CAP with contratos plurianuais. Implementation &...",
+        "Pag. 6 [EN]: traduzir termos PT -> assinatura, intelectual, propriedade | trecho: ...Regulatorio Conformidade e propriedade intelectual Registro no INP..."
+      ]
+    },
+    {
+      "lang": "EN",
+      "chave": "05_Dossie_Modelagem_Computacional_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\05_Dossie_Modelagem_Computacional_EN.pdf",
+      "score_atual": 91.8,
+      "acoes": [
+        "Pag. 2 [EN]: traduzir termos PT -> licenca | trecho: ...nt (Arts. 126/135 LPI). Licenca Exclusiva C2 Periodic Audit Cla...",
+        "Pag. 3 [EN]: traduzir termos PT -> analise, dermica | trecho: ...tes de 5, 10, 15 anos. 2. ANALISE DERMICA E HSV STATUS: APPROVE...",
+        "Pag. 3 [EN]: Palavras em PT no modo EN [aos, com, dos, para] | trecho: ...dos parametros calculados para os horizontes de 5, 10, 15 an...."
+      ]
+    },
+    {
+      "lang": "EN",
+      "chave": "06_Contrato_Licenciamento_Global_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\06_Contrato_Licenciamento_Global_EN.pdf",
+      "score_atual": 98.5,
+      "acoes": [
+        "Pag. 4 [EN]: traduzir termos PT -> analise | trecho: ...499AC40A02 APPROVED [CORE] analise.py 107 A2610D0A1D APPROVED..."
+      ]
+    }
+  ]
+}

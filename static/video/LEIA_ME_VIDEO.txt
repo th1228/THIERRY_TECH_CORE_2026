@@ -1,0 +1,4 @@
+Quando o profissional entregar o vídeo de demonstração:
+1. Converta/exporte em MP4 (H.264 + AAC).
+2. Salve exatamente neste caminho:
+   static/video/demonstracao.mp4

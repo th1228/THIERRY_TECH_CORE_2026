@@ -1,88 +1,126 @@
 # -*- coding: utf-8 -*-
-import re
-import unicodedata
-
-# _TTC_HOOK_SANITIZADOR_V2
-import re as _ttc_re
-
-
-def _remover_acentos(texto: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", texto)
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-
-
-def _ttc_limpar_texto(txt, lang="EN"):
-    if not isinstance(txt, str):
-        return txt
-    subs_bloq = [
-        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
-        (r"simplex\s*virale?", "viral sensitivity"),
-        (r"cutaneous irritation", "cutaneous irritation"),
-    ]
-    for pat, rep in subs_bloq:
-        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-    if str(lang).upper().startswith("EN"):
-        subs_en = [
-            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
-            (r"\bselamento\b", "sealing"),
-            (r"\brecomendacao\b", "recommendation"),
-            (r"\bdiagnostico\b", "assessment"),
-            (r"\bhidratacao\b", "hydration"),
-            (r"\bprojecao\b", "projection"),
-            (r"\blongevidade\b", "longevity"),
-            (r"\bdensidade\b", "density"),
-            (r"\bcapilar\b", "hair"),
-            (r"\bfios\b", "strands"),
-            (r"\bcouro cabeludo\b", "scalp tissue"),
-            (r"\bqueda hair\b", "hair shedding"),
-            (r"\btitular\b", "holder"),
-            (r"\bemissao\b", "issuance"),
-            (r"\bpatrimonio\b", "equity"),
-            (r"\brelat[oó]rio\b", "report"),
-            (r"\bor[cç]amento\b", "budget"),
-            (r"\banos\b", "years"),
-            (r"\bano\b", "year"),
-            (r"\btecnologia\b", "technology"),
-            (r"\binovacao\b", "innovation"),
-            (r"\bexecutivo\b", "executive"),
-            (r"\bexecutiva\b", "executive"),
-            (r"\bcliente\b", "client"),
-            (r"\bauditoria\b", "audit"),
-            (r"\b governanca\b", " governance"),
-            (r"\bgovernanca\b", "governance"),
-            (r"\bseguranca\b", "security"),
-        ]
-        for pat, rep in subs_en:
-            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-        txt = _remover_acentos(txt)
-    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
-    return txt
-
-
-"""
-Motor 2 (Completo - Formato A4): core/super_retorno_financeiro.py
-C2SovereignROIEngine — Dossie de Gestao e Super Retorno Financeiro (Thierry Technology Concept Global).
-Fundo claro clean com metricas em verde-esmeralda (#065F46) e ardosia (#475569).
-"""
-
+from functools import lru_cache
+import hashlib
 import io
 import os
-import hashlib
+import re as _ttc_re
+import unicodedata
 from datetime import datetime
-from typing import Dict, Any, Optional, List, Callable
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.pdfgen.canvas import Canvas
-from reportlab.platypus import (
-    SimpleDocTemplate,
-    Paragraph,
-    Spacer,
-    Table,
-    TableStyle,
-    PageBreak,
+from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+
+@lru_cache(maxsize=4096)
+def _remover_acentos(texto: str) -> str:
+    nfkd = unicodedata.normalize("NFKD", str(texto))
+    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+
+
+_RAW_SUBS_BLOQ: Tuple[Tuple[str, str], ...] = (
+    (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
+    (r"simplex\s*virale?", "viral sensitivity"),
+    (r"cutaneous irritation", "cutaneous irritation"),
 )
+
+_RAW_SUBS_EN: Tuple[Tuple[str, str], ...] = (
+    (r"an[aá]lise\s+de\s+lideran[cç]a\s+facial\s+e\s+elite(?:\s+tier-?1)?", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
+    (r"\bsuper\s+financial\s+return\b", "Executive ROI & Capital Valuation"),
+    (r"\bsuper\s+retorno\s+financeiro\b", "Executive ROI & Capital Valuation"),
+    (r"\bretorno\s+financeiro\b", "Financial Return"),
+    (r"\bgest[aã]o\s+e\s+super\s+retorno\s+financeiro\b", "Management & Executive ROI"),
+    (r"\bpreserva[cç][aã]o\s+de\s+capital\b", "Capital Preservation"),
+    (r"\bcapital\s+de\s+imagem\b", "Image Capital"),
+    (r"\blideran[cç]a\s+facial\b", "Facial Leadership"),
+    (r"\blideran[cç]a\b", "Leadership"),
+    (r"\ban[aá]lise\b", "Analysis"),
+    (r"\ban[aá]lises\b", "Analyses"),
+    (r"\bselamento\b", "sealing"),
+    (r"\brecomendacao\b", "recommendation"),
+    (r"\bdiagnostico\b", "assessment"),
+    (r"\bhidratacao\b", "hydration"),
+    (r"\bprojecao\b", "projection"),
+    (r"\blongevidade\b", "longevity"),
+    (r"\bdensidade\b", "density"),
+    (r"\bcapilar\b", "hair"),
+    (r"\bfios\b", "strands"),
+    (r"\bcouro cabeludo\b", "scalp tissue"),
+    (r"\bqueda hair\b", "hair shedding"),
+    (r"\btitular\b", "holder"),
+    (r"\bemissao\b", "issuance"),
+    (r"\bpatrimonio\b", "equity"),
+    (r"\brelat[oó]rio\b", "report"),
+    (r"\bor[cç]amento\b", "budget"),
+    (r"\banos\b", "years"),
+    (r"\bano\b", "year"),
+    (r"\btecnologia\b", "technology"),
+    (r"\binovacao\b", "innovation"),
+    (r"\bexecutivo\b", "executive"),
+    (r"\bexecutiva\b", "executive"),
+    (r"\bcliente\b", "client"),
+    (r"\bauditoria\b", "audit"),
+    (r"\bgovernanca\b", "governance"),
+    (r"\bseguranca\b", "security"),
+    (r"\bcen[aá]rio\b", "Scenario"),
+    (r"\bcen[aá]rios\b", "Scenarios"),
+    (r"\bm[oó]dulo\b", "Module"),
+    (r"\bm[oó]dulos\b", "Modules"),
+    (r"\bris[cç]o\b", "Risk"),
+    (r"\briscos\b", "Risks"),
+    (r"\bperda\b", "Loss"),
+    (r"\bperdas\b", "Losses"),
+    (r"\bevitada\b", "Avoided"),
+    (r"\bmitigada\b", "Mitigated"),
+    (r"\breten[cç][aã]o\b", "Retention"),
+    (r"\bassegurado\b", "Insured"),
+    (r"\bdedut[ií]vel\b", "Deductible"),
+    (r"\bsegmento\b", "Segment"),
+    (r"\bmercado\b", "Market"),
+    (r"\btaxa\b", "Rate"),
+    (r"\btaxas\b", "Rates"),
+    (r"\bvalor\b", "Value"),
+    (r"\bvalores\b", "Values"),
+    (r"\bcertifica[cç][aã]o\b", "Certification"),
+    (r"\bautenticidade\b", "Authenticity"),
+    (r"\bchancela\b", "Seal"),
+    (r"\bpara\b", "for"),
+    (r"\bcom\b", "with"),
+    (r"\bsem\b", "without"),
+    (r"\bsob\b", "under"),
+    (r"\bentre\b", "between"),
+    (r"\bcontra\b", "against"),
+)
+
+_COMPILED_BLOQ: Tuple[Tuple[_ttc_re.Pattern[str], str], ...] = tuple(
+    (_ttc_re.compile(pat, flags=_ttc_re.IGNORECASE), rep) for pat, rep in _RAW_SUBS_BLOQ
+)
+_COMPILED_EN: Tuple[Tuple[_ttc_re.Pattern[str], str], ...] = tuple(
+    (_ttc_re.compile(pat, flags=_ttc_re.IGNORECASE), rep) for pat, rep in _RAW_SUBS_EN
+)
+_RE_QUEBRA_SENTENCA = _ttc_re.compile(r"\.\s+([A-Z])")
+
+
+@lru_cache(maxsize=4096)
+def _limpar_texto_cacheado(txt: str, is_en: bool) -> str:
+    for pat, rep in _COMPILED_BLOQ:
+        txt = pat.sub(rep, txt)
+    if is_en:
+        for pat, rep in _COMPILED_EN:
+            txt = pat.sub(rep, txt)
+        txt = _remover_acentos(txt)
+    return _RE_QUEBRA_SENTENCA.sub(r".\n\n\1", txt)
+
+
+def _ttc_limpar_texto(txt: Any, lang: str = "EN") -> Any:
+    if not isinstance(txt, str):
+        return txt
+    is_en = str(lang).upper().startswith("EN")
+    return _limpar_texto_cacheado(txt, is_en)
+
 
 try:
     from padrao_pdf import aplicar_marca_dagua_padrao as _padrao_wm_fn  # type: ignore[import-not-found]
@@ -94,17 +132,17 @@ except ImportError:
 
 try:
     from core.dicionario_retorno_financeiro import (
-        TEXTOS_ROI,
         PILARES_AUDITORIA_ROI,
-        obter_textos_roi,
+        TEXTOS_ROI,
         obter_pilar_roi,
+        obter_textos_roi,
     )
 except ImportError:
     from dicionario_retorno_financeiro import (
-        TEXTOS_ROI,
         PILARES_AUDITORIA_ROI,
-        obter_textos_roi,
+        TEXTOS_ROI,
         obter_pilar_roi,
+        obter_textos_roi,
     )
 
 _grafico_fn: Optional[Callable[..., List[Any]]] = None
@@ -236,9 +274,7 @@ class C2SovereignROIEngine:
 
         segmento_padrao = "Technology & Innovation" if self.lang == "EN" else "Tecnologia e Inovação"
         self.market_segment: str = self._txt(str(dados.get("market_segment") or segmento_padrao).strip())
-        self.auditor: str = self._txt(
-            str(dados.get("auditor") or "Thierry Technology Concept Global").strip()
-        )
+        self.auditor: str = self._txt(str(dados.get("auditor") or "Thierry Technology Concept Global").strip())
 
         self.cde: float = _num(dados.get("cde"), 78.5)
         self.estresse: float = _num(dados.get("estresse"), 0.22)
@@ -311,7 +347,7 @@ class C2SovereignROIEngine:
             return ""
         s = str(valor)
         if self.lang == "EN":
-            s = _ttc_limpar_texto(s, lang="EN")
+            return _limpar_texto_cacheado(s, True)
         return s
 
     def _get_t(self, chave: str) -> str:

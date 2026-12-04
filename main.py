@@ -1552,6 +1552,24 @@ def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0, lang: 
         raise HTTPException(status_code=500, detail=f"Erro ao renderizar PDF: {str(e)}")
 
 
+
+
+# === ROTA LOCAL VIDEO DEMONSTRACAO (TCC GLOBAL) ===
+@app.get("/video-demo")
+async def video_demo_local():
+    caminho_video = Path("static/video/demonstracao.mp4")
+    if not caminho_video.exists() or not caminho_video.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Vídeo ainda não anexado. Salve o arquivo em static/video/demonstracao.mp4 quando estiver pronto.",
+        )
+    return FileResponse(
+        path=str(caminho_video),
+        media_type="video/mp4",
+        filename="demonstracao.mp4",
+    )
+# === FIM ROTA LOCAL VIDEO DEMONSTRACAO ===
+
 if __name__ == "__main__":
     ip_local = obter_ip_rede_local()
     print("=================================================================")

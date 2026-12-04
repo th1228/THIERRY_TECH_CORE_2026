@@ -1,26 +1,12 @@
 # -*- coding: utf-8 -*-
-import datetime
-import hashlib
-import json
-import os
-import time
-import unicodedata
+import datetime, hashlib, json, os, time, unicodedata
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
-
+from typing import Any, Dict, List, Optional, Tuple, Union
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
-from reportlab.platypus import (
-    Image,
-    PageBreak,
-    Paragraph,
-    SimpleDocTemplate,
-    Spacer,
-    Table,
-    TableStyle,
-)
+from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 BASE_DIR = Path(__file__).resolve().parent
 ROOT_DIR = str(BASE_DIR.parent)
@@ -35,128 +21,138 @@ COR_TEXTO_SEC = colors.HexColor("#475569")
 
 try:
     from .c2_graficos_soberanos import (
-        gerar_grafico_consolidado_plurianual,
-        gerar_grafico_eixos_soberano,
-        gerar_grafico_erosao_soberano,
-        obter_pasta_graficos_pdfs_finais,
+        gerar_grafico_consolidado_plurianual, gerar_grafico_eixos_soberano,
+        gerar_grafico_erosao_soberano, obter_pasta_graficos_pdfs_finais,
     )
 except ImportError:
     from c2_graficos_soberanos import (
-        gerar_grafico_consolidado_plurianual,
-        gerar_grafico_eixos_soberano,
-        gerar_grafico_erosao_soberano,
-        obter_pasta_graficos_pdfs_finais,
+        gerar_grafico_consolidado_plurianual, gerar_grafico_eixos_soberano,
+        gerar_grafico_erosao_soberano, obter_pasta_graficos_pdfs_finais,
     )
 
-_MAPA_EXTRAS = str.maketrans({
-    "ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "ß": "ss", "–": "-", "—": "-", "•": "-",
-})
+_MAPA_EXTRAS = str.maketrans({"ø": "o", "Ø": "O", "æ": "ae", "Æ": "AE", "ß": "ss", "–": "-", "—": "-", "•": "-"})
 
-# Vocabulário base mínimo; o dicionário completo PT/EN é injetado de fora (ex.: core/c2_bilingue.py)
 _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
-    ("Anos", "Years"),
-    ("anos", "years"),
-    ("Ano", "Year"),
-    ("ano", "year"),
-    ("Milhões", "Million"),
-    ("Classificado", "Classified"),
-    ("PÁGINA", "PAGE"),
-    ("Durabilidade", "Durability"),
-    ("Atendimento", "Session"),
-    ("Ativo", "Active"),
-    ("Licenças", "Licenses"),
-    ("Margem Líq.", "Net Margin"),
+    ("Dossiê Executivo de Nexo Biológico-Financeiro & Cronoestética Quântica UHNW", "Executive Dossier of Biological-Financial Nexus & UHNW Quantum Chronoesthetics"),
+    ("Matriz de Impacto Financeiro: Valuation x IEP Clínico", "Financial Impact Matrix: Valuation vs. Clinical IEP"),
+    ("Marcos Evolutivos e Comportamento Biométrico Registrado:", "Evolutionary Milestones and Recorded Biometric Behavior:"),
+    ("Snapshots de Evolução Registrados no Cofre Local:", "Evolution Snapshots Stored in Local Vault:"),
+    ("Projeção baseada na mitigação de WACC através do IEP de", "Projection based on WACC mitigation through IEP of"),
+    ("Avaliação Biométrica e Protocolo Global C2", "Biometric Assessment and C2 Global Protocol"),
+    ("Histórico Clínico Detalhado & Parecer Clínico/Paciente", "Detailed Clinical History & Clinical/Patient Opinion"),
+    ("Telemetria Clínica Interna & Assessment Avançado", "Internal Clinical Telemetry & Advanced Assessment"),
+    ("Vetores de Assessment Forense & Tricologia", "Forensic Assessment & Trichology Vectors"),
+    ("Análise de Sensibilidade (3 Cenários)", "Sensitivity Analysis (3 Scenarios)"),
+    ("Cronograma de Implantação e Retorno (Payback)", "Deployment & Payback Schedule"),
+    ("Governança e Precaução Atuarial:", "Governance and Actuarial Precaution:"),
+    ("Parecer Atuarial & Evolutivo", "Actuarial & Evolutionary Assessment"),
+    ("Avaliação Biométrica Inicial", "Initial Biometric Assessment"),
+    ("Planos de Ação de Alta Performance", "High-Performance Action Plans"),
+    ("PLANOS DE AÇÃO", "ACTION PLANS"),
+    ("Consolidado Plurianual", "Pluriannual Consolidated"),
+    ("Matriz de Riscos e Mitigação", "Risk & Mitigation Matrix"),
+    ("Notas Metodológicas e Premissas", "Methodological Notes & Assumptions"),
+    ("Data da Coleta/Procedimento:", "Collection/Procedure Date:"),
+    ("Histórico de Tratamentos:", "Treatment History:"),
+    ("Aptidão a Procedimentos:", "Procedure Suitability:"),
+    ("Recomendação de Retorno:", "Return Recommendation:"),
+    ("Diretriz Tática Profissional:", "Professional Tactical Directive:"),
+    ("Estabilidade Microvascular:", "Microvascular Stability:"),
+    ("Coerência Biogênica & Laudo:", "Biogenic Coherence & Report:"),
+    ("Módulo Psíquico & Frequência:", "Psychic & Frequency Module:"),
+    ("Timestamp de Issuance Global:", "Global Issuance Timestamp:"),
+    ("Timestamp de Emissão Global:", "Global Issuance Timestamp:"),
+    ("Hidratação Intercelular", "Intercellular Hydration"),
+    ("Balanço Higrométrico:", "Hygrometric Balance:"),
+    ("Score Global de Fadiga:", "Global Fatigue Score:"),
+    ("Índice Preditivo (IEP):", "Predictive Index (IEP):"),
+    ("Assinatura PQC (SHA-256):", "PQC Signature (SHA-256):"),
+    ("Setor Alvo / Horizonte:", "Target Sector / Horizon:"),
+    ("Holder do Protocolo:", "Protocol Holder:"),
+    ("Frequência Sônica 528Hz", "Sonic Frequency 528Hz"),
+    ("Dia Ápice Regenerativo", "Peak Regenerative Day"),
+    ("Janela de Ouro (830nm)", "Golden Window (830nm)"),
+    ("Ressonância Biogênica", "Biogenic Resonance"),
+    ("Manto Hidrolipídico", "Hydrolipidic Barrier"),
+    ("Resiliência Cutânea", "Cutaneous Resilience"),
+    ("Integridade do Manto", "Barrier Integrity"),
+    ("Escudo Epidérmico", "Epidermal Shield"),
+    ("Avaliação Estética", "Aesthetic Assessment"),
+    ("Perfil Neurológico:", "Neurological Profile:"),
+    ("Frequência de Deus", "Harmonic Resonance"),
+    ("AUM Global UHNW:", "UHNW Global AUM:"),
+    ("Anatomia Muscular:", "Muscular Anatomy:"),
+    ("Visagismo & Tricologia:", "Visagism & Trichology:"),
+    ("Pilar I (Modulação):", "Pillar I (Modulation):"),
+    ("Pilar II (Escultura):", "Pillar II (Sculpting):"),
+    ("Pilar III (Estímulo):", "Pillar III (Stimulation):"),
+    ("Resiliência Máxima", "Maximum Resilience"),
+    ("Timestamp Global:", "Global Timestamp:"),
+    ("Pico Circadiano", "Circadian Peak"),
+    ("Sessão Anterior", "Previous Session"),
+    ("e oximetria de", "and oximetry of"),
+    ("FINANCEIRO", "FINANCIAL"), ("Financeiro", "Financial"), ("financeiro", "financial"),
+    ("Durabilidade", "Durability"), ("Regeneração", "Regeneration"), ("Estabilidade", "Stability"),
+    ("Recuperação", "Recovery"), ("Atendimento", "Session"), ("Conservador", "Conservative"),
+    ("Densidade", "Density"), ("Margem Líq.", "Net Margin"), ("Execução #", "Run #"),
+    ("Horizonte", "Horizon"), ("Idade Bio.", "Bio Age"), ("Ganho Líq.", "Net Gain"),
+    ("Zona Verde", "Green Zone"), ("Parecer C2", "C2 Opinion"), ("Classificado", "Classified"),
+    ("Agressivo", "Aggressive"), ("fios/cm2", "strands/cm2"), ("Licenças", "Licenses"),
+    ("Integr.", "Integr."), ("Milhões", "Million"), ("Adesão", "Adherence"),
+    ("PÁGINA", "PAGE"), ("Ativo", "Active"), ("Perf.", "Perf."),
+    ("Titular", "Holder"), ("assinatura", "signature"), ("emissão", "issuance"),
+    ("módulo", "module"), ("projeção", "projection"), ("riscos", "risks"),
+    ("hidratação", "hydration"), ("recomendação", "recommendation"), ("retorno", "return"),
+    ("anexo", "annex"), ("capilar", "capillary"), ("diagnóstico", "diagnosis"),
+    ("Anos", "Years"), ("anos", "years"), ("fios", "strands"), ("Fios", "Strands"),
+    ("Base", "Base"), ("Ano", "Year"), ("ano", "year"),
 ]
 
 
 def _remover_acentos(texto: str) -> str:
     if not texto:
         return ""
-    normalizado = unicodedata.normalize("NFKD", str(texto).translate(_MAPA_EXTRAS))
-    sem_combinantes = "".join(ch for ch in normalizado if not unicodedata.combining(ch))
-    return sem_combinantes.encode("ascii", "ignore").decode("ascii")
+    norm = unicodedata.normalize("NFKD", str(texto).translate(_MAPA_EXTRAS))
+    return "".join(ch for ch in norm if not unicodedata.combining(ch)).encode("ascii", "ignore").decode("ascii")
 
 
-def aplicar_vocabulario_externo(
-    pares_vocabulario: Optional[Iterable[Tuple[str, str]]] = None,
-    substituir_existente: bool = False,
-) -> List[Tuple[str, str]]:
-    """Recebe pares (pt, en) vindos de fora e atualiza _SUBSTITUICOES_EN."""
-    global _SUBSTITUICOES_EN
-    if substituir_existente:
-        _SUBSTITUICOES_EN = []
-    if pares_vocabulario:
-        existentes = {pt: en for pt, en in _SUBSTITUICOES_EN}
-        for item in pares_vocabulario:
-            if isinstance(item, (list, tuple)) and len(item) >= 2:
-                existentes[str(item[0])] = str(item[1])
-        _SUBSTITUICOES_EN = list(existentes.items())
-    return _SUBSTITUICOES_EN
-
-
-def _carregar_vocabulario_de_fora() -> None:
-    """Tenta carregar o vocabulário PT/EN de um módulo externo sem quebrar se ausente."""
-    for mod_path in (".c2_bilingue", "c2_bilingue", "core.c2_bilingue"):
-        try:
-            if mod_path.startswith("."):
-                from importlib import import_module
-                modulo = import_module(mod_path, package=__package__ or "core")
-            else:
-                modulo = __import__(mod_path, fromlist=["SUBSTITUICOES_EN"])
-            vocab = getattr(modulo, "SUBSTITUICOES_EN", None)
-            if vocab:
-                aplicar_vocabulario_externo(vocab, substituir_existente=False)
-                return
-        except Exception:
-            continue
-
-
-_carregar_vocabulario_de_fora()
-
-
-def _txt_c2(texto: Any, lang: str = "PT", vocabulario_extra: Optional[Iterable[Tuple[str, str]]] = None) -> str:
+def _txt_c2(texto: Any, lang: str = "PT") -> str:
     if texto is None or texto == "":
         return ""
     s = str(texto)
     if (lang or "PT").strip().upper() != "EN":
         return s
-    pares: List[Tuple[str, str]] = list(_SUBSTITUICOES_EN)
-    if vocabulario_extra:
-        pares.extend((str(pt), str(en)) for pt, en in vocabulario_extra if isinstance(pt, str) and isinstance(en, str))
-    for pt_termo, en_termo in pares:
-        if pt_termo in s:
-            s = s.replace(pt_termo, en_termo)
-        pt_sem_acento = _remover_acentos(pt_termo)
-        if pt_sem_acento and pt_sem_acento in s:
-            s = s.replace(pt_sem_acento, en_termo)
+    for pt_termo, en_termo in _SUBSTITUICOES_EN:
+        s = s.replace(pt_termo, en_termo)
     return _remover_acentos(s)
 
 
+def _sanitizar_estrutura_en(obj: Any, lang: str) -> Any:
+    if (lang or "PT").strip().upper() != "EN":
+        return obj
+    if isinstance(obj, str):
+        return _txt_c2(obj, "EN")
+    if isinstance(obj, list):
+        return [_sanitizar_estrutura_en(item, "EN") for item in obj]
+    if isinstance(obj, dict):
+        return {k: _sanitizar_estrutura_en(v, "EN") for k, v in obj.items()}
+    return obj
+
+
 def aplicar_estilo_tabela_luxo(
-    tabela: Table,
-    fonte_regular: str = "Helvetica",
-    fonte_negrito: str = "Helvetica-Bold",
-    alinhar_numericos_direita: bool = True,
+    tabela: Table, fonte_regular: str = "Helvetica",
+    fonte_negrito: str = "Helvetica-Bold", alinhar_numericos_direita: bool = True,
 ) -> Table:
-    """Aplica estilo editorial minimalista: sem grade vertical/caixa, linhas horizontais sutis."""
     comandos: List[Any] = [
-        ("FONTNAME", (0, 0), (-1, 0), fonte_negrito),
-        ("FONTSIZE", (0, 0), (-1, 0), 7.5),
-        ("TEXTCOLOR", (0, 0), (-1, 0), COR_ESMERALDA),
-        ("LINEBELOW", (0, 0), (-1, 0), 1.0, COR_ESMERALDA),
-        ("BOTTOMPADDING", (0, 0), (-1, 0), 6),
-        ("TOPPADDING", (0, 0), (-1, 0), 5),
-        ("FONTNAME", (0, 1), (-1, -1), fonte_regular),
-        ("FONTSIZE", (0, 1), (-1, -1), 7.2),
-        ("TEXTCOLOR", (0, 1), (-1, -1), COR_TEXTO_PRI),
-        ("TOPPADDING", (0, 1), (-1, -1), 5),
-        ("BOTTOMPADDING", (0, 1), (-1, -1), 5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 4),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-        ("LINEBELOW", (0, 1), (-1, -2), 0.35, COR_LINHA_SUTIL),
+        ("FONTNAME", (0, 0), (-1, 0), fonte_negrito), ("FONTSIZE", (0, 0), (-1, 0), 7.5),
+        ("TEXTCOLOR", (0, 0), (-1, 0), COR_ESMERALDA), ("LINEBELOW", (0, 0), (-1, 0), 1.0, COR_ESMERALDA),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 6), ("TOPPADDING", (0, 0), (-1, 0), 5),
+        ("FONTNAME", (0, 1), (-1, -1), fonte_regular), ("FONTSIZE", (0, 1), (-1, -1), 7.2),
+        ("TEXTCOLOR", (0, 1), (-1, -1), COR_TEXTO_PRI), ("TOPPADDING", (0, 1), (-1, -1), 5),
+        ("BOTTOMPADDING", (0, 1), (-1, -1), 5), ("LEFTPADDING", (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 4), ("LINEBELOW", (0, 1), (-1, -2), 0.35, COR_LINHA_SUTIL),
         ("LINEBELOW", (0, -1), (-1, -1), 0.8, COR_DOURADO),
-        ("ALIGN", (0, 0), (0, -1), "LEFT"),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("ALIGN", (0, 0), (0, -1), "LEFT"), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
     if alinhar_numericos_direita:
         comandos.append(("ALIGN", (1, 0), (-1, -1), "RIGHT"))
@@ -165,55 +161,33 @@ def aplicar_estilo_tabela_luxo(
 
 
 def criar_kpis_executivos(
-    dados_kpis: List[List[Any]],
-    larguras_colunas: List[float],
-    fonte_regular: str = "Helvetica",
-    fonte_negrito: str = "Helvetica-Bold",
+    dados_kpis: List[List[Any]], larguras_colunas: List[float],
+    fonte_regular: str = "Helvetica", fonte_negrito: str = "Helvetica-Bold",
 ) -> Table:
-    """Cria bloco de KPIs executivos com linha superior em esmeralda sem caixa fechada."""
     tabela_kpi = Table(dados_kpis, colWidths=larguras_colunas)
-    tabela_kpi.setStyle(
-        TableStyle([
-            ("LINEABOVE", (0, 0), (-1, 0), 1.5, COR_ESMERALDA),
-            ("BACKGROUND", (0, 0), (-1, -1), COR_FUNDO_ZEBRA),
-            ("FONTNAME", (0, 0), (-1, 0), fonte_negrito),
-            ("FONTSIZE", (0, 0), (-1, 0), 7.2),
-            ("TEXTCOLOR", (0, 0), (-1, 0), COR_TEXTO_SEC),
-            ("TOPPADDING", (0, 0), (-1, 0), 7),
-            ("BOTTOMPADDING", (0, 0), (-1, 0), 2),
-            ("FONTNAME", (0, 1), (-1, 1), fonte_negrito),
-            ("FONTSIZE", (0, 1), (-1, 1), 11.5),
-            ("TEXTCOLOR", (0, 1), (-1, 1), COR_TEXTO_PRI),
-            ("TOPPADDING", (0, 1), (-1, 1), 2),
-            ("BOTTOMPADDING", (0, 1), (-1, 1), 7),
-            ("ALIGN", (0, 0), (-1, -1), "LEFT"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 8),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ])
-    )
+    tabela_kpi.setStyle(TableStyle([
+        ("LINEABOVE", (0, 0), (-1, 0), 1.5, COR_ESMERALDA), ("BACKGROUND", (0, 0), (-1, -1), COR_FUNDO_ZEBRA),
+        ("FONTNAME", (0, 0), (-1, 0), fonte_negrito), ("FONTSIZE", (0, 0), (-1, 0), 7.2),
+        ("TEXTCOLOR", (0, 0), (-1, 0), COR_TEXTO_SEC), ("TOPPADDING", (0, 0), (-1, 0), 7),
+        ("BOTTOMPADDING", (0, 0), (-1, 0), 2), ("FONTNAME", (0, 1), (-1, 1), fonte_negrito),
+        ("FONTSIZE", (0, 1), (-1, 1), 11.5), ("TEXTCOLOR", (0, 1), (-1, 1), COR_TEXTO_PRI),
+        ("TOPPADDING", (0, 1), (-1, 1), 2), ("BOTTOMPADDING", (0, 1), (-1, 1), 7),
+        ("ALIGN", (0, 0), (-1, -1), "LEFT"), ("LEFTPADDING", (0, 0), (-1, -1), 8),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]))
     return tabela_kpi
 
 
 def _estilo_caixa_clara(
-    bg_color: Any,
-    border_color: Any,
-    pad_v: Union[int, float] = 4,
-    pad_h: Union[int, float] = 6,
-    line_below: Optional[Tuple[Union[int, float], Any]] = None,
-    grid_color: Optional[Any] = None,
-    align: Optional[str] = None,
-    span_top: bool = False,
-    box_border: bool = True,
+    bg_color: Any, border_color: Any, pad_v: Union[int, float] = 4, pad_h: Union[int, float] = 6,
+    line_below: Optional[Tuple[Union[int, float], Any]] = None, grid_color: Optional[Any] = None,
+    align: Optional[str] = None, span_top: bool = False, box_border: bool = True,
     extra_cmds: Optional[List[Tuple[Any, ...]]] = None,
 ) -> TableStyle:
     cmds: List[Any] = [
-        ("BACKGROUND", (0, 0), (-1, -1), bg_color),
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), pad_v),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), pad_v),
-        ("LEFTPADDING", (0, 0), (-1, -1), pad_h),
-        ("RIGHTPADDING", (0, 0), (-1, -1), pad_h),
+        ("BACKGROUND", (0, 0), (-1, -1), bg_color), ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+        ("TOPPADDING", (0, 0), (-1, -1), pad_v), ("BOTTOMPADDING", (0, 0), (-1, -1), pad_v),
+        ("LEFTPADDING", (0, 0), (-1, -1), pad_h), ("RIGHTPADDING", (0, 0), (-1, -1), pad_h),
     ]
     if box_border and border_color is not None:
         cmds.append(("BOX", (0, 0), (-1, -1), 0.7, border_color))
@@ -232,27 +206,14 @@ def _estilo_caixa_clara(
 
 
 def _tabela_bloco_chave_valor(
-    titulo: str,
-    linhas: List[Tuple[str, str]],
-    estilo_titulo: ParagraphStyle,
-    estilo_valor: ParagraphStyle,
-    bg_color: Any,
-    border_color: Any,
+    titulo: str, linhas: List[Tuple[str, str]], estilo_titulo: ParagraphStyle,
+    estilo_valor: ParagraphStyle, bg_color: Any, border_color: Any,
 ) -> Table:
     dados: List[List[Any]] = [[Paragraph(titulo, estilo_titulo), ""]]
     for rotulo, valor in linhas:
         dados.append([Paragraph(rotulo, estilo_titulo), Paragraph(valor, estilo_valor)])
     tabela = Table(dados, colWidths=[140, 371])
-    tabela.setStyle(
-        _estilo_caixa_clara(
-            bg_color=bg_color,
-            border_color=border_color,
-            pad_v=4,
-            pad_h=8,
-            line_below=(1.0, border_color),
-            span_top=True,
-        )
-    )
+    tabela.setStyle(_estilo_caixa_clara(bg_color, border_color, 4, 8, line_below=(1.0, border_color), span_top=True))
     return tabela
 
 
@@ -262,32 +223,16 @@ class _SecCoreFallback:
 
 
 class C2SovereignIntelligenceEngine:
-    """Motor C2 Sovereign Intelligence para análise e geração de dossiê PDF."""
-
     def __init__(
-        self,
-        ceo_name: str = "Holder Soberano",
-        company_name: str = "Thierry Technology Concept Global",
-        lang: str = "PT",
-        segment: str = "UHNW / Sovereign Bio-Finance",
-        market_segment: Optional[str] = None,
-        horizon: int = 15,
-        aum: float = 25.0,
-        pontos_base: int = 128,
-        ameaca: float = 0.18,
-        iep: float = 92.4,
-        oximetria: float = 98.2,
-        frequencia_sonica: float = 528.0,
-        coerencia_biogenica: str = "99.4% - Optimal",
-        nivel_inflamacao: str = "Baixo / Controlado",
-        evolucao_longitudinal: Optional[Dict[str, Any]] = None,
-        dados_preditivos_cliente: Optional[Dict[str, Any]] = None,
-        sec_core: Optional[Any] = None,
-        cor_marca_dagua: str = "#046A38",
-        vocabulario_pt_en: Optional[Iterable[Tuple[str, str]]] = None,
-        **kwargs: Any,
+        self, ceo_name: str = "Titular Soberano", company_name: str = "Thierry Technology Concept Global",
+        lang: str = "PT", segment: str = "UHNW / Sovereign Bio-Finance", market_segment: Optional[str] = None,
+        horizon: int = 15, aum: float = 25.0, pontos_base: int = 128, ameaca: float = 0.18,
+        iep: float = 92.4, oximetria: float = 98.2, frequencia_sonica: float = 528.0,
+        coerencia_biogenica: str = "99.4% - Optimal", nivel_inflamacao: str = "Baixo / Controlado",
+        evolucao_longitudinal: Optional[Dict[str, Any]] = None, dados_preditivos_cliente: Optional[Dict[str, Any]] = None,
+        sec_core: Optional[Any] = None, cor_marca_dagua: str = "#046A38", **kwargs: Any,
     ) -> None:
-        self.lider = str(ceo_name).strip() or "Holder Soberano"
+        self.lider = str(ceo_name).strip() or "Titular Soberano"
         self.entidade = str(company_name).strip() or "Thierry Technology Concept Global"
         self.lang = (str(lang).strip().upper() if lang else "PT") or "PT"
         self.segment = str(market_segment or segment)
@@ -300,35 +245,16 @@ class C2SovereignIntelligenceEngine:
         self.frequencia_sonica = float(frequencia_sonica)
         self.coerencia_biogenica = coerencia_biogenica
         self.nivel_inflamacao = nivel_inflamacao
-        self.evolucao_longitudinal = evolucao_longitudinal or {}
-        self.dados_preditivos_cliente = dados_preditivos_cliente or {"atendimentos": []}
+        self.evolucao_longitudinal = _sanitizar_estrutura_en(evolucao_longitudinal or {}, self.lang)
+        self.dados_preditivos_cliente = _sanitizar_estrutura_en(dados_preditivos_cliente or {"atendimentos": []}, self.lang)
         self.sec_core = sec_core or _SecCoreFallback()
         self.cor_marca_dagua: str = str(cor_marca_dagua or "#046A38")
-        self.vocabulario_pt_en: List[Tuple[str, str]] = (
-            [(str(pt), str(en)) for pt, en in vocabulario_pt_en if isinstance(pt, str) and isinstance(en, str)]
-            if vocabulario_pt_en
-            else []
-        )
         self.timestamp_exec = ""
         self.ultimo_tempo_s = 0.0
         self._arquivo_historico_json = BASE_DIR / "historico_c2_sovereign.json"
 
-    def definir_vocabulario_externo(
-        self,
-        pares_vocabulario: Optional[Iterable[Tuple[str, str]]] = None,
-        substituir_existente: bool = False,
-    ) -> None:
-        if substituir_existente:
-            self.vocabulario_pt_en = []
-        if pares_vocabulario:
-            existentes = dict(self.vocabulario_pt_en)
-            for item in pares_vocabulario:
-                if isinstance(item, (list, tuple)) and len(item) >= 2:
-                    existentes[str(item[0])] = str(item[1])
-            self.vocabulario_pt_en = list(existentes.items())
-
     def _txt(self, texto: Any) -> str:
-        return _txt_c2(texto, self.lang, vocabulario_extra=self.vocabulario_pt_en)
+        return _txt_c2(texto, self.lang)
 
     def _obter_anos_horizonte(self) -> List[int]:
         h = max(1, int(self.horizon))
@@ -338,27 +264,21 @@ class C2SovereignIntelligenceEngine:
             return [1, 2, max(3, h)]
         a1 = max(1, int(round(h / 3.0)))
         a2 = max(a1 + 1, int(round((2.0 * h) / 3.0)))
-        a3 = max(a2 + 1, h)
-        return [a1, a2, a3]
+        return [a1, a2, max(a2 + 1, h)]
 
     def _assinatura_individual_float(self) -> float:
-        digest = hashlib.sha256(
-            f"{self.lider}|{self.entidade}|{self.iep}|{self.oximetria}".encode("utf-8")
-        ).digest()
-        val_0_1 = int.from_bytes(digest[:4], "big") / float(0xFFFFFFFF)
-        return (val_0_1 * 2.0) - 1.0
+        digest = hashlib.sha256(f"{self.lider}|{self.entidade}|{self.iep}|{self.oximetria}".encode("utf-8")).digest()
+        return ((int.from_bytes(digest[:4], "big") / float(0xFFFFFFFF)) * 2.0) - 1.0
 
     def _chave_cache_grafico(self, nome_base: str, payload_contexto: Any) -> str:
         serializado = json.dumps(payload_contexto, sort_keys=True, default=str, ensure_ascii=True)
-        digest = hashlib.sha256(
-            f"{_VERSAO_LAYOUT_GRAFICOS}|{self.lider}|{self.lang}|{serializado}".encode("utf-8")
-        ).hexdigest()[:10]
+        digest = hashlib.sha256(f"{_VERSAO_LAYOUT_GRAFICOS}|{self.lider}|{self.lang}|{serializado}".encode("utf-8")).hexdigest()[:10]
         return f"{nome_base}_{_VERSAO_LAYOUT_GRAFICOS}_{digest}.png"
 
     def salvar_atendimento_atual_no_json(self, detalhes_atendimento: Dict[str, Any]) -> None:
         atendimentos = self.dados_preditivos_cliente.setdefault("atendimentos", [])
         if isinstance(atendimentos, list) and isinstance(detalhes_atendimento, dict):
-            atendimentos.append(detalhes_atendimento)
+            atendimentos.append(_sanitizar_estrutura_en(detalhes_atendimento, self.lang))
 
     def _projetar_ciclos_padrao_5_10_15(self) -> Dict[str, Dict[str, Any]]:
         base_dens = max(45.0, float(self.pontos_base))
@@ -391,23 +311,14 @@ class C2SovereignIntelligenceEngine:
         }
 
     def _obter_projecao_ciclos_segura(self) -> Dict[str, Dict[str, Any]]:
-        padrao: Dict[str, Dict[str, Any]] = self._projetar_ciclos_padrao_5_10_15()
-        bruta = (
-            self.evolucao_longitudinal.get("projecao_ciclos")
-            if isinstance(self.evolucao_longitudinal, dict)
-            else None
-        )
+        padrao = self._projetar_ciclos_padrao_5_10_15()
+        bruta = self.evolucao_longitudinal.get("projecao_ciclos") if isinstance(self.evolucao_longitudinal, dict) else None
         if not isinstance(bruta, dict) or not bruta:
             return padrao
-
-        resultado: Dict[str, Dict[str, Any]] = {}
-        for chave, fallback_item in padrao.items():
-            item = bruta.get(chave)
-            if isinstance(item, dict):
-                resultado[chave] = {str(k): v for k, v in item.items()}
-            else:
-                resultado[chave] = dict(fallback_item)
-        return resultado
+        return {
+            chave: ({str(k): _sanitizar_estrutura_en(v, self.lang) for k, v in bruta[chave].items()} if isinstance(bruta.get(chave), dict) else dict(fallback_item))
+            for chave, fallback_item in padrao.items()
+        }
 
     def _projetar_marcos_curtos_e_medios(self) -> List[Dict[str, Any]]:
         ciclos = self._projetar_ciclos_padrao_5_10_15()
@@ -419,18 +330,14 @@ class C2SovereignIntelligenceEngine:
         ]
 
     def _calcular_matriz_vulnerabilidade_estado(self, ano: int) -> Dict[str, Any]:
-        base_horizonte = float(max(1, self.horizon))
-        fator_ano = ano / base_horizonte
+        fator_ano = ano / float(max(1, self.horizon))
         sig = self._assinatura_individual_float()
-        iva_score = round(
-            max(5.0, min(98.0, (self.ameaca * 100.0) + (fator_ano * 12.0) - (self.iep * 0.12) + sig * 2.2)), 1
-        )
+        iva_score = round(max(5.0, min(98.0, (self.ameaca * 100.0) + (fator_ano * 12.0) - (self.iep * 0.12) + sig * 2.2)), 1)
         atrito_mercado_milhoes = round(self.aum * max(0.01, (self.ameaca * 0.25) * fator_ano), 2)
         return {"iva_score": iva_score, "atrito_mercado_milhoes": atrito_mercado_milhoes}
 
     def _calcular_matriz_recuperacao_tratamento(self, ano: int) -> Dict[str, Any]:
-        base_horizonte = float(max(1, self.horizon))
-        fator_ano = ano / base_horizonte
+        fator_ano = ano / float(max(1, self.horizon))
         sig = self._assinatura_individual_float()
         return {
             "ive_tratado": round(min(99.9, max(50.0, self.iep + (fator_ano * 4.5) + sig * 1.5)), 1),
@@ -452,29 +359,28 @@ class C2SovereignIntelligenceEngine:
             metricas = self._calcular_matriz_vulnerabilidade_estado(ano)
             recuperacao = self._calcular_matriz_recuperacao_tratamento(ano)
             projections[ano] = {
-                "metricas": metricas,
-                "recuperacao": recuperacao,
-                "analise_inteligencia": self._gerar_briefing_inteligencia(
-                    ano, metricas["iva_score"], metricas["atrito_mercado_milhoes"]
-                ),
+                "metricas": metricas, "recuperacao": recuperacao,
+                "analise_inteligencia": self._gerar_briefing_inteligencia(ano, metricas["iva_score"], metricas["atrito_mercado_milhoes"]),
             }
         return {
             "metadata": {
-                "lider": self.lider,
-                "entidade": self.entidade,
-                "setor": self.segment,
+                "lider": self.lider, "entidade": self.entidade, "setor": self.segment,
                 "horizonte_alvo": f"{self.horizon} {self._txt('Anos')}",
                 "aum_global": f"{self.aum:.2f} {self._txt('Milhões')}",
-                "vertices_monitorados": self.pontos_base,
-                "fator_ameaca": self.ameaca,
-                "iep_cliente": self.iep,
-                "oximetria_cliente": self.oximetria,
+                "vertices_monitorados": self.pontos_base, "fator_ameaca": self.ameaca,
+                "iep_cliente": self.iep, "oximetria_cliente": self.oximetria,
             },
             "projecao_temporal": projections,
         }
 
     def _obter_texto_analitico_bloco_1(self) -> str:
         anos_txt = ", ".join(str(a) for a in self._obter_anos_horizonte())
+        if self.lang == "EN":
+            return self._txt(
+                f"C2 Consolidated Analysis: WACC mitigation and valuation preservation across {anos_txt} years "
+                f"are supported by IEP of {self.iep:.1f}/100, oximetry of {self.oximetria:.1f}% and active sonic frequency of "
+                f"{self.frequencia_sonica:.0f} Hz for {self.lider} ({self.entidade})."
+            )
         return self._txt(
             f"Análise Consolidada C2: A mitigação do WACC e a preservação de valuation nos horizontes de {anos_txt} anos "
             f"são sustentadas pelo IEP de {self.iep:.1f}/100, oximetria de {self.oximetria:.1f}% e frequência sônica ativa de "
@@ -482,53 +388,40 @@ class C2SovereignIntelligenceEngine:
         )
 
     def _gerar_diagnostico_tricologia_superficie(self) -> str:
-        return self._txt(
-            f"Tríade Superior intacta com coerência biogênica {self.coerencia_biogenica} e protocolo ativo de retenção folicular."
-        )
+        if self.lang == "EN":
+            return self._txt(f"Upper triad intact with biogenic coherence {self.coerencia_biogenica} and active follicular retention protocol.")
+        return self._txt(f"Tríade Superior intacta com coerência biogênica {self.coerencia_biogenica} e protocolo ativo de retenção folicular.")
 
     def _gerar_parametro_neuro_medico(self) -> str:
-        return self._txt(
-            f"Estabilidade autonômica preservada com nível inflamatório {self.nivel_inflamacao} e resposta neurovascular estável."
-        )
+        if self.lang == "EN":
+            return self._txt(f"Autonomic stability preserved with inflammatory level {self.nivel_inflamacao} and stable neurovascular response.")
+        return self._txt(f"Estabilidade autonômica preservada com nível inflamatório {self.nivel_inflamacao} e resposta neurovascular estável.")
 
     def _avaliar_aptidao_tratamento_invasivo(self, protocolo: str) -> str:
         apto = self.iep >= 75.0 and self.oximetria >= 95.0
         if self.lang == "EN":
-            status = "APPROVED" if apto else "MONITORED"
-            return self._txt(f"{status} for {protocolo} (IEP {self.iep:.1f}, Oximetry {self.oximetria:.1f}%).")
-        status = "APTO" if apto else "EM MONITORAMENTO"
-        return self._txt(f"{status} para {protocolo} (IEP {self.iep:.1f}, Oximetria {self.oximetria:.1f}%).")
+            return self._txt(f"{'APPROVED' if apto else 'MONITORED'} for {protocolo} (IEP {self.iep:.1f}, Oximetry {self.oximetria:.1f}%).")
+        return self._txt(f"{'APTO' if apto else 'EM MONITORAMENTO'} para {protocolo} (IEP {self.iep:.1f}, Oximetria {self.oximetria:.1f}%).")
 
     def _montar_tabela_ciclos(
-        self,
-        itens: List[Tuple[str, Dict[str, Any]]],
-        estilo_hdr: ParagraphStyle,
-        estilo_cel: ParagraphStyle,
-        estilo_tabela: Optional[TableStyle] = None,
+        self, itens: List[Tuple[str, Dict[str, Any]]], estilo_hdr: ParagraphStyle,
+        estilo_cel: ParagraphStyle, estilo_tabela: Optional[TableStyle] = None,
     ) -> Table:
-        unid_fios = self._txt("fios/cm2")
-        unid_anos = self._txt("anos")
-        estilo_estabilidade = ParagraphStyle(
-            "HistEstSoberano",
-            fontSize=6.8,
-            leading=8.5,
-            textColor=COR_ESMERALDA,
-            fontName="Helvetica-Bold",
-        )
+        t = self._txt
+        unid_fios, unid_anos = t("fios/cm2"), t("anos")
+        estilo_est = ParagraphStyle("HistEstSoberano", fontSize=6.8, leading=8.5, textColor=COR_ESMERALDA, fontName="Helvetica-Bold")
         dados = [[
-            Paragraph(self._txt("Ciclo"), estilo_hdr),
-            Paragraph(self._txt("Regeneração"), estilo_hdr),
-            Paragraph(self._txt("Densidade"), estilo_hdr),
-            Paragraph(self._txt("Idade Bio."), estilo_hdr),
-            Paragraph(self._txt("Estabilidade"), estilo_hdr),
+            Paragraph(t("Cycle" if self.lang == "EN" else "Ciclo"), estilo_hdr),
+            Paragraph(t("Regeneração"), estilo_hdr), Paragraph(t("Densidade"), estilo_hdr),
+            Paragraph(t("Idade Bio."), estilo_hdr), Paragraph(t("Estabilidade"), estilo_hdr),
         ]]
         for rotulo, c in itens:
             dados.append([
-                Paragraph(self._txt(f"<b>{rotulo}</b>"), estilo_cel),
-                Paragraph(self._txt(f"{c.get('regeneracao_projetada_pct', 'N/D')}%"), estilo_cel),
-                Paragraph(self._txt(f"{c.get('densidade_projetada_fios_cm2', 'N/D')} {unid_fios}"), estilo_cel),
-                Paragraph(self._txt(f"{c.get('idade_biologica_projetada_anos', 'N/D')} {unid_anos}"), estilo_cel),
-                Paragraph(self._txt(f"{c.get('indice_estabilidade_ciclo', 'N/D')}%"), estilo_estabilidade),
+                Paragraph(t(f"<b>{rotulo}</b>"), estilo_cel),
+                Paragraph(t(f"{c.get('regeneracao_projetada_pct', 'N/D')}%"), estilo_cel),
+                Paragraph(t(f"{c.get('densidade_projetada_fios_cm2', 'N/D')} {unid_fios}"), estilo_cel),
+                Paragraph(t(f"{c.get('idade_biologica_projetada_anos', 'N/D')} {unid_anos}"), estilo_cel),
+                Paragraph(t(f"{c.get('indice_estabilidade_ciclo', 'N/D')}%"), estilo_est),
             ])
         tabela = Table(dados, colWidths=[78, 102, 112, 102, 102])
         if estilo_tabela is not None:
@@ -538,16 +431,16 @@ class C2SovereignIntelligenceEngine:
         return tabela
 
     def _gerar_blocos_governanca_e_financeiro_final(self) -> List[Any]:
+        t, en = self._txt, self.lang == "EN"
         fator_iep = max(0.75, min(1.25, self.iep / 92.4))
-        base_licenca_m = max(0.60, round(self.aum * 0.048, 2))
-        arr_cons = round(3 * base_licenca_m * 0.85, 2)
-        arr_base = round(6 * base_licenca_m * fator_iep, 2)
-        arr_agr = round(10 * base_licenca_m * (1.0 + 0.12 * fator_iep), 2)
-
+        base_lic = max(0.60, round(self.aum * 0.048, 2))
+        arr_cons = round(3 * base_lic * 0.85, 2)
+        arr_base = round(6 * base_lic * fator_iep, 2)
+        arr_agr = round(10 * base_lic * (1.0 + 0.12 * fator_iep), 2)
         margem_bruta = round(min(92.0, max(74.0, 82.0 + (self.iep - 85.0) * 0.35)), 1)
         ltv_cac = f"{round(4.2 * fator_iep, 1)}x"
-        cap_vagas = self._txt("10 Vagas")
-        payback_estimado = self._txt("7.5 Meses") if self.iep >= 80.0 else self._txt("9.0 Meses")
+        cap_vagas = t("10 Seats" if en else "10 Vagas")
+        payback = t(("7.5 Months" if en else "7.5 Meses") if self.iep >= 80.0 else ("9.0 Months" if en else "9.0 Meses"))
 
         st_sec = ParagraphStyle("FinSec", fontSize=8.8, leading=11.5, textColor=COR_ESMERALDA, fontName="Helvetica-Bold")
         st_hdr = ParagraphStyle("FinHdr", fontSize=6.8, leading=8.5, textColor=COR_ESMERALDA, fontName="Helvetica-Bold")
@@ -555,169 +448,89 @@ class C2SovereignIntelligenceEngine:
         st_cel_dest = ParagraphStyle("FinCelDest", fontSize=6.7, leading=8.6, textColor=COR_ESMERALDA, fontName="Helvetica-Bold")
         st_nota = ParagraphStyle("FinNota", fontSize=6.3, leading=8.2, textColor=COR_TEXTO_SEC, fontName="Helvetica")
 
+        unid_m = t("M")
         elementos: List[Any] = [
             Spacer(1, 6),
-            Paragraph(self._txt("<b>INDICADORES EXECUTIVOS & GOVERNANÇA ESTRATÉGICA</b>"), st_sec),
+            Paragraph(t("<b>EXECUTIVE INDICATORS & STRATEGIC GOVERNANCE</b>" if en else "<b>INDICADORES EXECUTIVOS & GOVERNANÇA ESTRATÉGICA</b>"), st_sec),
             Spacer(1, 3),
+            criar_kpis_executivos(
+                dados_kpis=[
+                    [t("GROSS MARGIN" if en else "MARGEM BRUTA"), t("LTV / CAC"), t("GLOBAL CAP" if en else "CAP GLOBAL"), t("TARGET PAYBACK" if en else "PAYBACK ALVO")],
+                    [f"{margem_bruta}%", ltv_cac, cap_vagas, payback],
+                ],
+                larguras_colunas=[124, 124, 124, 124],
+            ),
+            Spacer(1, 5),
         ]
 
-        kpis = [
-            (self._txt("MARGEM BRUTA"), f"{margem_bruta}%"),
-            (self._txt("LTV / CAC"), ltv_cac),
-            (self._txt("CAP GLOBAL"), cap_vagas),
-            (self._txt("PAYBACK ALVO"), payback_estimado),
-        ]
-        t_kpis = criar_kpis_executivos(
-            dados_kpis=[
-                [lbl for lbl, _ in kpis],
-                [val for _, val in kpis],
-            ],
-            larguras_colunas=[124, 124, 124, 124],
-        )
-        elementos.extend([t_kpis, Spacer(1, 5)])
-
-        unid_m = self._txt("M")
-        t_sens = Table(
-            [
-                [
-                    Paragraph(self._txt("Cenário"), st_hdr),
-                    Paragraph(self._txt("Licenças"), st_hdr),
-                    Paragraph(self._txt("ARR Projetado"), st_hdr),
-                    Paragraph(self._txt("Margem Líq."), st_hdr),
-                    Paragraph(self._txt("Premissa Operacional"), st_hdr),
-                ],
-                [
-                    Paragraph(self._txt("Conservador"), st_cel),
-                    Paragraph(self._txt("3 Licenças"), st_cel),
-                    Paragraph(self._txt(f"{arr_cons:.2f}{unid_m}"), st_cel),
-                    Paragraph(self._txt("41.5%"), st_cel),
-                    Paragraph(self._txt("Adoção gradual em hubs iniciais com ciclo de venda estendido."), st_cel),
-                ],
-                [
-                    Paragraph(self._txt("<b>Base</b>"), st_cel_dest),
-                    Paragraph(self._txt("6 Licenças"), st_cel_dest),
-                    Paragraph(self._txt(f"{arr_base:.2f}{unid_m}"), st_cel_dest),
-                    Paragraph(self._txt("54.0%"), st_cel_dest),
-                    Paragraph(self._txt("Expansão regular UHNW com retenção alta e mitigação de WACC."), st_cel_dest),
-                ],
-                [
-                    Paragraph(self._txt("Agressivo"), st_cel),
-                    Paragraph(self._txt("10 Licenças"), st_cel),
-                    Paragraph(self._txt(f"{arr_agr:.2f}{unid_m}"), st_cel),
-                    Paragraph(self._txt("63.5%"), st_cel),
-                    Paragraph(self._txt("Ocupação integral do cap global com contratos plurianuais."), st_cel),
-                ],
-            ],
-            colWidths=[74, 68, 76, 68, 210],
-        )
+        t_sens = Table([
+            [Paragraph(t("Scenario" if en else "Cenário"), st_hdr), Paragraph(t("Licenças"), st_hdr), Paragraph(t("Projected ARR" if en else "ARR Projetado"), st_hdr), Paragraph(t("Margem Líq."), st_hdr), Paragraph(t("Operational Premise" if en else "Premissa Operacional"), st_hdr)],
+            [Paragraph(t("Conservador"), st_cel), Paragraph(t("3 Licenses" if en else "3 Licenças"), st_cel), Paragraph(t(f"{arr_cons:.2f}{unid_m}"), st_cel), Paragraph(t("41.5%"), st_cel), Paragraph(t("Gradual adoption in initial hubs with extended sales cycle." if en else "Adoção gradual em hubs iniciais com ciclo de venda estendido."), st_cel)],
+            [Paragraph(t("<b>Base</b>"), st_cel_dest), Paragraph(t("6 Licenses" if en else "6 Licenças"), st_cel_dest), Paragraph(t(f"{arr_base:.2f}{unid_m}"), st_cel_dest), Paragraph(t("54.0%"), st_cel_dest), Paragraph(t("Steady UHNW expansion with high retention and WACC mitigation." if en else "Expansão regular UHNW com retenção alta e mitigação de WACC."), st_cel_dest)],
+            [Paragraph(t("Agressivo"), st_cel), Paragraph(t("10 Licenses" if en else "10 Licenças"), st_cel), Paragraph(t(f"{arr_agr:.2f}{unid_m}"), st_cel), Paragraph(t("63.5%"), st_cel), Paragraph(t("Full global cap occupancy with multi-year contracts." if en else "Ocupação integral do cap global com contratos plurianuais."), st_cel)],
+        ], colWidths=[74, 68, 76, 68, 210])
         aplicar_estilo_tabela_luxo(t_sens, alinhar_numericos_direita=False)
-        elementos.extend([
-            Paragraph(self._txt(f"<b>{self._txt('Análise de Sensibilidade (3 Cenários)')}</b>"), st_hdr),
-            Spacer(1, 2),
-            t_sens,
-            Spacer(1, 5),
-        ])
 
-        t_cron = Table(
-            [
-                [
-                    Paragraph(self._txt("Trimestre"), st_hdr),
-                    Paragraph(self._txt("Ativação"), st_hdr),
-                    Paragraph(self._txt("Marco Operacional"), st_hdr),
-                    Paragraph(self._txt("Status de Retorno"), st_hdr),
-                ],
-                [
-                    Paragraph("Q1", st_cel_dest),
-                    Paragraph(self._txt("1-2 Clientes"), st_cel),
-                    Paragraph(self._txt("Setup de telemetria, calibração C2 e onboarding executivo."), st_cel),
-                    Paragraph(self._txt("Implantação Inicial"), st_cel),
-                ],
-                [
-                    Paragraph("Q2", st_cel_dest),
-                    Paragraph(self._txt("3-4 Clientes"), st_cel),
-                    Paragraph(self._txt("Consolidação de benchmarks biométricos e protocolos ativos."), st_cel),
-                    Paragraph(self._txt("Aproximação Break-Even"), st_cel),
-                ],
-                [
-                    Paragraph("Q3", st_cel_dest),
-                    Paragraph(self._txt("5-7 Clientes"), st_cel),
-                    Paragraph(self._txt("Escala multirregional e otimização de margem operacional."), st_cel),
-                    Paragraph(self._txt("Break-Even / Payback"), st_cel_dest),
-                ],
-                [
-                    Paragraph("Q4", st_cel_dest),
-                    Paragraph(self._txt("8-10 Clientes"), st_cel),
-                    Paragraph(self._txt("Fechamento do cap global e auditoria anual de valuation."), st_cel),
-                    Paragraph(self._txt("Expansão Líquida"), st_cel_dest),
-                ],
-            ],
-            colWidths=[62, 82, 232, 120],
-        )
+        t_cron = Table([
+            [Paragraph(t("Quarter" if en else "Trimestre"), st_hdr), Paragraph(t("Activation" if en else "Ativação"), st_hdr), Paragraph(t("Operational Milestone" if en else "Marco Operacional"), st_hdr), Paragraph(t("Return Status" if en else "Status de Retorno"), st_hdr)],
+            [Paragraph("Q1", st_cel_dest), Paragraph(t("1-2 Clients" if en else "1-2 Clientes"), st_cel), Paragraph(t("Telemetry setup, C2 calibration and executive onboarding." if en else "Setup de telemetria, calibração C2 e onboarding executivo."), st_cel), Paragraph(t("Initial Deployment" if en else "Implantação Inicial"), st_cel)],
+            [Paragraph("Q2", st_cel_dest), Paragraph(t("3-4 Clients" if en else "3-4 Clientes"), st_cel), Paragraph(t("Consolidation of biometric benchmarks and active protocols." if en else "Consolidação de benchmarks biométricos e protocolos ativos."), st_cel), Paragraph(t("Approaching Break-Even" if en else "Aproximação Break-Even"), st_cel)],
+            [Paragraph("Q3", st_cel_dest), Paragraph(t("5-7 Clients" if en else "5-7 Clientes"), st_cel), Paragraph(t("Multi-regional scale and operational margin optimization." if en else "Escala multirregional e otimização de margem operacional."), st_cel), Paragraph(t("Break-Even / Payback"), st_cel_dest)],
+            [Paragraph("Q4", st_cel_dest), Paragraph(t("8-10 Clients" if en else "8-10 Clientes"), st_cel), Paragraph(t("Global cap closing and annual valuation audit." if en else "Fechamento do cap global e auditoria anual de valuation."), st_cel), Paragraph(t("Net Expansion" if en else "Expansão Líquida"), st_cel_dest)],
+        ], colWidths=[62, 82, 232, 120])
         aplicar_estilo_tabela_luxo(t_cron, alinhar_numericos_direita=False)
-        elementos.extend([
-            Paragraph(self._txt(f"<b>{self._txt('Cronograma de Implantação e Retorno (Payback)')}</b>"), st_hdr),
-            Spacer(1, 2),
-            t_cron,
-            Spacer(1, 5),
-        ])
 
-        t_riscos = Table(
-            [
-                [
-                    Paragraph(self._txt("Eixo de Risco"), st_hdr),
-                    Paragraph(self._txt("Exposição"), st_hdr),
-                    Paragraph(self._txt("Garantia & Mitigação"), st_hdr),
-                ],
-                [
-                    Paragraph(self._txt("Regulatório"), st_cel_dest),
-                    Paragraph(self._txt("Conformidade e propriedade intelectual"), st_cel),
-                    Paragraph(self._txt("Registro no INPI, proteção pela Convenção de Berna e trilha auditável."), st_cel),
-                ],
-                [
-                    Paragraph(self._txt("Tecnológico"), st_cel_dest),
-                    Paragraph(self._txt("Integridade e sigilo de dados"), st_cel),
-                    Paragraph(self._txt("Isolamento de dados por holder, assinatura criptográfica e validação determinística."), st_cel),
-                ],
-                [
-                    Paragraph(self._txt("Operacional"), st_cel_dest),
-                    Paragraph(self._txt("Continuidade e adesão ao protocolo"), st_cel),
-                    Paragraph(self._txt("Checkpoints trimestrais, monitoramento contínuo e governança por marcos."), st_cel),
-                ],
-            ],
-            colWidths=[88, 148, 260],
-        )
+        t_riscos = Table([
+            [Paragraph(t("Risk Axis" if en else "Eixo de Risco"), st_hdr), Paragraph(t("Exposure" if en else "Exposição"), st_hdr), Paragraph(t("Safeguard & Mitigation" if en else "Garantia & Mitigação"), st_hdr)],
+            [Paragraph(t("Regulatory" if en else "Regulatório"), st_cel_dest), Paragraph(t("Compliance and intellectual property" if en else "Conformidade e propriedade intelectual"), st_cel), Paragraph(t("INPI registration, Berne Convention protection and audit trail." if en else "Registro no INPI, proteção pela Convenção de Berna e trilha auditável."), st_cel)],
+            [Paragraph(t("Technological" if en else "Tecnológico"), st_cel_dest), Paragraph(t("Data integrity and confidentiality" if en else "Integridade e sigilo de dados"), st_cel), Paragraph(t("Per-holder data isolation, cryptographic signature and deterministic validation." if en else "Isolamento de dados por holder, assinatura criptográfica e validação determinística."), st_cel)],
+            [Paragraph(t("Operational" if en else "Operacional"), st_cel_dest), Paragraph(t("Continuity and protocol adherence" if en else "Continuidade e adesão ao protocolo"), st_cel), Paragraph(t("Quarterly checkpoints, continuous monitoring and milestone governance." if en else "Checkpoints trimestrais, monitoramento contínuo e governança por marcos."), st_cel)],
+        ], colWidths=[88, 148, 260])
         aplicar_estilo_tabela_luxo(t_riscos, alinhar_numericos_direita=False)
-        elementos.extend([
-            Paragraph(self._txt(f"<b>{self._txt('Matriz de Riscos e Mitigação')}</b>"), st_hdr),
-            Spacer(1, 2),
-            t_riscos,
-            Spacer(1, 5),
-        ])
 
-        nota_metodologica = self._txt(
+        nota_metodologica = t(
+            f"<b>Methodological Notes and Assumptions:</b> Projections calculated from AUM of {self.aum:.2f}{unid_m}, "
+            f"horizon of {self.horizon} years, IEP of {self.iep:.1f}/100 and oximetry of {self.oximetria:.1f}% for {self.lider} ({self.entidade}). "
+            f"Reference currency figures follow executive accounting standards with indicative EUR/USD conversions and "
+            f"conservative retention and WACC mitigation assumptions."
+            if en else
             f"<b>Notas Metodológicas e Premissas:</b> Projeções calculadas a partir do AUM de {self.aum:.2f}{unid_m}, "
             f"horizonte de {self.horizon} anos, IEP de {self.iep:.1f}/100 e oximetria de {self.oximetria:.1f}% para {self.lider} ({self.entidade}). "
             f"Valores em moeda de referência seguem padrão contábil executivo com conversões EUR/USD indicativas e "
             f"premissas conservadoras de retenção e mitigação de WACC."
         )
-        elementos.append(Paragraph(nota_metodologica, st_nota))
+        elementos.extend([
+            Paragraph(t(f"<b>{t('Análise de Sensibilidade (3 Cenários)')}</b>"), st_hdr), Spacer(1, 2), t_sens, Spacer(1, 5),
+            Paragraph(t(f"<b>{t('Cronograma de Implantação e Retorno (Payback)')}</b>"), st_hdr), Spacer(1, 2), t_cron, Spacer(1, 5),
+            Paragraph(t(f"<b>{t('Matriz de Riscos e Mitigação')}</b>"), st_hdr), Spacer(1, 2), t_riscos, Spacer(1, 5),
+            Paragraph(nota_metodologica, st_nota),
+        ])
         return elementos
 
     def _gerar_folha_historico_anual(
-        self, chave_doc: Optional[str] = None, caminho_grafico_hist: Optional[str] = None
+        self, chave_doc: Optional[str] = None, caminho_grafico_hist: Optional[str] = None,
     ) -> List[Any]:
+        t, en = self._txt, self.lang == "EN"
         anos_ciclo = self._obter_anos_horizonte()
-        subtitulo_tabela = self._txt(f"Consolidado Plurianual ({anos_ciclo[0]}, {anos_ciclo[1]} e {anos_ciclo[2]} Anos)")
-        subtitulo_marcos = self._txt("Marcos de Curto e Médio Prazo (3M, 6M, 1A e 3A)")
-        unid_fios = self._txt("fios/cm2")
-        unid_anos = self._txt("anos")
+        subtitulo_tabela = t(f"Consolidado Plurianual ({anos_ciclo[0]}, {anos_ciclo[1]} e {anos_ciclo[2]} Anos)")
+        subtitulo_marcos = t("Short and Medium-Term Milestones (3M, 6M, 1Y and 3Y)" if en else "Marcos de Curto e Médio Prazo (3M, 6M, 1A e 3A)")
+        unid_fios, unid_anos = t("fios/cm2"), t("anos")
 
-        texto_explicativo = self._txt(
+        texto_explicativo = t(
+            f"<b>Governance and Actuarial Precaution:</b> Protocol continuity converts biometric parameters "
+            f"(IEP, oximetry and frequency) into measurable tissue stability, decelerating the biological aging "
+            f"curve and neutralizing the silent liability of operational inaction over the {self.horizon}-year horizon."
+            if en else
             f"<b>Governança e Precaução Atuarial:</b> A continuidade do protocolo converte parâmetros biométricos "
             f"(IEP, oximetria e frequência) em estabilidade tecidual mensurável, desacelerando a curva de envelhecimento "
             f"biológico e neutralizando o passivo silencioso da inação operacional no horizonte de {self.horizon} anos."
         )
-        parecer_evolucao = self._txt(
+        parecer_evolucao = t(
+            f"<b>Actuarial & Evolutionary Assessment (3M-{self.horizon}Y):</b> With IEP of <b>{self.iep}/100</b>, "
+            f"oximetry of <b>{self.oximetria}%</b> and active frequency of <b>{self.frequencia_sonica} Hz</b>, "
+            f"{self.lider}'s longitudinal trajectory projects actuarial stability up to the {self.horizon}-year horizon, "
+            f"preserving biological integrity and mitigating valuation erosion."
+            if en else
             f"<b>Parecer Atuarial & Evolutivo (3M-{self.horizon}A):</b> Com IEP de <b>{self.iep}/100</b>, "
             f"oximetria de <b>{self.oximetria}%</b> e frequência ativa de <b>{self.frequencia_sonica} Hz</b>, "
             f"a trajetória longitudinal de {self.lider} projeta estabilidade atuarial até o horizonte de {self.horizon} anos, "
@@ -732,15 +545,12 @@ class C2SovereignIntelligenceEngine:
 
         elementos: List[Any] = [
             PageBreak(),
-            Paragraph(self._txt(f"<b>{subtitulo_tabela}</b>"), estilo_titulo),
-            Paragraph(
-                self._txt(f"<font color='#046A38'><b>Holder:</b></font> {self.lider} | <b>{subtitulo_tabela}</b>"),
-                estilo_texto,
-            ),
+            Paragraph(t(f"<b>{subtitulo_tabela}</b>"), estilo_titulo),
+            Paragraph(t(f"<font color='#046A38'><b>Holder:</b></font> {self.lider} | <b>{subtitulo_tabela}</b>"), estilo_texto),
             Spacer(1, 4),
         ]
 
-        projecao_ciclos: Dict[str, Dict[str, Any]] = self._obter_projecao_ciclos_segura()
+        projecao_ciclos = self._obter_projecao_ciclos_segura()
         historico_ciclos = (
             self.evolucao_longitudinal.get("historico_ciclos")
             if isinstance(self.evolucao_longitudinal, dict) and isinstance(self.evolucao_longitudinal.get("historico_ciclos"), list)
@@ -752,62 +562,45 @@ class C2SovereignIntelligenceEngine:
             img_hist.hAlign = "CENTER"
             elementos.extend([img_hist, Spacer(1, 5)])
 
-        itens_plurianuais: List[Tuple[str, Dict[str, Any]]] = []
-        for idx, k in enumerate(("5_anos", "10_anos", "15_anos")):
-            dados_ciclo = projecao_ciclos.get(k)
-            if isinstance(dados_ciclo, dict):
-                horizonte = dados_ciclo.get("horizonte_anos", anos_ciclo[idx])
-                itens_plurianuais.append((self._txt(f"{horizonte} Anos"), dados_ciclo))
-
+        itens_plurianuais = [
+            (t(f"{projecao_ciclos[k].get('horizonte_anos', anos_ciclo[idx])} Anos"), projecao_ciclos[k])
+            for idx, k in enumerate(("5_anos", "10_anos", "15_anos")) if isinstance(projecao_ciclos.get(k), dict)
+        ]
         if itens_plurianuais:
-            elementos.extend([
-                Paragraph(subtitulo_tabela, estilo_texto),
-                self._montar_tabela_ciclos(itens_plurianuais, estilo_hdr, estilo_cel),
-                Spacer(1, 4),
-            ])
+            elementos.extend([Paragraph(subtitulo_tabela, estilo_texto), self._montar_tabela_ciclos(itens_plurianuais, estilo_hdr, estilo_cel), Spacer(1, 4)])
 
         itens_marcos = [(m["marco"], m) for m in self._projetar_marcos_curtos_e_medios()]
-        elementos.extend([
-            Paragraph(subtitulo_marcos, estilo_texto),
-            self._montar_tabela_ciclos(itens_marcos, estilo_hdr, estilo_cel),
-            Spacer(1, 5),
-        ])
+        elementos.extend([Paragraph(subtitulo_marcos, estilo_texto), self._montar_tabela_ciclos(itens_marcos, estilo_hdr, estilo_cel), Spacer(1, 5)])
 
-        estilo_borda_esquerda = TableStyle([
-            ("LINEBEFORE", (0, 0), (0, -1), 2.0, COR_ESMERALDA),
-            ("TOPPADDING", (0, 0), (-1, -1), 4),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ("LEFTPADDING", (0, 0), (-1, -1), 8),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-        ])
         caixa_explicativa = Table([[Paragraph(texto_explicativo, estilo_explicativo)]], colWidths=[496])
-        caixa_explicativa.setStyle(estilo_borda_esquerda)
+        caixa_explicativa.setStyle(TableStyle([
+            ("LINEBEFORE", (0, 0), (0, -1), 2.0, COR_ESMERALDA), ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4), ("LEFTPADDING", (0, 0), (-1, -1), 8), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        ]))
         elementos.extend([caixa_explicativa, Spacer(1, 4), Paragraph(parecer_evolucao, estilo_texto), Spacer(1, 3)])
 
         if historico_ciclos:
-            elementos.append(Paragraph(self._txt("<b>Snapshots de Evolução Registrados no Cofre Local:</b>"), estilo_texto))
+            elementos.append(Paragraph(t("<b>Snapshots de Evolução Registrados no Cofre Local:</b>"), estilo_texto))
             for snap in historico_ciclos[-5:]:
                 if isinstance(snap, dict):
                     m = snap.get("metricas") if isinstance(snap.get("metricas"), dict) else {}
-                    elementos.append(Paragraph(self._txt(
+                    elementos.append(Paragraph(t(
                         f"<b>Execução #{snap.get('execucao_numero', '-')}</b> [{snap.get('registrado_em_utc', 'N/D')}] - "
-                        f"Regeneração: {m.get('regeneracao_pct', 'N/D')}% | "
-                        f"Densidade: {m.get('densidade_fios_cm2', 'N/D')} {unid_fios} | "
-                        f"Idade Bio.: {m.get('idade_biologica_anos', 'N/D')} {unid_anos} | "
-                        f"Adesão: {m.get('adesao_pct', 'N/D')}%"
+                        f"Regeneração: {m.get('regeneracao_pct', 'N/D')}% | Densidade: {m.get('densidade_fios_cm2', 'N/D')} {unid_fios} | "
+                        f"Idade Bio.: {m.get('idade_biologica_anos', 'N/D')} {unid_anos} | Adesão: {m.get('adesao_pct', 'N/D')}%"
                     ), estilo_texto))
             elementos.append(Spacer(1, 3))
 
         atendimentos = self.dados_preditivos_cliente.get("atendimentos", [])
         if isinstance(atendimentos, list) and len(atendimentos) > 1:
-            elementos.append(Paragraph(self._txt("<b>Marcos Evolutivos e Comportamento Biométrico Registrado:</b>"), estilo_texto))
+            elementos.append(Paragraph(t("<b>Marcos Evolutivos e Comportamento Biométrico Registrado:</b>"), estilo_texto))
             for atd in atendimentos[:-1]:
                 if isinstance(atd, dict):
-                    data_atd = atd.get("data", self._txt("Sessão Anterior"))
-                    proc = atd.get("procedimento") or atd.get("procedimento_base") or self._txt("Avaliação Estética")
+                    data_atd = atd.get("data", t("Sessão Anterior"))
+                    proc = atd.get("procedimento") or atd.get("procedimento_base") or t("Avaliação Estética")
                     ox = atd.get("metricas_de_entrada", {}).get("oximetria_tecidual", "N/D")
                     iep_ant = atd.get("modulo_preditivo_autonomo", {}).get("indice_eficiencia_preditiva_iep", "N/D")
-                    elementos.append(Paragraph(self._txt(f"<b>[{data_atd}]</b> {proc} | IEP: {iep_ant} | Oximetria: {ox}"), estilo_texto))
+                    elementos.append(Paragraph(t(f"<b>[{data_atd}]</b> {proc} | IEP: {iep_ant} | Oximetria: {ox}"), estilo_texto))
 
         elementos.extend(self._gerar_blocos_governanca_e_financeiro_final())
         return elementos
@@ -821,16 +614,11 @@ class C2SovereignIntelligenceEngine:
     def _desenhar_marca_dagua_padrao(self, canvas: Any, doc: Any) -> None:
         is_en = str(self.lang or "PT").strip().upper().startswith("EN")
         titulo_wm = self._txt("THIERRY TECHNOLOGY CONCEPT GLOBAL")
-        subtitulo_wm = self._txt(
-            "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •"
-            if is_en
-            else "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •"
-        )
+        subtitulo_wm = self._txt("• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •" if is_en else "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •")
         cor_hex = str(getattr(self, "cor_marca_dagua", "#046A38") or "#046A38").strip()
         eh_ouro = cor_hex.lower() in ("#8c6d3f", "#b89b5e", "ouro", "ouro_champanhe")
         cor_base = colors.HexColor("#8C6D3F" if eh_ouro else cor_hex)
-        alpha_titulo = 0.070 if eh_ouro else 0.060
-        alpha_sub = 0.085 if eh_ouro else 0.075
+        alpha_titulo, alpha_sub = (0.070, 0.085) if eh_ouro else (0.060, 0.075)
 
         for pos_y in (A4[1] * 0.77, A4[1] * 0.50, A4[1] * 0.23):
             canvas.saveState()
@@ -841,7 +629,6 @@ class C2SovereignIntelligenceEngine:
                 canvas.setFillAlpha(alpha_titulo)
             canvas.setFont("Helvetica-Bold", 16)
             canvas.drawCentredString(0, 8, titulo_wm)
-
             if hasattr(canvas, "setFillAlpha"):
                 canvas.setFillAlpha(alpha_sub)
             canvas.setFont("Helvetica-Bold", 9)
@@ -849,13 +636,14 @@ class C2SovereignIntelligenceEngine:
             canvas.restoreState()
 
     def gerar_pdf_defensivo_soberano(
-        self,
-        caminho_salvamento: str = "c2_sovereign_intelligence_dossier.pdf",
-        lang: Optional[str] = None,
+        self, caminho_salvamento: str = "c2_sovereign_intelligence_dossier.pdf", lang: Optional[str] = None,
     ) -> str:
         t0 = time.perf_counter()
         if lang and isinstance(lang, str):
             self.lang = lang.strip().upper()
+            self.evolucao_longitudinal = _sanitizar_estrutura_en(self.evolucao_longitudinal, self.lang)
+            self.dados_preditivos_cliente = _sanitizar_estrutura_en(self.dados_preditivos_cliente, self.lang)
+        t, en = self._txt, self.lang == "EN"
 
         self.timestamp_exec = datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y às %H:%M:%S UTC")
         dados_motor = self.processar_dossie_defensivo()
@@ -867,167 +655,101 @@ class C2SovereignIntelligenceEngine:
         assinatura_payload_c2 = self.sec_core.assinar_payload(payload_bruto)
         chave_doc = hashlib.sha256(payload_bruto.encode("utf-8")).hexdigest().upper()[:12]
 
-        projecao_ciclos: Dict[str, Dict[str, Any]] = self._obter_projecao_ciclos_segura()
-
+        projecao_ciclos = self._obter_projecao_ciclos_segura()
         pasta_graficos = obter_pasta_graficos_pdfs_finais(base_dir=BASE_DIR, holder_nome=self.lider)
         sig = self._assinatura_individual_float()
 
         arq_erosao = pasta_graficos / self._chave_cache_grafico("01_erosao", {"proj": dados_motor["projecao_temporal"], "horizon": self.horizon})
-        arq_eixos = pasta_graficos / self._chave_cache_grafico(
-            "02_eixos_valuation",
-            {"proj": dados_motor["projecao_temporal"], "horizon": self.horizon, "aum": self.aum},
-        )
-        arq_hist = pasta_graficos / self._chave_cache_grafico(
-            "03_consolidado_plurianual",
-            {"ciclos": projecao_ciclos, "iep": self.iep, "horizon": self.horizon},
-        )
+        arq_eixos = pasta_graficos / self._chave_cache_grafico("02_eixos_valuation", {"proj": dados_motor["projecao_temporal"], "horizon": self.horizon, "aum": self.aum})
+        arq_hist = pasta_graficos / self._chave_cache_grafico("03_consolidado_plurianual", {"ciclos": projecao_ciclos, "iep": self.iep, "horizon": self.horizon})
 
-        caminho_grafico_temp = self._grafico_rapido(
-            arq_erosao,
-            gerar_grafico_erosao_soberano,
-            projecao_temporal=dados_motor["projecao_temporal"],
-            caminho_saida=str(arq_erosao),
-            assinatura_float=sig,
-            txt_fn=self._txt,
-            holder_nome=self.lider,
-            base_dir=BASE_DIR,
-        )
-        caminho_grafico_eixos = self._grafico_rapido(
-            arq_eixos,
-            gerar_grafico_eixos_soberano,
-            projecao_temporal=dados_motor["projecao_temporal"],
-            caminho_saida=str(arq_eixos),
-            assinatura_float=sig,
-            lang=self.lang,
-            txt_fn=self._txt,
-            holder_nome=self.lider,
-            base_dir=BASE_DIR,
-        )
-        caminho_grafico_hist = self._grafico_rapido(
-            arq_hist,
-            gerar_grafico_consolidado_plurianual,
-            projecao_ciclos=projecao_ciclos,
-            caminho_saida=str(arq_hist),
-            assinatura_float=sig,
-            iep_fallback=self.iep,
-            txt_fn=self._txt,
-            holder_nome=self.lider,
-            base_dir=BASE_DIR,
-        )
+        caminho_grafico_temp = self._grafico_rapido(arq_erosao, gerar_grafico_erosao_soberano, projecao_temporal=dados_motor["projecao_temporal"], caminho_saida=str(arq_erosao), assinatura_float=sig, txt_fn=t, holder_nome=self.lider, base_dir=BASE_DIR)
+        caminho_grafico_eixos = self._grafico_rapido(arq_eixos, gerar_grafico_eixos_soberano, projecao_temporal=dados_motor["projecao_temporal"], caminho_saida=str(arq_eixos), assinatura_float=sig, lang=self.lang, txt_fn=t, holder_nome=self.lider, base_dir=BASE_DIR)
+        caminho_grafico_hist = self._grafico_rapido(arq_hist, gerar_grafico_consolidado_plurianual, projecao_ciclos=projecao_ciclos, caminho_saida=str(arq_hist), assinatura_float=sig, iep_fallback=self.iep, txt_fn=t, holder_nome=self.lider, base_dir=BASE_DIR)
 
         def _desenhar_elementos_pagina(canvas: Any, doc: Any) -> None:
             self._desenhar_marca_dagua_padrao(canvas, doc)
-
             canvas.saveState()
             canvas.setStrokeColor(COR_DOURADO)
             canvas.setLineWidth(0.75)
             canvas.line(42, 36, A4[0] - 42, 36)
             canvas.setFont("Helvetica", 7)
             canvas.setFillColor(colors.HexColor("#0A1128"))
-            canvas.drawString(42, 24, self._txt("Classificado - C2 Quantum Intelligence & UHNW Nexus (528Hz Active)"))
-            canvas.drawRightString(A4[0] - 42, 24, self._txt(f"GLOBAL SEAL - PÁGINA {canvas._pageNumber} - PQC SECURED"))
+            canvas.drawString(42, 24, t("Classificado - C2 Quantum Intelligence & UHNW Nexus (528Hz Active)"))
+            canvas.drawRightString(A4[0] - 42, 24, t(f"GLOBAL SEAL - PÁGINA {canvas._pageNumber} - PQC SECURED"))
             canvas.restoreState()
 
-        doc = SimpleDocTemplate(
-            caminho_salvamento, pagesize=A4, leftMargin=42, rightMargin=42, topMargin=42, bottomMargin=50
-        )
-
+        doc = SimpleDocTemplate(caminho_salvamento, pagesize=A4, leftMargin=42, rightMargin=42, topMargin=42, bottomMargin=50)
         monaco_navy = colors.HexColor("#0A1128")
-        sovereign_gold = COR_DOURADO
-        excelencia_verde = COR_ESMERALDA
-        dark_text = COR_TEXTO_PRI
-        card_bg = COR_FUNDO_ZEBRA
-        card_border = COR_LINHA_SUTIL
-
         styles = {
-            "CapaSuper": ParagraphStyle("CapaSuper", fontSize=9, fontName="Helvetica-Bold", textColor=sovereign_gold, leading=12),
+            "CapaSuper": ParagraphStyle("CapaSuper", fontSize=9, fontName="Helvetica-Bold", textColor=COR_DOURADO, leading=12),
             "CapaTituloUnificado": ParagraphStyle("CapaTituloUnificado", fontSize=13, fontName="Helvetica-Bold", textColor=monaco_navy, leading=16),
             "SecSovereign": ParagraphStyle("SecSovereign", fontSize=10, fontName="Helvetica-Bold", textColor=monaco_navy, leading=13),
             "TextSovereign": ParagraphStyle("TextSovereign", fontSize=7.5, fontName="Helvetica", textColor=COR_TEXTO_SEC, leading=10),
-            "TableHeader": ParagraphStyle("TH", fontName="Helvetica-Bold", fontSize=7.2, textColor=excelencia_verde, leading=9),
-            "TableCell": ParagraphStyle("TC", fontName="Helvetica", fontSize=7.0, textColor=dark_text, alignment=1, leading=9),
-            "TableGreenCell": ParagraphStyle("TGC", fontName="Helvetica-Bold", fontSize=7.0, textColor=excelencia_verde, leading=9),
-            "ParecerText": ParagraphStyle("PT", fontName="Helvetica", fontSize=6.5, textColor=dark_text, leading=8.5),
+            "TableHeader": ParagraphStyle("TH", fontName="Helvetica-Bold", fontSize=7.2, textColor=COR_ESMERALDA, leading=9),
+            "TableCell": ParagraphStyle("TC", fontName="Helvetica", fontSize=7.0, textColor=COR_TEXTO_PRI, alignment=1, leading=9),
+            "TableGreenCell": ParagraphStyle("TGC", fontName="Helvetica-Bold", fontSize=7.0, textColor=COR_ESMERALDA, leading=9),
+            "ParecerText": ParagraphStyle("PT", fontName="Helvetica", fontSize=6.5, textColor=COR_TEXTO_PRI, leading=8.5),
             "ExecutiveSummaryBlock": ParagraphStyle("ESB", fontName="Helvetica", fontSize=7.4, textColor=monaco_navy, leading=10),
-            "Normal": ParagraphStyle("N", fontName="Helvetica", fontSize=8, textColor=dark_text, leading=11, spaceAfter=3),
-            "CardTitle": ParagraphStyle("CardTitle", fontName="Helvetica-Bold", fontSize=7.5, textColor=sovereign_gold, leading=9.5),
+            "Normal": ParagraphStyle("N", fontName="Helvetica", fontSize=8, textColor=COR_TEXTO_PRI, leading=11, spaceAfter=3),
+            "CardTitle": ParagraphStyle("CardTitle", fontName="Helvetica-Bold", fontSize=7.5, textColor=COR_DOURADO, leading=9.5),
             "CardValue": ParagraphStyle("CardValue", fontName="Helvetica-Bold", fontSize=9.5, textColor=monaco_navy, leading=12),
             "CardRegiao": ParagraphStyle("CardRegiao", fontName="Helvetica", fontSize=6.5, textColor=colors.HexColor("#64748B"), leading=8.5),
-            "CardStatus": ParagraphStyle("CardStatus", fontName="Helvetica-Bold", fontSize=6.5, textColor=excelencia_verde, leading=8.5),
+            "CardStatus": ParagraphStyle("CardStatus", fontName="Helvetica-Bold", fontSize=6.5, textColor=COR_ESMERALDA, leading=8.5),
         }
         lbl_style = ParagraphStyle("LblBlocoClaro", fontSize=7.5, leading=10, textColor=COR_TEXTO_SEC, fontName="Helvetica-Bold")
-        cnt_style = ParagraphStyle("CntBlocoClaro", fontSize=7.5, leading=10.5, textColor=dark_text, fontName="Helvetica")
+        cnt_style = ParagraphStyle("CntBlocoClaro", fontSize=7.5, leading=10.5, textColor=COR_TEXTO_PRI, fontName="Helvetica")
 
-        unidade_ano = self._txt("Anos")
-        unidade_aum = self._txt("Milhões")
-
+        unidade_ano, unidade_aum = t("Anos"), t("Milhões")
         story: List[Any] = [
             Spacer(1, 5),
-            Paragraph(self._txt("THIERRY TECHNOLOGY CONCEPT GLOBAL - QUANTUM UHNW DIVISION"), styles["CapaSuper"]),
-            Paragraph(self._txt("DOSSIÊ EXECUTIVO DE NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA QUÂNTICA UHNW"), styles["CapaTituloUnificado"]),
+            Paragraph(t("THIERRY TECHNOLOGY CONCEPT GLOBAL - QUANTUM UHNW DIVISION"), styles["CapaSuper"]),
+            Paragraph(t("DOSSIÊ EXECUTIVO DE NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA QUÂNTICA UHNW"), styles["CapaTituloUnificado"]),
         ]
-        t_capa_box = Table(
-            [
-                [Paragraph(self._txt("<b>Holder do Protocolo:</b>"), lbl_style), Paragraph(self._txt(f"<b>{self.lider}</b> | {self.entidade}"), cnt_style)],
-                [Paragraph(self._txt("Setor Alvo / Horizonte:"), lbl_style), Paragraph(self._txt(f"{self.segment} ({self.horizon} {unidade_ano})"), cnt_style)],
-                [Paragraph(self._txt("AUM Global UHNW:"), lbl_style), Paragraph(self._txt(f"{self.aum:.2f} {unidade_aum}"), cnt_style)],
-                [Paragraph(self._txt("Índice Preditivo (IEP):"), lbl_style), Paragraph(self._txt(f"<font color='#046A38'><b>{self.iep}</b></font> / 100"), cnt_style)],
-                [Paragraph(self._txt("Módulo Psíquico & Frequência:"), lbl_style), Paragraph(self._txt(f"<b>{self.frequencia_sonica} Hz</b> | {self.coerencia_biogenica}"), cnt_style)],
-                [Paragraph(self._txt("Coerência Biogênica & Laudo:"), lbl_style), Paragraph(self._txt(f"{self.coerencia_biogenica} ({self.nivel_inflamacao})"), cnt_style)],
-                [Paragraph(self._txt("Assinatura PQC (SHA-256):"), lbl_style), Paragraph(self._txt(f"<font fontName='Courier' size=7>{assinatura_payload_c2[:32]}...</font>"), cnt_style)],
-                [Paragraph(self._txt("Timestamp de Issuance Global:"), lbl_style), Paragraph(self._txt(self.timestamp_exec), cnt_style)],
-            ],
-            colWidths=[150, 361],
-        )
-        t_capa_box.setStyle(
-            _estilo_caixa_clara(
-                card_bg, sovereign_gold, 5, 8, grid_color=card_border,
-                extra_cmds=[("LINEABOVE", (0, 0), (-1, 0), 1.0, sovereign_gold), ("LINEBELOW", (0, -1), (-1, -1), 1.0, sovereign_gold)],
-            )
-        )
+        t_capa_box = Table([
+            [Paragraph(t("<b>Holder do Protocolo:</b>"), lbl_style), Paragraph(t(f"<b>{self.lider}</b> | {self.entidade}"), cnt_style)],
+            [Paragraph(t("Setor Alvo / Horizonte:"), lbl_style), Paragraph(t(f"{self.segment} ({self.horizon} {unidade_ano})"), cnt_style)],
+            [Paragraph(t("AUM Global UHNW:"), lbl_style), Paragraph(t(f"{self.aum:.2f} {unidade_aum}"), cnt_style)],
+            [Paragraph(t("Índice Preditivo (IEP):"), lbl_style), Paragraph(t(f"<font color='#046A38'><b>{self.iep}</b></font> / 100"), cnt_style)],
+            [Paragraph(t("Módulo Psíquico & Frequência:"), lbl_style), Paragraph(t(f"<b>{self.frequencia_sonica} Hz</b> | {self.coerencia_biogenica}"), cnt_style)],
+            [Paragraph(t("Coerência Biogênica & Laudo:"), lbl_style), Paragraph(t(f"{self.coerencia_biogenica} ({self.nivel_inflamacao})"), cnt_style)],
+            [Paragraph(t("Assinatura PQC (SHA-256):"), lbl_style), Paragraph(t(f"<font fontName='Courier' size=7>{assinatura_payload_c2[:32]}...</font>"), cnt_style)],
+            [Paragraph(t("Timestamp de Emissão Global:"), lbl_style), Paragraph(t(self.timestamp_exec), cnt_style)],
+        ], colWidths=[150, 361])
+        t_capa_box.setStyle(_estilo_caixa_clara(
+            COR_FUNDO_ZEBRA, COR_DOURADO, 5, 8, grid_color=COR_LINHA_SUTIL,
+            extra_cmds=[("LINEABOVE", (0, 0), (-1, 0), 1.0, COR_DOURADO), ("LINEBELOW", (0, -1), (-1, -1), 1.0, COR_DOURADO)],
+        ))
         story.extend([t_capa_box, Spacer(1, 10), PageBreak()])
 
         story.extend([
-            Paragraph(self._txt("MATRIZ DE IMPACTO FINANCEIRO: VALUATION x IEP CLÍNICO"), styles["SecSovereign"]),
-            Paragraph(self._txt(f"Projeção baseada na mitigação de WACC através do IEP de {self.iep} e oximetria de {self.oximetria}%"), styles["TextSovereign"]),
+            Paragraph(t("MATRIZ DE IMPACTO FINANCEIRO: VALUATION x IEP CLÍNICO"), styles["SecSovereign"]),
+            Paragraph(t(f"Projeção baseada na mitigação de WACC através do IEP de {self.iep} e oximetria de {self.oximetria}%"), styles["TextSovereign"]),
             Spacer(1, 4),
         ])
-
         if caminho_grafico_temp and os.path.exists(caminho_grafico_temp):
             img_erosao = Image(caminho_grafico_temp, width=511, height=154)
             img_erosao.hAlign = "CENTER"
             story.extend([img_erosao, Spacer(1, 5)])
 
-        headers_val = ["Horizonte", "IEP Opt.", "WACC", "Integr.", "Ganho Líq.", "Valuation", "Perf.", "Parecer C2"]
-        dados_val = [[Paragraph(self._txt(h), styles["TableHeader"]) for h in headers_val]]
-        unid_a, unid_m = self._txt("A"), self._txt("M")
+        dados_val = [[Paragraph(t(h), styles["TableHeader"]) for h in ["Horizonte", "IEP Opt.", "WACC", "Integr.", "Ganho Líq.", "Valuation", "Perf.", "Parecer C2"]]]
+        unid_a, unid_m = t("Y" if en else "A"), t("M")
         for ano, info in dados_motor["projecao_temporal"].items():
             r = info["recuperacao"]
             dados_val.append([
-                Paragraph(self._txt(f"<b>{ano}{unid_a}</b>"), styles["TableCell"]),
-                Paragraph(self._txt(f"{r['ive_tratado']}%"), styles["TableGreenCell"]),
-                Paragraph(self._txt(f"{r['wacc_otimizado']}%"), styles["TableCell"]),
-                Paragraph(self._txt(f"{r['integridade_tratada']}%"), styles["TableCell"]),
-                Paragraph(self._txt(f"{r['ganho_patrimonial_net_milhoes']}{unid_m}"), styles["TableCell"]),
-                Paragraph(self._txt(f"{r['valuation_otimizado']:.2f}{unid_m}"), styles["TableCell"]),
-                Paragraph(self._txt(f"{r['fator_performance']}"), styles["TableGreenCell"]),
-                Paragraph(self._txt(info["analise_inteligencia"]), styles["ParecerText"]),
+                Paragraph(t(f"<b>{ano}{unid_a}</b>"), styles["TableCell"]), Paragraph(t(f"{r['ive_tratado']}%"), styles["TableGreenCell"]),
+                Paragraph(t(f"{r['wacc_otimizado']}%"), styles["TableCell"]), Paragraph(t(f"{r['integridade_tratada']}%"), styles["TableCell"]),
+                Paragraph(t(f"{r['ganho_patrimonial_net_milhoes']}{unid_m}"), styles["TableCell"]), Paragraph(t(f"{r['valuation_otimizado']:.2f}{unid_m}"), styles["TableCell"]),
+                Paragraph(t(f"{r['fator_performance']}"), styles["TableGreenCell"]), Paragraph(t(info["analise_inteligencia"]), styles["ParecerText"]),
             ])
-
         t_horizontes = Table(dados_val, colWidths=[54, 41, 37, 41, 60, 70, 42, 175])
         aplicar_estilo_tabela_luxo(t_horizontes, alinhar_numericos_direita=False)
-        story.extend([
-            t_horizontes,
-            Spacer(1, 5),
-            Paragraph(self._obter_texto_analitico_bloco_1().strip(), styles["ExecutiveSummaryBlock"]),
-            Spacer(1, 5),
-        ])
+        story.extend([t_horizontes, Spacer(1, 5), Paragraph(self._obter_texto_analitico_bloco_1().strip(), styles["ExecutiveSummaryBlock"]), Spacer(1, 5)])
 
         if caminho_grafico_eixos and os.path.exists(caminho_grafico_eixos):
             img_eixos = Image(caminho_grafico_eixos, width=511, height=154)
             img_eixos.hAlign = "CENTER"
             story.append(img_eixos)
-
         story.append(PageBreak())
 
         atendimentos_json = self.dados_preditivos_cliente.get("atendimentos", [])
@@ -1035,111 +757,99 @@ class C2SovereignIntelligenceEngine:
         crono = ultimo_atd.get("cronoestetica_e_gemeo_digital", {}) if isinstance(ultimo_atd, dict) else {}
         meteo = ultimo_atd.get("engine_meteo_climatica_16_dias", {}).get("alerta_uv_radiacao", {}) if isinstance(ultimo_atd, dict) else {}
         dia_apice_val = crono.get("dia_apice_regeneracao", (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=3)).strftime("%d/%m/%Y"))
-        alerta_uv_val = meteo.get("risco", self._txt("Monitoramento Climático Ativo"))
-        data_coleta_val = (
-            ultimo_atd.get("data")
-            if isinstance(ultimo_atd, dict) and ultimo_atd.get("data")
-            else datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y")
-        )
+        alerta_uv_val = meteo.get("risco", t("Active Climate Monitoring" if en else "Monitoramento Climático Ativo"))
+        data_coleta_val = ultimo_atd.get("data") if isinstance(ultimo_atd, dict) and ultimo_atd.get("data") else datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y")
 
         items_cards = [
-            (self._txt("Índice de Eficiência Preditiva (IEP)"), self._txt(f"{self.iep} / 100"), self._txt("Algoritmo Quântico C2"), self._txt("Zona Verde")),
-            (self._txt("Oximetria Tecidual Conectada"), self._txt(f"{self.oximetria}%"), self._txt("Métrica de Entrada"), self._txt("Resiliência Máxima")),
-            (self._txt("Dia Ápice Regenerativo"), self._txt(str(dia_apice_val)), self._txt("Janela de Ouro (830nm)"), self._txt("Pico Circadiano")),
-            (self._txt("Frequência Sônica 528Hz"), self._txt(f"{self.frequencia_sonica} Hz (Ativo)"), self._txt("Ressonância Biogênica"), self._txt("Frequência de Deus")),
-            (self._txt("Hidratação Intercelular"), self._txt("98.4%"), self._txt("Manto Hidrolipídico"), self._txt("Resiliência Cutânea")),
-            (self._txt("Integridade do Manto"), self._txt("100.0%"), self._txt("Escudo Epidérmico"), self._txt("Resiliência Cutânea")),
+            (t("Índice de Eficiência Preditiva (IEP)"), t(f"{self.iep} / 100"), t("C2 Quantum Algorithm" if en else "Algoritmo Quântico C2"), t("Zona Verde")),
+            (t("Oximetria Tecidual Conectada"), t(f"{self.oximetria}%"), t("Input Metric" if en else "Métrica de Entrada"), t("Resiliência Máxima")),
+            (t("Dia Ápice Regenerativo"), t(str(dia_apice_val)), t("Janela de Ouro (830nm)"), t("Pico Circadiano")),
+            (t("Frequência Sônica 528Hz"), t(f"{self.frequencia_sonica} Hz ({t('Ativo')})"), t("Ressonância Biogênica"), t("Frequência de Deus")),
+            (t("Hidratação Intercelular"), t("98.4%"), t("Manto Hidrolipídico"), t("Resiliência Cutânea")),
+            (t("Integridade do Manto"), t("100.0%"), t("Escudo Epidérmico"), t("Resiliência Cutânea")),
         ]
-
-        linhas_cards: List[List[Any]] = []
+        linhas_cards = []
         for i in range(0, len(items_cards), 2):
-            celulas: List[Any] = []
+            celulas = []
             for vetor, valor, regiao, status in items_cards[i : i + 2]:
-                t_sub = Table(
-                    [
-                        [Paragraph(self._txt(f"<b>{vetor}</b>"), styles["CardTitle"]), ""],
-                        [Paragraph(self._txt(f"<b>{valor}</b>"), styles["CardValue"]), ""],
-                        [Paragraph(self._txt(regiao), styles["CardRegiao"]), Paragraph(self._txt(f"<b>{status}</b>"), styles["CardStatus"])],
-                    ],
-                    colWidths=[148, 103],
-                )
-                t_sub.setStyle(_estilo_caixa_clara(card_bg, card_border, 2, 4))
+                t_sub = Table([
+                    [Paragraph(t(f"<b>{vetor}</b>"), styles["CardTitle"]), ""],
+                    [Paragraph(t(f"<b>{valor}</b>"), styles["CardValue"]), ""],
+                    [Paragraph(t(regiao), styles["CardRegiao"]), Paragraph(t(f"<b>{status}</b>"), styles["CardStatus"])],
+                ], colWidths=[148, 103])
+                t_sub.setStyle(_estilo_caixa_clara(COR_FUNDO_ZEBRA, COR_LINHA_SUTIL, 2, 4))
                 celulas.append(t_sub)
             linhas_cards.append(celulas)
 
         bloco_cards = Table(linhas_cards, colWidths=[255, 256])
-        bloco_cards.setStyle(_estilo_caixa_clara(colors.HexColor("#FFFFFF"), card_border, 3, 2, grid_color=card_border, align="CENTER"))
+        bloco_cards.setStyle(_estilo_caixa_clara(colors.HexColor("#FFFFFF"), COR_LINHA_SUTIL, 3, 2, grid_color=COR_LINHA_SUTIL, align="CENTER"))
 
         hist_tratamentos = [
-            self._txt(f"[{atd.get('data') or datetime.datetime.now(datetime.timezone.utc).strftime('%d/%m/%Y')}] "
-                     f"{atd.get('procedimento') or atd.get('procedimento_base') or self._txt('Atendimento')} | "
-                     f"Durabilidade: {atd.get('durabilidade_prevista_meses', '6.0')}")
+            t(f"[{atd.get('data') or datetime.datetime.now(datetime.timezone.utc).strftime('%d/%m/%Y')}] "
+              f"{atd.get('procedimento') or atd.get('procedimento_base') or t('Atendimento')} | "
+              f"Durabilidade: {atd.get('durabilidade_prevista_meses', '6.0')}")
             for atd in atendimentos_json if isinstance(atd, dict)
         ] if isinstance(atendimentos_json, list) else []
-        texto_tratamentos = " | ".join(hist_tratamentos) if hist_tratamentos else self._txt("Avaliação Biométrica Inicial")
-        perfil_neuro = self.dados_preditivos_cliente.get("dados_pessoais", {}).get("perfil_neurologico", {}).get("status_dominante", self._txt("Estável / Alta Performance"))
+        texto_tratamentos = " | ".join(hist_tratamentos) if hist_tratamentos else t("Avaliação Biométrica Inicial")
+        perfil_neuro = self.dados_preditivos_cliente.get("dados_pessoais", {}).get("perfil_neurologico", {}).get("status_dominante", t("Stable / High Performance" if en else "Estável / Alta Performance"))
 
         tabela_bloco_i = _tabela_bloco_chave_valor(
-            self._txt("<b>[BLOCO I] HISTÓRICO CLÍNICO DETALHADO & PARECER CLÍNICO/PACIENTE</b>"),
+            t("<b>[BLOCO I] HISTÓRICO CLÍNICO DETALHADO & PARECER CLÍNICO/PACIENTE</b>"),
             [
-                (self._txt("Holder do Protocolo:"), self._txt(self.lider)),
-                (self._txt("Perfil Neurológico:"), self._txt(perfil_neuro)),
-                (self._txt("Data da Coleta/Procedimento:"), self._txt(f"{data_coleta_val} ({alerta_uv_val})")),
-                (self._txt("Histórico de Tratamentos:"), self._txt(texto_tratamentos)),
-                (self._txt("Aptidão a Procedimentos:"), self._txt(self._avaliar_aptidao_tratamento_invasivo("Bioestimulador de Colágeno / Cirurgia"))),
-                (self._txt("Recomendação de Retorno:"), self._txt(f"<b>{dia_apice_val}</b> ({self._txt('Dia Ápice Regenerativo')})")),
-                (self._txt("Diretriz Tática Profissional:"), self._txt(self._gerar_parametro_neuro_medico())),
+                (t("Holder do Protocolo:"), t(self.lider)),
+                (t("Perfil Neurológico:"), t(perfil_neuro)),
+                (t("Data da Coleta/Procedimento:"), t(f"{data_coleta_val} ({alerta_uv_val})")),
+                (t("Histórico de Tratamentos:"), t(texto_tratamentos)),
+                (t("Aptidão a Procedimentos:"), t(self._avaliar_aptidao_tratamento_invasivo("Bioestimulador de Colágeno / Cirurgia"))),
+                (t("Recomendação de Retorno:"), t(f"<b>{dia_apice_val}</b> ({t('Dia Ápice Regenerativo')})")),
+                (t("Diretriz Tática Profissional:"), t(self._gerar_parametro_neuro_medico())),
             ],
-            lbl_style, cnt_style, card_bg, card_border,
+            lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
         )
 
         story.extend([
-            Paragraph(self._txt("[ SEÇÃO II: NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA ]"), styles["SecSovereign"]),
-            Paragraph(self._txt(f"<b>Classificação: Confidencial / Nível C-Suite (UHNW Restricted)</b> | Holder: {self.lider}"), styles["Normal"]),
-            Spacer(1, 1 * mm),
-            bloco_cards,
-            Spacer(1, 5),
-            tabela_bloco_i,
-            PageBreak(),
+            Paragraph(t("[ SECTION II: BIOLOGICAL-FINANCIAL NEXUS & CHRONOESTHETICS ]" if en else "[ SEÇÃO II: NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA ]"), styles["SecSovereign"]),
+            Paragraph(t(f"<b>Classificação: Confidencial / Nível C-Suite (UHNW Restricted)</b> | Holder: {self.lider}"), styles["Normal"]),
+            Spacer(1, 1 * mm), bloco_cards, Spacer(1, 5), tabela_bloco_i, PageBreak(),
         ])
 
         checksum_quantum = hashlib.sha256(str(self.pontos_base).encode("utf-8")).hexdigest()[:32]
         story.extend([
-            Paragraph(self._txt("[ ANEXO TÉCNICO: TELEMETRIA, ASSESSMENT & PLANOS DE AÇÃO ]"), styles["SecSovereign"]),
-            Paragraph(self._txt(f"<b>Holder:</b> {self.lider} | <b>Auditoria UHNW Global</b>"), styles["Normal"]),
+            Paragraph(t("[ TECHNICAL ANNEX: TELEMETRY, ASSESSMENT & ACTION PLANS ]" if en else "[ ANEXO TÉCNICO: TELEMETRIA, ASSESSMENT & PLANOS DE AÇÃO ]"), styles["SecSovereign"]),
+            Paragraph(t(f"<b>Holder:</b> {self.lider} | <b>{'UHNW Global Audit' if en else 'Auditoria UHNW Global'}</b>"), styles["Normal"]),
             Spacer(1, 4),
             _tabela_bloco_chave_valor(
-                self._txt("<b>[BLOCO II] TELEMETRIA CLÍNICA INTERNA & ASSESSMENT AVANÇADO</b>"),
+                t("<b>[BLOCO II] TELEMETRIA CLÍNICA INTERNA & ASSESSMENT AVANÇADO</b>"),
                 [
-                    (self._txt("Estabilidade Microvascular:"), self._txt(f"Fator Térmico: <font color='#046A38'><b>{self.oximetria}%</b></font>")),
-                    (self._txt("Balanço Higrométrico:"), self._txt(f"Umidade Relativa: <font color='#046A38'><b>98.4%</b></font>")),
-                    (self._txt("Score Global de Fadiga:"), self._txt(f"<font color='#046A38'><b>25.7 / 100</b></font> ({self._txt('Baixo')})")),
-                    (self._txt("Tônus Muscular:"), self._txt(f"<font color='#046A38'><b>15 oscilações/min</b></font> ({self._txt('Equilibrado')})")),
+                    (t("Estabilidade Microvascular:"), t(f"{'Thermal Factor' if en else 'Fator Térmico'}: <font color='#046A38'><b>{self.oximetria}%</b></font>")),
+                    (t("Balanço Higrométrico:"), t(f"{'Relative Humidity' if en else 'Umidade Relativa'}: <font color='#046A38'><b>98.4%</b></font>")),
+                    (t("Score Global de Fadiga:"), t(f"<font color='#046A38'><b>25.7 / 100</b></font> ({t('Low' if en else 'Baixo')})")),
+                    (t("Tônus Muscular:"), t(f"<font color='#046A38'><b>15 {'oscillations/min' if en else 'oscilações/min'}</b></font> ({t('Balanced' if en else 'Equilibrado')})")),
                 ],
-                lbl_style, cnt_style, card_bg, card_border,
+                lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
             ),
             Spacer(1, 5),
             _tabela_bloco_chave_valor(
-                self._txt("<b>[BLOCO III] VETORES DE ASSESSMENT FORENSE & TRICOLOGIA</b>"),
+                t("<b>[BLOCO III] VETORES DE ASSESSMENT FORENSE & TRICOLOGIA</b>"),
                 [
-                    (self._txt("Anatomia Muscular:"), self._txt(self._gerar_diagnostico_tricologia_superficie())),
-                    (self._txt("Visagismo & Tricologia:"), self._txt(f"Coerência Biogênica: <font color='#046A38'><b>{self.coerencia_biogenica}</b></font>")),
+                    (t("Anatomia Muscular:"), t(self._gerar_diagnostico_tricologia_superficie())),
+                    (t("Visagismo & Tricologia:"), t(f"{'Biogenic Coherence' if en else 'Coerência Biogênica'}: <font color='#046A38'><b>{self.coerencia_biogenica}</b></font>")),
                 ],
-                lbl_style, cnt_style, card_bg, card_border,
+                lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
             ),
             Spacer(1, 5),
             _tabela_bloco_chave_valor(
-                self._txt("<b>[BLOCO IV] PLANOS DE AÇÃO DE ALTA PERFORMANCE</b>"),
+                t("<b>[BLOCO IV] PLANOS DE AÇÃO DE ALTA PERFORMANCE</b>"),
                 [
-                    (self._txt("Pilar I (Modulação):"), self._txt("Toxina Botulínica no Terço Superior com controle de simetria e dinâmica expressiva.")),
-                    (self._txt("Pilar II (Escultura):"), self._txt("Geometria da Barba mapeada por laser-guide e proporção facial áurea.")),
-                    (self._txt("Pilar III (Estímulo):"), self._txt(f"LEDterapia <font color='#046A38'><b>830nm</b></font> + Frequência <font color='#046A38'><b>{self.frequencia_sonica}Hz</b></font> para bioestimulação celular.")),
+                    (t("Pilar I (Modulação):"), t("Botulinum Toxin in Upper Third with symmetry control and expressive dynamics." if en else "Toxina Botulínica no Terço Superior com controle de simetria e dinâmica expressiva.")),
+                    (t("Pilar II (Escultura):"), t("Beard geometry mapped via laser-guide and golden facial proportion." if en else "Geometria da Barba mapeada por laser-guide e proporção facial áurea.")),
+                    (t("Pilar III (Estímulo):"), t(f"{'LED therapy' if en else 'LEDterapia'} <font color='#046A38'><b>830nm</b></font> + {'Frequency' if en else 'Frequência'} <font color='#046A38'><b>{self.frequencia_sonica}Hz</b></font> {'for cellular biostimulation.' if en else 'para bioestimulação celular.'}")),
                 ],
-                lbl_style, cnt_style, card_bg, card_border,
+                lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
             ),
             Spacer(1, 5),
-            Paragraph(self._txt(f"<b>Checksum C2 Quantum:</b> {checksum_quantum}"), styles["Normal"]),
-            Paragraph(self._txt(f"<b>Timestamp Global:</b> {self.timestamp_exec}"), styles["Normal"]),
+            Paragraph(t(f"<b>Checksum C2 Quantum:</b> {checksum_quantum}"), styles["Normal"]),
+            Paragraph(t(f"<b>Timestamp Global:</b> {self.timestamp_exec}"), styles["Normal"]),
         ])
 
         story.extend(self._gerar_folha_historico_anual(chave_doc=chave_doc, caminho_grafico_hist=caminho_grafico_hist))
@@ -1150,12 +860,8 @@ class C2SovereignIntelligenceEngine:
 
 
 def gerar_dossie_auditoria(dados_paciente: Dict[str, Any]) -> str:
-    nome_lider = str(
-        dados_paciente.get("nome") or dados_paciente.get("cliente") or dados_paciente.get("ceo_name") or "Holder Soberano"
-    ).strip()
-    empresa = str(
-        dados_paciente.get("empresa") or dados_paciente.get("company_name") or "Thierry Technology Concept Global"
-    ).strip()
+    nome_lider = str(dados_paciente.get("nome") or dados_paciente.get("cliente") or dados_paciente.get("ceo_name") or "Titular Soberano").strip()
+    empresa = str(dados_paciente.get("empresa") or dados_paciente.get("company_name") or "Thierry Technology Concept Global").strip()
     lang = str(dados_paciente.get("idioma") or dados_paciente.get("lang") or "PT").strip().upper() or "PT"
     horizonte_raw = dados_paciente.get("horizonte") or dados_paciente.get("horizon") or dados_paciente.get("horizon_years") or 15
     try:
@@ -1170,25 +876,17 @@ def gerar_dossie_auditoria(dados_paciente: Dict[str, Any]) -> str:
         "id_atendimento": f"ATD-{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}",
         "data": datetime.datetime.now().strftime("%d/%m/%Y"),
         "procedimento": dados_paciente.get("procedimento", "Avaliação Biométrica e Protocolo Global C2"),
-        "metricas_de_entrada": {
-            "oximetria_tecidual": f"{engine.oximetria}%",
-            "nivel_inflamacao_inicial": engine.nivel_inflamacao,
-        },
-        "modulo_preditivo_autonomo": {
-            "indice_eficiencia_preditiva_iep": engine.iep,
-            "durabilidade_prevista_meses": 6.0,
-        },
+        "metricas_de_entrada": {"oximetria_tecidual": f"{engine.oximetria}%", "nivel_inflamacao_inicial": engine.nivel_inflamacao},
+        "modulo_preditivo_autonomo": {"indice_eficiencia_preditiva_iep": engine.iep, "durabilidade_prevista_meses": 6.0},
     }
     engine.salvar_atendimento_atual_no_json(detalhes_atendimento)
 
     atendimentos = engine.dados_preditivos_cliente.get("atendimentos", [])
-    dias_decorridos = 0
-    anos_decorridos = 0.1
+    dias_decorridos, anos_decorridos = 0, 0.1
     if isinstance(atendimentos, list) and len(atendimentos) > 1:
         try:
             data_primeiro = datetime.datetime.strptime(
-                str(atendimentos[0].get("data") or datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y"))[:10],
-                "%d/%m/%Y",
+                str(atendimentos[0].get("data") or datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y"))[:10], "%d/%m/%Y",
             )
             dias_decorridos = max(0, (datetime.datetime.now() - data_primeiro).days)
             anos_decorridos = max(0.1, dias_decorridos / 365.25)
@@ -1214,40 +912,28 @@ def gerar_dossie_auditoria(dados_paciente: Dict[str, Any]) -> str:
     pasta_cliente_ciclo = BASE_DIR.parent / "pdfs_finais" / nome_lider.replace(" ", "_") / pasta_ciclo
     pasta_cliente_ciclo.mkdir(parents=True, exist_ok=True)
     caminho_saida = pasta_cliente_ciclo / f"Dossie_Sovereign_{pasta_ciclo}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-
     resultado = engine.gerar_pdf_defensivo_soberano(str(caminho_saida), lang=lang)
     return str(resultado) if resultado else str(caminho_saida)
 
 
 class BiogenEngine(C2SovereignIntelligenceEngine):
     """Alias de compatibilidade para motores legados que herdam BiogenEngine."""
-
     pass
 
 
 class SovereignC2DefenseEngine(C2SovereignIntelligenceEngine):
     """Ponte compatível com chamadas do gateway C2 e módulos diagnósticos."""
-
     def __init__(
-        self,
-        codinome_lider: Optional[str] = None,
-        entidade_soberana: Optional[str] = None,
-        setor_atuacao: Optional[str] = None,
-        aum_bilhoes_eur: Optional[float] = None,
-        fator_ameaca_mercado: Optional[float] = None,
-        **kwargs: Any,
+        self, codinome_lider: Optional[str] = None, entidade_soberana: Optional[str] = None,
+        setor_atuacao: Optional[str] = None, aum_bilhoes_eur: Optional[float] = None,
+        fator_ameaca_mercado: Optional[float] = None, **kwargs: Any,
     ) -> None:
-        ceo_name = codinome_lider or kwargs.pop("ceo_name", "Holder Soberano")
-        company_name = entidade_soberana or kwargs.pop("company_name", "Thierry Technology Concept Global")
-        segment = setor_atuacao or kwargs.pop("segment", "UHNW / Sovereign Bio-Finance")
-        aum_val = aum_bilhoes_eur if aum_bilhoes_eur is not None else kwargs.pop("aum", 25.0)
-        ameaca_val = fator_ameaca_mercado if fator_ameaca_mercado is not None else kwargs.pop("ameaca", 0.18)
         super().__init__(
-            ceo_name=ceo_name,
-            company_name=company_name,
-            segment=segment,
-            aum=float(aum_val),
-            ameaca=float(ameaca_val),
+            ceo_name=codinome_lider or kwargs.pop("ceo_name", "Titular Soberano"),
+            company_name=entidade_soberana or kwargs.pop("company_name", "Thierry Technology Concept Global"),
+            segment=setor_atuacao or kwargs.pop("segment", "UHNW / Sovereign Bio-Finance"),
+            aum=float(aum_bilhoes_eur if aum_bilhoes_eur is not None else kwargs.pop("aum", 25.0)),
+            ameaca=float(fator_ameaca_mercado if fator_ameaca_mercado is not None else kwargs.pop("ameaca", 0.18)),
             **kwargs,
         )
 
