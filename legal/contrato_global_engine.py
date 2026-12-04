@@ -2,9 +2,10 @@
 """
 Módulo: contrato_global_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 22.19.0 - Global Executive Platinum Edition (Bilingue Blindado PT/EN)
+Versão: 22.19.3 - Global Executive Platinum Edition (Bilingue Blindado PT/EN)
 Descrição: Motor mestre de contrato jurídico com EULA na abertura,
-           cláusulas fluidas em PT/EN e cartões aplicados estritamente nos componentes tabulares.
+           cláusulas fluidas em PT/EN, respiro visual aprimorado e cartões
+           aplicados estritamente nos componentes tabulares.
 """
 
 import hashlib
@@ -95,27 +96,27 @@ _MAPA_EN_CONTRATO: Tuple[Tuple[str, str], ...] = (
 def _remover_acentos(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", texto)
     sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-    return sem_acento.replace("°", "")
+    return str(sem_acento.replace("°", ""))
 
 
 def _limpar_texto_contrato(texto: Any, lang: str = "PT", preservar_py: bool = True) -> str:
     if texto is None:
         return ""
-    s = texto if isinstance(texto, str) else str(texto)
+    s: str = texto if isinstance(texto, str) else str(texto)
     if not s.strip():
         return ""
 
     if str(lang or "PT").strip().upper().startswith("EN"):
         for padrao, substituto in _MAPA_EN_CONTRATO:
-            def _repl(match: re.Match[str]) -> str:
-                orig = match.group(0)
-                if preservar_py and re.search(rf"\b{re.escape(orig)}\.py\b", s, flags=re.IGNORECASE):
+            def _repl(match: re.Match[str], _sub: str = substituto, _src: str = s) -> str:
+                orig: str = match.group(0)
+                if preservar_py and re.search(rf"\b{re.escape(orig)}\.py\b", _src, flags=re.IGNORECASE):
                     return orig
                 if orig.isupper():
-                    return substituto.upper()
+                    return _sub.upper()
                 if orig and orig[0].isupper():
-                    return substituto[0].upper() + substituto[1:]
-                return substituto
+                    return _sub[0].upper() + _sub[1:]
+                return _sub
 
             s = re.sub(padrao, _repl, s, flags=re.IGNORECASE)
         s = _remover_acentos(s)
@@ -153,7 +154,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) vagas/licenças em todo o planeta Terra</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante auditoria de conformidade.",
         "c5_p2": "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO E ANÁLISE PERCENTUAL SOBERANA):</b> O motor soberano realiza análises preditivas contínuas, detalhando a curva de valorização percentual do ativo para o ciclo de 12 meses.",
         "c5_p3": "<b>PARÁGRAFO 5.3 (CONCESSÃO ESTRITA DE 1 NÓ POR VAGA E MESMO VALOR INTEGRAL):</b> Cada vaga adquirida dá direito a <b>estritamente 01 (um) nó operacional</b> dentro da área autorizada. Caso o licenciado deseje um nó adicional, deverá adquirir uma nova vaga disponível dentro do limite global de 10, pelo <b>mesmo valor integral da licença principal</b>, sem desconto por volume.",
-        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO DEFINITIVO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo franqueado/licenciado titular. Qualquer outra pessoa ou operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>. Após a ativação do nó na área, o perímetro de 100 km fica <b>definitivamente selado</b>, sendo expressamente vedada a abertura de novo nó ali — <b>mesmo que terceiros ou o próprio licenciado ofereçam valor superior (como R$ 5 milhões ou equivalente)</b>.",
+        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO DEFINITIVO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo franqueado/licenciado titular. Qualquer outra pessoa ou operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>.<br/><br/>Após a ativação do nó na área, o perímetro de 100 km fica <b>definitivamente selado</b>, sendo expressamente vedada a abertura de novo nó ali — <b>mesmo que terceiros ou o próprio licenciado ofereçam valor superior (como R$ 5 milhões ou equivalente)</b>.",
         "anexo_titulo": "CLÁUSULA 6 — ANEXO TÉCNICO A: PILARES TECNOLÓGICOS E AUDITORIA DE MÓDULOS",
         "pilar_intro": "<b>Pilares Tecnológicos de Destaque:</b>",
         "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Avaliação métrica da estrutura e liderança facial.",
@@ -183,8 +184,8 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c11_txt": "As partes elegem o foro e as diretrizes regulatórias aplicáveis para resolução de litígios decorrentes deste instrumento, respeitadas as normas imperativas de proteção de dados e ordem pública de cada jurisdição aplicável. Em caso de emissão ou assinatura em versões bilíngues (PT/EN), prevalece o texto em Inglês (EN), salvo exigência legal local em contrário.",
         "c12_titulo": "CLÁUSULA 12 — PRIVACIDADE GLOBAL, GOVERNANÇA DE DADOS BIOMÉTRICOS E SEGURANÇA ON-PREMISE",
         "c12_p1": "<b>12.1 PROCESSAMENTO DE CATEGORIA ESPECIAL DE DADOS:</b> O Sovereign Privacy Terminal (bem como os subsistemas de inteligência associados) processa imagens faciais, malhas tridimensionais estereofotogramétricas (3D meshes) e telemetria de tricologia estritamente para fins de análise estética avançada, simulações de visagismo e projeções cronológicas de envelhecimento executivo.",
-        "c12_p2": "<b>12.2 ARQUITETURA LOCAL SOBERANA (SEGURANÇA ON-PREMISE):</b> Em estrita conformidade com o Regulamento Geral de Proteção de Dados da União Europeia (GDPR Art. 9), a Lei Geral de Proteção de Dados Pessoais do Brasil (LGPD - Lei nº 13.709/2018) e o California Consumer Privacy Act (CCPA), a <b>Thierry Technology Concept Global</b> certifica que o ecossistema opera sob uma arquitetura 100% descentralizada e <i>local-first</i>. Nenhuns dados biométricos, fotografias de pacientes/clientes ou registros clínicos serão transmitidos, armazenados ou roteados para nuvens externas ou servidores de terceiros. A custódia física dos dados pertence exclusivamente ao hardware da Instituição Licenciada.",
-        "c12_p3": "<b>12.3 CONSENTIMENTO PRÉVIO E EXPRESSO:</b> A captura de imagem, o processamento de malha facial (<i>face mesh</i>) ou o registro de telemetria biométrica/estética exigem <b>consentimento prévio, livre, informado e expresso</b> do titular dos dados (ou responsável legal), obtido por meio de aceite ativo ou termo específico antes da ativação da captura. A simples abertura do terminal de câmera ou interação visual não substitui a coleta prévia do consentimento expresso pelo operador/instituição licenciada.",
+        "c12_p2": "<b>12.2 ARQUITETURA LOCAL SOBERANA (SEGURANÇA ON-PREMISE):</b> Em estrita conformidade com o Regulamento Geral de Proteção de Dados da União Europeia (GDPR Art. 9), a Lei Geral de Proteção de Dados Pessoais do Brasil (LGPD - Lei nº 13.709/2018) e o California Consumer Privacy Act (CCPA), a <b>Thierry Technology Concept Global</b> certifica que o ecossistema opera sob uma arquitetura 100% descentralizada e <i>local-first</i>.<br/><br/>Nenhuns dados biométricos, fotografias de pacientes/clientes ou registros clínicos serão transmitidos, armazenados ou roteados para nuvens externas ou servidores de terceiros. A custódia física dos dados pertence exclusivamente ao hardware da Instituição Licenciada.",
+        "c12_p3": "<b>12.3 CONSENTIMENTO PRÉVIO E EXPRESSO:</b> A captura de imagem, o processamento de malha facial (<i>face mesh</i>) ou o registro de telemetria biométrica/estética exigem <b>consentimento prévio, livre, informado e expresso</b> do titular dos dados (ou responsável legal), obtido por meio de aceite ativo ou termo específico antes da ativação da captura.<br/><br/>A simples abertura do terminal de câmera ou interação visual não substitui a coleta prévia do consentimento expresso pelo operador/instituição licenciada.",
         "col_modulo": "Módulo do Ecossistema",
         "col_linhas": "Linhas",
         "col_hash": "Hash SHA-256",
@@ -231,7 +232,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c5_p1": "<b>PARAGRAPH 5.1 (WORLDWIDE SCARCITY OF 10 SLOTS & ANNUAL DURATION):</b> This licensing is governed by the principle that the ecosystem is restricted to a maximum ceiling of <b>only 10 (ten) active slots/licenses globally</b>, with a <b>12-month</b> contractual duration renewable upon compliance audit.",
         "c5_p2": "<b>PARAGRAPH 5.2 (PROJECTION CURVE AND SOVEREIGN PERCENTAGE ANALYSIS):</b> The sovereign engine performs continuous predictive analysis detailing the asset percentage valuation curve for the 12-month cycle.",
         "c5_p3": "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired slot grants <b>strictly 01 (one) operational node</b> within the authorized area. Any additional node requires acquiring another available slot within the 10-slot global cap at the <b>exact same full price as the primary license</b>, with no volume discount.",
-        "c5_p4": "<b>PARAGRAPH 5.4 (DEFINITIVE 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/franchisee may operate. Any other person or operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>. Once activated within the area, the 100 km perimeter becomes <b>definitively sealed</b>, and opening another node there is strictly prohibited — <b>even if a third party or the licensee itself offers a higher amount (such as BRL 5 million or equivalent)</b>.",
+        "c5_p4": "<b>PARAGRAPH 5.4 (DEFINITIVE 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/franchisee may operate. Any other person or operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>.<br/><br/>Once activated within the area, the 100 km perimeter becomes <b>definitively sealed</b>, and opening another node there is strictly prohibited — <b>even if a third party or the licensee itself offers a higher amount (such as BRL 5 million or equivalent)</b>.",
         "anexo_titulo": "CLAUSE 6 — TECHNICAL ANNEX A: TECHNOLOGICAL PILLARS AND MODULE AUDIT",
         "pilar_intro": "<b>Key Technological Pillars:</b>",
         "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Metric evaluation of facial structure and leadership.",
@@ -261,8 +262,8 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c11_txt": "The parties elect the applicable forum and regulatory standards for dispute resolution under this agreement, subject to mandatory data protection and public policy rules in each applicable jurisdiction. Where issued or signed in bilingual (PT/EN) versions, the English (EN) text prevails unless otherwise required by mandatory local law.",
         "c12_titulo": "CLAUSE 12 — GLOBAL PRIVACY, BIOMETRIC DATA GOVERNANCE & ON-PREMISE COMPLIANCE",
         "c12_p1": "<b>12.1 SPECIAL CATEGORY DATA PROCESSING:</b> The Sovereign Privacy Terminal processes facial imagery, stereophotogrammetric 3D meshes, and trichology telemetries strictly for advanced aesthetic analysis, visagism simulation, and executive chronological aging projections.",
-        "c12_p2": "<b>12.2 SOVEREIGN LOCAL ARCHITECTURE (ON-PREMISE SECURITY):</b> In strict compliance with the European Union General Data Protection Regulation (GDPR Art. 9), the Brazilian General Data Protection Law (LGPD), and the California Consumer Privacy Act (CCPA), <b>Thierry Technology Concept Global</b> certifies that this software operates on a 100% decentralized, local-first framework. No biometric data, patient photographs, or clinical records are transmitted, uploaded, or stored on external clouds or third-party servers. All data custody remains exclusively within the physical hardware of the Licensed Institution.",
-        "c12_p3": "<b>12.3 PRIOR AND EXPRESS CONSENT:</b> Image capture, <i>face mesh</i> processing, or biometric/aesthetic telemetry recording require <b>prior, free, informed, and express consent</b> from the data subject (or legal guardian), obtained via active opt-in or a specific consent form prior to enabling capture. Simply opening the camera terminal or interacting with the screen does not replace prior express consent collected by the operator/licensed institution.",
+        "c12_p2": "<b>12.2 SOVEREIGN LOCAL ARCHITECTURE (ON-PREMISE SECURITY):</b> In strict compliance with the European Union General Data Protection Regulation (GDPR Art. 9), the Brazilian General Data Protection Law (LGPD), and the California Consumer Privacy Act (CCPA), <b>Thierry Technology Concept Global</b> certifies that this software operates on a 100% decentralized, local-first framework.<br/><br/>No biometric data, patient photographs, or clinical records are transmitted, uploaded, or stored on external clouds or third-party servers. All data custody remains exclusively within the physical hardware of the Licensed Institution.",
+        "c12_p3": "<b>12.3 PRIOR AND EXPRESS CONSENT:</b> Image capture, <i>face mesh</i> processing, or biometric/aesthetic telemetry recording require <b>prior, free, informed, and express consent</b> from the data subject (or legal guardian), obtained via active opt-in or a specific consent form prior to enabling capture.<br/><br/>Simply opening the camera terminal or interacting with the screen does not replace prior express consent collected by the operator/licensed institution.",
         "col_modulo": "Ecosystem Module",
         "col_linhas": "Lines",
         "col_hash": "SHA-256 Hash",
@@ -354,8 +355,8 @@ def _estilo_tabela_platinum() -> TableStyle:
             ("TEXTCOLOR", (0, 0), (-1, 0), COR_ESMERALDA),
             ("LINEBELOW", (0, 0), (-1, 0), 1.0, COR_ESMERALDA),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-            ("TOPPADDING", (0, 0), (-1, -1), 4),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+            ("TOPPADDING", (0, 0), (-1, -1), 4.5),
             ("GRID", (0, 0), (-1, -1), 0.5, COR_BORDA),
             ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, COR_ZEBRADO]),
         ]
@@ -585,8 +586,8 @@ class C2GlobalContractEngine:
             pagesize=A4,
             rightMargin=40,
             leftMargin=40,
-            topMargin=46,
-            bottomMargin=52,
+            topMargin=48,
+            bottomMargin=54,
         )
 
         estilo_titulo = ParagraphStyle(
@@ -595,7 +596,7 @@ class C2GlobalContractEngine:
             fontSize=13,
             textColor=COR_ESMERALDA,
             alignment=TA_CENTER,
-            spaceAfter=2,
+            spaceAfter=3,
         )
         estilo_sub = ParagraphStyle(
             "S_Master",
@@ -603,15 +604,15 @@ class C2GlobalContractEngine:
             fontSize=7.5,
             textColor=COR_CINZA_MUTED,
             alignment=TA_CENTER,
-            spaceAfter=8,
+            spaceAfter=9,
         )
         estilo_h1 = ParagraphStyle(
             "H1_Platinum",
             fontName="Helvetica-Bold",
             fontSize=9,
             textColor=COR_ESMERALDA,
-            spaceBefore=10,
-            spaceAfter=4,
+            spaceBefore=12,
+            spaceAfter=5,
             keepWithNext=True,
         )
         estilo_h2 = ParagraphStyle(
@@ -619,8 +620,8 @@ class C2GlobalContractEngine:
             fontName="Helvetica-Bold",
             fontSize=8,
             textColor=COR_ESMERALDA,
-            spaceBefore=7,
-            spaceAfter=3,
+            spaceBefore=8.5,
+            spaceAfter=4,
             keepWithNext=True,
         )
         estilo_txt = ParagraphStyle(
@@ -628,39 +629,39 @@ class C2GlobalContractEngine:
             fontName="Helvetica",
             fontSize=7.5,
             textColor=COR_TEXTO,
-            leading=12.5,
+            leading=13.5,
             alignment=TA_JUSTIFY,
-            spaceAfter=6.5,
+            spaceAfter=8.5,
         )
         estilo_bullet = ParagraphStyle(
             "Bu_Platinum",
             fontName="Helvetica",
             fontSize=7.5,
             textColor=COR_TEXTO,
-            leftIndent=14,
-            leading=11.5,
-            spaceAfter=3.5,
+            leftIndent=16,
+            leading=12.5,
+            spaceAfter=4.5,
         )
         estilo_cel_head = ParagraphStyle(
             "CHd_Platinum",
             fontName="Helvetica-Bold",
             fontSize=7.5,
             textColor=COR_ESMERALDA,
-            leading=10.5,
+            leading=11,
         )
         estilo_cel = ParagraphStyle(
             "Cl_Platinum",
             fontName="Helvetica",
             fontSize=7,
             textColor=COR_TEXTO,
-            leading=10.5,
+            leading=11,
         )
         estilo_cel_bold = ParagraphStyle(
             "Cl_PlatinumB",
             fontName="Helvetica-Bold",
             fontSize=7,
             textColor=COR_ESMERALDA,
-            leading=10.5,
+            leading=11,
         )
 
         def _secao_com_inicio(titulo_chave: str, primeiro_texto_chave: str) -> List[Flowable]:
@@ -675,7 +676,7 @@ class C2GlobalContractEngine:
         # =====================================================================
         story.append(Paragraph(self._p(txt["titulo_contrato"]), estilo_titulo))
         story.append(Paragraph(self._p(txt["eula_licenciador"]), estilo_sub))
-        story.append(Spacer(1, 7))
+        story.append(Spacer(1, 8))
 
         story.extend(_secao_com_inicio("eula_c1_titulo", "eula_c1_txt"))
         story.extend(_secao_com_inicio("eula_c2_titulo", "eula_c2_txt"))
@@ -684,6 +685,7 @@ class C2GlobalContractEngine:
         story.append(Paragraph(self._p(txt["eula_c3_a"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["eula_c3_b"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["eula_c3_c"]), estilo_bullet))
+        story.append(Spacer(1, 4))
 
         story.extend(_secao_com_inicio("eula_c4_titulo", "eula_c4_txt"))
         story.append(Paragraph(self._p(txt["idioma_prevalecente"]), estilo_txt))
@@ -706,7 +708,7 @@ class C2GlobalContractEngine:
             f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} (Thierry Technology Concept Global)"
         )
         story.append(Paragraph(self._p(meta_intro), estilo_txt))
-        story.append(Spacer(1, 5))
+        story.append(Spacer(1, 6))
 
         story.extend(_secao_com_inicio("lbl_fundamentacao", "considerando_1"))
         story.append(Paragraph(self._p(txt["considerando_2"]), estilo_txt))
@@ -721,7 +723,7 @@ class C2GlobalContractEngine:
         story.append(Paragraph(self._p(txt["pilar_2"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["pilar_3"]), estilo_bullet))
 
-        story.append(Spacer(1, 5))
+        story.append(Spacer(1, 6))
         story.append(Paragraph(self._p(txt["inventario_titulo"]), estilo_h2))
 
         filas_inventario: List[List[Paragraph]] = [
@@ -755,7 +757,7 @@ class C2GlobalContractEngine:
         t_inv = Table(filas_inventario, colWidths=[170, 45, 120, largura_util - 335])
         t_inv.setStyle(_estilo_tabela_platinum())
         story.append(t_inv)
-        story.append(Spacer(1, 6))
+        story.append(Spacer(1, 8))
 
         story.append(Paragraph(self._p(txt["c7_titulo"]), estilo_h1))
 
@@ -789,12 +791,13 @@ class C2GlobalContractEngine:
         tabela_meta = Table(dados_tabela, colWidths=[200, largura_util - 200])
         tabela_meta.setStyle(_estilo_tabela_platinum())
         story.append(tabela_meta)
-        story.append(Spacer(1, 6))
+        story.append(Spacer(1, 8))
 
         story.extend(_secao_com_inicio("c8_titulo", "c8_intro"))
         story.append(Paragraph(self._p(txt["c8_b1"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["c8_b2"]), estilo_bullet))
         story.append(Paragraph(self._p(txt["c8_b3"]), estilo_bullet))
+        story.append(Spacer(1, 4))
 
         story.extend(_secao_com_inicio("c9_titulo", "c9_txt"))
         story.extend(_secao_com_inicio("c10_titulo", "c10_txt"))
@@ -803,12 +806,12 @@ class C2GlobalContractEngine:
         story.append(Paragraph(self._p(txt["c12_p2"]), estilo_txt))
         story.append(Paragraph(self._p(txt["c12_p3"]), estilo_txt))
 
-        story.append(Spacer(1, 9))
+        story.append(Spacer(1, 11))
         story.append(Paragraph(self._p(txt["cert_titulo"]), estilo_h2))
         story.append(
             Paragraph(self._p(txt["cert_chancela"].format(chancela=assinatura_exibicao)), estilo_txt)
         )
-        story.append(Spacer(1, 11))
+        story.append(Spacer(1, 13))
 
         tabela_assinaturas = Table(
             [
