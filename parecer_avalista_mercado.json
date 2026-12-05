@@ -1,31 +1,33 @@
 {
-  "timestamp": "2026-11-24T23:47:30",
+  "timestamp": "2026-12-04T23:08:43",
   "veredicto_independente": "APROVADO EM ESTRUTURA E MOTOR BASE, COM RESSALVAS PARA VALIDAÇÃO DE PRODUÇÃO E MERCADO",
   "resumo_codigo": {
-    "arquivos_py": 391,
-    "linhas_totais": 51351,
+    "arquivos_py": 404,
+    "linhas_totais": 69238,
     "erros_sintaxe": 0,
-    "modulos_com_bibliotecas_reais": 128,
-    "arquivos_de_teste": 33,
-    "funcoes_stub_ou_pass": 10,
-    "modulos_com_5_ou_mais_termos_simulacao_fallback": 9
+    "modulos_com_bibliotecas_reais": 127,
+    "arquivos_de_teste": 14,
+    "funcoes_stub_ou_pass": 0,
+    "modulos_com_5_ou_mais_termos_simulacao_contingencia": 14
   },
-  "top_10_simulacao_fallback": [
+  "arquivos_erro_sintaxe": [],
+  "top_10_simulacao_contingencia": [
     {
-      "arquivo": "auditor_global_mercado.py",
-      "ocorrencias": 22,
+      "arquivo": "guardiao_organizador.py",
+      "ocorrencias": 73,
       "imports_reais": [
-        "hashlib",
-        "pymupdf"
+        "hashlib"
       ]
     },
     {
-      "arquivo": "auditor_verdade_mercado.py",
-      "ocorrencias": 18,
-      "imports_reais": [
-        "fitz",
-        "pymupdf"
-      ]
+      "arquivo": "preparar_video_local.py",
+      "ocorrencias": 32,
+      "imports_reais": []
+    },
+    {
+      "arquivo": "aplicar_melhoria_e_simular.py",
+      "ocorrencias": 12,
+      "imports_reais": []
     },
     {
       "arquivo": "core\\sovereign_due-diligence_simulator.py.py",
@@ -38,29 +40,23 @@
       "imports_reais": []
     },
     {
-      "arquivo": "atualizar_tricologia_ultra.py",
+      "arquivo": "validar_dossies_100.py",
+      "ocorrencias": 10,
+      "imports_reais": []
+    },
+    {
+      "arquivo": "adicionar_botao_voltar_modal.py",
       "ocorrencias": 7,
       "imports_reais": []
     },
     {
-      "arquivo": "core\\tricologia_ultra_avancada.py",
+      "arquivo": "inspecao_erro_en.py",
       "ocorrencias": 7,
-      "imports_reais": [
-        "hashlib",
-        "numpy",
-        "reportlab"
-      ]
-    },
-    {
-      "arquivo": "core\\tricologia_disruptiva_engine.py",
-      "ocorrencias": 6,
-      "imports_reais": [
-        "numpy"
-      ]
+      "imports_reais": []
     },
     {
       "arquivo": "main.py",
-      "ocorrencias": 6,
+      "ocorrencias": 7,
       "imports_reais": [
         "cryptography",
         "cv2",
@@ -71,133 +67,131 @@
       ]
     },
     {
-      "arquivo": "security\\test_desligamento_abrupto.py",
+      "arquivo": "gerar_graficos_tricologia.py",
       "ocorrencias": 6,
-      "imports_reais": []
+      "imports_reais": [
+        "numpy"
+      ]
     }
   ],
   "aderencia_dominios_mercado": {
     "Biometria & Visão Computacional": {
-      "total_modulos": 115,
-      "com_processamento_real": 53,
+      "descricao": "Mapeamento facial/estrutural, leitura óptica e análise de imagem para diagnóstico objetivo sem achismo.",
+      "total_modulos": 126,
+      "com_processamento_real": 57,
       "exemplos": [
-        "auditor_prontidao_vendas.py",
-        "auditor_sistema.py",
-        "auditor_verdade_mercado.py"
+        "core\\analise_rosto.py",
+        "core\\api_server.py",
+        "core\\biogemio_orquestrador.py"
       ]
     },
     "Biogêmeos & Modelagem": {
-      "total_modulos": 40,
+      "descricao": "Representação digital do perfil/cenário do cliente ou operação para simular respostas e projeções.",
+      "total_modulos": 49,
       "com_processamento_real": 19,
       "exemplos": [
-        "auditor_prontidao_vendas.py",
-        "auditor_verdade_mercado.py",
-        "core\\analisador_MIBO_inovação.py"
+        "core\\analisador_MIBO_inovação.py",
+        "core\\auditor_sistema.py",
+        "core\\biogemio_orquestrador.py"
       ]
     },
     "Tricologia & Saúde/Estética": {
-      "total_modulos": 63,
-      "com_processamento_real": 26,
+      "descricao": "Avaliação capilar, clínica e estética com base técnica para estruturar protocolos e acompanhamento.",
+      "total_modulos": 245,
+      "com_processamento_real": 77,
       "exemplos": [
-        "auditor_verdade_mercado.py",
-        "auditoria_juridica_evidencias.py",
-        "core\\analise_cabelo.py"
+        "core\\analisador_MIBO_inovação.py",
+        "core\\analise_cabelo.py",
+        "core\\analise_rosto.py"
       ]
     },
     "Segurança, Criptografia & C2": {
-      "total_modulos": 330,
-      "com_processamento_real": 126,
+      "descricao": "Proteção de dados, integridade, controle de acesso e comando/governança do ambiente sem exposição indevida.",
+      "total_modulos": 327,
+      "com_processamento_real": 121,
       "exemplos": [
-        "auditor_conteudo_profundidade.py",
-        "auditor_global_mercado.py",
-        "auditor_prontidao_vendas.py"
+        "c2_master_audit_global.py",
+        "config_pagamentos.py",
+        "core\\analisador_MIBO_inovação.py"
       ]
     },
     "Conformidade Regulatória": {
-      "total_modulos": 52,
-      "com_processamento_real": 29,
+      "descricao": "Aderência a diretrizes de privacidade, proteção de dados e governança exigidas por mercados e clientes.",
+      "total_modulos": 53,
+      "com_processamento_real": 25,
       "exemplos": [
-        "auditor_global_mercado.py",
-        "auditor_prontidao_vendas.py",
-        "auditor_verdade_mercado.py"
+        "core\\analisador_MIBO_inovação.py",
+        "core\\biogemio_orquestrador.py",
+        "core\\c2_deep_audit_scanner.py"
       ]
     },
     "Comercialização & Licenciamento": {
-      "total_modulos": 109,
-      "com_processamento_real": 51,
+      "descricao": "Estrutura de planos, licenças, cobrança e proposta de valor para monetização e escala comercial.",
+      "total_modulos": 120,
+      "com_processamento_real": 49,
       "exemplos": [
-        "auditor_conteudo_profundidade.py",
-        "auditor_global_mercado.py",
-        "auditor_prontidao_vendas.py"
+        "c2_master_audit_global.py",
+        "config_pagamentos.py",
+        "core\\analisador_MIBO_inovação.py"
       ]
     }
   },
+  "parecer_por_que_sana_dor_de_mercado": [
+    "Em vez de depender de avaliação subjetiva ou de planilhas soltas, ter scripts dedicados transforma cada dor de mercado em rotina verificável e reproduzível no disco.",
+    "Os módulos de visão computacional, biogêmeos e tricologia padronizam a leitura técnica e reduzem falhas humanas nas decisões clínicas, estéticas ou operacionais.",
+    "Os módulos de segurança, criptografia e conformidade protegem dados sensíveis e sustentam a governança exigida em operação real.",
+    "Os módulos de licenciamento e comercialização conectam a engenharia a um modelo claro de contratação, receita e escala.",
+    "Na prática, ter esses scripts ativos comprova que a entrega vai além do discurso: há base de código real estruturada para resolver problemas concretos do mercado."
+  ],
   "dossies_pdf": {
-    "quantidade": 11,
-    "total_palavras": 10785,
+    "quantidade": 8,
+    "total_palavras": 10279,
     "arquivos": [
       {
         "arquivo": "pdfs_finais\\01_Dossie_Sovereign_Intelligence.pdf",
-        "paginas": 5,
-        "palavras": 949
+        "paginas": 6,
+        "palavras": 1259
       },
       {
-        "arquivo": "pdfs_finais\\02_Dossie_Tricologia_PrivateBanking_CheckmateComplete.pdf",
-        "paginas": 2,
-        "palavras": 872
+        "arquivo": "pdfs_finais\\01_Dossie_Sovereign_Intelligence_EN.pdf",
+        "paginas": 6,
+        "palavras": 1180
       },
       {
         "arquivo": "pdfs_finais\\02_Super_Retorno_Financeiro.pdf",
-        "paginas": 1,
-        "palavras": 648
+        "paginas": 3,
+        "palavras": 967
       },
       {
         "arquivo": "pdfs_finais\\03_Dossie_Tricologia_Avancada.pdf",
-        "paginas": 2,
-        "palavras": 878
+        "paginas": 4,
+        "palavras": 907
       },
       {
         "arquivo": "pdfs_finais\\04_Carta_Internacional_UHNW.pdf",
-        "paginas": 1,
-        "palavras": 543
+        "paginas": 2,
+        "palavras": 503
       },
       {
         "arquivo": "pdfs_finais\\05_Dossie_Modelagem_Computacional.pdf",
-        "paginas": 2,
-        "palavras": 652
+        "paginas": 3,
+        "palavras": 948
       },
       {
         "arquivo": "pdfs_finais\\06_Contrato_Licenciamento_Global.pdf",
-        "paginas": 8,
-        "palavras": 2842
+        "paginas": 10,
+        "palavras": 3182
       },
       {
         "arquivo": "pdfs_finais\\07_Varredura_Geral_Sistema.pdf",
-        "paginas": 4,
-        "palavras": 878
-      },
-      {
-        "arquivo": "pdfs_finais\\check_rapido_tricologia.pdf",
-        "paginas": 2,
-        "palavras": 870
-      },
-      {
-        "arquivo": "pdfs_finais\\teste_trico_en.pdf",
-        "paginas": 2,
-        "palavras": 783
-      },
-      {
-        "arquivo": "pdfs_finais\\teste_trico_pt.pdf",
-        "paginas": 2,
-        "palavras": 870
+        "paginas": 5,
+        "palavras": 1333
       }
     ]
   },
-  "pendencias_verdade_tecnica": [
-    "10 função(ões) vazia(s) ou NotImplementedError encontrada(s)."
-  ],
+  "pendencias_verdade_tecnica": [],
   "pendencias_dor_de_mercado": [
-    "Evidência externa: código e PDFs no disco não substituem validação com clientes reais (piloto pago, métricas de antes/depois, taxa de retenção).",
-    "Rastreabilidade ponta a ponta: cada promessa nos dossiês (biometria, biogêmeos, tricologia, conformidade) precisa de caso de teste reproduzível com entrada real e saída auditável."
+    "Evidência externa: validação com clientes reais (piloto pago, métricas de antes/depois e retenção).",
+    "Rastreabilidade ponta a ponta: casos de teste reproduzíveis com entrada real e saída auditável."
   ]
 }

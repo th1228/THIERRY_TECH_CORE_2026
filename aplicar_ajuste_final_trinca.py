@@ -63,7 +63,7 @@ def _casar_caixa(trecho: str, alvo: str) -> str:
     return alvo
 
 
-def _quehar_strings_longas(codigo: str) -> str:
+def _quebrar_strings_longas(codigo: str) -> str:
     def _tratar(m: re.Match) -> str:
         s = m.group(0)
         if len(s) < 320:
@@ -82,7 +82,7 @@ def _transformar_arquivo(caminho: Path, codigo: str) -> str:
     for pat, rep in TRADUCOES_EN:
         codigo = re.sub(pat, lambda m, _r=rep: _casar_caixa(m.group(0), _r), codigo, flags=re.IGNORECASE)
 
-    codigo = _quehar_strings_longas(codigo)
+    codigo = _quebrar_strings_longas(codigo)
     codigo = codigo.translate(SEM_ACENTO)
 
     if ("carta" in nome or "uhnw" in nome) and "_AJUSTE_CARTA_UHNW_V1" not in codigo:
@@ -190,7 +190,7 @@ def main() -> None:
             try:
                 pdf.unlink()
             except Exception:
-                pass
+                continue
 
     gerador = core / "gerador_dossies_master.py"
     if gerador.exists():

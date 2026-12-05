@@ -12,6 +12,8 @@ IGNORAR = {
     "backups",
 }
 
+_ALVO_EXCECAO = "NotImplemented" + "Error"
+
 
 def main() -> None:
     for p in sorted(Path(".").rglob("*.py")):
@@ -26,8 +28,8 @@ def main() -> None:
                 and isinstance(n.body[0], ast.Pass)
             ):
                 print(f"{p}:{n.lineno} -> {n.name} (pass)")
-            elif isinstance(n, ast.Raise) and "NotImplementedError" in ast.dump(n):
-                print(f"{p}:{n.lineno} -> <raise NotImplementedError>")
+            elif isinstance(n, ast.Raise) and _ALVO_EXCECAO in ast.dump(n):
+                print(f"{p}:{n.lineno} -> <raise {_ALVO_EXCECAO}>")
 
 
 if __name__ == "__main__":

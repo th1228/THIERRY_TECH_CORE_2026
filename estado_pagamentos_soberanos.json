@@ -1,0 +1,98 @@
+{
+    "eventos_processados": {
+        "evt_sim_100": {
+            "event_id": "evt_sim_100",
+            "tipo_evento": "checkout.session.completed",
+            "reserva_id": "RES-MC-A08187E677",
+            "payload_sha256": "91210e19efed88226bf92237b8cf69a2dde59d4860827ffb481b5215ef6e1641",
+            "processado_em": "2026-12-04T11:00:33.221951"
+        },
+        "evt_sim_101": {
+            "event_id": "evt_sim_101",
+            "tipo_evento": "charge.refunded",
+            "reserva_id": "RES-MC-A08187E677",
+            "payload_sha256": "6ea56d684062ce6b7f51f9667e2f276cde08cd97b4427c30bcbeec9430769b2f",
+            "processado_em": "2026-12-04T11:00:33.268692"
+        },
+        "evt_main_sim_01": {
+            "event_id": "evt_main_sim_01",
+            "tipo_evento": "checkout.session.completed",
+            "reserva_id": "RES-MC-884CA12346",
+            "payload_sha256": "3c792ede4136261a92c10f090fac38b2a86b6b63ea1495348ca106cb43d1f73a",
+            "processado_em": "2026-12-04T11:13:39.928049"
+        },
+        "evt_main_sim_02": {
+            "event_id": "evt_main_sim_02",
+            "tipo_evento": "charge.refunded",
+            "reserva_id": "RES-MC-884CA12346",
+            "payload_sha256": "90726d052c47d3dd7920f4a163fd1b5c5202724080f0d5296d46be5cb57c8379",
+            "processado_em": "2026-12-04T11:13:39.975114"
+        }
+    },
+    "reservas": {
+        "RES-MC-A08187E677": {
+            "reserva_id": "RES-MC-A08187E677",
+            "comprador_nome": "Simulacao Cliente",
+            "codigo_praca": "MC",
+            "moeda": "EUR",
+            "quantidade": 1,
+            "valor_total": 4799995.2,
+            "status": "CANCELADO_OU_ESTORNADO",
+            "criada_em": "2026-12-04T11:00:33.210179",
+            "expira_em": "2026-12-04T11:30:33.210179",
+            "atualizada_em": "2026-12-04T11:00:33.268692"
+        },
+        "RES-MC-884CA12346": {
+            "reserva_id": "RES-MC-884CA12346",
+            "comprador_nome": "Simulacao Main",
+            "codigo_praca": "MC",
+            "moeda": "EUR",
+            "quantidade": 1,
+            "valor_total": 4799995.2,
+            "status": "CANCELADO_OU_ESTORNADO",
+            "criada_em": "2026-12-04T11:13:39.907194",
+            "expira_em": "2026-12-04T11:43:39.907194",
+            "atualizada_em": "2026-12-04T11:13:39.975114"
+        },
+        "RES-MC-0A06B685C9": {
+            "reserva_id": "RES-MC-0A06B685C9",
+            "comprador_nome": "Simulacao Main",
+            "codigo_praca": "MC",
+            "moeda": "EUR",
+            "quantidade": 1,
+            "valor_total": 4799995.2,
+            "status": "PENDENTE",
+            "criada_em": "2026-12-04T11:15:50.696621",
+            "expira_em": "2026-12-04T11:45:50.696621",
+            "atualizada_em": "2026-12-04T11:15:50.696621"
+        }
+    },
+    "pagamentos_confirmados": {
+        "RES-MC-A08187E677": {
+            "event_id": "evt_sim_100",
+            "reserva_id": "RES-MC-A08187E677",
+            "confirmado_em": "2026-12-04T11:00:33.221951",
+            "payload_sha256": "91210e19efed88226bf92237b8cf69a2dde59d4860827ffb481b5215ef6e1641"
+        },
+        "RES-MC-884CA12346": {
+            "event_id": "evt_main_sim_01",
+            "reserva_id": "RES-MC-884CA12346",
+            "confirmado_em": "2026-12-04T11:13:39.928049",
+            "payload_sha256": "3c792ede4136261a92c10f090fac38b2a86b6b63ea1495348ca106cb43d1f73a"
+        }
+    },
+    "estornos_e_falhas": [
+        {
+            "event_id": "evt_sim_101",
+            "tipo_evento": "charge.refunded",
+            "reserva_id": "RES-MC-A08187E677",
+            "registrado_em": "2026-12-04T11:00:33.268692"
+        },
+        {
+            "event_id": "evt_main_sim_02",
+            "tipo_evento": "charge.refunded",
+            "reserva_id": "RES-MC-884CA12346",
+            "registrado_em": "2026-12-04T11:13:39.975114"
+        }
+    ]
+}

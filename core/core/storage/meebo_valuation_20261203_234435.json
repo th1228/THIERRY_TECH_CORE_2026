@@ -1,0 +1,51 @@
+{
+  "motor": "meebo_deep_valuation_engine.py",
+  "gerado_em": "03/12/2026 23:44:35",
+  "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\core",
+  "arquivos_auditados": 231,
+  "linhas_uteis": 70122,
+  "horas_engenharia": 2003,
+  "indice_inovacao_pct": 100.0,
+  "multiplicador_inovacao": 4.2,
+  "custo_base_engenharia_usd": 500750.0,
+  "valuation_inovacao_usd": 2103150.0,
+  "vgv_licencas_usd": 10000000.0,
+  "valuation_consolidado_usd": 5261890.0,
+  "criterios": [
+    {
+      "chave": "licenciamento_escassez_geofence",
+      "titulo": "Licenciamento Soberano, Escassez (10 Vagas) & Geofence (100 km)",
+      "peso": 1.25,
+      "evidencias": 11,
+      "validado": true
+    },
+    {
+      "chave": "seguranca_criptografia_integridade",
+      "titulo": "Seguranca, Integridade Criptografica & Zero-Trust",
+      "peso": 1.2,
+      "evidencias": 478,
+      "validado": true
+    },
+    {
+      "chave": "biometria_visagismo_3d",
+      "titulo": "Biometria, Malha 3D & Visagismo Computacional",
+      "peso": 1.25,
+      "evidencias": 3435,
+      "validado": true
+    },
+    {
+      "chave": "telemetria_tricologia_clinica",
+      "titulo": "Telemetria Optical/rPPG & Tricologia Avancada",
+      "peso": 1.15,
+      "evidencias": 1775,
+      "validado": true
+    },
+    {
+      "chave": "dossies_automacao_cobranca",
+      "titulo": "Geracao de Dossies/Contratos & Gateway de Cobranca",
+      "peso": 1.15,
+      "evidencias": 4673,
+      "validado": true
+    }
+  ]
+}

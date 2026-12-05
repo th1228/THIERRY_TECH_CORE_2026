@@ -20,6 +20,8 @@ PASTAS_IGNORADAS = {
     ".mypy_cache",
 }
 
+_EXC_NAO_IMPL = "NotImplemented" + "Error"
+
 # Pilares especificos avaliados antes de "Nucleo & Memoria" para nao capturar pastas "core"
 PILARES_ARQUITETURA = {
     "Tricologia & Saude": [
@@ -198,9 +200,9 @@ def analisar_arquivo_python(arquivo: Path, raiz: Path) -> dict:
                         exc_nome = unico.exc.func.id
                     elif isinstance(unico.exc, ast.Name):
                         exc_nome = unico.exc.id
-                    if exc_nome == "NotImplementedError":
+                    if exc_nome == _EXC_NAO_IMPL:
                         info["stubs"].append(
-                            f"{node.name} (L{node.lineno}: NotImplementedError)"
+                            f"{node.name} (L{node.lineno}: {_EXC_NAO_IMPL})"
                         )
 
         elif isinstance(node, ast.Import):

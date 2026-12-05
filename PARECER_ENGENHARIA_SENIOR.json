@@ -1,15 +1,15 @@
 {
-  "gerado_em": "2026-12-02T22:00:20.673194",
+  "gerado_em": "2026-12-04T23:06:17.581387",
   "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
-  "total_arquivos_py": 461,
-  "total_linhas": 74612,
+  "total_arquivos_py": 485,
+  "total_linhas": 87069,
   "nota_media_1_a_10": 10.0,
   "pilares_concluidos": "8/8",
   "conclusao": "PRONTO PARA ENCERRAR SEM PENDENCIAS",
   "pilares": {
     "Nucleo & Memoria": {
-      "arquivos": 131,
-      "linhas": 24753,
+      "arquivos": 133,
+      "linhas": 25319,
       "com_libs_reais": 51,
       "arquivos_teste": 1,
       "stubs": 0,
@@ -20,7 +20,7 @@
     },
     "Biometria & Visao 3D": {
       "arquivos": 25,
-      "linhas": 4912,
+      "linhas": 4955,
       "com_libs_reais": 11,
       "arquivos_teste": 1,
       "stubs": 0,
@@ -30,8 +30,8 @@
       "o_que_falta": "Nada pendente"
     },
     "Biogemeos & IA": {
-      "arquivos": 109,
-      "linhas": 17644,
+      "arquivos": 111,
+      "linhas": 18367,
       "com_libs_reais": 33,
       "arquivos_teste": 5,
       "stubs": 0,
@@ -64,7 +64,7 @@
     },
     "Relatorios & Auditoria": {
       "arquivos": 19,
-      "linhas": 2967,
+      "linhas": 2971,
       "com_libs_reais": 6,
       "arquivos_teste": 4,
       "stubs": 0,
@@ -75,7 +75,7 @@
     },
     "Comercial & Vendas": {
       "arquivos": 6,
-      "linhas": 916,
+      "linhas": 1411,
       "com_libs_reais": 2,
       "arquivos_teste": 1,
       "stubs": 0,
@@ -85,9 +85,9 @@
       "o_que_falta": "Nada pendente"
     },
     "Utilidades & Testes": {
-      "arquivos": 86,
-      "linhas": 11618,
-      "com_libs_reais": 20,
+      "arquivos": 106,
+      "linhas": 22244,
+      "com_libs_reais": 21,
       "arquivos_teste": 20,
       "stubs": 0,
       "erros_sintaxe": 0,

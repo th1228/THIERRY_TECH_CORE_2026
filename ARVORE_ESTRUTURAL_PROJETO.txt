@@ -1,5 +1,5 @@
 ARVORE DO PROJETO: THIERRY_TECH_CORE_2026
-Gerado em: 2026-12-02 22:00:19
+Gerado em: 2026-12-04 23:06:16
 ============================================================================
 
 [DIR] THIERRY_TECH_CORE_2026/
@@ -15,23 +15,33 @@ Gerado em: 2026-12-02 22:00:19
     |-- .mibo_progress.json
     |-- Certificado_Master_Conformidade_Global.txt
     |-- DOSSIE_VALUATION_TCC_GLOBAL.md
+    |-- MAPA_ESTRUTURA_THIERRY_GLOBAL.md
+    |-- MAPA_ESTRUTURA_THIERRY_GLOBAL.pdf
+    |-- ORATORIA_THIERRY_TECHNOLOGY_CONCEPT_GLOBAL.md
+    |-- ORATORIA_THIERRY_TECHNOLOGY_CONCEPT_GLOBAL.pdf
     |-- PARECER_ENGENHARIA_SENIOR.json
     |-- README.md
     |-- README_ARCHITECTURE.md
+    |-- REGISTRO_AUDITORIA_FINAL.md
     |-- REGISTRO_P388.md
     |-- RELATORIO_ESTRATEGICO_7_PONTOS.md
     |-- Relatorio_Master_TCC.md
+    |-- Thierry_Global_RaioX_1.py
+    |-- Thierry_Global_RaioX_2.py
     |-- abertura_index.html
     |-- achar_defense.py
+    |-- adicionar_botao_voltar_modal.py
     |-- apicar_memoria_mock.py
     |-- aplicar_ajuste_final_trinca.py
     |-- aplicar_cache_gerar_pdf.py
+    |-- aplicar_melhoria_e_simular.py
     |-- arrumar_sovereign_en.py
     |-- arrumar_tricologia.py
     |-- arrumar_tricologia.py.bak_trico_ultra
     |-- auditar_pdfs_bilinguis.py
     |-- auditar_pdfs_condicao.py
     |-- auditar_visual.py
+    |-- auditoria_fechamento.py
     |-- biometria_resultado.json
     |-- blindagem_global.py
     |-- c2_async_wal_core.db
@@ -43,6 +53,7 @@ Gerado em: 2026-12-02 22:00:19
     |-- camera_click.wav
     |-- certificacao_soberana.py
     |-- checklist_15_dias.json
+    |-- conectar_webhook_main.py
     |-- config_pagamentos.py
     |-- contexto_biometrico.py
     |-- contexto_biometrico.py.bak_trico_ultra
@@ -62,14 +73,17 @@ Gerado em: 2026-12-02 22:00:19
     |-- dossie_pitch_completo_global.txt
     |-- email_picth_envestidores.txt
     |-- engenheiro_senio_arvore_fechamento.py
+    |-- estado_pagamentos_soberanos.json
     |-- estado_preditivo.json
     |-- estado_sistema.json
     |-- estilo_silicio-exato.py
+    |-- extrair_raio_x_sistema.py
     |-- fechar_carta_modelagem_trico.py
     |-- fechar_carta_modelagem_trico.py.bak_trico_ultra
     |-- fechar_dossies_100.py
     |-- fechar_idioma_espaco_trico.py
     |-- fechar_idioma_espaco_trico.py.bak_trico_ultra
+    |-- fechar_modal_video.py
     |-- fechar_p2p_roi.py
     |-- fechar_p2p_tricologia.py
     |-- fechar_p2p_tricologia.py.bak_trico_ultra
@@ -92,12 +106,15 @@ Gerado em: 2026-12-02 22:00:19
     |-- iniciar.bat
     |-- inpecionar_p1_trico.py
     |-- inpecionar_p1_trico.py.bak_trico_ultra
+    |-- inspecao_erro_en.py
+    |-- inspecional_limpeza_html.py
     |-- inspecionar_dic_tricologia.py
     |-- inspecionar_dic_tricologia.py.bak_trico_ultra
     |-- investigar_zerados.py
     |-- joia_tecnologica.py
     |-- laudo_Paciente_Padrao.json
     |-- laudo_Thierry_Cliente.json
+    |-- limpar_console_log_html.py
     |-- limpar_escapes_tricologia.py
     |-- limpar_escapes_tricologia.py.bak_trico_ultra
     |-- limpeza_seguro_hnw.py
@@ -130,6 +147,7 @@ Gerado em: 2026-12-02 22:00:19
     |-- padrao_pdf.py
     |-- parecer_avalista_mercado.json
     |-- pdfs_test_scenario.py
+    |-- preparar_video_local.py
     |-- protocolo_388.json
     |-- protocolo_monaco_log.txt
     |-- pyproject.toml
@@ -153,6 +171,7 @@ Gerado em: 2026-12-02 22:00:19
     |-- resumo_tricologia_para_colar.txt
     |-- saida_teste_super_roi_a4.pdf
     |-- sessao.json
+    |-- simular_main.py
     |-- sintese_executiva_mibo.json
     |-- sistema_en.mp3
     |-- sistema_pt.mp3
@@ -162,6 +181,8 @@ Gerado em: 2026-12-02 22:00:19
     |-- trocar nome.py
     |-- validar_dossies_100.py
     |-- varredura_sistema_pdf.py
+    |-- ver-modal_html.py
+    |-- ver_video_roteamento.py
     |-- verificacao_final_programa.py
     |-- verificar_latencia_pdf.py
     |-- verificar_tudo.py
@@ -336,6 +357,22 @@ Gerado em: 2026-12-02 22:00:19
                 |-- diagnostico_seguranca.py.bak
                 |-- verificar_banco.py.bak
                 |-- verificar_prontidao.py.bak
+        [DIR] simulacao_segura/
+            [DIR] 20261203_204146/
+                |-- Thierry_Global_RaioX_1.py
+                |-- Thierry_Global_RaioX_2.py
+                |-- extrair_raio_x_sistema.py
+                |-- index.html
+            [DIR] 20261203_204429/
+                |-- Thierry_Global_RaioX_1.py
+                |-- Thierry_Global_RaioX_2.py
+                |-- extrair_raio_x_sistema.py
+                |-- index.html
+            [DIR] 20261203_204735/
+                |-- Thierry_Global_RaioX_1.py
+                |-- Thierry_Global_RaioX_2.py
+                |-- extrair_raio_x_sistema.py
+                |-- index.html
     [DIR] _cofre_recuperacao_zerados/
         [DIR] snapshot_20261119_220936/
             |-- manifesto_alvos.txt
@@ -496,26 +533,20 @@ Gerado em: 2026-12-02 22:00:19
         |-- blindar_codigo.py
         |-- c2_async_wal_queue.py
         |-- c2_audit_inspector.py
-        |-- c2_audit_inspector.py.bak
         |-- c2_bilingue.py
         |-- c2_deep_audit_scanner.py
         |-- c2_defense_validator.py
-        |-- c2_defense_validator.py.bak
         |-- c2_graficos_soberanos.py
         |-- c2_ledger_crypto.py
-        |-- c2_ledger_crypto.py.bak
         |-- c2_ledger_sha256.py
         |-- c2_master_audit_global.py
         |-- c2_math_formal_engine.py
         |-- c2_math_showcase.py
         |-- c2_network_guard.py
         |-- c2_progress_traker.py
-        |-- c2_progress_traker.py.bak
         |-- c2_reality_engine_validator.py
         |-- c2_solver_preditivo.py
-        |-- c2_solver_preditivo.py.bak
         |-- c2_sovereign_intelligence.py
-        |-- c2_sovereign_intelligence.py.bak
         |-- c2_ui_silicon_valley_inspectron.py
         |-- camera_engine.py
         |-- camera_hub.py
@@ -610,7 +641,6 @@ Gerado em: 2026-12-02 22:00:19
         |-- motor_ao_ vivo.py
         |-- motor_biogemeos_neuro.py
         |-- motor_biometrico.py
-        |-- motor_biometrico.py.bak_trico_ultra
         |-- motor_dados.py
         |-- motor_olhar_store.py
         |-- motor_performance.py
@@ -646,9 +676,7 @@ Gerado em: 2026-12-02 22:00:19
         |-- servidor_local.py
         |-- setup_seguranca.py
         |-- sovereign_due-diligence_simulator.py.py
-        |-- sovereign_due-diligence_simulator.py.py.bak
         |-- sovereign_gate.py
-        |-- sovereign_gate.py.bak
         |-- stress_core_engine.py
         |-- stripe_service.py
         |-- super_retorno_financeiro.py
@@ -657,11 +685,7 @@ Gerado em: 2026-12-02 22:00:19
         |-- traducoes_ttc.py
         |-- tradutor.py
         |-- tricologia_disruptiva_engine.py
-        |-- tricologia_disruptiva_engine.py.bak_trico_ultra
-        |-- tricologia_ultra_avancada.pre_restore_20261130_194255.bak
         |-- tricologia_ultra_avancada.py
-        |-- tricologia_ultra_avancada.py.bak
-        |-- tricologia_ultra_avancada.py.bak_trico_ultra
         |-- validador_internacional.py
         |-- validador_monaco.py
         |-- validador_sistema.py
@@ -697,6 +721,26 @@ Gerado em: 2026-12-02 22:00:19
                 |-- deep_valuation_exclusivo_20261115_215901.log
                 |-- deep_valuation_exclusivo_20261115_215914.log
                 |-- deep_valuation_exclusivo_20261120_193145.log
+                |-- meebo_valuation_20261203_234435.json
+                |-- meebo_valuation_20261203_234435.log
+                |-- meebo_valuation_20261203_235602.json
+                |-- meebo_valuation_20261203_235602.log
+                |-- meebo_valuation_20261204_000019.json
+                |-- meebo_valuation_20261204_000019.log
+                |-- meebo_valuation_20261204_071354.json
+                |-- meebo_valuation_20261204_071354.log
+                |-- meebo_valuation_20261204_072131.json
+                |-- meebo_valuation_20261204_072131.log
+                |-- meebo_valuation_20261204_073600.json
+                |-- meebo_valuation_20261204_073600.log
+                |-- meebo_valuation_20261204_073629.json
+                |-- meebo_valuation_20261204_073629.log
+                |-- meebo_valuation_20261204_073718.json
+                |-- meebo_valuation_20261204_073718.log
+                |-- meebo_valuation_20261204_082104.json
+                |-- meebo_valuation_20261204_082104.log
+                |-- meebo_valuation_20261204_083721.json
+                |-- meebo_valuation_20261204_083721.log
                 |-- neural_adaptation_async_20261104_212801.log
                 |-- neural_adaptation_async_20261104_212933.log
                 |-- neural_adaptation_async_20261115_203009.log
@@ -780,7 +824,6 @@ Gerado em: 2026-12-02 22:00:19
             |-- correlacao_clima_rosto_couro_projecao.py
             |-- detector_queda_capilar.py
             |-- memoria_tricologia_helper.py
-            |-- memoria_tricologia_helper.py.bak_trico_ultra
             |-- protocolo_plasma_fadiga.py
             |-- protocolo_reconstrucao.py
     [DIR] dados/
@@ -801,8 +844,6 @@ Gerado em: 2026-12-02 22:00:19
         |-- dossie_thierry.json
     [DIR] evidencias_p2p_roi/
         |-- fechamento_roi.json
-        |-- super_retorno_alto_patrimonio.pdf
-        |-- super_retorno_base.pdf
     [DIR] evidencias_p2p_tricologia_ultra/
         |-- amostra_capilar_ultra_128x128.npy
         |-- dossier_tricologia_cenario_base.pdf
@@ -836,6 +877,7 @@ Gerado em: 2026-12-02 22:00:19
     [DIR] laudos/
     [DIR] legal/
         |-- contrato_global_engine.py
+        |-- historico_licenciamento_global.json
         |-- licenca.py
         |-- licenca_ativa.json
         |-- validador_licenca.py
@@ -855,37 +897,40 @@ Gerado em: 2026-12-02 22:00:19
     [DIR] neural_core/
         |-- neural_visage_engine.py
     [DIR] pdfs_finais/
+        |-- .cache_dossies_manifest.json
         |-- 01_Dossie_Sovereign_Intelligence.pdf
         |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
         |-- 02_Super_Retorno_Financeiro.pdf
-        |-- 02_Super_Retorno_Financeiro_EN.pdf
         |-- 03_Dossie_Tricologia_Avancada.pdf
-        |-- 03_Dossie_Tricologia_Avancada_EN.pdf
         |-- 04_Carta_Internacional_UHNW.pdf
-        |-- 04_Carta_Internacional_UHNW_EN.pdf
         |-- 05_Dossie_Modelagem_Computacional.pdf
-        |-- 05_Dossie_Modelagem_Computacional_EN.pdf
         |-- 06_Contrato_Licenciamento_Global.pdf
-        |-- 06_Contrato_Licenciamento_Global_EN.pdf
-        |-- cenario_04_carta_EN.pdf
-        |-- cenario_04_carta_PT.pdf
-        |-- cenario_05_modelagem_EN.pdf
-        |-- cenario_05_modelagem_PT.pdf
-        |-- cenario_06_contrato_EN.pdf
-        |-- cenario_06_contrato_PT.pdf
+        |-- 07_Varredura_Geral_Sistema.pdf
+        [DIR] Genilson_Rodrigues/
+            [DIR] 01_Semanal/
         [DIR] _graficos_c2/
             [DIR] CLIENTE_UHNW/
+                |-- 01_erosao_sv_v6_5d2067322f.png
+                |-- 01_erosao_sv_v6_5d2067322f.svg
                 |-- 01_erosao_sv_v6_ebdc6c9a08.png
                 |-- 01_erosao_sv_v6_ebdc6c9a08.svg
                 |-- 02_eixos_valuation_sv_v6_3abeb29fe0.png
                 |-- 02_eixos_valuation_sv_v6_3abeb29fe0.svg
+                |-- 02_eixos_valuation_sv_v6_b1e44edb2b.png
+                |-- 02_eixos_valuation_sv_v6_b1e44edb2b.svg
+                |-- 03_consolidado_plurianual_sv_v6_2a8c258ff7.png
+                |-- 03_consolidado_plurianual_sv_v6_2a8c258ff7.svg
                 |-- 03_consolidado_plurianual_sv_v6_ec3865acca.png
                 |-- 03_consolidado_plurianual_sv_v6_ec3865acca.svg
             [DIR] Genilson_Rodrigues/
+                |-- 01_erosao_sv_v6_0a35aafb79.png
+                |-- 01_erosao_sv_v6_0a35aafb79.svg
                 |-- 01_erosao_sv_v6_56d9f77618.png
                 |-- 01_erosao_sv_v6_56d9f77618.svg
                 |-- 01_erosao_sv_v6_a10beab557.png
                 |-- 01_erosao_sv_v6_a10beab557.svg
+                |-- 02_eixos_valuation_sv_v6_0a3caf2e14.png
+                |-- 02_eixos_valuation_sv_v6_0a3caf2e14.svg
                 |-- 02_eixos_valuation_sv_v6_3ce45f67e6.png
                 |-- 02_eixos_valuation_sv_v6_3ce45f67e6.svg
                 |-- 02_eixos_valuation_sv_v6_8fa3be368e.png
@@ -894,6 +939,217 @@ Gerado em: 2026-12-02 22:00:19
                 |-- 03_consolidado_plurianual_sv_v6_019139e9be.svg
                 |-- 03_consolidado_plurianual_sv_v6_169cb09581.png
                 |-- 03_consolidado_plurianual_sv_v6_169cb09581.svg
+                |-- 03_consolidado_plurianual_sv_v6_e38dc6f9d1.svg
+        [DIR] _inspecao_copias/
+            |-- copia_20261203_073332_02_Super_Retorno_Financeiro_EN.pdf
+            |-- relatorio_20261203_073332_02_Super_Retorno_Financeiro_EN.txt
+        [DIR] _simulacao_cenario/
+            [DIR] 20261203_074811/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_075037/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_075332/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_075606/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_075827/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_081456/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_081511/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_082215/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_082432/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_082644/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_082652/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_222447/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_223154/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 02_Super_Retorno_Financeiro_EN.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 03_Dossie_Tricologia_Avancada_EN.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 04_Carta_Internacional_UHNW_EN.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 05_Dossie_Modelagem_Computacional_EN.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 06_Contrato_Licenciamento_Global_EN.pdf
+            [DIR] 20261203_225140/
+                |-- plano_simulacao.json
+                [DIR] copia_base/
+                    |-- 01_Dossie_Sovereign_Intelligence.pdf
+                    |-- 01_Dossie_Sovereign_Intelligence_EN.pdf
+                    |-- 02_Super_Retorno_Financeiro.pdf
+                    |-- 03_Dossie_Tricologia_Avancada.pdf
+                    |-- 04_Carta_Internacional_UHNW.pdf
+                    |-- 05_Dossie_Modelagem_Computacional.pdf
+                    |-- 06_Contrato_Licenciamento_Global.pdf
+                    |-- 07_Varredura_Geral_Sistema.pdf
         [DIR] tricologia/
             |-- trico_curva.png
             |-- trico_nutraceutica.png
@@ -1002,6 +1258,8 @@ Gerado em: 2026-12-02 22:00:19
             |-- twin_5.jpg
             |-- twin_d15.jpg
             |-- twin_p15.jpg
+        [DIR] video/
+            |-- LEIA_ME_VIDEO.txt
     [DIR] storage/
         |-- MAPA_ARQUITETURA_TTC_GLOBAL.txt
         |-- Relatorio_Simetria_20260623_212220.txt

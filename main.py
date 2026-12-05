@@ -49,6 +49,22 @@ from dotenv import load_dotenv
 
 # --- CARREGAMENTO SEGURO DAS VARIÁVEIS DE AMBIENTE (.ENV) ---
 load_dotenv()
+# === CONEXAO_LICENCAS_WEBHOOK_TCC ===
+from pathlib import Path as _TCCPath
+_tcc_base = str(BASE_DIR) if "BASE_DIR" in globals() else str(_TCCPath(__file__).resolve().parent)
+for _p in (_tcc_base, str(_TCCPath(_tcc_base) / "legal"), str(_TCCPath(_tcc_base) / "core")):
+    if os.path.isdir(_p) and _p not in sys.path:
+        sys.path.insert(0, _p)
+
+try:
+    from licenca import processar_webhook_pagamento_licenca, reservar_vaga_exclusiva  # type: ignore
+except ImportError:
+    try:
+        from licencas import processar_webhook_pagamento_licenca, reservar_vaga_exclusiva  # type: ignore
+    except ImportError:
+        processar_webhook_pagamento_licenca = None
+        reservar_vaga_exclusiva = None
+# === FIM_CONEXAO_LICENCAS_WEBHOOK_TCC ===
 
 # --- CONFIGURAÇÕES DE REDE E AMBIENTE (MULTI-DISPOSITIVO: PC, TABLET, CELULAR) ---
 TTC_HOST = os.getenv("TTC_HOST", "0.0.0.0")
@@ -1177,6 +1193,20 @@ async def stripe_webhook_producao(request: Request):
         cliente_nome = data_object.get('name') or 'Membro UHNW'
         valor_pago = data_object.get('amount_total', 0) / 100
         moeda = data_object.get('currency', 'brl').upper()
+        # === CONEXAO_LICENCAS_WEBHOOK_TCC ===
+        _meta = data_object.get('metadata') or {}
+        _reserva_id = _meta.get('reserva_id') or data_object.get('client_reference_id')
+        _assinatura_ok = bool(endpoint_secret and sig_header)
+        resultado_licenca = None
+        if _reserva_id and callable(processar_webhook_pagamento_licenca):
+            resultado_licenca = processar_webhook_pagamento_licenca(
+                event_id=event.get('id'),
+                tipo_evento=event_type,
+                reserva_id=_reserva_id,
+                payload_verificado=dict(event),
+                assinatura_valida=_assinatura_ok,
+            )
+        # === FIM_CONEXAO_LICENCAS_WEBHOOK_TCC ===
         disparar_alerta_celular_email(cliente_nome, cliente_email, f"{moeda} {valor_pago:.2f}")
     return JSONResponse(content={"status": "recebido_com_sucesso"}, status_code=200)
 

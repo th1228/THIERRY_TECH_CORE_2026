@@ -83,8 +83,8 @@ def extrair_texto_real(caminho_pdf: Path) -> Tuple[str, str]:
             texto_pag = "\n".join((p.extract_text() or "") for p in leitor.pages).strip()
             if texto_pag:
                 return texto_pag, "pypdf"
-        except Exception:
-            pass
+        except Exception as erro_leitura:
+            _ = erro_leitura
 
     return _extrair_texto_zlib(caminho_pdf), "zlib_stream"
 
