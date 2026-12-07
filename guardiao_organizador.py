@@ -22,7 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 PASTAS_IGNORADAS = {
     ".git",
@@ -87,8 +87,10 @@ RESET_ANSI = "\033[0m"
 ARQUIVO_SNAPSHOT = ".guardiao_snapshot.json"
 ARQUIVO_HISTORICO = ".guardiao_historico.json"
 ARQUIVO_INSCRICAO = ".guardiao_inscricao.json"
+ARQUIVO_IGNORAR_SINTAXE = ".guardiao_ignorar_sintaxe.json"
 ARQUIVO_REGISTRO_MD = "REGISTRO_P388.md"
 RELATORIO_GIGANTES = "_archive/nivel5_arquivos_gigantes.json"
+PASTA_ISOLAMENTO_SINTAXE = "_archive/nivel2_sintaxe_legada"
 
 _ULTIMA_INSCRICAO_MEMORIA: Optional[str] = None
 
@@ -151,6 +153,63 @@ def contar_linhas(caminho: str) -> int:
         return 0
 
 
+def carregar_sintaxe_ignorada(raiz: str) -> Set[str]:
+    caminho = os.path.join(raiz, ARQUIVO_IGNORAR_SINTAXE)
+    if not os.path.isfile(caminho):
+        return set()
+    try:
+        with open(caminho, "r", encoding="utf-8") as f:
+            dados = json.load(f)
+        if isinstance(dados, dict) and isinstance(dados.get("ignorados"), list):
+            return {str(x).replace("\\", "/").strip() for x in dados["ignorados"] if x}
+        if isinstance(dados, list):
+            return {str(x).replace("\\", "/").strip() for x in dados if x}
+    except Exception:
+        pass
+    return set()
+
+
+def salvar_sintaxe_ignorada(raiz: str, ignorados: Set[str]) -> str:
+    caminho = os.path.join(raiz, ARQUIVO_IGNORAR_SINTAXE)
+    payload = {
+        "atualizado_em": datetime.datetime.now().isoformat(),
+        "total": len(ignorados),
+        "ignorados": sorted(ignorados),
+    }
+    with open(caminho, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2, ensure_ascii=False)
+    return caminho
+
+
+def classificar_arquivo_legado_ou_teste(rel_caminho: str) -> Tuple[bool, str]:
+    """
+    Avalia se o arquivo parece ser cópia antiga, teste, backup ou snapshot
+    versus código ativo do sistema.
+    Retorna (eh_legado_ou_teste, categoria).
+    """
+    baixo = rel_caminho.lower().replace("\\", "/")
+    partes = baixo.split("/")
+    nome = partes[-1] if partes else baixo
+
+    if any(p.startswith(("_copia", "_snapshot", "backup", "backups")) or p in {"_archive", "archive", "labs"} for p in partes[:-1]):
+        if "_snapshot" in baixo:
+            return True, "SNAPSHOT_ANTIGO"
+        if "_copia" in baixo or "copia" in baixo:
+            return True, "COPIA_TESTE_ANTIGA"
+        return True, "ARQUIVO_LEGADO_OU_LAB"
+
+    if (
+        nome.startswith(("_copia", "_snapshot", "teste_", "test_"))
+        or ".bak" in nome
+        or "backup" in nome
+        or "antigo" in nome
+        or "velho" in nome
+    ):
+        return True, "TESTE_BACKUP_OU_COPIA"
+
+    return False, "CODIGO_ATIVO"
+
+
 def eh_arquivo_auditoria_ou_ajuste(nome_arquivo: str) -> bool:
     baixo = nome_arquivo.lower()
     if not baixo.endswith(".py"):
@@ -181,7 +240,7 @@ def mapear_arquivos(raiz: str) -> Dict[str, Dict[str, Any]]:
         for nome in sorted(arquivos):
             caminho = os.path.join(pasta_atual, nome)
             rel = os.path.relpath(caminho, raiz).replace("\\", "/")
-            if rel in {ARQUIVO_SNAPSHOT, ARQUIVO_HISTORICO, ARQUIVO_INSCRICAO}:
+            if rel in {ARQUIVO_SNAPSHOT, ARQUIVO_HISTORICO, ARQUIVO_INSCRICAO, ARQUIVO_IGNORAR_SINTAXE}:
                 continue
             try:
                 tamanho = os.path.getsize(caminho)
@@ -905,9 +964,16 @@ def aplicar_nivel_5(raiz: str, simular: bool = False) -> None:
     print(verde(f"[NIVEL 5] Mapa salvo em: {RELATORIO_GIGANTES} ({len(gigantes)} arquivo(s))"))
 
 
-def verificar_sintaxe_python(raiz: str) -> Tuple[int, List[str]]:
-    erros: List[str] = []
+def inspecionar_sintaxe_python(raiz: str) -> Dict[str, Any]:
+    """
+    Inspeciona todos os .py, classifica arquivos com erro de sintaxe (legado/teste/snapshot
+    vs código ativo) e separa os ignorados explicitamente pelo usuário.
+    """
+    ignorados_cfg = carregar_sintaxe_ignorada(raiz)
     total_py = 0
+    erros_ativos: List[Dict[str, Any]] = []
+    erros_legados: List[Dict[str, Any]] = []
+    erros_ignorados: List[Dict[str, Any]] = []
 
     for pasta_atual, subdirs, arquivos in os.walk(raiz):
         subdirs[:] = [d for d in subdirs if d not in PASTAS_IGNORADAS]
@@ -922,11 +988,127 @@ def verificar_sintaxe_python(raiz: str) -> Tuple[int, List[str]]:
                     codigo = f.read()
                 ast.parse(codigo, filename=rel)
             except SyntaxError as exc:
-                erros.append(f"{rel} (linha {exc.lineno}): {exc.msg}")
+                eh_legado, categoria = classificar_arquivo_legado_ou_teste(rel)
+                esta_ignorado = rel in ignorados_cfg
+                item = {
+                    "arquivo": rel,
+                    "caminho": caminho,
+                    "linha": exc.lineno or 0,
+                    "msg": exc.msg or "invalid syntax",
+                    "eh_legado": eh_legado,
+                    "categoria": categoria,
+                    "ignorado": esta_ignorado,
+                }
+                if esta_ignorado:
+                    erros_ignorados.append(item)
+                elif eh_legado:
+                    erros_legados.append(item)
+                else:
+                    erros_ativos.append(item)
             except Exception as exc:
-                erros.append(f"{rel}: {exc}")
+                eh_legado, categoria = classificar_arquivo_legado_ou_teste(rel)
+                esta_ignorado = rel in ignorados_cfg
+                item = {
+                    "arquivo": rel,
+                    "caminho": caminho,
+                    "linha": 0,
+                    "msg": str(exc),
+                    "eh_legado": eh_legado,
+                    "categoria": categoria,
+                    "ignorado": esta_ignorado,
+                }
+                if esta_ignorado:
+                    erros_ignorados.append(item)
+                elif eh_legado:
+                    erros_legados.append(item)
+                else:
+                    erros_ativos.append(item)
 
-    return total_py, erros
+    return {
+        "total_py": total_py,
+        "erros_ativos": erros_ativos,
+        "erros_legados": erros_legados,
+        "erros_ignorados": erros_ignorados,
+        "pendentes_bloqueantes": erros_ativos + erros_legados,
+    }
+
+
+def processar_opcao_sintaxe(
+    raiz: str,
+    caminho_hist: str,
+    diagnostico: Dict[str, Any],
+    modo_acao: str,
+    simular: bool = False,
+) -> Dict[str, Any]:
+    """
+    Aplica ou simula a decisão escolhida pelo usuário sobre os erros de sintaxe:
+    - 'ignorar-legado': registra legados/testes/snapshots em .guardiao_ignorar_sintaxe.json
+    - 'ignorar-todos': registra todos os arquivos com erro de sintaxe em .guardiao_ignorar_sintaxe.json
+    - 'isolar-legado': move legados/testes/snapshots com erro de sintaxe para _archive/nivel2_sintaxe_legada/
+    - 'arrumar': não altera arquivos; lista exatamente os arquivos ativos/pendentes para correção manual
+    """
+    legados = diagnostico.get("erros_legados", [])
+    ativos = diagnostico.get("erros_ativos", [])
+    todos = legados + ativos
+
+    if modo_acao == "ignorar-legado":
+        alvos = [x["arquivo"] for x in legados]
+        rotulo = "IGNORAR LEGADOS/TESTES/SNAPSHOTS"
+    elif modo_acao == "ignorar-todos":
+        alvos = [x["arquivo"] for x in todos]
+        rotulo = "IGNORAR TODOS OS ERROS DE SINTAXE"
+    elif modo_acao == "isolar-legado":
+        movimentos: List[Dict[str, str]] = []
+        print(verde("\n--- OPCAO DE SINTAXE: ISOLAR ARQUIVOS LEGADOS/TESTES COM ERRO ---"))
+        if not legados:
+            print("  [AVISO] Nenhum arquivo legado/teste/snapshot com erro de sintaxe encontrado.")
+        for item in legados:
+            rel_origem = item["arquivo"]
+            caminho_origem = item["caminho"]
+            rel_destino = os.path.join(PASTA_ISOLAMENTO_SINTAXE, rel_origem).replace("\\", "/")
+            caminho_destino = os.path.join(raiz, rel_destino)
+            if os.path.exists(caminho_destino):
+                print(f"  [IGNORADO] Destino já existe: {rel_destino}")
+                continue
+            sha = sha256_arquivo(caminho_origem)
+            if simular:
+                print(verde(f"  [SIMULAR] {rel_origem} ({item['categoria']}) -> {rel_destino}"))
+                continue
+            os.makedirs(os.path.dirname(caminho_destino), exist_ok=True)
+            shutil.move(caminho_origem, caminho_destino)
+            movimentos.append({"origem": rel_origem, "destino": rel_destino, "sha256": sha})
+            print(verde(f"  [ISOLADO] {rel_origem} ({item['categoria']}) -> {rel_destino}"))
+
+        if not simular and movimentos:
+            registrar_lote(caminho_hist, "Isolar arquivos legados/teste com erro de sintaxe", movimentos)
+            print(verde(f"  [HISTORICO] Lote gravado ({len(movimentos)} arquivo(s) isolado(s)). Reversível via --desfazer."))
+        return inspecionar_sintaxe_python(raiz)
+    elif modo_acao == "arrumar":
+        print(amarelo("\n--- OPCAO DE SINTAXE: ARQUIVOS PARA ARRUMAR (NENHUMA ALTERACAO AUTOMATICA) ---"))
+        if not todos:
+            print(verde("  [OK] Nenhum erro de sintaxe pendente para arrumar."))
+        for item in todos:
+            tipo = "LEGADO/TESTE" if item["eh_legado"] else "CODIGO ATIVO"
+            print(f"  * [{tipo} | {item['categoria']}] {item['arquivo']} (linha {item['linha']}): {item['msg']}")
+        return diagnostico
+    else:
+        return diagnostico
+
+    print(verde(f"\n--- OPCAO DE SINTAXE: {rotulo} ---"))
+    if not alvos:
+        print("  [AVISO] Nenhum arquivo elegível para ignorar nessa opção.")
+        return diagnostico
+
+    if simular:
+        for arq in alvos:
+            print(verde(f"  [SIMULAR] Registraria em {ARQUIVO_IGNORAR_SINTAXE}: {arq}"))
+        return diagnostico
+
+    ignorados_atuais = carregar_sintaxe_ignorada(raiz)
+    ignorados_atuais.update(alvos)
+    destino_cfg = salvar_sintaxe_ignorada(raiz, ignorados_atuais)
+    print(verde(f"  [OK] {len(alvos)} arquivo(s) registrado(s) como ignorados em {os.path.basename(destino_cfg)}."))
+    return inspecionar_sintaxe_python(raiz)
 
 
 def verificar_imports_criticos(raiz: str) -> Tuple[int, List[str]]:
@@ -962,7 +1144,9 @@ def avaliar_escala_padronizacao(
     raiz: str,
     sem_quebras: bool,
     tem_snapshot: bool,
-    qtd_erros_sintaxe: int,
+    qtd_erros_pendentes: int,
+    qtd_erros_ativos: int,
+    qtd_erros_legados: int,
     qtd_falhas_import: int,
 ) -> Dict[str, Any]:
     backups_fora: List[str] = []
@@ -1002,7 +1186,7 @@ def avaliar_escala_padronizacao(
                 if linhas >= 2000:
                     arquivos_gigantes.append((rel, linhas))
 
-    n1 = (qtd_erros_sintaxe == 0) and tem_snapshot
+    n1 = (qtd_erros_pendentes == 0) and tem_snapshot
     n2 = (len(backups_fora) == 0)
     pasta_auditoria_ok = os.path.isdir(os.path.join(raiz, PASTA_DEDICADA_AUDITORIA))
     n3 = (len(auditorias_fora) == 0) or pasta_auditoria_ok
@@ -1015,7 +1199,11 @@ def avaliar_escala_padronizacao(
             1,
             "Base íntegra e rastreada",
             n1,
-            f"erros_sintaxe={qtd_erros_sintaxe}, falhas_import={qtd_falhas_import}, snapshot={'ok' if tem_snapshot else 'pendente'}",
+            (
+                f"erros_sintaxe_pendentes={qtd_erros_pendentes} "
+                f"(ativos={qtd_erros_ativos}, legados/teste={qtd_erros_legados}), "
+                f"falhas_import={qtd_falhas_import}, snapshot={'ok' if tem_snapshot else 'pendente'}"
+            ),
         ),
         (
             2,
@@ -1045,10 +1233,13 @@ def avaliar_escala_padronizacao(
 
     nivel = sum(1 for _, _, ok, _ in criterios if ok)
 
-    if qtd_erros_sintaxe > 0:
-        proximo_titulo = "Corrigir erro de sintaxe antes de avançar"
-        o_que_falta = [f"Resolver {qtd_erros_sintaxe} erro(s) de sintaxe."]
-        acao_pratica = "Rode: python guardiao_organizador.py --desfazer"
+    if qtd_erros_pendentes > 0:
+        proximo_titulo = "Decidir como tratar arquivos com erro de sintaxe (ignorar, isolar ou arrumar)"
+        o_que_falta = [
+            f"Pendentes de sintaxe: {qtd_erros_pendentes} (ativos={qtd_erros_ativos}, legados/teste={qtd_erros_legados}).",
+            "Opções: --opcao-sintaxe ignorar-legado | --opcao-sintaxe isolar-legado | --opcao-sintaxe arrumar (ou --desfazer).",
+        ]
+        acao_pratica = "Simule com: python guardiao_organizador.py --opcao-sintaxe ignorar-legado --simular"
     elif not tem_snapshot:
         proximo_titulo = "Completar Nível 1 — Gerar snapshot inicial de segurança"
         o_que_falta = ["Criar .guardiao_snapshot.json."]
@@ -1119,6 +1310,7 @@ def executar_guardiao(
     simular: bool,
     inscrever: bool = False,
     organizar_tudo: bool = False,
+    opcao_sintaxe: Optional[str] = None,
     lang: str = "pt",
 ) -> bool:
     _ativar_cores_windows()
@@ -1135,6 +1327,17 @@ def executar_guardiao(
 
     # Leitura, compatibilidade e simulação automática dos alertas nos HTMLs
     plano_alertas = preparar_e_simular_alertas_html(raiz)
+
+    # Diagnóstico prévio de sintaxe para identificar o que são os arquivos e simular opções
+    diag_sintaxe = inspecionar_sintaxe_python(raiz)
+    if opcao_sintaxe:
+        diag_sintaxe = processar_opcao_sintaxe(
+            raiz=raiz,
+            caminho_hist=caminho_hist,
+            diagnostico=diag_sintaxe,
+            modo_acao=opcao_sintaxe,
+            simular=simular,
+        )
 
     if organizar_tudo:
         if not simular:
@@ -1180,25 +1383,50 @@ def executar_guardiao(
         comparar_snapshot(raiz, caminho_snap)
 
     print("\n1. VERIFICANDO SINTAXE DE TODOS OS ARQUIVOS .PY...")
-    total_py, erros_sintaxe = verificar_sintaxe_python(raiz)
-    if erros_sintaxe:
-        print(f"  [FALHA] {len(erros_sintaxe)} erro(s) de sintaxe em {total_py} arquivo(s):")
-        for e in erros_sintaxe[:20]:
-            print(f"    - {e}")
+    diag_sintaxe = inspecionar_sintaxe_python(raiz)
+    total_py = diag_sintaxe["total_py"]
+    erros_ativos = diag_sintaxe["erros_ativos"]
+    erros_legados = diag_sintaxe["erros_legados"]
+    erros_ignorados = diag_sintaxe["erros_ignorados"]
+    pendentes_sintaxe = diag_sintaxe["pendentes_bloqueantes"]
+
+    if erros_ignorados:
+        print(amarelo(f"  [IGNORADOS] {len(erros_ignorados)} arquivo(s) em {ARQUIVO_IGNORAR_SINTAXE}:"))
+        for item in erros_ignorados[:10]:
+            print(amarelo(f"    ~ {item['arquivo']} ({item['categoria']}, linha {item['linha']}): {item['msg']}"))
+
+    if pendentes_sintaxe:
+        print(
+            f"  [FALHA] {len(pendentes_sintaxe)} erro(s) de sintaxe pendente(s) em {total_py} arquivo(s) "
+            f"(ativos={len(erros_ativos)}, legados/teste={len(erros_legados)}):"
+        )
+        for item in pendentes_sintaxe[:20]:
+            rotulo_tipo = "LEGADO/TESTE" if item["eh_legado"] else "CODIGO ATIVO"
+            print(
+                f"    - [{rotulo_tipo} | {item['categoria']}] {item['arquivo']} "
+                f"(linha {item['linha']}): {item['msg']}"
+            )
+        print(
+            amarelo(
+                "  [OPCOES] --opcao-sintaxe ignorar-legado | --opcao-sintaxe isolar-legado | --opcao-sintaxe arrumar"
+            )
+        )
     else:
-        print(verde(f"  [OK] Sintaxe válida em {total_py}/{total_py} arquivo(s) .py."))
+        print(verde(f"  [OK] Sintaxe sem pendências em {total_py}/{total_py} arquivo(s) .py."))
 
     print("\n2. VERIFICANDO MODULOS CRITICOS DO SISTEMA...")
     mod_ok, falhas_import = verificar_imports_criticos(raiz)
     print(verde(f"  Resumo de módulos críticos: {mod_ok}/{len(MODULOS_CRITICOS)}"))
 
-    sem_quebras = (not erros_sintaxe) and (not falhas_import)
+    sem_quebras = (len(pendentes_sintaxe) == 0) and (not falhas_import)
     tem_snapshot = os.path.isfile(caminho_snap)
     avaliacao = avaliar_escala_padronizacao(
         raiz=raiz,
         sem_quebras=sem_quebras,
         tem_snapshot=tem_snapshot,
-        qtd_erros_sintaxe=len(erros_sintaxe),
+        qtd_erros_pendentes=len(pendentes_sintaxe),
+        qtd_erros_ativos=len(erros_ativos),
+        qtd_erros_legados=len(erros_legados),
         qtd_falhas_import=len(falhas_import),
     )
 
@@ -1214,17 +1442,17 @@ def executar_guardiao(
         print(verde(f"    * {item}"))
     print(verde(f"  Próximo passo : {avaliacao['acao_pratica']}"))
 
-    if not erros_sintaxe:
+    if len(pendentes_sintaxe) == 0:
         imprimir_bloco_arquitetura_e_automacao(lang=lang)
 
     print(verde("-" * 72))
     print(amarelo(f"VEREDICTO FINAL DO GUARDIAO: {plano_alertas['veredito']} — {plano_alertas['motivo']}"))
-    if not erros_sintaxe:
-        print(verde("STATUS DO GUARDIAO: SEGURO (NENHUMA QUEBRA DE SINTAXE DETECTADA)."))
+    if len(pendentes_sintaxe) == 0:
+        print(verde("STATUS DO GUARDIAO: SEGURO (NENHUMA PENDENCIA DE SINTAXE)."))
         print(verde("=" * 72))
         return True
 
-    print("STATUS DO GUARDIAO: ATENCAO - ERRO DE SINTAXE DETECTADO.")
+    print("STATUS DO GUARDIAO: ATENCAO - PENDENCIA DE SINTAXE DETECTADA.")
     print("=" * 72)
     return False
 
@@ -1246,6 +1474,12 @@ def main() -> None:
     parser.add_argument("--aplicar-nivel3", action="store_true", help="Centraliza scripts de auditoria/ajuste registrando o lote.")
     parser.add_argument("--aplicar-nivel4", action="store_true", help="Organiza CSS/JS mantendo o painel HTML separado e intacto.")
     parser.add_argument("--aplicar-nivel5", action="store_true", help="Mapeia arquivos gigantes (>=2000 linhas) em _archive.")
+    parser.add_argument(
+        "--opcao-sintaxe",
+        choices=["ignorar-legado", "ignorar-todos", "isolar-legado", "arrumar"],
+        default=None,
+        help="Define como tratar arquivos com erro de sintaxe: ignorar-legado, ignorar-todos, isolar-legado ou arrumar.",
+    )
     parser.add_argument("--simular", action="store_true", help="Mostra o que seria feito/desfeito sem alterar arquivos.")
     parser.add_argument(
         "--lang",
@@ -1270,6 +1504,7 @@ def main() -> None:
         simular=args.simular,
         inscrever=args.inscrever,
         organizar_tudo=args.organizar_tudo,
+        opcao_sintaxe=args.opcao_sintaxe,
         lang=args.lang,
     )
     sys.exit(0 if ok else 1)

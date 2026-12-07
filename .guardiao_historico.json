@@ -823,5 +823,392 @@
         "sha256": "91d658122a49f4c821807c774962f9ca363b251e9d7ee66998ae30700326fafd"
       }
     ]
+  },
+  {
+    "id": 6,
+    "data_hora": "2026-12-07T19:16:42.969936",
+    "descricao": "Isolar backups e testes (Nível 2)",
+    "movimentos": [
+      {
+        "origem": "arrumar_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/arrumar_tricologia.py.bak_trico_ultra",
+        "sha256": "ce7b59560b82689793bde14ef89eb1d4c73e8cca5371ea315e43f094014a8599"
+      },
+      {
+        "origem": "contexto_biometrico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/contexto_biometrico.py.bak_trico_ultra",
+        "sha256": "2b54632436e3efb148fcb098a20b9d29181319f8ac9fed08c13460922dab6f61"
+      },
+      {
+        "origem": "corrigir_tudo_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/corrigir_tudo_trico.py.bak_trico_ultra",
+        "sha256": "c1f9f0beea45d0a58dacabc8487a9ec06b13b552fd5b6356a76adabee6623976"
+      },
+      {
+        "origem": "diag_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/diag_trico.py.bak_trico_ultra",
+        "sha256": "07c2b52e36513a7eb636dd48fbd4392af4a71dd48e78099b9dafe55ed72b8bcb"
+      },
+      {
+        "origem": "fechar_carta_modelagem_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/fechar_carta_modelagem_trico.py.bak_trico_ultra",
+        "sha256": "558e0690167a06a747decfe2cd2b4638f678a74e38a17b2298383e10d70a5c78"
+      },
+      {
+        "origem": "fechar_idioma_espaco_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/fechar_idioma_espaco_trico.py.bak_trico_ultra",
+        "sha256": "f7ab1b97a6d076744ef8522a8595f85f8d836aa8e6a6ab495d6141bd1402da36"
+      },
+      {
+        "origem": "fechar_p2p_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/fechar_p2p_tricologia.py.bak_trico_ultra",
+        "sha256": "3a186ca57203a2e3bdd9e19214f2a63bfd1a18dd5349c9b2c3faa8a55aac021b"
+      },
+      {
+        "origem": "fechar_trico_en.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/fechar_trico_en.py.bak_trico_ultra",
+        "sha256": "ca0eb50ded9f38d6dd180cfda3719e94944ae5da39b7e3ffd93f3fff815890a5"
+      },
+      {
+        "origem": "focar_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/focar_tricologia.py.bak_trico_ultra",
+        "sha256": "0c0aac93bfecb830ef8d758680e5380ea928b9d7e48260da2da08629c76b39c4"
+      },
+      {
+        "origem": "inpecionar_p1_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/inpecionar_p1_trico.py.bak_trico_ultra",
+        "sha256": "86fd197574b153f2f6ec468dd77d51a4dcf3df40089fb4b3291a4d2ba0319e89"
+      },
+      {
+        "origem": "inspecionar_dic_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/inspecionar_dic_tricologia.py.bak_trico_ultra",
+        "sha256": "a8075da5504840ffc1829e0e03ee21acf8e0cd642cf6f282be771deecee2816d"
+      },
+      {
+        "origem": "limpar_escapes_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/limpar_escapes_tricologia.py.bak_trico_ultra",
+        "sha256": "0310ae65b8af2ac6761ae000d8e71e2d1e9aeb65151ad068a8e93d3c41789a7c"
+      },
+      {
+        "origem": "main.py.bak_cache",
+        "destino": "_archive/nivel2_backups_testes/main.py.bak_cache",
+        "sha256": "61372fb2534d2817dc09c7996b5488ab997819abbe42bb0c6deef1bd606fc692"
+      },
+      {
+        "origem": "organizador_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/organizador_tricologia.py.bak_trico_ultra",
+        "sha256": "58fca523c2f3d2a5c61029c40e1023d79afbd37fd415d051952f00d33a11245c"
+      },
+      {
+        "origem": "recuperar_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/recuperar_tricologia.py.bak_trico_ultra",
+        "sha256": "064e25596d66e58c15431e1315bf7c3d68030119a7d38c7da6e6e80d8c1596f6"
+      },
+      {
+        "origem": "reparar_layout_trico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/reparar_layout_trico.py.bak_trico_ultra",
+        "sha256": "a07785e0616f13fc901fa0b31b132299a1bd824c270ea392793d52350be9c5ba"
+      },
+      {
+        "origem": ".backup_limpeza/c2_sovereign_intelligence.py.20261201_205712.bak",
+        "destino": "_archive/nivel2_backups_testes/.backup_limpeza/c2_sovereign_intelligence.py.20261201_205712.bak",
+        "sha256": "c7470b0d10ca6f1bf90fd86a3f29b5f7ead30124098be8f56856185c798e5b98"
+      },
+      {
+        "origem": ".backup_limpeza/c2_sovereign_intelligence.py.20261201_205904.bak",
+        "destino": "_archive/nivel2_backups_testes/.backup_limpeza/c2_sovereign_intelligence.py.20261201_205904.bak",
+        "sha256": "c7470b0d10ca6f1bf90fd86a3f29b5f7ead30124098be8f56856185c798e5b98"
+      },
+      {
+        "origem": ".backup_limpeza/c2_sovereign_intelligence.py.20261201_205951.bak",
+        "destino": "_archive/nivel2_backups_testes/.backup_limpeza/c2_sovereign_intelligence.py.20261201_205951.bak",
+        "sha256": "c7470b0d10ca6f1bf90fd86a3f29b5f7ead30124098be8f56856185c798e5b98"
+      },
+      {
+        "origem": "ajustes_auditoria/aplicar_memoria_tricologia.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/ajustes_auditoria/aplicar_memoria_tricologia.py.bak_trico_ultra",
+        "sha256": "257829fdb4f93dc74c337472997bcf7067b9b2296508d643f33f672aee999249"
+      },
+      {
+        "origem": "ajustes_auditoria/atualizar_tricologia_ultra.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/ajustes_auditoria/atualizar_tricologia_ultra.py.bak_trico_ultra",
+        "sha256": "b320526840f1e60ac7435804d3b82023866d19830de04cef6954c2118c4207f7"
+      },
+      {
+        "origem": "ajustes_auditoria/patch_tricologia_ultra.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/ajustes_auditoria/patch_tricologia_ultra.py.bak_trico_ultra",
+        "sha256": "91f5e041758f7dd52501d3d587208c807641d5e58b23f9d46c7ef447ad2bea69"
+      },
+      {
+        "origem": "backups_patches/c2_sovereign_intelligence.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/c2_sovereign_intelligence.py.bak",
+        "sha256": "cecef5405d5a5a1aad3e87259782a8e394a5c986fcf46e65cb2f2a232b51859a"
+      },
+      {
+        "origem": "backups_patches/c2_sovereign_intelligence.py.bak_wm",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/c2_sovereign_intelligence.py.bak_wm",
+        "sha256": "30ec052c1f167417399dcd30979feb59a28858b77a1e2dff2da9d72288fa556e"
+      },
+      {
+        "origem": "backups_patches/c2_sovereign_intelligence.py.bak_wm_vis",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/c2_sovereign_intelligence.py.bak_wm_vis",
+        "sha256": "b870f4edc0e9f13278cb6a93ba0c6b4a876a648b78ceb0eca03a12d6b4deaf3b"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_081904",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_081904",
+        "sha256": "3e4b6edde571699159d722b8cfa81fa1dd4ebb87bf99339e221fc48cc2f6eaa9"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_084849",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_084849",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_085557",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_085557",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_090350",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_090350",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_091531",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_091531",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_093209",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_093209",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/tricologia_ultra_avancada.py.bak_20261130_094401",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/tricologia_ultra_avancada.py.bak_20261130_094401",
+        "sha256": "d2b4d713c9ff24779d65a087ded1ee7322ddad55bbadd9257f00a3526c651c50"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_audit_inspector.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_audit_inspector.py.bak",
+        "sha256": "bcf8419eab996a229afe877366538f1bb2c422d55db799006eaca3261aa366c4"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_defense_validator.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_defense_validator.py.bak",
+        "sha256": "262eb757a671a4af4dc1190b737e487d48b75a4eafc9c073e5335f83b9c74e94"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_ledger_crypto.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_ledger_crypto.py.bak",
+        "sha256": "5593fa6a3b9cb2dabadac0f014b17118d7cec22380765a4885db4e8e50db49fb"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_progress_traker.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_progress_traker.py.bak",
+        "sha256": "bc595fd6a4c54312753b5aac7bcb5c4820231679659020b04328baae60b1be99"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_solver_preditivo.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_solver_preditivo.py.bak",
+        "sha256": "d64a3bd5137658be40bc7c6f9e40ced290a6fe19c78799cfd03505295943f03a"
+      },
+      {
+        "origem": "backups_patches/core_bak/c2_sovereign_intelligence.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/c2_sovereign_intelligence.py.bak",
+        "sha256": "cde6421fbc9b1823e5c9b5816654608e14c8425c1031489e91cfe72481c01ae0"
+      },
+      {
+        "origem": "backups_patches/core_bak/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "a8a3a4ecc5e9932d07d49ec0846b656019387d27022c7aa05d7c3d989675a504"
+      },
+      {
+        "origem": "backups_patches/core_bak/motor_biometrico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/motor_biometrico.py.bak_trico_ultra",
+        "sha256": "f98da1da85c9c31ac8fbabd74bddad75c58f232e236631ec2e5e797666e11117"
+      },
+      {
+        "origem": "backups_patches/core_bak/sovereign_due-diligence_simulator.py.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/sovereign_due-diligence_simulator.py.py.bak",
+        "sha256": "9bd73ba98255fe79b4d047b2eac45059127459c9eab1c86676d252ed893995dd"
+      },
+      {
+        "origem": "backups_patches/core_bak/sovereign_gate.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/sovereign_gate.py.bak",
+        "sha256": "2588eb5403dbc5537c2adf8c57f490d822bd3c579be92dc08844e17031a468a1"
+      },
+      {
+        "origem": "backups_patches/core_bak/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "c448cce30939cb49eb941c185ffff386b3705a9238f85fb3117c07c4eb814668"
+      },
+      {
+        "origem": "backups_patches/core_bak/tricologia_ultra_avancada.pre_restore_20261130_194255.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/tricologia_ultra_avancada.pre_restore_20261130_194255.bak",
+        "sha256": "fab59c80058e8b68976c6fe8bcce0997db4c739141a156b67b9af84062c5ea5c"
+      },
+      {
+        "origem": "backups_patches/core_bak/tricologia_ultra_avancada.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/tricologia_ultra_avancada.py.bak",
+        "sha256": "c0fe6e3bee0b808384359cc49d03fdc0de3d0cf8f5f851f02a37cf4b1cb7d78e"
+      },
+      {
+        "origem": "backups_patches/core_bak/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/core_bak/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "96be1e51f1d929942243a65e0b0e0518c9185942c4015b206da30b67d34dea19"
+      },
+      {
+        "origem": "backups_patches/reparo_main/main_20261204_233425.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/reparo_main/main_20261204_233425.py.bak",
+        "sha256": "a58bc66e075b6a42d06e60f7fb23ad20a05e6dacf920110577d3cfe51b2ef18d"
+      },
+      {
+        "origem": "backups_patches/reparo_main/main_20261204_234033.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/reparo_main/main_20261204_234033.py.bak",
+        "sha256": "a58bc66e075b6a42d06e60f7fb23ad20a05e6dacf920110577d3cfe51b2ef18d"
+      },
+      {
+        "origem": "backups_patches/reparo_main/main_20261204_234438.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_patches/reparo_main/main_20261204_234438.py.bak",
+        "sha256": "a58bc66e075b6a42d06e60f7fb23ad20a05e6dacf920110577d3cfe51b2ef18d"
+      },
+      {
+        "origem": "backups_webhook_conexao/main_20261204_075556.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_webhook_conexao/main_20261204_075556.py.bak",
+        "sha256": "a4ab7ed35e6dcac11a2dfad8b2cfacc4e0b7c7d813ad5bbee2eb152657746e43"
+      },
+      {
+        "origem": "backups_webhook_conexao/main_20261204_080014.py.bak",
+        "destino": "_archive/nivel2_backups_testes/backups_webhook_conexao/main_20261204_080014.py.bak",
+        "sha256": "a4ab7ed35e6dcac11a2dfad8b2cfacc4e0b7c7d813ad5bbee2eb152657746e43"
+      },
+      {
+        "origem": "tmp_simulacao_tricologia/tricologia_ultra_avancada.original.bak",
+        "destino": "_archive/nivel2_backups_testes/tmp_simulacao_tricologia/tricologia_ultra_avancada.original.bak",
+        "sha256": "36a2d88301c8d7b13bd524ac3a8fac0359c8e72135da5e7fbb5fe1f92e01cb3f"
+      },
+      {
+        "origem": "_copia_teste_ajuste_final/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_ajuste_final/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "b6cc0013a79d95be5949e6f085ebf6afc9a553e34a45290ee74196fbdb8ff250"
+      },
+      {
+        "origem": "_copia_teste_ajuste_final/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_ajuste_final/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "c570411bfc8e02808d309a56220b78b2cbb8b0a95110bfe60221d7e53505fff1"
+      },
+      {
+        "origem": "_copia_teste_ajuste_final/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_ajuste_final/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "fc4686cd081df6f1caa4cf3ddff26c79e635dc9c75878c4b829d9af0e34826c8"
+      },
+      {
+        "origem": "_copia_teste_definitivo/core/motor_biometrico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_definitivo/core/motor_biometrico.py.bak_trico_ultra",
+        "sha256": "f42d67e07226fb425d50eac074db6ca9660d667aa3eed19696e94db560ed8267"
+      },
+      {
+        "origem": "_copia_teste_definitivo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_definitivo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "1dcb5e3900a1a1cdac2775a4da6a6ac53c2331f3e1dc9b5189d73c92e6f257b3"
+      },
+      {
+        "origem": "_copia_teste_definitivo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_definitivo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "f62b5488562bf28481ce3e6b7f548bf1bb2c4c419b6d90dae23996cf07d0c381"
+      },
+      {
+        "origem": "_copia_teste_definitivo/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_definitivo/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "da7c372ad272406bd8521b13a170024948963ac70f15a1ccfd50bcc495854c8e"
+      },
+      {
+        "origem": "_copia_teste_fechar/core/motor_biometrico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_fechar/core/motor_biometrico.py.bak_trico_ultra",
+        "sha256": "f98da1da85c9c31ac8fbabd74bddad75c58f232e236631ec2e5e797666e11117"
+      },
+      {
+        "origem": "_copia_teste_fechar/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_fechar/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "b6cc0013a79d95be5949e6f085ebf6afc9a553e34a45290ee74196fbdb8ff250"
+      },
+      {
+        "origem": "_copia_teste_fechar/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_fechar/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "c570411bfc8e02808d309a56220b78b2cbb8b0a95110bfe60221d7e53505fff1"
+      },
+      {
+        "origem": "_copia_teste_fechar/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_fechar/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "fc4686cd081df6f1caa4cf3ddff26c79e635dc9c75878c4b829d9af0e34826c8"
+      },
+      {
+        "origem": "_copia_teste_limpo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_limpo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "39ac8afc5a1d1e93f64f8df54d7d24cad007bd65081e7eaa5aaf9d44b1a4bdf3"
+      },
+      {
+        "origem": "_copia_teste_limpo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_limpo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "bf3e0e7e14759c4fc6551d8cc58f8a49c09cd3b95237a2b688218d12c0ff26f6"
+      },
+      {
+        "origem": "_copia_teste_reparo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_reparo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "7d3cc1ca7422145c7f1b5ff2e7166e4d8540aa411c1fdf4f3e61351150a0a948"
+      },
+      {
+        "origem": "_copia_teste_reparo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_reparo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "8af6126578db26a32b142c95ccb792f0d3d5eed4c99b49248c945201332e9ab4"
+      },
+      {
+        "origem": "_copia_teste_tricologia/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_tricologia/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "0f08e5e10d75005f6d3734086b3baa5195541bdd91add6cbe368b398244ce7cf"
+      },
+      {
+        "origem": "_copia_teste_tricologia/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_tricologia/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "0b98bdac64469b7b48bd3ba5073605dcb53479953d3990a3a0ae46af04e45ab0"
+      },
+      {
+        "origem": "_copia_teste_tricologia/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_tricologia/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "5fbea19f0ef4fbe614d43c8e5a3d5f7efc1b13fb9333161a774df649a0a2bc82"
+      },
+      {
+        "origem": "_copia_teste_trinca/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_trinca/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "f79fe0c40e456e70d6d16d52ab83740b334713d0966615e1147875843099e28f"
+      },
+      {
+        "origem": "_copia_teste_trinca/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_copia_teste_trinca/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "4e3e2c6dc946bea687391d229d63af4d16d6937bd250febd1aa13dc1a892d0e5"
+      },
+      {
+        "origem": "_snapshot_antes_reparo/core/motor_biometrico.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_snapshot_antes_reparo/core/motor_biometrico.py.bak_trico_ultra",
+        "sha256": "2c0ca15201da6578be2018e9f82ffb0ed02aa579eb0ae8bc66b2fb3537cbbffe"
+      },
+      {
+        "origem": "_snapshot_antes_reparo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_snapshot_antes_reparo/core/tricologia_disruptiva_engine.py.bak_trico_ultra",
+        "sha256": "6f506c94e078c4599c5ad0eb14d35143cbc3bbfac85bd506715e63487d413bd3"
+      },
+      {
+        "origem": "_snapshot_antes_reparo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_snapshot_antes_reparo/core/tricologia_ultra_avancada.py.bak_trico_ultra",
+        "sha256": "c0fe6e3bee0b808384359cc49d03fdc0de3d0cf8f5f851f02a37cf4b1cb7d78e"
+      },
+      {
+        "origem": "_snapshot_antes_reparo/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "destino": "_archive/nivel2_backups_testes/_snapshot_antes_reparo/core/tricologia_saude/memoria_tricologia_helper.py.bak_trico_ultra",
+        "sha256": "7726a3c33cbb6ab4c55654c2fc03ea0c2a7c93177fe65c30c3af318da49f07aa"
+      }
+    ]
   }
 ]

@@ -1,0 +1,13 @@
+{
+  "atualizado_em": "2026-12-07T19:15:12.184847",
+  "total": 7,
+  "ignorados": [
+    "_copia_teste_ajuste_final/core/gerador_dossies_master.py",
+    "_copia_teste_definitivo/core/gerador_dossies_master.py",
+    "_copia_teste_definitivo/core/motor_biometrico.py",
+    "_copia_teste_fechar/core/gerador_dossies_master.py",
+    "_copia_teste_fechar/core/motor_biometrico.py",
+    "_snapshot_antes_reparo/core/motor_biometrico.py",
+    "_snapshot_antes_reparo/core/tricologia_ultra_avancada.py"
+  ]
+}

@@ -683,7 +683,7 @@ class C2SovereignIntelligenceEngine:
         monaco_navy = colors.HexColor("#0A1128")
         styles = {
             "CapaSuper": ParagraphStyle("CapaSuper", fontSize=9, fontName="Helvetica-Bold", textColor=COR_DOURADO, leading=12),
-            "CapaTituloUnificado": ParagraphStyle("CapaTituloUnificado", fontSize=13, fontName="Helvetica-Bold", textColor=monaco_navy, leading=16),
+            "CapaTituloUnificado": ParagraphStyle("CapaTituloUnificado", fontSize=10.5, fontName="Helvetica-Bold", textColor=monaco_navy, leading=13.5),
             "SecSovereign": ParagraphStyle("SecSovereign", fontSize=10, fontName="Helvetica-Bold", textColor=monaco_navy, leading=13),
             "TextSovereign": ParagraphStyle("TextSovereign", fontSize=7.5, fontName="Helvetica", textColor=COR_TEXTO_SEC, leading=10),
             "TableHeader": ParagraphStyle("TH", fontName="Helvetica-Bold", fontSize=7.2, textColor=COR_ESMERALDA, leading=9),

@@ -1,25 +1,25 @@
 {
-  "inscrito_em": "2026-11-30T08:00:08.114916",
-  "codigo_inscricao": "ecd43a235b14d2a6",
-  "hash_ledger": "8ff4574d21dc393694f6a8f5eb994616a38259f7b989da4d78f2df7594173cc8",
+  "inscrito_em": "2026-12-07T19:18:00.965567",
+  "codigo_inscricao": "629420cb923dc802",
+  "hash_ledger": "543d41fb216b4a59af9d6e83b96dd6e669b5179de66e403113d6f4543218d9d3",
   "git": {
     "disponivel": "sim",
     "branch": "main",
-    "commit_curto": "56c49be",
-    "commit_hash": "56c49bebc1487c162c0537b3d2888e159f06eaeb",
-    "mensagem": "chore: atualiza auditoria_temp com registro JSON e rastreamento real dos paineis",
+    "commit_curto": "90202f1",
+    "commit_hash": "90202f165adbd134b130e95ff52e40bcd9516bb7",
+    "mensagem": "Ponto de restauracao: check-up 100/100 e organizacao em legado",
     "limpo": "nao"
   },
   "artefatos_chave": {
     "abertura_index.html": {
       "presente": true,
-      "sha256": "b1b052362a989cb05d2f5386397776882dbf6b6587af2de8856bda4acfede4a6",
-      "linhas": 412
+      "sha256": "d9149460d2c9e4a63cc921ca01d28fd0d717cae2c5ed94d331942badb9393449",
+      "linhas": 581
     },
     "main.py": {
       "presente": true,
-      "sha256": "61372fb2534d2817dc09c7996b5488ab997819abbe42bb0c6deef1bd606fc692",
-      "linhas": 1545
+      "sha256": "2dd7131b84615675de289253f8b70a6670da046098a7da52414c1e0618e401aa",
+      "linhas": 1611
     },
     "protocolo_388.json": {
       "presente": true,
@@ -28,7 +28,7 @@
     },
     "index.html": {
       "presente": true,
-      "sha256": "11e52d757d2a192d79620b14fee0ad451e09c4ad04df2d0f34018cd40fc4a9f8",
+      "sha256": "d9127ba8c8a6570718b3b7ac5e14a4e872bae2bd3e2b591aa5c9c699927dad70",
       "linhas": 4198
     }
   }

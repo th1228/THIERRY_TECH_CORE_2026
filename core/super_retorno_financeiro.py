@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
+from datetime import datetime
 from functools import lru_cache
 import hashlib
 import io
 import os
 import re as _ttc_re
-import unicodedata
-from datetime import datetime
 from typing import Any, Callable, Dict, List, Optional, Tuple
+import unicodedata
 
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
@@ -25,23 +25,23 @@ def _remover_acentos(texto: str) -> str:
 _RAW_SUBS_BLOQ: Tuple[Tuple[str, str], ...] = (
     (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
     (r"simplex\s*virale?", "viral sensitivity"),
-    (r"cutaneous irritation", "cutaneous irritation"),
+    (r"cutaneous irritation", "cutaneous sensitivity"),
 )
 
 _RAW_SUBS_EN: Tuple[Tuple[str, str], ...] = (
     (r"an[aá]lise\s+de\s+lideran[cç]a\s+facial\s+e\s+elite(?:\s+tier-?1)?", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
-    (r"\bgest[aã]o\s+e\s+super\s+retorno\s+financeiro\b", "Management & Executive ROI"),
+    (r"\bgest[aã]o\s+e\s+super\s+retorno\s+financeiro\b", "Governance & Executive ROI"),
     (r"\bsuper\s+financial\s+return\b", "Executive ROI & Capital Valuation"),
     (r"\bsuper\s+retorno\s+financeiro\b", "Executive ROI & Capital Valuation"),
-    (r"\bretorno\s+financeiro\b", "Financial Return"),
+    (r"\bretorno\s+financeiro\b", "Executive ROI"),
     (r"\bpreserva[cç][aã]o\s+de\s+capital\b", "Capital Preservation"),
-    (r"\bcapital\s+de\s+imagem\b", "Image Capital"),
+    (r"\bcapital\s+de\s+imagem\b", "Image Equity"),
     (r"\blideran[cç]a\s+facial\b", "Facial Leadership"),
     (r"\blideran[cç]a\b", "Leadership"),
     (r"\ban[aá]lise\b", "Analysis"),
     (r"\ban[aá]lises\b", "Analyses"),
-    (r"\bselamento\b", "sealing"),
-    (r"\brecomendacao\b", "recommendation"),
+    (r"\bselamento\b", "cuticle sealing"),
+    (r"\brecomendacao\b", "technical guidance"),
     (r"\bdiagnostico\b", "assessment"),
     (r"\bhidratacao\b", "hydration"),
     (r"\bprojecao\b", "projection"),
@@ -202,24 +202,24 @@ CHAVES_ARDOSIA = {
 _TEXTOS_MOTOR = {
     "PT": {
         "th_indicador": "INDICADOR / PARÂMETRO",
-        "th_valor": "VALOR / STATUS",
-        "th_analise": "ANÁLISE TÉCNICA",
+        "th_valor": "VALOR / REFERÊNCIA",
+        "th_analise": "LEITURA TÉCNICA",
         "sufixo_aa": "a.a.",
         "status_ativo": "ATIVO / C2",
-        "status_pronto": "PRONTO",
-        "status_aprovado": "APROVADO",
-        "doc_titulo_pdf": "Retorno e Valoração Executiva (A4)",
+        "status_pronto": "CONSOLIDADO",
+        "status_aprovado": "VALIDADO",
+        "doc_titulo_pdf": "Auditoria Executiva e Preservação de Capital (A4)",
         "marca_principal": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         "marca_subtitulo": "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •",
     },
     "EN": {
         "th_indicador": "INDICATOR / PARAMETER",
-        "th_valor": "VALUE / STATUS",
-        "th_analise": "TECHNICAL ANALYSIS",
+        "th_valor": "VALUE / BENCHMARK",
+        "th_analise": "TECHNICAL ASSESSMENT",
         "sufixo_aa": "p.a.",
         "status_ativo": "ACTIVE / C2",
-        "status_pronto": "READY",
-        "status_aprovado": "APPROVED",
+        "status_pronto": "CONSOLIDATED",
+        "status_aprovado": "VALIDATED",
         "doc_titulo_pdf": "Executive ROI & Capital Valuation (A4)",
         "marca_principal": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         "marca_subtitulo": "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •",
@@ -245,7 +245,7 @@ def _formatar_eur(valor: Any, lang: str = "PT") -> str:
 
 
 class C2SovereignROIEngine:
-    """Motor de auditoria financeira e preservacao de capital de imagem (Motor 2 - A4 - Fundo Claro)."""
+    """Motor de auditoria financeira e preservação patrimonial de imagem (Motor 2 - A4 - Fundo Claro)."""
 
     def __init__(
         self,

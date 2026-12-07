@@ -225,6 +225,7 @@ def _sanitizar_sem_herpes(texto: str) -> str:
         return texto
     limpo = _REGEX_REMOVER_HERPES.sub("", texto)
     limpo = re.sub(r"\b(?:herpes|simplex\s+vir(?:al|ale))\b", "", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"([A-Za-zÀ-ÿ])\1{2,}", r"\1\1", limpo)
     limpo = re.sub(r"\s*-\s*-\s*", " - ", limpo)
     limpo = re.sub(r"[ \t]{2,}", " ", limpo)
     limpo = re.sub(r"\n{3,}", "\n\n", limpo)
