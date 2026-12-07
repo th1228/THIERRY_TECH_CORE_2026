@@ -51,7 +51,7 @@ from dotenv import load_dotenv
 load_dotenv()
 # === CONEXAO_LICENCAS_WEBHOOK_TCC ===
 from pathlib import Path as _TCCPath
-_tcc_base = str(BASE_DIR) if "BASE_DIR" in globals() else str(_TCCPath(__file__).resolve().parent)
+_tcc_base = str(globals().get("BASE_DIR")) if "BASE_DIR" in globals() else str(_TCCPath(__file__).resolve().parent)
 for _p in (_tcc_base, str(_TCCPath(_tcc_base) / "legal"), str(_TCCPath(_tcc_base) / "core")):
     if os.path.isdir(_p) and _p not in sys.path:
         sys.path.insert(0, _p)
@@ -1203,7 +1203,7 @@ async def stripe_webhook_producao(request: Request):
                 event_id=event.get('id'),
                 tipo_evento=event_type,
                 reserva_id=_reserva_id,
-                payload_verificado=dict(event),
+                payload_verificado=dict(event),  # type: ignore[arg-type]
                 assinatura_valida=_assinatura_ok,
             )
         # === FIM_CONEXAO_LICENCAS_WEBHOOK_TCC ===

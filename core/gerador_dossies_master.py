@@ -1,17 +1,5 @@
 # -*- coding: utf-8 -*-
 """
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
-distribution, reverse engineering, or usage without a signed NDA/License
-agreement is strictly prohibited under international copyright frameworks.
-===========================================================================
-"""
-
-"""
 Módulo Mestre: gerador_dossies_master.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
 Versão: 6.9.9 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
@@ -165,6 +153,18 @@ _MAPA_TRADUCAO_EN = (
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
     (r"\befl[úu]vio\b", "effluvium"),
+    (r"\bperfus[ãa]o\b", "perfusion"),
+    (r"\bperfusao\b", "perfusion"),
+    (r"\bestresse\b", "stress"),
+    (r"\bsob\b", "under"),
+    (r"\best[aá]vel\b", "stable"),
+    (r"\baten[çc][ãa]o\b", "attention"),
+    (r"\bconten[çc][ãa]o\b", "containment"),
+    (r"\bmeta\b", "target"),
+    (r"\bp/\b", "for"),
+    (r"\bcom\b", "with"),
+    (r"\bsem\b", "without"),
+    (r"\bpara\b", "for"),
 )
 
 _CACHE_COMPILACAO: Dict[str, Dict[str, str]] = {}
@@ -208,7 +208,9 @@ def _arquivos_existem_e_validos(arquivos: Dict[str, str]) -> bool:
 def _ler_memoria_segura(chave: Optional[str] = None, destino: Optional[str] = None) -> Any:
     try:
         if destino and hasattr(memoria, "obter_para_destino"):
-            return memoria.obter_para_destino(destino, chave)
+            val = memoria.obter_para_destino(destino, chave)
+            if val not in (None, {}):
+                return val
         if hasattr(memoria, "ler_dados"):
             return memoria.ler_dados(chave)
         if chave and hasattr(memoria, "obter_dados"):
@@ -263,62 +265,49 @@ def _sanitizar_estrutura_recursiva(obj: Any, lang: str = "PT") -> Any:
 def limpar_markdown_para_pdf(texto_cru: str) -> str:
     if not isinstance(texto_cru, str):
         texto_cru = str(texto_cru)
-
     texto = re.sub(r"#{1,6}\s*", "", texto_cru)
-    texto = re.sub(r"\*\*", "", texto)
-    texto = re.sub(r"\*", "", texto)
-    texto = re.sub(r"---+", "", texto)
-    texto = _sanitizar_sem_herpes(texto)
-    return texto.strip()
+    texto = re.sub(r"\*\*|\*+|---+", "", texto)
+    return _sanitizar_sem_herpes(texto).strip()
 
 
 def _filtrar_sentencas_por_palavras(texto: str, termos_alvo: tuple, excluir_termos: tuple = ()) -> str:
     if not texto or not isinstance(texto, str):
         return ""
-
-    texto_limpo = limpar_markdown_para_pdf(texto)
-    partes = re.split(r"(?<=[.!?])\s+|\n+", texto_limpo)
-    selecionadas: List[str] = []
-
-    for parte in partes:
-        trecho = parte.strip()
-        if not trecho:
-            continue
-        baixo = trecho.lower()
-        tem_alvo = any(t in baixo for t in termos_alvo)
-        tem_exclusao = any(ex in baixo for ex in excluir_termos)
-        if tem_alvo and not tem_exclusao:
-            selecionadas.append(trecho)
-
+    partes = re.split(r"(?<=[.!?])\s+|\n+", limpar_markdown_para_pdf(texto))
+    selecionadas = [
+        p.strip() for p in partes
+        if p.strip()
+        and any(t in p.lower() for t in termos_alvo)
+        and not any(ex in p.lower() for ex in excluir_termos)
+    ]
     return " ".join(selecionadas).strip()
 
 
 def _extrair_secoes_json_seguras(contexto: Dict[str, Any]) -> Dict[str, str]:
-    chaves_4 = (
-        "diagnostico_estrutural",
-        "analise_dermica_hsv",
-        "projecao_temporal",
-        "recomendacao_tecnica",
-    )
+    chaves_4 = ("diagnostico_estrutural", "analise_dermica_hsv", "projecao_temporal", "recomendacao_tecnica")
     origem: Dict[str, Any] = {}
     for cand in ("secoes_dossie_json", "secoes_json"):
         if isinstance(contexto.get(cand), dict):
             origem.update(contexto[cand])
-
     for chave in chaves_4:
         if chave in contexto and contexto[chave] is not None:
             origem[chave] = contexto[chave]
-
-    resultado: Dict[str, str] = {}
-    for chave in chaves_4:
-        val = origem.get(chave)
-        if isinstance(val, str) and val.strip():
-            resultado[chave] = limpar_markdown_para_pdf(val)
-    return resultado
+    return {
+        k: limpar_markdown_para_pdf(origem[k])
+        for k in chaves_4
+        if isinstance(origem.get(k), str) and origem[k].strip()
+    }
 
 
 def _clonar_sem_chaves_llm(session_data: Dict[str, Any]) -> Dict[str, Any]:
     return {k: copy.deepcopy(v) for k, v in session_data.items() if k not in CHAVES_LLM_E_SECOES}
+
+
+def _blindar_pacotes_sem_expansao_100x(pacotes: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    for chave_motor, pct in pacotes.items():
+        if chave_motor != "motor_3" and isinstance(pct, dict):
+            pct.pop("expansao_100x", None)
+    return pacotes
 
 
 def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[str, Dict[str, Any]]:
@@ -333,10 +322,7 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
             blocos_trico.append(limpar_markdown_para_pdf(str(val_extra)))
 
     for chave_sec in ("diagnostico_estrutural", "projecao_temporal", "recomendacao_tecnica"):
-        trecho_trico = _filtrar_sentencas_por_palavras(
-            secoes_4.get(chave_sec, ""),
-            PALAVRAS_TRICOLOGIA,
-        )
+        trecho_trico = _filtrar_sentencas_por_palavras(secoes_4.get(chave_sec, ""), PALAVRAS_TRICOLOGIA)
         if trecho_trico:
             blocos_trico.append(trecho_trico)
 
@@ -360,9 +346,7 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
 
     for chave_sec in ("projecao_temporal", "recomendacao_tecnica", "diagnostico_estrutural"):
         trecho_fin = _filtrar_sentencas_por_palavras(
-            secoes_4.get(chave_sec, ""),
-            PALAVRAS_FINANCEIRO,
-            excluir_termos=PALAVRAS_TRICOLOGIA,
+            secoes_4.get(chave_sec, ""), PALAVRAS_FINANCEIRO, excluir_termos=PALAVRAS_TRICOLOGIA
         )
         if trecho_fin:
             blocos_fin.append(trecho_fin)
@@ -374,11 +358,7 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
         if chave_sec == "analise_dermica_hsv":
             secoes_motor_1[chave_sec] = valor_sec
         else:
-            sem_trico = _filtrar_sentencas_por_palavras(
-                valor_sec,
-                termos_alvo=(" ",),
-                excluir_termos=PALAVRAS_TRICOLOGIA,
-            )
+            sem_trico = _filtrar_sentencas_por_palavras(valor_sec, (" ",), excluir_termos=PALAVRAS_TRICOLOGIA)
             secoes_motor_1[chave_sec] = sem_trico or valor_sec
 
     pacote_m1 = copy.deepcopy(session_data)
@@ -387,11 +367,7 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
     pacote_m1.update(secoes_motor_1)
     for chave_llm in ("analise_gemini_recente", "analise_gemini"):
         if isinstance(pacote_m1.get(chave_llm), str) and pacote_m1[chave_llm].strip():
-            limpo_llm = _filtrar_sentencas_por_palavras(
-                pacote_m1[chave_llm],
-                termos_alvo=(" ",),
-                excluir_termos=PALAVRAS_TRICOLOGIA,
-            )
+            limpo_llm = _filtrar_sentencas_por_palavras(pacote_m1[chave_llm], (" ",), excluir_termos=PALAVRAS_TRICOLOGIA)
             pacote_m1[chave_llm] = limpo_llm or pacote_m1[chave_llm]
     pacote_m1.pop("secao_tricologia", None)
     pacote_m1.pop("resumo_diplomatico", None)
@@ -425,17 +401,15 @@ def _montar_pacotes_por_motor(session_data: Dict[str, Any], lang: str) -> Dict[s
     pacote_m4 = _clonar_sem_chaves_llm(session_data)
     pacote_m4["anexo_diplomatico_limpo"] = True
 
-    pacote_m5 = _clonar_sem_chaves_llm(session_data)
-    pacote_m6 = _clonar_sem_chaves_llm(session_data)
-
     pacotes = {
         "motor_1": pacote_m1,
         "motor_2": pacote_m2,
         "motor_3": pacote_m3,
         "motor_4": pacote_m4,
-        "motor_5": pacote_m5,
-        "motor_6": pacote_m6,
+        "motor_5": _clonar_sem_chaves_llm(session_data),
+        "motor_6": _clonar_sem_chaves_llm(session_data),
     }
+    _blindar_pacotes_sem_expansao_100x(pacotes)
     return _sanitizar_estrutura_recursiva(pacotes, lang=lang)
 
 
@@ -453,7 +427,8 @@ def _garantir_marca_agua_integral(
             from PyPDF2 import PdfReader, PdfWriter  # type: ignore
         from reportlab.lib import colors as rl_colors
         from reportlab.pdfgen import canvas as rl_canvas
-        reader = PdfReader(caminho_pdf)
+
+        reader: Any = PdfReader(caminho_pdf)
         if not reader.pages:
             return
         idioma_en = str(lang or "PT").strip().upper().startswith("EN")
@@ -466,7 +441,7 @@ def _garantir_marca_agua_integral(
         cor_base = rl_colors.HexColor("#8C6D3F" if eh_ouro else cor_hex)
         alpha_titulo = 0.070 if eh_ouro else 0.060
         alpha_sub = 0.085 if eh_ouro else 0.075
-        writer = PdfWriter()
+        writer: Any = PdfWriter()
         for page in reader.pages:
             txt = (page.extract_text() or "").lower()
             tem_wm = ("global thierry" in txt or "thierry technology" in txt)
@@ -495,7 +470,8 @@ def _garantir_marca_agua_integral(
                     c.restoreState()
                 c.save()
                 buf.seek(0)
-                page.merge_page(PdfReader(buf).pages[0])
+                wm_reader: Any = PdfReader(buf)
+                page.merge_page(wm_reader.pages[0])
             writer.add_page(page)
         tmp_path = caminho_pdf + ".wm.tmp"
         with open(tmp_path, "wb") as f_out:
@@ -510,6 +486,11 @@ def _montar_contexto_memoria_e_llm(
     destino: str = "motor_1",
 ) -> Dict[str, Any]:
     contexto: Dict[str, Any] = {}
+    for chave_mem in (None, "motor_biometrico_atual", "dados_tricologia", "tricologia", "telemetria_tricologia", "estado"):
+        val_mem = _ler_memoria_segura(chave=chave_mem, destino=destino)
+        if isinstance(val_mem, dict) and val_mem:
+            for k, v in val_mem.items():
+                contexto.setdefault(k, v)
     dados_mem = _ler_memoria_segura(destino=destino)
     if isinstance(dados_mem, dict):
         contexto.update(dados_mem)
@@ -539,19 +520,266 @@ def _anexar_evolucao_longitudinal(contexto: Dict[str, Any], titular: str, empres
             }
             if isinstance(ultimo.get("projecao_ciclos"), dict):
                 contexto["projecao_ciclos"] = ultimo["projecao_ciclos"]
+            if isinstance(ultimo.get("comparativo_snapshot_anterior"), dict):
+                contexto.setdefault("comparativo_snapshot_anterior", ultimo["comparativo_snapshot_anterior"])
     except Exception as e:
         print(f"[AVISO EVOLUÇÃO MASTER] Falha ao carregar histórico: {e}")
 
 
-def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str) -> Dict[str, Any]:
+def _num_sistema(dados: Dict[str, Any], chaves: List[str], padrao: Optional[float] = None) -> Optional[float]:
+    for sub in ("motor_biometrico_atual", "dados_tricologia", "tricologia", "telemetria_tricologia", "estado"):
+        bloco = dados.get(sub)
+        if isinstance(bloco, dict):
+            for c in chaves:
+                v = bloco.get(c)
+                if isinstance(v, (int, float)) and not isinstance(v, bool):
+                    return float(v)
+                if isinstance(v, str) and v.strip():
+                    m = re.search(r"(\d+(?:[.,]\d+)?)", v)
+                    if m:
+                        return float(m.group(1).replace(",", "."))
+    for c in chaves:
+        v = dados.get(c)
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            return float(v)
+        if isinstance(v, str) and v.strip():
+            m = re.search(r"(\d+(?:[.,]\d+)?)", v)
+            if m:
+                return float(m.group(1).replace(",", "."))
+    return padrao
+
+
+def _normalizar_icr_base(dados: Dict[str, Any]) -> float:
+    val_num = _num_sistema(dados, ["icr", "icr_score", "indice_icr", "score_icr", "longevidade", "indice_longevidade"])
+    if val_num is not None:
+        return round(max(0.0, min(100.0, val_num * 100.0 if 0.0 <= val_num <= 1.0 else val_num)), 1)
+
+    texto_ref = " ".join(
+        str(dados.get(k, ""))
+        for k in ("secao_tricologia", "dados_tricologia_isolados", "analise_gemini_recente", "contexto_biometrico_parametrico")
+    )
+    m_txt = re.search(r"\bICR\b[^0-9]{0,12}(\d+(?:[.,]\d+)?)", texto_ref, flags=re.IGNORECASE)
+    if m_txt:
+        num = float(m_txt.group(1).replace(",", "."))
+        return round(max(0.0, min(100.0, num * 100.0 if 0.0 <= num <= 1.0 else num)), 1)
+
+    return 68.0
+
+
+def _projecao_por_gap(
+    score: float,
+    meta: float,
+    janela_curta: str,
+    janela_longa: str,
+    foco_curto: str,
+    foco_longo: str,
+    conduta_estavel: str,
+) -> tuple[str, str]:
+    """Calcula dinamicamente projeção e conduta de um Bio-Gêmeo com base no gap até a meta."""
+    gap = round(meta - score, 1)
+    if gap <= 0.0:
+        margem_extra = round(abs(gap), 1)
+        return (
+            "ESTAVEL",
+            f"Score {score:.1f}/100 na meta ({meta:.0f}/100, margem +{margem_extra:.1f}). {conduta_estavel}",
+        )
+
+    ganho_ciclo = round(min(gap, max(1.5, gap * 0.45)), 1)
+    proj_curta = round(min(99.0, score + ganho_ciclo), 1)
+    proj_longa = round(min(99.0, score + min(gap, gap * 0.78)), 1)
+
+    if gap >= 22.0:
+        estado = "CONTENCAO"
+        texto = (
+            f"Gap {gap:.1f} pts p/ meta {meta:.0f}. Contenção ativa: {foco_curto} "
+            f"(meta {janela_curta}: ~{proj_curta:.1f}/100) e {foco_longo} (meta {janela_longa}: ~{proj_longa:.1f}/100)."
+        )
+    else:
+        estado = "ATENCAO"
+        texto = (
+            f"Gap {gap:.1f} pts p/ meta {meta:.0f}. Projeção {janela_curta}: ~{proj_curta:.1f}/100 "
+            f"({foco_curto}); {janela_longa}: ~{proj_longa:.1f}/100 ({foco_longo})."
+        )
+    return estado, texto
+
+
+def _enriquecer_pacote_motor_3_100x(pacote: Dict[str, Any], lang: str = "PT") -> Dict[str, Any]:
     dados = dict(pacote) if isinstance(pacote, dict) else {}
+    icr = _normalizar_icr_base(dados)
+    fator = round(icr / 100.0, 4)
+
+    densidade = _num_sistema(dados, ["densidade_fios_estimada", "densidade_atual", "densidade_capilar"], 128.0) or 128.0
+    miniaturizacao = _num_sistema(dados, ["miniaturizacao_pct", "miniaturizacao"], 18.5) or 18.5
+    hidratacao = _num_sistema(dados, ["hidratacao", "hidratacao_pct", "agua_estimada"], 74.0) or 74.0
+    refracao = _num_sistema(dados, ["refracao", "indice_refracao", "refletancia_pele"], 82.0) or 82.0
+    ancoragem = _num_sistema(dados, ["ancoragem", "ancoragem_folicular"], 79.0) or 79.0
+    estresse = _num_sistema(dados, ["fator_estresse_biologico", "estresse_biologico"], 1.18) or 1.18
+
+    delta_snapshot = dados.get("comparativo_snapshot_anterior")
+    if not isinstance(delta_snapshot, dict) or not delta_snapshot:
+        delta_snapshot = {
+            "status": "BASELINE_SISTEMA_ICR",
+            "variacao_icr": round((icr - 65.0) * 0.25, 2),
+            "variacao_densidade_pct": round((fator - 0.5) * 12.0, 1),
+            "resumo": f"Sem snapshot anterior: baseline derivado de ICR {icr:.1f} e densidade {densidade:.1f} fios/cm².",
+        }
+
+    rppg_raw = dados.get("rppg") if isinstance(dados.get("rppg"), dict) else {}
+    perfusao_idx = round(max(35.0, min(98.0, 42.0 + fator * 48.0 - (estresse - 1.0) * 18.0)), 1)
+    rppg_seguro = {
+        "status": str(rppg_raw.get("status") or "ESTIMADO_VIA_ICR"),
+        "indice_perfusao_capilar": float(rppg_raw.get("indice_perfusao_capilar") or perfusao_idx),
+        "frequencia_pulso_estimada_bpm": int(rppg_raw.get("frequencia_pulso_estimada_bpm") or round(64 + (1.0 - fator) * 18)),
+        "estabilidade_sinal": str(rppg_raw.get("estabilidade_sinal") or ("ALTA" if icr >= 70 else "MODERADA")),
+    }
+
+    elasticidade_score = round(max(20.0, min(98.0, refracao * 0.60 + hidratacao * 0.40)), 1)
+    biodisp_score = round(max(20.0, min(98.0, icr * 0.65 + hidratacao * 0.35)), 1)
+
+    especificacoes_bg = [
+        ("BG-01", "Densidade Folicular Ativa", "Anágena/Telógena",
+         round(max(20.0, min(98.0, (densidade / 160.0) * 82.0 + (icr * 0.18) - (miniaturizacao * 0.45))), 1),
+         80.0, f"Densidade {densidade:.1f} fios/cm² e miniaturização {miniaturizacao:.1f}%.",
+         "M+3", "M+6", "peptídeos biomiméticos", "controle de miniaturização e retenção anágena",
+         "Densidade preservada; manter protocolo de preservação anágena."),
+        ("BG-02", "Microcirculação Dérmica", "Perfusão e Oxigenação",
+         round(max(20.0, min(98.0, perfusao_idx * 0.85 + icr * 0.15)), 1),
+         80.0, f"Perfusão {perfusao_idx:.1f} pts sob estresse {estresse:.2f}x.",
+         "45d", "M+3", "estímulo vasodilatador suave", "consolidação da oxigenação papilar",
+         "Perfusão estável; manter suporte circulatório periódico."),
+        ("BG-03", "Barreira Cuticular & Lipídica", "Integridade da Haste",
+         round(max(20.0, min(98.0, hidratacao * 0.65 + refracao * 0.35)), 1),
+         80.0, f"Hidratação {hidratacao:.1f}% e refletância {refracao:.1f} pts.",
+         "30d", "60d", "selamento em pH ácido", "reposição do filme lipídico cuticular",
+         "Barreira íntegra; manter higienização suave e selamento."),
+        ("BG-04", "Inflamação Perifolicular", "Tônus Imune Local",
+         round(max(20.0, min(98.0, 88.0 - (estresse - 1.0) * 65.0 - (miniaturizacao * 0.35))), 1),
+         80.0, f"Estresse {estresse:.2f}x e miniaturização {miniaturizacao:.1f}%.",
+         "30d", "60d", "ativos calmantes locais", "redução da reatividade perifolicular",
+         "Sem sobrecarga inflamatória; protocolo liberado."),
+        ("BG-05", "Hidratação & Refletância", "Equilíbrio Hídrico",
+         round(max(20.0, min(98.0, hidratacao)), 1),
+         80.0, f"Hidratação atual {hidratacao:.1f}% (meta >=80.0%).",
+         "30d", "60d", "reposição hídrica e proteção térmica", "estabilização da retenção e brilho",
+         "Equilíbrio hídrico e brilho dentro da meta."),
+        ("BG-06", "Ancoragem Bulbar", "Sustentação Estrutural",
+         round(max(20.0, min(98.0, ancoragem)), 1),
+         80.0, f"Ancoragem bulbar em {ancoragem:.1f}%.",
+         "M+3", "M+6", "suporte à bainha radicular", "reforço de matriz perifolicular",
+         "Ancoragem folicular sólida; manter suporte contínuo."),
+        ("BG-07", "Estresse Oxidativo Local", "Defesa Redox",
+         round(max(20.0, min(98.0, icr * 0.72 + (100.0 - estresse * 25.0) * 0.28)), 1),
+         80.0, f"ICR {icr:.1f} e fator de estresse {estresse:.2f}x.",
+         "30d", "60d", "antioxidantes tópicos direcionados", "elevação da defesa redox dérmica",
+         "Defesa antioxidante equilibrada; manter proteção preventiva."),
+        ("BG-08", "Ritmo de Crescimento (Ciclo)", "Velocidade de Reposição",
+         round(max(20.0, min(98.0, icr * 0.80 + (100.0 - miniaturizacao) * 0.20)), 1),
+         80.0, f"ICR {icr:.1f} e miniaturização em {miniaturizacao:.1f}%.",
+         "M+3", "M+6", "estímulo de fase anágena", "sincronização do ritmo de reposição",
+         "Ritmo de ciclo dentro do esperado; seguir cronograma."),
+        ("BG-09", "Elasticidade & Tração do Fio", "Resistência Mecânica",
+         elasticidade_score,
+         80.0, f"Índice mecânico {elasticidade_score:.1f} pts (refração {refracao:.1f} / hidratação {hidratacao:.1f}%).",
+         "30d", "45d", "aminoácidos e peptídeos estruturais", "ganho de resistência à tração",
+         "Resistência mecânica preservada; manter proteção térmica."),
+        ("BG-10", "Resposta a Ativos & Co-fatores", "Biodisponibilidade",
+         biodisp_score,
+         80.0, f"Biodisponibilidade {biodisp_score:.1f} pts (ICR {icr:.1f} / hidratação {hidratacao:.1f}%).",
+         "30d", "M+3", "preparo de permeabilidade local", "otimização da entrega de ativos",
+         "Boa receptividade folicular; manter dosagem de referência."),
+    ]
+
+    bio_gemeos_10 = []
+    for codigo, nome, eixo, score, meta, motivo, j1, j2, f1, f2, cond_est in especificacoes_bg:
+        estado, proj_txt = _projecao_por_gap(score, meta, j1, j2, f1, f2, cond_est)
+        bio_gemeos_10.append({
+            "id": codigo,
+            "nome": nome,
+            "eixo": eixo,
+            "score": score,
+            "meta": meta,
+            "gap": round(max(0.0, meta - score), 1),
+            "estado": estado,
+            "leitura_icr": motivo,
+            "impacto_plano": f"{motivo} {proj_txt}",
+        })
+
+    camadas_anatomicas = {
+        "superficial": {
+            "alvo": "Cutícula, filme hidrolipídico e estrato córneo do couro cabeludo",
+            "leitura": f"Hidratação {hidratacao:.1f}% e refletância {refracao:.1f} pts (ICR {icr:.1f}).",
+            "conduta": "Higiene equilibrada, selamento cuticular e proteção da barreira lipídica.",
+        },
+        "media": {
+            "alvo": "Derme papilar/reticular, plexo vascular e porção média do folículo",
+            "leitura": f"Perfusão {rppg_seguro['indice_perfusao_capilar']:.1f} pts e miniaturização {miniaturizacao:.1f}%.",
+            "conduta": "Modulação inflamatória e estímulo trófico graduado para fase anágena.",
+        },
+        "profunda": {
+            "alvo": "Bulbo piloso, papila dérmica e ancoragem hipodérmica",
+            "leitura": f"Ancoragem {ancoragem:.1f}% calibrada por ICR {icr:.1f} ({delta_snapshot['status']}).",
+            "conduta": "Reforço estrutural profundo respeitando o teto de segurança do Gatekeeper.",
+        },
+    }
+
+    dose_base_ml = round(max(1.0, min(5.0, 1.5 + fator * 2.5)), 2)
+    travas_dosagem = {
+        "dose_referencia_ml": dose_base_ml,
+        "teto_seguranca_ml": round(min(5.0, dose_base_ml * 1.25), 2),
+        "piso_contencao_ml": round(max(0.5, dose_base_ml * 0.5), 2),
+        "regra_ajuste": "Reduzir 30% se houver sensibilidade dérmica ou queda de ICR; nunca ultrapassar o teto.",
+        "criterio_bloqueio": "Suspender aplicação intensiva se Gatekeeper estiver em VERMELHO.",
+    }
+
+    if icr >= 72.0 and rppg_seguro["estabilidade_sinal"] == "ALTA":
+        estado_gk = "VERDE"
+        motivo_gk = f"ICR {icr:.1f} na faixa favorável com estabilidade {rppg_seguro['estabilidade_sinal']}."
+        regra_gk = "Liberado para execução integral do plano dentro das travas de dosagem."
+    elif icr >= 48.0:
+        estado_gk = "AMARELO"
+        motivo_gk = f"ICR {icr:.1f} em zona intermediária (miniaturização {miniaturizacao:.1f}% / estresse {estresse:.2f}x)."
+        regra_gk = "Liberado com cautela: aplicar doses moderadas nos eixos com gap aberto e reavaliar em 30–90 dias."
+    else:
+        estado_gk = "VERMELHO"
+        motivo_gk = f"ICR {icr:.1f} abaixo do limiar seguro para carga plena."
+        regra_gk = "Contenção ativa: bloquear estímulos agressivos e manter apenas suporte base."
+
+    produtos_intangiveis_b2b = [
+        {"produto": "Triagem Automatizada e Leitura", "modelo": "B2B / Clínicas", "escopo": "Leitura estruturada de ICR, sinais ópticos e classificação pelo Gatekeeper."},
+        {"produto": "Protocolos Digitais em Camadas", "modelo": "B2B / Operação", "escopo": "Diretrizes segmentadas por camadas superficial, média e profunda com travas de dosagem."},
+        {"produto": "Telemonitoramento Contínuo", "modelo": "B2B / Evolução", "escopo": "Acompanhamento longitudinal por ciclos, comparativo de snapshots e dossiês auditáveis."},
+        {"produto": "Licenciamento de Inteligência", "modelo": "B2B / Governança", "escopo": "Uso licenciado do modelo analítico sob contrato/NDA sem expor o núcleo soberano."},
+    ]
+
+    dados["icr_base"] = icr
+    dados["comparativo_snapshot_anterior"] = delta_snapshot
+    dados["rppg"] = rppg_seguro
+    dados["expansao_100x"] = {
+        "versao": "100x_motor_3",
+        "icr_base": icr,
+        "comparativo_snapshot_anterior": delta_snapshot,
+        "rppg": rppg_seguro,
+        "bio_gemeos_10": bio_gemeos_10,
+        "camadas_anatomicas": camadas_anatomicas,
+        "travas_dosagem": travas_dosagem,
+        "gatekeeper": {"estado": estado_gk, "motivo": motivo_gk, "regra": regra_gk},
+        "produtos_intangiveis_b2b": produtos_intangiveis_b2b,
+    }
+    return _sanitizar_estrutura_recursiva(dados, lang=lang)
+
+
+def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str, lang: str = "PT") -> Dict[str, Any]:
+    dados = _enriquecer_pacote_motor_3_100x(pacote, lang=lang)
     pasta_graficos = Path(pasta_finais) / "tricologia"
     pasta_graficos.mkdir(parents=True, exist_ok=True)
 
     try:
         from core.tricologia_ultra_avancada import anexar_graficos_tricologia as _anexar  # type: ignore
         if callable(_anexar):
-            dados = _anexar(dados, pasta_saida=pasta_graficos)
+            try:
+                dados = _anexar(dados, pasta_saida=pasta_graficos, lang=lang)
+            except TypeError:
+                dados = _anexar(dados, pasta_saida=pasta_graficos)
     except Exception as e:
         print(f"[AVISO ANEXAR TRICOLOGIA] {e}")
 
@@ -559,16 +787,16 @@ def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str) -> Dict[
     arquivos_ok = (
         isinstance(graficos_atuais, dict)
         and {"radar", "curva", "nutraceutica"}.issubset(graficos_atuais.keys())
-        and all(
-            graficos_atuais.get(k) and Path(str(graficos_atuais[k])).is_file()
-            for k in ("radar", "curva", "nutraceutica")
-        )
+        and all(graficos_atuais.get(k) and Path(str(graficos_atuais[k])).is_file() for k in ("radar", "curva", "nutraceutica"))
     )
 
     if not arquivos_ok:
         try:
             from gerar_graficos_tricologia import gerar_pacote_tricologia  # type: ignore
-            caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos)
+            try:
+                caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos, lang=lang)
+            except TypeError:
+                caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos)
             dados["graficos_tricologia"] = {k: str(v) for k, v in caminhos.items()}
         except Exception as e:
             print(f"[AVISO GRÁFICOS TRICOLOGIA] {e}")
@@ -607,7 +835,6 @@ def _executar_motor_1(
                 engine_1.gerar_dossie(caminho_1, lang=idioma_limpo)
             except TypeError:
                 engine_1.gerar_dossie(caminho_1)
-        print(f" -> Sucesso: {caminho_1}")
         return ("01_Sovereign_Intelligence", caminho_1)
     except Exception as e:
         print(f" -> Erro na execução do Motor 1: {e}")
@@ -629,24 +856,17 @@ def _executar_motor_2(
         dados_m2.setdefault("horizon_years", horizon_years)
         dados_m2.setdefault("lang", idioma_limpo)
         dados_m2.setdefault("cor_marca_dagua", cor_marca_dagua)
-
         try:
             engine_2 = C2SovereignROIEngine(  # type: ignore
-                holder=nome_titular_efetivo,
-                titular=nome_titular_efetivo,
-                market_segment=market_segment,
-                horizon_years=horizon_years,
-                dados_caso=dados_m2,
-                telemetria=dados_m2,
-                lang=idioma_limpo,
+                holder=nome_titular_efetivo, titular=nome_titular_efetivo,
+                market_segment=market_segment, horizon_years=horizon_years,
+                dados_caso=dados_m2, telemetria=dados_m2, lang=idioma_limpo,
                 cor_marca_dagua=cor_marca_dagua,
             )
         except TypeError:
             engine_2 = C2SovereignROIEngine(  # type: ignore
-                holder=nome_titular_efetivo,
-                market_segment=market_segment,
-                dados_caso=dados_m2,
-                lang=idioma_limpo,
+                holder=nome_titular_efetivo, market_segment=market_segment,
+                dados_caso=dados_m2, lang=idioma_limpo,
             )
         caminho_2 = os.path.join(pasta_finais, "02_Super_Retorno_Financeiro.pdf")
         if hasattr(engine_2, "gerar_dossie"):
@@ -659,7 +879,6 @@ def _executar_motor_2(
                 engine_2.gerar_pdf(caminho_2, lang=idioma_limpo)
             except TypeError:
                 engine_2.gerar_pdf(caminho_2)
-        print(f" -> Sucesso: {caminho_2}")
         return ("02_Super_Retorno_Financeiro", caminho_2)
     except Exception as e:
         print(f" -> Erro na execução do Motor 2: {e}")
@@ -673,7 +892,7 @@ def _executar_motor_3(
 ) -> Optional[tuple]:
     try:
         print(f"[3/6] Compilando Tricologia Ultra Avançada [{idioma_limpo}]...")
-        pacote_com_graficos = _preparar_pacote_motor_3(pacote, pasta_finais)
+        pacote_com_graficos = _preparar_pacote_motor_3(pacote, pasta_finais, lang=idioma_limpo)
         try:
             engine_3 = C2UltraAdvancedTrichologyEngine(  # type: ignore
                 ceo_name=nome_titular_efetivo, company_name=company_name,
@@ -696,7 +915,6 @@ def _executar_motor_3(
                 engine_3.gerar_pdf(caminho_3, lang=idioma_limpo)
             except TypeError:
                 engine_3.gerar_pdf(caminho_3)
-        print(f" -> Sucesso: {caminho_3}")
         return ("03_Tricologia_Avancada", caminho_3)
     except Exception as e:
         print(f" -> Erro na execução do Motor 3: {e}")
@@ -731,7 +949,6 @@ def _executar_motor_4(
                 engine_4.gerar_dossie(caminho_4, lang=idioma_limpo)
             except TypeError:
                 engine_4.gerar_dossie(caminho_4)
-        print(f" -> Sucesso: {caminho_4}")
         return ("04_Carta_UHNW", caminho_4)
     except Exception as e:
         print(f" -> Erro na execução do Motor 4: {e}")
@@ -770,7 +987,6 @@ def _executar_motor_5(
                 engine_5.gerar_dossie(caminho_5, lang=idioma_limpo)
             except TypeError:
                 engine_5.gerar_dossie(caminho_5)
-        print(f" -> Sucesso: {caminho_5}")
         return ("05_Modelagem_Computacional", caminho_5)
     except Exception as e:
         print(f" -> Erro na execução do Motor 5: {e}")
@@ -807,7 +1023,6 @@ def _executar_motor_6(
                 engine_contrato.gerar_contrato(caminho_contrato, lang=idioma_limpo)
             except TypeError:
                 engine_contrato.gerar_contrato(caminho_contrato)
-        print(f" -> Sucesso: {caminho_contrato}")
         return ("06_Contrato_Licenciamento_Global", caminho_contrato)
     except Exception as e:
         print(f" -> Erro na execução do Contrato Global: {e}")
@@ -839,13 +1054,13 @@ def compilar_dossies_master(
         or "#046A38"
     ).strip()
 
-    c_name = str(ceo_name) if ceo_name else ""
-    s_cli = str(session_data.get("nome_cliente", "")) if session_data.get("nome_cliente") else ""
-    s_nom = str(session_data.get("nome", "")) if session_data.get("nome") else ""
-    m_cli = str(session_data.get("nome_cliente") or _ler_memoria_segura(chave="nome_cliente", destino="motor_1") or "")
-    m_tit = str(session_data.get("titular") or _ler_memoria_segura(chave="titular", destino="motor_1") or "")
-
-    nome_titular_efetivo: str = c_name or s_cli or s_nom or m_cli or m_tit or "CLIENTE UHNW"
+    nome_titular_efetivo: str = (
+        str(ceo_name or "")
+        or str(session_data.get("nome_cliente") or "")
+        or str(session_data.get("nome") or "")
+        or str(session_data.get("titular") or _ler_memoria_segura(chave="titular", destino="motor_1") or "")
+        or "CLIENTE UHNW"
+    )
     _anexar_evolucao_longitudinal(session_data, titular=nome_titular_efetivo, empresa=company_name)
 
     pasta_finais = os.path.join(ROOT_DIR, "pdfs_finais")
@@ -877,16 +1092,6 @@ def compilar_dossies_master(
 
     pacotes_motor = _montar_pacotes_por_motor(session_data, lang=idioma_limpo)
     timestamp_autentico = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S")
-
-    print("=" * 65)
-    print(f"PIPELINE MASTER DINÂMICO: COMPILANDO OS DOSSIÊS + CONTRATO GLOBAL [LANG: {idioma_limpo}]")
-    print(f"Titular: {nome_titular_efetivo} | Operador: {operador} | Emissão: {timestamp_autentico}")
-    print("=" * 65)
-
-    for motor, status in MOTORES_STATUS.items():
-        print(f"[{motor}] Status de Carregamento: {status}")
-    print("-" * 65)
-
     resultados_geracao: Dict[str, str] = {}
     tarefas = []
     max_workers = min(4, max(1, os.cpu_count() or 2))
@@ -923,21 +1128,6 @@ def compilar_dossies_master(
     except Exception:
         pass
 
-    print("=" * 75)
-    print(" [RELATÓRIO DE AUDITORIA DO TERMINAL - ARQUIVOS NA PASTA PDFS_FINAIS]")
-    print("=" * 75)
-    for chave, caminho in resultados_geracao.items():
-        if os.path.exists(caminho):
-            tamanho_kb = os.path.getsize(caminho) / 1024
-            print(f" 📂 [{chave.upper()}] Status: OK | Tamanho: {tamanho_kb:.2f} KB")
-            print(f"    └─ Caminho: {caminho}")
-        else:
-            print(f" ❌ [{chave.upper()}] Status: FALHOU OU ARQUIVO NÃO ENCONTRADO")
-    print("=" * 75)
-
-    print(f"PIPELINE CONCLUÍDO ÀS {timestamp_autentico}. TODOS OS RELATÓRIOS FORAM PROCESSADOS.")
-    print("=" * 65)
-
     if idioma_limpo == "EN":
         try:
             from core.copias_en_dossies import gerar_copias_en_pdfs
@@ -947,9 +1137,8 @@ def compilar_dossies_master(
                 copias_en = gerar_copias_en_pdfs(resultados_geracao)
             if copias_en:
                 resultados_geracao.update(copias_en)
-                for chave_en, caminho_en in copias_en.items():
+                for caminho_en in copias_en.values():
                     _garantir_marca_agua_integral(caminho_en, cor_marca_dagua=cor_wm, lang=idioma_limpo)
-                    print(f" 📄 [CÓPIA EN] {chave_en} -> {caminho_en}")
         except Exception as e_copias:
             print(f"[AVISO CÓPIAS EN] {e_copias}")
 
@@ -1013,8 +1202,6 @@ DADOS DO MOTOR BIOMÉTRICO (MODELO PARAMÉTRICO):
 - 5 Anos: Queda {float(p5.get("dist_descolamento_mm") or 0.0):.2f} mm | Grau Envelhecimento: {float(p5.get("grau_envelhecimento") or 0.0):.1f}/10
 - 10 Anos: Queda {float(p10.get("dist_descolamento_mm") or 0.0):.2f} mm | Grau Envelhecimento: {float(p10.get("grau_envelhecimento") or 0.0):.1f}/10
 - 15 Anos: Queda {float(p15.get("dist_descolamento_mm") or 0.0):.2f} mm | Grau Envelhecimento: {float(p15.get("grau_envelhecimento") or 0.0):.1f}/10
-
-INSTRUÇÃO: Utilize exatamente os números acima como simulação paramétrica computacional (não diagnóstico clínico).
 """.strip()
 
 
@@ -1082,12 +1269,8 @@ def compilar_dossies_com_biometria_e_json(
         lang=idioma_limpo, cor_marca_dagua=cor_marca_dagua,
     )
 
-    return {
-        "pdfs": pdfs,
-        "secoes_json": secoes_json,
-        "contexto_biometrico": contexto_bio,
-    }
+    return {"pdfs": pdfs, "secoes_json": secoes_json, "contexto_biometrico": contexto_bio}
 
 
 if __name__ == "__main__":
-    compilar_dossies_master(lang="PT")
+    compilar_dossies_master(lang="PT", force_rebuild=True)

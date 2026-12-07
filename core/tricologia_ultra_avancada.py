@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import hashlib
+import json
 from pathlib import Path
 import re
 import sys
@@ -44,6 +45,24 @@ except ImportError:
 
 from gerar_graficos_tricologia import gerar_pacote_tricologia
 
+try:
+    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+        calcular_projecao_score_anos as _bio_calc_proj,
+        obter_projecoes_5_10_15_telemetria as _bio_proj_5_10_15,
+        montar_secoes_expansao_100x as _bio_secoes_100x,
+    )
+except ImportError:
+    try:
+        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+            calcular_projecao_score_anos as _bio_calc_proj,
+            obter_projecoes_5_10_15_telemetria as _bio_proj_5_10_15,
+            montar_secoes_expansao_100x as _bio_secoes_100x,
+        )
+    except ImportError:
+        _bio_calc_proj = None
+        _bio_proj_5_10_15 = None
+        _bio_secoes_100x = None
+
 PASTA_GRAFICOS_PADRAO = Path(ROOT_DIR) / "pdfs_finais" / "tricologia"
 
 # Paleta executiva clara e minimalista para auditoria técnica
@@ -64,6 +83,16 @@ _MAPA_EN_TRICO: List[tuple[str, str]] = [
     (r"\brefra[çc][ãa]o\b", "refraction"),
     (r"\brefracao\b", "refraction"),
     (r"\bancoragem\b", "anchoring"),
+    (r"\bd[ée]rmica\b", "dermal"),
+    (r"\bdermica\b", "dermal"),
+    (r"\bd[ée]rmico\b", "dermal"),
+    (r"\bdermico\b", "dermal"),
+    (r"\breten[çc][ãa]o\b", "retention"),
+    (r"\bretencao\b", "retention"),
+    (r"\bselamento em ph [áa]cido\b", "acid pH sealing"),
+    (r"\bselamento\b", "sealing"),
+    (r"\bperfus[ãa]o\b", "perfusion"),
+    (r"\bperfusao\b", "perfusion"),
     (r"\bdiagn[óo]sticos\b", "assessments"),
     (r"\bdiagn[óo]stico\b", "assessment"),
     (r"\bproje[çc][ãa]o\b", "projection"),
@@ -141,9 +170,9 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
         "diretriz_tecnica": "Diretriz Técnica",
         "resumo_exec_lbl": "Resumo Executivo",
         "parametros_base": "Parâmetros Base",
-        "sec_01": "01 // LINHA DO TEMPO: PROJEÇÃO FOLICULAR E ALOCAÇÃO",
+        "sec_01": "01 // TABELA EVOLUTIVA DO CLIENTE: PROJEÇÃO FOLICULAR E COA",
         "col_horizonte": "Horizonte",
-        "col_densidade": "Densidade Projetada",
+        "col_densidade": "Densidade / Score",
         "col_cenario": "Cenário Técnico",
         "col_coa": "COA Estimado",
         "unidade_fios": "fios/cm²",
@@ -208,18 +237,12 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
         "col_deliberacao": "Deliberação",
         "delib_09": "Validação de integridade documental e conformidade de registro habilitada",
         "delib_10": "Aprovação do plano de acompanhamento e emissão de dossiê consolidado",
-        "anexo_titulo": "SEÇÃO II // ANEXO DE INTELIGÊNCIA DINÂMICA, PROTOCOLOS E GRÁFICOS EMBUTIDOS",
-        "anexo_sub": "PARÂMETRO / ANEXO TÉCNICO",
-        "col_bloco": "Bloco",
-        "col_parecer": "Parecer Consolidado",
+        "anexo_titulo": "SEÇÃO II // ANEXO DE INTELIGÊNCIA DINÂMICA, PROTOCOLOS E EVIDÊNCIAS VISUAIS",
+        "anexo_sub": "PARÂMETRO / ANEXO TÉCNICO (1 A 10)",
+        "col_bloco": "Bloco (1–10)",
+        "col_parecer": "Parecer Técnico Consolidado (1–10)",
         "status_homologado": "HOMOLOGADO",
-        "anexo_b1": "1. Diagnóstico Estrutural",
-        "anexo_p1": "Parâmetros de densidade e miniaturização consolidados para acompanhamento.",
-        "anexo_b2": "2. Análise Dérmica e Ambiental",
-        "anexo_p2": "Leituras térmicas e ambientais vinculadas ao protocolo de execução.",
-        "anexo_b3": "3. Projeção Temporal",
-        "anexo_p3": "Curva evolutiva e marcos de revisão definidos para o horizonte selecionado.",
-        "graficos_titulo": "05 // EVIDÊNCIAS GRÁFICAS EMBUTIDAS (RADAR, CURVA E NUTRACÊUTICA)",
+        "graficos_titulo": "05 // EVIDÊNCIAS GRÁFICAS (RADAR, CURVA E NUTRACÊUTICA)",
         "g_radar": "Figura 1 — Índice Multidimensional / Radar Capilar",
         "sintese_radar": (
             "<b>Síntese de Telemetria:</b> Os vetores de ancoragem e nutrição apresentam estabilidade "
@@ -267,9 +290,9 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
         "diretriz_tecnica": "Technical Directive",
         "resumo_exec_lbl": "Executive Summary",
         "parametros_base": "Baseline Parameters",
-        "sec_01": "01 // TIMELINE: FOLLICULAR CURVE & ALLOCATION",
+        "sec_01": "01 // CLIENT EVOLUTIONARY TABLE: FOLLICULAR PROJECTION & COA",
         "col_horizonte": "Horizon",
-        "col_densidade": "Projected Density",
+        "col_densidade": "Density / Score",
         "col_cenario": "Technical Scenario",
         "col_coa": "Estimated COA",
         "unidade_fios": "strands/cm²",
@@ -334,18 +357,12 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
         "col_deliberacao": "Resolution",
         "delib_09": "Document integrity validation and registration compliance enabled",
         "delib_10": "Approval of follow-up plan and issuance of consolidated dossier",
-        "anexo_titulo": "SECTION II // DYNAMIC INTELLIGENCE ANNEX, PROTOCOLS & EMBEDDED CHARTS",
-        "anexo_sub": "PARAMETER / TECHNICAL ANNEX",
-        "col_bloco": "Block",
-        "col_parecer": "Consolidated Opinion",
+        "anexo_titulo": "SECTION II // DYNAMIC INTELLIGENCE ANNEX, PROTOCOLS & VISUAL EVIDENCE",
+        "anexo_sub": "PARAMETER / TECHNICAL ANNEX (1 TO 10)",
+        "col_bloco": "Block (1–10)",
+        "col_parecer": "Consolidated Technical Opinion (1–10)",
         "status_homologado": "APPROVED",
-        "anexo_b1": "1. Structural Assessment",
-        "anexo_p1": "Density and miniaturization parameters consolidated for follow-up.",
-        "anexo_b2": "2. Dermal & Environmental Analysis",
-        "anexo_p2": "Thermal and environmental readings linked to execution protocol.",
-        "anexo_b3": "3. Temporal Curve",
-        "anexo_p3": "Evolutionary curve and review milestones set for selected horizon.",
-        "graficos_titulo": "05 // EMBEDDED VISUAL EVIDENCE (RADAR, CURVE & NUTRACEUTICAL)",
+        "graficos_titulo": "05 // VISUAL EVIDENCE (RADAR, CURVE & NUTRACEUTICAL)",
         "g_radar": "Figure 1 — Multidimensional Index / Follicular Radar",
         "sintese_radar": (
             "<b>Telemetry Synthesis:</b> Anchoring and nutritional vectors show structural stability "
@@ -376,31 +393,91 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
 
 def _ttc_extrair_numero(valor: Any, padrao: float = 0.0) -> float:
+    fallback = 0.0 + padrao
     if valor is None or isinstance(valor, bool):
-        return padrao
-    if isinstance(valor, (int, float)):
+        return fallback
+    if isinstance(valor, int):
         return float(valor)
+    if isinstance(valor, float):
+        return valor
     texto = str(valor).strip()
     if not texto:
-        return padrao
+        return fallback
     limpo = re.sub(r"[^\d,.-]", "", texto)
     if "," in limpo and "." in limpo:
         limpo = limpo.replace(".", "").replace(",", ".")
     elif "," in limpo:
         limpo = limpo.replace(",", ".")
+    if not re.fullmatch(r"[+-]?(?:\d+\.?\d*|\.\d+)", limpo):
+        return fallback
     try:
-        return float(limpo)
-    except ValueError:
-        return padrao
+        parsed = json.loads(limpo)
+        if isinstance(parsed, (int, float)):
+            return float(parsed)
+    except Exception:
+        pass
+    return fallback
 
 
 def _ttc_buscar_numero(d: Optional[Dict[str, Any]], chaves: List[str], padrao: float = 0.0) -> float:
+    fallback = 0.0 + padrao
     if not isinstance(d, dict):
-        return padrao
+        return fallback
     for chave in chaves:
         if chave in d and d[chave] is not None:
-            return _ttc_extrair_numero(d[chave], padrao)
-    return padrao
+            return _ttc_extrair_numero(d[chave], fallback)
+    return fallback
+
+
+def _calcular_projecao_score_anos(score: float, meta: float, estresse: float, anos: int) -> float:
+    """Delega para o módulo de bio-gêmeos quando disponível; caso contrário usa fallback local."""
+    if callable(_bio_calc_proj):
+        return _ttc_extrair_numero(_bio_calc_proj(score, meta, estresse, anos), score)
+    gap = round(meta - score, 1)
+    fator_est = max(0.75, min(1.85, estresse if estresse else 1.0))
+    if gap <= 0.0:
+        desgaste = (anos / 5.0) * (1.2 + max(0.0, fator_est - 1.0) * 3.2)
+        return round(max(45.0, min(99.0, score - desgaste)), 1)
+    ritmo = 1.0 - (0.22 ** (anos / 5.0))
+    penalidade = max(0.0, (fator_est - 1.0) * (anos / 15.0) * 6.0)
+    return round(max(20.0, min(98.0, score + gap * ritmo - penalidade)), 1)
+
+
+def _obter_projecoes_5_10_15_telemetria(telemetria: Dict[str, Any], icr_fallback: float, estresse: float) -> Dict[str, float]:
+    """Extrai projeções de 5, 10 e 15 anos via módulo de bio-gêmeos ou fallback local."""
+    if callable(_bio_proj_5_10_15):
+        raw_proj = _bio_proj_5_10_15(telemetria, icr_fallback, estresse)
+        if isinstance(raw_proj, dict):
+            return {
+                "5_anos": _ttc_extrair_numero(raw_proj.get("5_anos"), 68.0),
+                "10_anos": _ttc_extrair_numero(raw_proj.get("10_anos"), 68.0),
+                "15_anos": _ttc_extrair_numero(raw_proj.get("15_anos"), 68.0),
+            }
+
+    exp = telemetria.get("expansao_100x")
+    if isinstance(exp, dict) and isinstance(exp.get("projecoes_5_10_15_anos"), dict):
+        res = exp["projecoes_5_10_15_anos"]
+        if all(k in res for k in ("score_medio_5_anos", "score_medio_10_anos", "score_medio_15_anos")):
+            return {
+                "5_anos": _ttc_extrair_numero(res["score_medio_5_anos"], 68.0),
+                "10_anos": _ttc_extrair_numero(res["score_medio_10_anos"], 68.0),
+                "15_anos": _ttc_extrair_numero(res["score_medio_15_anos"], 68.0),
+            }
+
+    if isinstance(telemetria.get("projecoes_5_10_15_anos"), dict):
+        res = telemetria["projecoes_5_10_15_anos"]
+        if all(k in res for k in ("score_medio_5_anos", "score_medio_10_anos", "score_medio_15_anos")):
+            return {
+                "5_anos": _ttc_extrair_numero(res["score_medio_5_anos"], 68.0),
+                "10_anos": _ttc_extrair_numero(res["score_medio_10_anos"], 68.0),
+                "15_anos": _ttc_extrair_numero(res["score_medio_15_anos"], 68.0),
+            }
+
+    return {
+        "5_anos": _calcular_projecao_score_anos(icr_fallback, 80.0, estresse, 5),
+        "10_anos": _calcular_projecao_score_anos(icr_fallback, 80.0, estresse, 10),
+        "15_anos": _calcular_projecao_score_anos(icr_fallback, 80.0, estresse, 15),
+    }
 
 
 def puxar_dados_tricologia_memoria(
@@ -439,7 +516,7 @@ def _chamar_gerador_graficos_com_idioma(
     lang: str,
 ) -> Dict[str, str]:
     try:
-        return gerar_pacote_tricologia(
+        raw = gerar_pacote_tricologia(
             pasta_saida=destino,
             radar=radar,
             horizontes=horizontes,
@@ -448,13 +525,16 @@ def _chamar_gerador_graficos_com_idioma(
             lang=lang,
         )
     except TypeError:
-        return gerar_pacote_tricologia(
+        raw = gerar_pacote_tricologia(
             pasta_saida=destino,
             radar=radar,
             horizontes=horizontes,
             curva=curva,
             nutraceutica=nutraceutica,
         )
+    if isinstance(raw, dict):
+        return {str(k): str(v) for k, v in raw.items() if v is not None}
+    return {}
 
 
 def _garantir_pngs_tricologia(
@@ -469,7 +549,7 @@ def _garantir_pngs_tricologia(
 
     dados = telemetria if isinstance(telemetria, dict) else {}
     if idioma == "EN":
-        radar = {
+        radar: Dict[str, float] = {
             "Hydration": _ttc_buscar_numero(dados, ["hidratacao"], 74.0),
             "Refraction": _ttc_buscar_numero(dados, ["refracao"], 82.0),
             "Vitality": _ttc_buscar_numero(dados, ["longevidade"], 68.0),
@@ -482,9 +562,14 @@ def _garantir_pngs_tricologia(
             "Longevidade": _ttc_buscar_numero(dados, ["longevidade"], 68.0),
             "Ancoragem": _ttc_buscar_numero(dados, ["ancoragem"], 79.0),
         }
-    horizontes = list(dados.get("horizontes") or ["M0", "M3", "M6", "M9"])
-    curva = [_ttc_extrair_numero(v, 115.0) for v in (dados.get("curva") or [124.0, 119.5, 115.0, 112.0])]
-    nutraceutica = dados.get("nutraceutica") if isinstance(dados.get("nutraceutica"), dict) else None
+    horizontes: List[str] = [str(h) for h in (dados.get("horizontes") or ["M0", "M3", "M6", "M9"])]
+    curva: List[float] = [_ttc_extrair_numero(v, 115.0) for v in (dados.get("curva") or [124.0, 119.5, 115.0, 112.0])]
+    nutraceutica_raw = dados.get("nutraceutica")
+    nutraceutica: Optional[Dict[str, float]] = (
+        {str(k): _ttc_extrair_numero(v, 0.0) for k, v in nutraceutica_raw.items()}
+        if isinstance(nutraceutica_raw, dict)
+        else None
+    )
 
     gerados = _chamar_gerador_graficos_com_idioma(
         destino=destino,
@@ -494,7 +579,7 @@ def _garantir_pngs_tricologia(
         nutraceutica=nutraceutica,
         lang=idioma,
     )
-    return {k: str(v) for k, v in gerados.items()}
+    return {str(k): str(v) for k, v in gerados.items()}
 
 
 def anexar_graficos_tricologia(
@@ -515,7 +600,6 @@ def _elementos_graficos_tricologia_pdf(
     largura_util: float = 470.0,
     lang: str = "PT",
 ) -> List[Flowable]:
-    """Distribui Figura 1 + síntese + tabela de vetores após o Anexo e Figuras 2 e 3 na folha seguinte."""
     idioma = "EN" if str(lang).upper() == "EN" else "PT"
     txt = TEXTOS_IDIOMA[idioma]
     dados = telemetria if isinstance(telemetria, dict) else {}
@@ -524,23 +608,23 @@ def _elementos_graficos_tricologia_pdf(
     estilos = getSampleStyleSheet()
     estilo_sec = ParagraphStyle(
         "SecGraficosTrico", parent=estilos["Heading2"], fontName="Helvetica-Bold",
-        fontSize=9.4, leading=12.0, textColor=COR_DESTAQUE, spaceBefore=2.5, spaceAfter=2.5, keepWithNext=True,
+        fontSize=9.6, leading=13.0, textColor=COR_DESTAQUE, spaceBefore=4.0, spaceAfter=3.5, keepWithNext=True,
     )
     estilo_leg = ParagraphStyle(
         "LegGraficosTrico", parent=estilos["Normal"], fontName="Helvetica-Bold",
-        fontSize=7.8, leading=10.0, textColor=COR_MUTED, spaceBefore=1.5, spaceAfter=1.5, keepWithNext=True,
+        fontSize=8.0, leading=11.0, textColor=COR_MUTED, spaceBefore=3.0, spaceAfter=2.5, keepWithNext=True,
     )
     estilo_sintese = ParagraphStyle(
         "SinteseRadarTrico", parent=estilos["Normal"], fontName="Helvetica",
-        fontSize=7.8, leading=10.4, textColor=COR_TEXTO, spaceBefore=2.0, spaceAfter=2.5,
+        fontSize=8.0, leading=11.5, textColor=COR_TEXTO, spaceBefore=3.5, spaceAfter=4.0,
     )
     estilo_cab_vet = ParagraphStyle(
         "CabVetoresTrico", parent=estilos["Normal"], fontName="Helvetica-Bold",
-        fontSize=7.5, leading=9.4, textColor=COR_DESTAQUE,
+        fontSize=7.8, leading=10.2, textColor=COR_DESTAQUE,
     )
     estilo_cel_vet = ParagraphStyle(
         "CelVetoresTrico", parent=estilos["Normal"], fontName="Helvetica",
-        fontSize=7.5, leading=9.6, textColor=COR_TEXTO,
+        fontSize=7.8, leading=10.5, textColor=COR_TEXTO,
     )
 
     try:
@@ -549,7 +633,7 @@ def _elementos_graficos_tricologia_pdf(
         elementos.append(Paragraph(_sanitizar_trico(f"{exc}", idioma), estilo_leg))
         return elementos
 
-    elementos.append(Spacer(1, 2.0 * mm))
+    elementos.append(Spacer(1, 3.0 * mm))
     elementos.append(Paragraph(_sanitizar_trico(txt["graficos_titulo"], idioma), estilo_sec))
 
     caminho_radar = caminhos.get("radar")
@@ -558,6 +642,7 @@ def _elementos_graficos_tricologia_pdf(
         img_radar.hAlign = "CENTER"
         elementos.append(Paragraph(_sanitizar_trico(txt["g_radar"], idioma), estilo_leg))
         elementos.append(img_radar)
+        elementos.append(Spacer(1, 2.0 * mm))
         elementos.append(Paragraph(_sanitizar_trico(txt["sintese_radar"], idioma), estilo_sintese))
 
     vetores = [
@@ -590,10 +675,10 @@ def _elementos_graficos_tricologia_pdf(
         ("LINEBELOW", (0, 0), (-1, 0), 1.0, COR_DESTAQUE),
         ("ROWBACKGROUNDS", (0, 1), (-1, -1), [BRANCO, COR_FUNDO_ALT]),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 3.0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 3.0),
-        ("LEFTPADDING", (0, 0), (-1, -1), 5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 4.5),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 4.5),
+        ("LEFTPADDING", (0, 0), (-1, -1), 6),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 6),
     ]))
     elementos.append(tab_vet)
     elementos.append(PageBreak())
@@ -603,9 +688,10 @@ def _elementos_graficos_tricologia_pdf(
         if caminho and Path(caminho).is_file():
             img = RLImage(str(caminho), width=largura_util, height=largura_util * 0.37)
             img.hAlign = "CENTER"
+            elementos.append(Spacer(1, 3.0 * mm))
             elementos.append(Paragraph(_sanitizar_trico(legenda, idioma), estilo_leg))
             elementos.append(img)
-            elementos.append(Spacer(1, 4.0 * mm))
+            elementos.append(Spacer(1, 5.5 * mm))
 
     return elementos
 
@@ -781,7 +867,7 @@ class C2UltraAdvancedTrichologyEngine:
         ]
         coa_estimado = round(self.net_worth_eur * 0.0018 * self.fator_estresse_biologico, 2)
 
-        dados = {
+        dados: Dict[str, Any] = {
             "densidade_atual": densidade_base,
             "miniaturizacao_pct": self.miniaturizacao_pct,
             "hidratacao": max(35.0, min(98.0, round(100.0 - abs(65.0 - self.umidade_ar_pct) * 0.6, 1))),
@@ -794,36 +880,224 @@ class C2UltraAdvancedTrichologyEngine:
             "biometria": biometria,
         }
         dados.update(self.telemetria)
+        dados.setdefault(
+            "projecoes_5_10_15_anos",
+            _obter_projecoes_5_10_15_telemetria(
+                dados,
+                float(dados.get("longevidade") or 68.0),
+                self.fator_estresse_biologico,
+            ),
+        )
         self.telemetria = dados
         return dados
 
     def _calcular_linha_tempo_medo(self) -> List[List[str]]:
+        """Tabela evolutiva do cliente: horizontes de densidade, scores 5/10/15 anos e bio-gêmeos reais."""
         txt = TEXTOS_IDIOMA[self.lang]
         d0 = self.densidade_fios_estimada
         coa_base = self.net_worth_eur * 0.0015
+        fator_est = max(0.75, min(1.85, self.fator_estresse_biologico))
         unid = self._s(txt["unidade_fios"])
+
+        queda_anual = max(0.004, min(0.025, (self.miniaturizacao_pct / 1000.0) + (fator_est - 1.0) * 0.008))
+        d_5a = round(d0 * ((1.0 - queda_anual) ** 5), 1)
+        d_10a = round(d0 * ((1.0 - queda_anual) ** 10), 1)
+        d_15a = round(d0 * ((1.0 - queda_anual) ** 15), 1)
+
+        proj_5_10_15 = _obter_projecoes_5_10_15_telemetria(
+            self.telemetria,
+            _ttc_buscar_numero(self.telemetria, ["longevidade"], 68.0),
+            fator_est,
+        )
+
+        if self.lang == "EN":
+            linhas: List[List[str]] = [
+                ["M+12", f"{d0 * 0.93:.1f} {unid}", "Progressive Miniaturization", self.formatar_moeda_eur(coa_base * 1.0)],
+                [
+                    "5 Years",
+                    f"{d_5a:.1f} {unid} (Score: {proj_5_10_15['5_anos']:.1f})",
+                    "5-Year Structural Horizon",
+                    self.formatar_moeda_eur(coa_base * 3.0 * fator_est),
+                ],
+                [
+                    "10 Years",
+                    f"{d_10a:.1f} {unid} (Score: {proj_5_10_15['10_anos']:.1f})",
+                    "10-Year Longevity Horizon",
+                    self.formatar_moeda_eur(coa_base * 5.5 * fator_est),
+                ],
+                [
+                    "15 Years",
+                    f"{d_15a:.1f} {unid} (Score: {proj_5_10_15['15_anos']:.1f})",
+                    "15-Year Long-Term Horizon",
+                    self.formatar_moeda_eur(coa_base * 8.0 * fator_est),
+                ],
+            ]
+        else:
+            linhas = [
+                ["M+12", f"{d0 * 0.93:.1f} {unid}", "Miniaturização Progressiva", self.formatar_moeda_eur(coa_base * 1.0)],
+                [
+                    "5 Anos",
+                    f"{d_5a:.1f} {unid} (Score: {proj_5_10_15['5_anos']:.1f})",
+                    "Horizonte Estrutural de 5 Anos",
+                    self.formatar_moeda_eur(coa_base * 3.0 * fator_est),
+                ],
+                [
+                    "10 Anos",
+                    f"{d_10a:.1f} {unid} (Score: {proj_5_10_15['10_anos']:.1f})",
+                    "Horizonte de Longevidade de 10 Anos",
+                    self.formatar_moeda_eur(coa_base * 5.5 * fator_est),
+                ],
+                [
+                    "15 Anos",
+                    f"{d_15a:.1f} {unid} (Score: {proj_5_10_15['15_anos']:.1f})",
+                    "Horizonte de Longo Prazo de 15 Anos",
+                    self.formatar_moeda_eur(coa_base * 8.0 * fator_est),
+                ],
+            ]
+
+        exp = self.telemetria.get("expansao_100x")
+        bio_lista = exp.get("bio_gemeos_10") if isinstance(exp, dict) else None
+        if isinstance(bio_lista, list):
+            for item in bio_lista:
+                if not isinstance(item, dict):
+                    continue
+                rotulo = f"{item.get('id', '')} {item.get('nome', '')}".strip() or ("Bio-Twin" if self.lang == "EN" else "Bio-Gêmeo")
+                score_bg = _ttc_extrair_numero(item.get("score"), 0.0)
+                estado_bg = str(item.get("estado") or "-")
+                impacto_bg = str(item.get("impacto_plano") or "-")
+                p_anos = item.get("projecoes_anos")
+                if isinstance(p_anos, dict):
+                    v5 = _ttc_extrair_numero(p_anos.get("5_anos"), score_bg)
+                    v10 = _ttc_extrair_numero(p_anos.get("10_anos"), score_bg)
+                    v15 = _ttc_extrair_numero(p_anos.get("15_anos"), score_bg)
+                    if self.lang == "EN":
+                        detalhe_anos = f"5y: {v5:.1f} | 10y: {v10:.1f} | 15y: {v15:.1f}"
+                    else:
+                        detalhe_anos = f"5a: {v5:.1f} | 10a: {v10:.1f} | 15a: {v15:.1f}"
+                    cenario_txt = f"{rotulo} — {impacto_bg} ({detalhe_anos})".strip()
+                else:
+                    cenario_txt = f"{rotulo} — {impacto_bg}".strip()
+                linhas.append([
+                    "Bio-Twin" if self.lang == "EN" else "Bio-Gêmeo",
+                    f"{score_bg:.1f}/100",
+                    cenario_txt,
+                    estado_bg,
+                ])
+
+        return linhas
+
+    def _montar_anexo_1_a_10(self, telemetria: Dict[str, Any]) -> List[List[str]]:
+        """Monta os 10 blocos detalhados do Anexo com leitura real e síntese de conduta."""
+        d0 = self.densidade_fios_estimada
+        mini = self.miniaturizacao_pct
+        umid = self.umidade_ar_pct
+        temp = self.temp_externa_c
+        estresse = self.fator_estresse_biologico
+        hidra = _ttc_buscar_numero(telemetria, ["hidratacao"], 74.0)
+        anc = _ttc_buscar_numero(telemetria, ["ancoragem"], 79.0)
+        ref = _ttc_buscar_numero(telemetria, ["refracao"], 82.0)
+        long_score = _ttc_buscar_numero(telemetria, ["longevidade"], 68.0)
+        coa_val = _ttc_buscar_numero(telemetria, ["coa_eur"], self.net_worth_eur * 0.0018 * estresse)
+        bio = telemetria.get("biometria") if isinstance(telemetria.get("biometria"), dict) else {}
+        n_indice = bio.get("indice_refracao", 1.54)
+        termo_c = bio.get("termografia_perifolicular_c", round(min(37.5, temp + 5.7), 1))
+        proj_5_10_15 = _obter_projecoes_5_10_15_telemetria(telemetria, long_score, estresse)
+
         if self.lang == "EN":
             return [
-                ["M+06", f"{d0 * 0.97:.1f} {unid}", "Initial Drift", self.formatar_moeda_eur(coa_base * 0.5)],
-                ["M+12", f"{d0 * 0.93:.1f} {unid}", "Progressive Miniaturization", self.formatar_moeda_eur(coa_base * 1.0)],
-                ["M+24", f"{d0 * 0.86:.1f} {unid}", "Structural Compression", self.formatar_moeda_eur(coa_base * 1.8)],
-                ["M+36", f"{d0 * 0.79:.1f} {unid}", "Critical Intervention Threshold", self.formatar_moeda_eur(coa_base * 2.6)],
+                [
+                    "1. Follicular Density & Curve",
+                    f"Base density {d0:.1f} strands/cm² ({self.horizon_years}y horizon). Actionable summary: monitor periodic density checkpoints to sustain structural retention.",
+                ],
+                [
+                    "2. Miniaturization & Caliber",
+                    f"Miniaturization at {mini:.1f}%. Actionable summary: prioritize anti-miniaturization and follicle support to limit long-term caliber loss.",
+                ],
+                [
+                    "3. Follicular Anchoring",
+                    f"Anchoring at {anc:.0f} pts under stress {estresse:.2f}x. Actionable summary: maintain root stability and reduce mechanical or physiological traction.",
+                ],
+                [
+                    "4. Fiber Hydration & Barrier",
+                    f"Hydration at {hidra:.1f}% at {umid:.1f}% ambient humidity. Actionable summary: calibrate barrier moisture replenishment to local humidity.",
+                ],
+                [
+                    "5. Spectrometry & Refraction",
+                    f"Refraction score {ref:.0f} pts (n={n_indice}). Actionable summary: preserve cuticle smoothness and limit thermal stress.",
+                ],
+                [
+                    "6. Perifollicular Thermography",
+                    f"Surface temp {termo_c} °C vs. ambient {temp:.1f} °C. Actionable summary: control scalp thermal load and monitor microclimate exposure.",
+                ],
+                [
+                    "7. Structural Vitality",
+                    f"Vitality index at {long_score:.1f} pts. Actionable summary: reinforce continuous maintenance cycles over isolated interventions.",
+                ],
+                [
+                    "8. 5 / 10 / 15-Year Projections",
+                    f"Projected scores: 5y {proj_5_10_15['5_anos']:.1f} | 10y {proj_5_10_15['10_anos']:.1f} | 15y {proj_5_10_15['15_anos']:.1f}. Actionable summary: review long-term milestones early to contain trajectory drift.",
+                ],
+                [
+                    "9. Nutraceutical Matrix",
+                    "Peptides/growth factors, NAD+/NMN precursors, and barrier/enzymatic modulation. Actionable summary: align targeted supplementation with clinical tracking.",
+                ],
+                [
+                    "10. Cost of Inaction & Governance",
+                    f"Estimated COA {self.formatar_moeda_eur(coa_val)} (stress {estresse:.2f}x) with SHA-256 trail. Actionable summary: execute early to contain cumulative COA and preserve auditability.",
+                ],
             ]
+
         return [
-            ["M+06", f"{d0 * 0.97:.1f} {unid}", "Deriva Inicial", self.formatar_moeda_eur(coa_base * 0.5)],
-            ["M+12", f"{d0 * 0.93:.1f} {unid}", "Miniaturização Progressiva", self.formatar_moeda_eur(coa_base * 1.0)],
-            ["M+24", f"{d0 * 0.86:.1f} {unid}", "Compressão Estrutural", self.formatar_moeda_eur(coa_base * 1.8)],
-            ["M+36", f"{d0 * 0.79:.1f} {unid}", "Limiar Crítico de Intervenção", self.formatar_moeda_eur(coa_base * 2.6)],
+            [
+                "1. Densidade Folicular e Curva",
+                f"Densidade base de {d0:.1f} fios/cm² (horizonte de {self.horizon_years} anos). Síntese prática: acompanhar curvas periódicas para sustentar a retenção folicular.",
+            ],
+            [
+                "2. Miniaturização e Calibre",
+                f"Miniaturização em {mini:.1f}%. Síntese prática: priorizar suporte folicular e anti-miniaturização para conter perda de calibre no longo prazo.",
+            ],
+            [
+                "3. Ancoragem Folicular",
+                f"Ancoragem em {anc:.0f} pts sob estresse {estresse:.2f}x. Síntese prática: preservar firmeza da raiz e reduzir tração mecânica ou sobrecarga.",
+            ],
+            [
+                "4. Hidratação e Barreira",
+                f"Hidratação em {hidra:.1f}% com umidade do ar em {umid:.1f}%. Síntese prática: ajustar reposição hídrica e proteção de barreira conforme o clima.",
+            ],
+            [
+                "5. Espectrometria e Refração",
+                f"Score de refração em {ref:.0f} pts (n={n_indice}). Síntese prática: manter alinhamento cuticular e evitar agressões térmicas excessivas.",
+            ],
+            [
+                "6. Termografia Perifolicular",
+                f"Temperatura superficial em {termo_c} °C ante {temp:.1f} °C externos. Síntese prática: controlar carga térmica local e monitorar o microclima.",
+            ],
+            [
+                "7. Longevidade Estrutural",
+                f"Longevidade em {long_score:.1f} pts. Síntese prática: sustentar manutenção contínua em vez de ações pontuais.",
+            ],
+            [
+                "8. Projeções de 5, 10 e 15 Anos",
+                f"Projeções: 5a {proj_5_10_15['5_anos']:.1f} | 10a {proj_5_10_15['10_anos']:.1f} | 15a {proj_5_10_15['15_anos']:.1f}. Síntese prática: revisar marcos precocemente para conter deriva de longo prazo.",
+            ],
+            [
+                "9. Matriz Nutracêutica",
+                "Fatores de crescimento/peptídeos, precursores NAD+/NMN e modulação enzimática/barreira. Síntese prática: alinhar suplementação ao acompanhamento clínico.",
+            ],
+            [
+                "10. Custo de Inação e Governança",
+                f"COA estimado em {self.formatar_moeda_eur(coa_val)} (estresse {estresse:.2f}x) com hash SHA-256. Síntese prática: antecipar execução para conter o COA e manter rastreabilidade.",
+            ],
         ]
 
     def _estilo_tabela_limpa(self, tem_cabecalho: bool = True) -> TableStyle:
         comandos = [
             ("GRID", (0, 0), (-1, -1), 0.5, COR_BORDA),
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("TOPPADDING", (0, 0), (-1, -1), 4.0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 4.0),
-            ("LEFTPADDING", (0, 0), (-1, -1), 6),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+            ("TOPPADDING", (0, 0), (-1, -1), 5.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 5.5),
+            ("LEFTPADDING", (0, 0), (-1, -1), 7),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 7),
         ]
         if tem_cabecalho:
             comandos.extend([
@@ -856,8 +1130,25 @@ class C2UltraAdvancedTrichologyEngine:
         return [
             Paragraph(self._s(titulo), estilos_par["sec"]),
             tabela,
-            Spacer(1, 3.2 * mm),
+            Spacer(1, 5.0 * mm),
         ]
+
+    def _secoes_expansao_100x(
+        self,
+        telemetria: Dict[str, Any],
+        largura_util: float,
+        estilos_par: Dict[str, ParagraphStyle],
+    ) -> List[Flowable]:
+        if callable(_bio_secoes_100x):
+            blocos_raw = _bio_secoes_100x(
+                engine=self,
+                telemetria=telemetria,
+                largura_util=largura_util,
+                estilos_par=estilos_par,
+            )
+            if isinstance(blocos_raw, list):
+                return [b for b in blocos_raw if isinstance(b, Flowable)]
+        return []
 
     def gerar_pdf_tricologia_avancada(
         self,
@@ -887,8 +1178,8 @@ class C2UltraAdvancedTrichologyEngine:
             pagesize=A4,
             leftMargin=margem,
             rightMargin=margem,
-            topMargin=16 * mm,
-            bottomMargin=16 * mm,
+            topMargin=19 * mm,
+            bottomMargin=18 * mm,
             title=self._s(txt["titulo"]),
             author=self._s(self.operador),
         )
@@ -900,49 +1191,51 @@ class C2UltraAdvancedTrichologyEngine:
                 parent=base_styles["Heading1"],
                 fontName="Helvetica-Bold",
                 fontSize=13.5,
-                leading=17,
+                leading=17.5,
                 textColor=COR_PRIMARIA,
-                spaceAfter=2.5,
+                spaceBefore=2.0,
+                spaceAfter=3.5,
             ),
             "sub": ParagraphStyle(
                 "SubDossie",
                 parent=base_styles["Normal"],
                 fontName="Helvetica",
                 fontSize=8.8,
-                leading=11.5,
+                leading=12.0,
                 textColor=COR_DESTAQUE,
-                spaceAfter=4,
+                spaceAfter=6.0,
             ),
             "sec": ParagraphStyle(
                 "SecaoDossie",
                 parent=base_styles["Heading2"],
                 fontName="Helvetica-Bold",
-                fontSize=9.2,
-                leading=12.0,
+                fontSize=9.4,
+                leading=13.0,
                 textColor=COR_PRIMARIA,
-                spaceBefore=1.5,
-                spaceAfter=2.5,
+                spaceBefore=4.5,
+                spaceAfter=4.0,
                 keepWithNext=True,
             ),
             "cab": ParagraphStyle(
                 "CabTabela",
                 parent=base_styles["Normal"],
                 fontName="Helvetica-Bold",
-                fontSize=7.8,
-                leading=9.8,
+                fontSize=7.9,
+                leading=10.5,
                 textColor=COR_DESTAQUE,
             ),
             "cel": ParagraphStyle(
                 "CelTabela",
                 parent=base_styles["Normal"],
                 fontName="Helvetica",
-                fontSize=7.8,
-                leading=10.0,
+                fontSize=7.9,
+                leading=11.0,
                 textColor=COR_TEXTO,
             ),
         }
 
         story: List[Flowable] = [
+            Spacer(1, 5.0 * mm),
             Paragraph(self._s(txt["titulo"]), estilos_par["titulo"]),
             Paragraph(self._s(txt["subtitulo"]), estilos_par["sub"]),
         ]
@@ -963,7 +1256,7 @@ class C2UltraAdvancedTrichologyEngine:
             colWidths=[largura_util * 0.34, largura_util * 0.33, largura_util * 0.33],
         )
         meta_tab.setStyle(self._estilo_tabela_limpa(tem_cabecalho=False))
-        story.extend([meta_tab, Spacer(1, 3.0 * mm)])
+        story.extend([meta_tab, Spacer(1, 5.5 * mm)])
 
         unid_fios = self._s(txt["unidade_fios"])
         if self.lang == "EN":
@@ -997,7 +1290,7 @@ class C2UltraAdvancedTrichologyEngine:
                 txt["sec_01"],
                 [txt["col_horizonte"], txt["col_densidade"], txt["col_cenario"], txt["col_coa"]],
                 self._calcular_linha_tempo_medo(),
-                [largura_util * 0.15, largura_util * 0.23, largura_util * 0.37, largura_util * 0.25],
+                [largura_util * 0.14, largura_util * 0.24, largura_util * 0.42, largura_util * 0.20],
                 estilos_par,
             )
         )
@@ -1049,7 +1342,6 @@ class C2UltraAdvancedTrichologyEngine:
             )
         )
 
-        # Fluxo contínuo: preenche o restante da folha sem deixar metade em branco
         story.extend(
             self._secao_tabela(
                 txt["sec_05"],
@@ -1105,18 +1397,23 @@ class C2UltraAdvancedTrichologyEngine:
         )
 
         story.append(PageBreak())
+        story.append(Spacer(1, 5.0 * mm))
         story.append(Paragraph(self._s(txt["anexo_titulo"]), estilos_par["titulo"]))
         story.extend(
             self._secao_tabela(
                 txt["anexo_sub"],
-                [txt["col_bloco"], txt["col_status"], txt["col_parecer"]],
-                [
-                    [txt["anexo_b1"], txt["status_homologado"], txt["anexo_p1"]],
-                    [txt["anexo_b2"], txt["status_homologado"], txt["anexo_p2"]],
-                    [txt["anexo_b3"], txt["status_homologado"], txt["anexo_p3"]],
-                ],
-                [largura_util * 0.28, largura_util * 0.20, largura_util * 0.52],
+                [txt["col_bloco"], txt["col_parecer"]],
+                self._montar_anexo_1_a_10(telemetria_com_graficos),
+                [largura_util * 0.28, largura_util * 0.72],
                 estilos_par,
+            )
+        )
+
+        story.extend(
+            self._secoes_expansao_100x(
+                telemetria=telemetria_com_graficos,
+                largura_util=largura_util,
+                estilos_par=estilos_par,
             )
         )
 

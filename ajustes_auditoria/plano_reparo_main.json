@@ -1,0 +1,37 @@
+{
+  "gerado_em": "2026-12-04T23:44:39",
+  "arquivo_alvo": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\main.py",
+  "aplicado": true,
+  "backup": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\backups_patches\\reparo_main\\main_20261204_234438.py.bak",
+  "total_ajustes": 2,
+  "ajustes": [
+    {
+      "id": "BASE_DIR_L54",
+      "linha": 54,
+      "descricao": "Lê BASE_DIR via globals().get('BASE_DIR') mantendo 'BASE_DIR' intacto no 'in globals()'.",
+      "antes": "_tcc_base = str(BASE_DIR) if \"BASE_DIR\" in globals() else str(_TCCPath(__file__).resolve().parent)",
+      "depois": "_tcc_base = str(globals().get(\"BASE_DIR\")) if \"BASE_DIR\" in globals() else str(_TCCPath(__file__).resolve().parent)",
+      "contexto": [
+        "52: # === CONEXAO_LICENCAS_WEBHOOK_TCC ===",
+        "53: from pathlib import Path as _TCCPath",
+        "54: _tcc_base = str(BASE_DIR) if \"BASE_DIR\" in globals() else str(_TCCPath(__file__).resolve().parent)",
+        "55: for _p in (_tcc_base, str(_TCCPath(_tcc_base) / \"legal\"), str(_TCCPath(_tcc_base) / \"core\")):",
+        "56:     if os.path.isdir(_p) and _p not in sys.path:"
+      ]
+    },
+    {
+      "id": "EVENT_DICT_L1206",
+      "linha": 1206,
+      "descricao": "Posiciona # type: ignore[arg-type] com segurança no final da linha.",
+      "antes": "                payload_verificado=dict(event),",
+      "depois": "                payload_verificado=dict(event),  # type: ignore[arg-type]",
+      "contexto": [
+        "1204:                 tipo_evento=event_type,",
+        "1205:                 reserva_id=_reserva_id,",
+        "1206:                 payload_verificado=dict(event),",
+        "1207:                 assinatura_valida=_assinatura_ok,",
+        "1208:             )"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gerado_em": "2026-12-07 17:42:13",
+  "pasta_finais": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais",
+  "copia_base": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\_simulacao_cenario\\20261207_174212\\copia_base",
+  "total_arquivos_com_pendencia": 2,
+  "itens": [
+    {
+      "lang": "PT",
+      "chave": "02_Super_Retorno_Financeiro",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\02_Super_Retorno_Financeiro.pdf",
+      "arquivos_origem_sugeridos": [],
+      "score_atual": 98.8,
+      "acoes": [
+        "Pag. 1: calibrar termo demasiado/inflado 'absoluto' para tom tecnico sobrio | trecho: ...m Mapeamento tridimensional absoluto de vetores de sustentação o..."
+      ]
+    },
+    {
+      "lang": "EN",
+      "chave": "03_Dossie_Tricologia_Avancada_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\03_Dossie_Tricologia_Avancada_EN.pdf",
+      "arquivos_origem_sugeridos": [],
+      "score_atual": 96.2,
+      "acoes": [
+        "Pag. 2 [EN]: palavras em PT no modo EN [sob] | trecho: ...Dermal — Perfusion 71.4 pts sob estresse 1.18x. Gap 9.1 pts...."
+      ]
+    }
+  ]
+}

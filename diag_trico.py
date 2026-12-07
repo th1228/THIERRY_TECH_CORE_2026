@@ -40,6 +40,7 @@ else:
 
 # 3. Inspeciona o PDF gerado
 pdfs = sorted(pdfs_dir.rglob("*tricologia*.pdf")) if pdfs_dir.exists() else []
+
 print("\nPDF final:", pdfs[-1] if pdfs else "NENHUM")
 
 if pdfs:

@@ -12,9 +12,10 @@ from __future__ import annotations
 import importlib
 import importlib.util
 import os
+import re
 import sys
 import traceback
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 ROOT_DIR = (
@@ -32,6 +33,42 @@ for _path in (
 ):
     if _path and os.path.isdir(_path) and _path not in sys.path:
         sys.path.insert(0, _path)
+
+TERMOS_PT_SUSPEITOS_EM_EN: Tuple[str, ...] = (
+    "diagnostico",
+    "diagnóstico",
+    "projecao",
+    "projeção",
+    "recomendacao",
+    "recomendação",
+    "couro cabeludo",
+    "densidade capilar",
+    "selamento",
+    "hidratacao",
+    "hidratação",
+    "refracao",
+    "refração",
+    "longevidade",
+    "orcamento",
+    "orçamento",
+    "relatorio",
+    "relatório",
+    "contrato",
+    "licenciamento",
+    "clausula",
+    "cláusula",
+    "vigencia",
+    "vigência",
+    "rescisao",
+    "rescisão",
+    "propriedade intelectual",
+)
+
+
+def _pasta_teste_cenarios() -> str:
+    pasta = os.path.join(ROOT_DIR, "pdfs_finais", "_teste_cenarios")
+    os.makedirs(pasta, exist_ok=True)
+    return pasta
 
 
 def _registrar_diagnostico(
@@ -134,15 +171,34 @@ def _extrair_texto_paginas(caminho_pdf: str) -> List[str]:
     return [(page.extract_text() or "") for page in reader.pages]
 
 
+def _verificar_idioma_en(texto_total: str) -> List[str]:
+    achados: List[str] = []
+    acentos = sorted(set(re.findall(r"[ãõçáéíóúâêôà]", texto_total.lower())))
+    if acentos:
+        achados.append(f"acentos de PT encontrados ({', '.join(acentos)})")
+
+    vazamentos: List[str] = []
+    for termo in TERMOS_PT_SUSPEITOS_EM_EN:
+        if re.search(rf"\b{re.escape(termo.lower())}\b", texto_total.lower()):
+            vazamentos.append(termo)
+    if vazamentos:
+        achados.append(f"termos em PT no modo EN ({', '.join(sorted(set(vazamentos)))})")
+
+    return achados
+
+
 def _auditar_pdf(
     nome_cenario: str,
     caminho_pdf: str,
     diagnosticos: List[str],
+    lang: str = "PT",
     termos_obrigatorios: Optional[List[str]] = None,
     alternativas_obrigatorias: Optional[List[List[str]]] = None,
+    min_chars: int = 0,
 ) -> bool:
     termos = list(termos_obrigatorios) if termos_obrigatorios else []
     grupos_alt = list(alternativas_obrigatorias) if alternativas_obrigatorias else []
+    idioma = "EN" if str(lang or "PT").strip().upper().startswith("EN") else "PT"
     print(f"\n[CENÁRIO] {nome_cenario}")
     print(f"  Arquivo: {caminho_pdf}")
 
@@ -164,8 +220,20 @@ def _auditar_pdf(
         print("  ⚠️ Extração de texto indisponível neste ambiente; integridade física confirmada.")
         return tamanho_kb > 0
 
-    texto_total = "\n".join(paginas).lower()
-    if "herpes" in texto_total:
+    texto_total = "\n".join(paginas)
+    texto_baixo = texto_total.lower()
+
+    if min_chars > 0 and len(texto_total.strip()) < min_chars:
+        print(f"  ❌ FALHA: Conteúdo textual curto ({len(texto_total.strip())} chars < {min_chars}).")
+        _registrar_diagnostico(
+            diagnosticos,
+            nome_cenario,
+            f"O PDF gerou apenas {len(texto_total.strip())} caracteres extraíveis, abaixo do mínimo esperado de {min_chars}.",
+            "Verifique se o corpo do dossiê está a ser renderizado e não apenas a capa ou cabeçalho.",
+        )
+        return False
+
+    if "herpes" in texto_baixo:
         print("  ❌ FALHA: Termo restrito 'herpes' encontrado no PDF.")
         _registrar_diagnostico(
             diagnosticos,
@@ -177,7 +245,7 @@ def _auditar_pdf(
     print("  ✓ Sanitização OK (sem termos restritos).")
 
     for termo in termos:
-        if termo.lower() not in texto_total:
+        if termo.lower() not in texto_baixo:
             print(f"  ❌ FALHA: Termo obrigatório ausente -> '{termo}'")
             _registrar_diagnostico(
                 diagnosticos,
@@ -189,7 +257,7 @@ def _auditar_pdf(
         print(f"  ✓ Termo presente: '{termo}'")
 
     for grupo in grupos_alt:
-        if not any(op.lower() in texto_total for op in grupo):
+        if not any(op.lower() in texto_baixo for op in grupo):
             print(f"  ❌ FALHA: Nenhum termo encontrado no grupo -> {grupo}")
             _registrar_diagnostico(
                 diagnosticos,
@@ -198,8 +266,22 @@ def _auditar_pdf(
                 f"Inclua um desses termos no template do motor ou ajuste 'alternativas_obrigatorias' em pdfs_test_scenario.py para o cabeçalho/cláusula real do PDF.",
             )
             return False
-        encontrado = next(op for op in grupo if op.lower() in texto_total)
+        encontrado = next(op for op in grupo if op.lower() in texto_baixo)
         print(f"  ✓ Termo alternativo presente: '{encontrado}'")
+
+    if idioma == "EN":
+        problemas_en = _verificar_idioma_en(texto_total)
+        if problemas_en:
+            detalhe_en = "; ".join(problemas_en)
+            print(f"  ❌ FALHA [EN]: Possível vazamento de idioma -> {detalhe_en}")
+            _registrar_diagnostico(
+                diagnosticos,
+                nome_cenario,
+                f"O PDF em EN apresentou {detalhe_en}.",
+                "Revise a tradução e o mapa de termos em EN no gerador correspondente para remover expressões e acentos em português.",
+            )
+            return False
+        print("  ✓ Idioma EN verificado (sem vazamentos óbvios de PT).")
 
     return True
 
@@ -211,8 +293,7 @@ def cenario_carta_internacional(
 ) -> bool:
     diag = diagnosticos if diagnosticos is not None else []
     ctx = _montar_cenario_base(lang=lang, titular=titular)
-    pasta = os.path.join(ROOT_DIR, "pdfs_finais")
-    os.makedirs(pasta, exist_ok=True)
+    pasta = _pasta_teste_cenarios()
     destino = os.path.join(pasta, f"cenario_04_carta_{ctx['lang']}.pdf")
     nome_cen = f"Carta Internacional ({ctx['lang']})"
 
@@ -232,6 +313,7 @@ def cenario_carta_internacional(
             nome_cen,
             destino,
             diag,
+            lang=ctx["lang"],
             termos_obrigatorios=["THIERRY TECHNOLOGY CONCEPT GLOBAL", "SHA-256"],
         )
     except Exception as exc:
@@ -253,8 +335,7 @@ def cenario_contrato_global(
 ) -> bool:
     diag = diagnosticos if diagnosticos is not None else []
     ctx = _montar_cenario_base(lang=lang, titular=titular)
-    pasta = os.path.join(ROOT_DIR, "pdfs_finais")
-    os.makedirs(pasta, exist_ok=True)
+    pasta = _pasta_teste_cenarios()
     destino = os.path.join(pasta, f"cenario_06_contrato_{ctx['lang']}.pdf")
     nome_cen = f"Contrato Global ({ctx['lang']})"
 
@@ -275,6 +356,7 @@ def cenario_contrato_global(
             nome_cen,
             destino,
             diag,
+            lang=ctx["lang"],
             termos_obrigatorios=["THIERRY TECHNOLOGY CONCEPT GLOBAL"],
             alternativas_obrigatorias=[["CONTRATO", "LICENCIADO", "LICENSE", "AGREEMENT", "MONACO"]],
         )
@@ -297,8 +379,7 @@ def cenario_gerador_pdf_e_master(
 ) -> Dict[str, bool]:
     diag = diagnosticos if diagnosticos is not None else []
     ctx = _montar_cenario_base(lang=lang, titular=titular)
-    pasta = os.path.join(ROOT_DIR, "pdfs_finais")
-    os.makedirs(pasta, exist_ok=True)
+    pasta = _pasta_teste_cenarios()
     resumo: Dict[str, bool] = {}
     nome_gerador = f"GeradorPDFSoberano ({ctx['lang']})"
 
@@ -323,6 +404,7 @@ def cenario_gerador_pdf_e_master(
             f"GeradorPDFSoberano - Modelagem ({ctx['lang']})",
             arq_mod,
             diag,
+            lang=ctx["lang"],
             termos_obrigatorios=["Thierry Technology Concept Global"],
         )
     except Exception as exc:
@@ -355,6 +437,8 @@ def cenario_gerador_pdf_e_master(
                 f"Master -> {chave} ({ctx['lang']})",
                 caminho,
                 diag,
+                lang=ctx["lang"],
+                min_chars=80,
             )
     except Exception as exc:
         print(f"\n[CENÁRIO] gerador_dossies_master ({ctx['lang']}) -> ⚠️ Aviso/Erro: {exc}")

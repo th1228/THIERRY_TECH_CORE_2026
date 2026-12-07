@@ -18,7 +18,8 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 @lru_cache(maxsize=4096)
 def _remover_acentos(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", str(texto))
-    return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
+    return sem_acento.replace("°", "")
 
 
 _RAW_SUBS_BLOQ: Tuple[Tuple[str, str], ...] = (
@@ -29,10 +30,10 @@ _RAW_SUBS_BLOQ: Tuple[Tuple[str, str], ...] = (
 
 _RAW_SUBS_EN: Tuple[Tuple[str, str], ...] = (
     (r"an[aá]lise\s+de\s+lideran[cç]a\s+facial\s+e\s+elite(?:\s+tier-?1)?", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
+    (r"\bgest[aã]o\s+e\s+super\s+retorno\s+financeiro\b", "Management & Executive ROI"),
     (r"\bsuper\s+financial\s+return\b", "Executive ROI & Capital Valuation"),
     (r"\bsuper\s+retorno\s+financeiro\b", "Executive ROI & Capital Valuation"),
     (r"\bretorno\s+financeiro\b", "Financial Return"),
-    (r"\bgest[aã]o\s+e\s+super\s+retorno\s+financeiro\b", "Management & Executive ROI"),
     (r"\bpreserva[cç][aã]o\s+de\s+capital\b", "Capital Preservation"),
     (r"\bcapital\s+de\s+imagem\b", "Image Capital"),
     (r"\blideran[cç]a\s+facial\b", "Facial Leadership"),
@@ -46,10 +47,11 @@ _RAW_SUBS_EN: Tuple[Tuple[str, str], ...] = (
     (r"\bprojecao\b", "projection"),
     (r"\blongevidade\b", "longevity"),
     (r"\bdensidade\b", "density"),
+    (r"\bcouro cabeludo\b", "scalp tissue"),
+    (r"\bqueda\s+hair\b", "hair shedding"),
+    (r"\bqueda\s+capilar\b", "hair shedding"),
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
-    (r"\bcouro cabeludo\b", "scalp tissue"),
-    (r"\bqueda hair\b", "hair shedding"),
     (r"\btitular\b", "holder"),
     (r"\bemissao\b", "issuance"),
     (r"\bpatrimonio\b", "equity"),
@@ -206,7 +208,7 @@ _TEXTOS_MOTOR = {
         "status_ativo": "ATIVO / C2",
         "status_pronto": "PRONTO",
         "status_aprovado": "APROVADO",
-        "doc_titulo_pdf": "Super Retorno Financeiro (A4)",
+        "doc_titulo_pdf": "Retorno e Valoração Executiva (A4)",
         "marca_principal": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         "marca_subtitulo": "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •",
     },
@@ -299,10 +301,12 @@ class C2SovereignROIEngine:
             dados.get("perda_mitigada_evitada"),
             max(self.custo_setup * 2.5, self.perda_capital_15_anos * 0.72),
         )
-        self.roi_absoluto: float = _num(
-            dados.get("roi_absoluto"),
+        roi_informado = dados.get("roi_acumulado", dados.get("roi_absoluto"))
+        self.roi_acumulado: float = _num(
+            roi_informado,
             ((self.perda_mitigada_evitada - self.custo_setup) / max(1.0, self.custo_setup)) * 100.0,
         )
+        self.roi_absoluto: float = self.roi_acumulado
 
         self.cenario_amortecido: float = _num(
             dados.get("cenario_amortecido"),
@@ -331,7 +335,7 @@ class C2SovereignROIEngine:
         )
         self.dedutivel_pqc: float = _num(dados.get("dedutivel_pqc"), 0.0)
 
-        base_hash: str = f"{self.holder}|{self.idade}|{self.cde}|{self.roi_absoluto}|{self.market_segment}"
+        base_hash: str = f"{self.holder}|{self.idade}|{self.cde}|{self.roi_acumulado}|{self.market_segment}"
         self.audit_hash: str = str(
             dados.get("audit_hash") or hashlib.sha256(base_hash.encode("utf-8")).hexdigest()
         )
@@ -550,6 +554,7 @@ class C2SovereignROIEngine:
         est = self._estilos()
         data_emissao: str = datetime.now().strftime("%d/%m/%Y %H:%M")
         fmt = lambda v: _formatar_eur(v, self.lang)
+        temp_str = f"{self.temperatura:.1f}C" if self.lang == "EN" else f"{self.temperatura:.1f}°C"
 
         story: List[Any] = [
             Paragraph(self._get_t("doc_titulo"), est["titulo"]),
@@ -580,7 +585,7 @@ class C2SovereignROIEngine:
                 [
                     ("t1_l1_nome", f"{self.cde:.1f} pts", "t1_l1_desc"),
                     ("t1_l2_nome", f"{self.estresse * 100:.1f}%", "t1_l2_desc"),
-                    ("t1_l3_nome", f"{self.temperatura:.1f}°C / {self.umidade:.0f}%", "t1_l3_desc"),
+                    ("t1_l3_nome", f"{temp_str} / {self.umidade:.0f}%", "t1_l3_desc"),
                 ],
             ),
             (
@@ -607,7 +612,7 @@ class C2SovereignROIEngine:
                 [
                     ("t4_l1_nome", fmt(self.custo_setup), "t4_l1_desc"),
                     ("t4_l2_nome", fmt(self.perda_mitigada_evitada), "t4_l2_desc"),
-                    ("t4_l3_nome", f"{self.roi_absoluto:+.1f}%", "t4_l3_desc"),
+                    ("t4_l3_nome", f"{self.roi_acumulado:+.1f}%", "t4_l3_desc"),
                 ],
             ),
             (
@@ -665,13 +670,14 @@ class C2SovereignROIEngine:
                     "perda_capital_15_anos": self.perda_capital_15_anos,
                     "perda_mitigada_evitada": self.perda_mitigada_evitada,
                     "custo_setup": self.custo_setup,
-                    "roi_absoluto": self.roi_absoluto,
+                    "roi_acumulado": self.roi_acumulado,
+                    "roi_absoluto": self.roi_acumulado,
                     "estresse": self.estresse,
                     "audit_hash": self.audit_hash,
                 }
                 blocos_grafico: List[Any] = _grafico_fn(
                     indice_potencial=min(100.0, max(20.0, self.cde)),
-                    fator_conversao=max(0.8, min(1.5, 1.0 + (self.roi_absoluto / 1000.0))),
+                    fator_conversao=max(0.8, min(1.5, 1.0 + (self.roi_acumulado / 1000.0))),
                     largura_pt=LARGURA_UTIL_A4_PT,
                     altura_pt=205.0,
                     espaco_antes_pt=4.0,

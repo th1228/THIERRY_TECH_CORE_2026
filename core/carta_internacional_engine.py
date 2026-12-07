@@ -2,7 +2,7 @@
 """
 Módulo: carta_internacional_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 7.0.1 - GLOBAL INTERNATIONAL EDITORIAL PLATINUM (A4 ISO Harmonized)
+Versão: 7.0.2 - GLOBAL INTERNATIONAL EDITORIAL PLATINUM (A4 ISO Harmonized)
 Descrição: Emissor da Carta Diplomática e de Encaminhamento Internacional UHNW.
 """
 
@@ -86,6 +86,11 @@ _MAPA_PT_EN: List[tuple[str, str]] = [
     (r"\btecnologia\b", "technology"),
     (r"\binova[çc][ãa]o\b", "innovation"),
     (r"\blongevidade\b", "longevity"),
+    (r"\bmoderado/alto\b", "moderate/high"),
+    (r"\bnominal\s*/\s*otimizado\b", "nominal / optimized"),
+    (r"\best[áa]vel\s*/\s*sincronizado\b", "stable / synchronized"),
+    (r"\bseguro\s*/\s*monitorado\b", "monitored / safe"),
+    (r"\b[àa]s\b", "at"),
 ]
 
 TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
@@ -127,7 +132,7 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
             "<b>Thierry Technology Concept Global</b>, este protocolo opera de forma autônoma em qualquer jurisdição internacional, "
             "sem redes de terceiros, intermediários não autorizados ou afiliações societárias externas. Eventual execução clínica, "
             "diagnóstica ou de longevidade complementar ocorre estritamente sob demanda por especialistas designados pelo próprio titular, "
-            "assegurando discrição absoluta, rastreabilidade forense, conformidade regulatória e preservação integral do capital "
+            "assegurando discrição técnica, rastreabilidade forense, conformidade regulatória e preservação integral do capital "
             "biológico, patrimonial e reputacional (<b>UHNW Standard</b>)."
         ),
         "sec2_titulo": "02 // Parâmetros de Auditoria Biométrica e Telemetria Tissular",
@@ -142,7 +147,7 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "t_uv_status": "Seguro / Monitorado",
         "sec3_titulo": "03 // Garantias Diplomáticas, Conformidade e Hash SHA-256",
         "sec3_corpo": (
-            "<b>Instruções:</b> Atendimento prioritário, sigilo absoluto, zero exposição de dados sensíveis e execução sob demanda via "
+            "<b>Instruções:</b> Atendimento prioritário, sigilo técnico, zero exposição indevida de dados sensíveis e execução sob demanda via "
             "especialistas designados pelo titular, observando princípios de privacidade, integridade e auditoria compatíveis com padrões ISO.<br/>"
             "<b>Hash SHA-256:</b> {hash_sha}"
         ),
@@ -193,7 +198,7 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
             "<b>Thierry Technology Concept Global</b>, this protocol operates autonomously across any international jurisdiction, "
             "free from third-party networks, unauthorized intermediaries, or external corporate affiliations. Any complementary clinical, "
             "assessment, or longevity execution takes place strictly on demand through specialists designated solely by the principal, "
-            "ensuring absolute discretion, forensic traceability, regulatory alignment, and integral preservation of biological, "
+            "ensuring technical discretion, forensic traceability, regulatory alignment, and integral preservation of biological, "
             "equity, and reputational capital (<b>UHNW Standard</b>)."
         ),
         "sec2_titulo": "02 // Biometric Audit Parameters and Tissue Telemetry",
@@ -208,7 +213,7 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "t_uv_status": "Safe Exposure",
         "sec3_titulo": "03 // Reception Guidelines, Compliance and SHA-256 Hash",
         "sec3_corpo": (
-            "<b>Instructions:</b> Priority care, absolute discretion, zero unauthorized data exposure, and execution strictly on demand via "
+            "<b>Instructions:</b> Priority care, technical discretion, zero unauthorized data exposure, and execution strictly on demand via "
             "principal-designated specialists, adhering to confidentiality, integrity, and auditability principles aligned with ISO standards.<br/>"
             "<b>SHA-256 Hash:</b> {hash_sha}"
         ),
@@ -556,7 +561,7 @@ class CartaInternacionalEngine:
             textColor=emerald_ok,
         )
 
-        cliente_nome = self._fmt(self.nome_cliente.title())
+        cliente_nome = self.nome_cliente.title() if self.lang != "EN" else _remover_acentos(self.nome_cliente.title())
         operador_nome = self._fmt(_sanitizar_chancela(self.operador).title())
 
         def secao_editorial(titulo: str, corpo_html: str) -> List[Flowable]:

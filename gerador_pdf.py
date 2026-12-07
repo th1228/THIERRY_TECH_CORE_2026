@@ -14,30 +14,88 @@ import os
 import re
 import sys
 from datetime import datetime
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
 for _path in (CURRENT_DIR, os.path.join(CURRENT_DIR, "core"), os.path.join(CURRENT_DIR, "legal")):
     if os.path.isdir(_path) and _path not in sys.path:
         sys.path.insert(0, _path)
 
+_TABELA_ACENTOS_PT_EN = str.maketrans({
+    "ã": "a", "Ã": "A",
+    "ç": "c", "Ç": "C",
+    "ó": "o", "Ó": "O",
+    "á": "a", "Á": "A",
+    "à": "a", "À": "A",
+    "â": "a", "Â": "A",
+    "é": "e", "É": "E",
+    "ê": "e", "Ê": "E",
+    "í": "i", "Í": "I",
+    "ô": "o", "Ô": "O",
+    "õ": "o", "Õ": "O",
+    "ú": "u", "Ú": "U",
+    "ü": "u", "Ü": "U",
+})
 
-def _sanitizar_texto(texto: Any) -> str:
+_MAPA_TRADUCAO_EN: Tuple[Tuple[str, str], ...] = (
+    (r"\bTecnologia e Inova[cç][aã]o\b", "Technology and Innovation"),
+    (r"\bSimetria facial preservada com estabilidade estrutural\.?", "Facial symmetry preserved with structural stability."),
+    (r"\bDensidade capilar e couro cabeludo avaliados sob telemetria [oó]tica\.?", "Follicular density and scalp evaluated under optical telemetry."),
+    (r"\bUniformidade crom[aá]tica e hidrata[cç][aã]o superficial est[aá]veis\.?", "Chromatic uniformity and surface hydration stable."),
+    (r"\bProje[cç][aã]o de (\d+) anos com retorno financeiro / ROI estimado e acompanhamento de densidade capilar e longevidade\.?", r"\1-year projection with estimated financial ROI and follicular density and longevity monitoring."),
+    (r"\bProtocolo de hidrata[cç][aã]o, selamento de fios e cust[oó]dia local-first\.?", "Hydration protocol, cuticle sealing, and local-first custody."),
+    (r"\bRegistro hist[oó]rico sem men[cç][aã]o a herpes simplex\.?", "Historical record without mention of herpes simplex."),
+    (r"\bcouro cabeludo\b", "scalp"),
+    (r"\bdensidade capilar\b", "follicular density"),
+    (r"\bhidrata[cç][aã]o\b", "hydration"),
+    (r"\blongevidade\b", "longevity"),
+    (r"\bproje[cç][aã]o\b", "projection"),
+    (r"\bselamento de fios\b", "cuticle sealing"),
+    (r"\bselamento\b", "sealing"),
+    (r"\bfios\b", "strands"),
+    (r"\bdiagn[oó]stico\b", "assessment"),
+    (r"\ban[aá]lise d[eé]rmica\b", "dermal analysis"),
+    (r"\brecomenda[cç][aã]o\b", "recommendation"),
+    (r"\bretorno financeiro\b", "financial return"),
+)
+
+
+def _remover_acentos_pt_en(texto: str) -> str:
+    """Garante que nenhum caractere acentuado do PT (como ã, ç, ó) vaze no modo EN."""
+    if not texto:
+        return ""
+    return texto.translate(_TABELA_ACENTOS_PT_EN)
+
+
+def _sanitizar_texto(texto: Any, idioma: Optional[str] = None) -> str:
     """Remove termos restritos (ex.: herpes) e normaliza espaços."""
     if texto is None:
         return ""
     limpo = str(texto)
-    limpo = re.sub(r"\bherpes(?:\s+simplex)?\b", "[registro sanitizado]", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"\bherpes(?:\s+simplex)?\b", "[sanitized record]", limpo, flags=re.IGNORECASE)
+    if _normalizar_idioma(idioma) == "EN":
+        limpo = _remover_acentos_pt_en(limpo)
     return limpo.strip()
 
 
-def _sanitizar_estrutura(dado: Any) -> Any:
+def _traduzir_para_en(texto: Any) -> str:
+    """Traduz expressões e termos comuns em PT para EN sem alterar o modo PT."""
+    valor = _sanitizar_texto(texto, idioma="EN")
+    if not valor:
+        return ""
+    resultado = valor
+    for padrao, subst in _MAPA_TRADUCAO_EN:
+        resultado = re.sub(padrao, subst, resultado, flags=re.IGNORECASE)
+    return _remover_acentos_pt_en(resultado).strip()
+
+
+def _sanitizar_estrutura(dado: Any, idioma: Optional[str] = None) -> Any:
     if isinstance(dado, dict):
-        return {k: _sanitizar_estrutura(v) for k, v in dado.items()}
+        return {k: _sanitizar_estrutura(v, idioma=idioma) for k, v in dado.items()}
     if isinstance(dado, list):
-        return [_sanitizar_estrutura(item) for item in dado]
+        return [_sanitizar_estrutura(item, idioma=idioma) for item in dado]
     if isinstance(dado, str):
-        return _sanitizar_texto(dado)
+        return _sanitizar_texto(dado, idioma=idioma)
     return dado
 
 
@@ -46,7 +104,13 @@ def _normalizar_idioma(lang: Optional[str]) -> str:
     return "EN" if codigo.startswith("EN") else "PT"
 
 
-def _desenhar_marca_dagua_3_faixas(canvas_obj: Any, largura: float, altura: float, cor_hex: str = "#046A38", texto: str = "THIERRY TECHNOLOGY CONCEPT GLOBAL") -> None:
+def _desenhar_marca_dagua_3_faixas(
+    canvas_obj: Any,
+    largura: float,
+    altura: float,
+    cor_hex: str = "#046A38",
+    texto: str = "THIERRY TECHNOLOGY CONCEPT GLOBAL",
+) -> None:
     """Desenha marca d'água diagonal de 3 faixas na cor especificada (#046A38)."""
     from reportlab.lib import colors
 
@@ -62,7 +126,6 @@ def _desenhar_marca_dagua_3_faixas(canvas_obj: Any, largura: float, altura: floa
     except Exception:
         pass
 
-    # 3 faixas diagonais distribuídas ao longo da página
     offsets_y = [altura * 0.24, altura * 0.50, altura * 0.76]
     for y_pos in offsets_y:
         canvas_obj.saveState()
@@ -104,24 +167,43 @@ class GeradorPDFSoberano:
 
     def _montar_secoes(self, idioma: str, anos_horizonte: int) -> List[tuple[str, str]]:
         if idioma == "EN":
+            cliente_en = _traduzir_para_en(self.nome_cliente)
+            empresa_en = _traduzir_para_en(self.company_name)
+            operador_en = _traduzir_para_en(self.operador)
+            segmento_en = _traduzir_para_en(self.market_segment)
+            oximetria_en = _traduzir_para_en(self.telemetria.get("oximetria", "98.6%"))
+            ritmo_en = _traduzir_para_en(self.telemetria.get("ritmo_diafragma", "14 RPM"))
+            diag_est = _traduzir_para_en(
+                self.telemetria.get("diagnostico_estrutural", "Preserved symmetry and stability.")
+            )
+            analise_derm = _traduzir_para_en(
+                self.telemetria.get("analise_dermica_hsv", "Stable hydration and chromatic uniformity.")
+            )
+            proj_temp = _traduzir_para_en(
+                self.telemetria.get("projecao_temporal", "Long-term ROI and continuity modeling.")
+            )
+            rec_tec = _traduzir_para_en(
+                self.telemetria.get("recomendacao_tecnica", "Local-first custody and structured follow-up.")
+            )
+
             return [
                 (
                     "1. Executive & Sovereign Overview",
-                    f"Prepared for {self.nome_cliente} under {self.company_name} "
-                    f"(Operator: {self.operador}). Segment: {self.market_segment}. "
+                    f"Prepared for {cliente_en} under {empresa_en} "
+                    f"(Operator: {operador_en}). Segment: {segmento_en}. "
                     f"Strategic modeling horizon: {anos_horizonte} years.",
                 ),
                 (
                     "2. Biometric & Optical Telemetry",
-                    f"Oximetry: {self.telemetria.get('oximetria', '98.6%')} | "
-                    f"Diaphragmatic rhythm: {self.telemetria.get('ritmo_diafragma', '14 RPM')}. "
-                    f"Structural assessment: {self.telemetria.get('diagnostico_estrutural', 'Preserved symmetry and stability.')} "
-                    f"Dermal/HSV profile: {self.telemetria.get('analise_dermica_hsv', 'Stable hydration and chromatic uniformity.')}",
+                    f"Oximetry: {oximetria_en} | "
+                    f"Diaphragmatic rhythm: {ritmo_en}. "
+                    f"Structural assessment: {diag_est} "
+                    f"Dermal/HSV profile: {analise_derm}",
                 ),
                 (
                     "3. Temporal Projection & Technical Protocol",
-                    f"Projection ({anos_horizonte}y): {self.telemetria.get('projecao_temporal', 'Long-term ROI and continuity modeling.')} "
-                    f"Recommended protocol: {self.telemetria.get('recomendacao_tecnica', 'Local-first custody and structured follow-up.')}",
+                    f"Projection ({anos_horizonte}y): {proj_temp} "
+                    f"Recommended protocol: {rec_tec}",
                 ),
             ]
 
@@ -174,25 +256,24 @@ class GeradorPDFSoberano:
 
             largura, altura = A4
             c = canvas.Canvas(destino, pagesize=A4)
-            c.setTitle(f"{self.company_name} - Modelagem ({idioma})")
-            c.setAuthor(self.operador)
+            c.setTitle(_sanitizar_texto(f"{self.company_name} - Modelagem ({idioma})", idioma=idioma))
+            c.setAuthor(_sanitizar_texto(self.operador, idioma=idioma))
 
             _desenhar_marca_dagua_3_faixas(
                 c,
                 largura=largura,
                 altura=altura,
                 cor_hex=self.cor_marca_dagua,
-                texto=self.company_name.upper(),
+                texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
             )
 
-            # Cabeçalho
             c.setFont("Helvetica-Bold", 15)
             titulo = (
                 f"{self.company_name} — MODELAGEM COMPUTACIONAL ({idioma})"
                 if idioma == "PT"
-                else f"{self.company_name} — COMPUTATIONAL MODELING ({idioma})"
+                else f"{self.company_name} - COMPUTATIONAL MODELING ({idioma})"
             )
-            c.drawString(48, altura - 56, _sanitizar_texto(titulo))
+            c.drawString(48, altura - 56, _sanitizar_texto(titulo, idioma=idioma))
 
             c.setFont("Helvetica", 9)
             subtitulo = (
@@ -200,16 +281,16 @@ class GeradorPDFSoberano:
                 if idioma == "PT"
                 else f"Holder: {self.nome_cliente} | Operator: {self.operador} | Issued: {carimbo}"
             )
-            c.drawString(48, altura - 74, _sanitizar_texto(subtitulo))
+            c.drawString(48, altura - 74, _sanitizar_texto(subtitulo, idioma=idioma))
 
             y = altura - 108
             for cabecalho, corpo in secoes:
                 c.setFont("Helvetica-Bold", 11)
-                c.drawString(48, y, _sanitizar_texto(cabecalho))
+                c.drawString(48, y, _sanitizar_texto(cabecalho, idioma=idioma))
                 y -= 16
 
                 c.setFont("Helvetica", 10)
-                palavras = _sanitizar_texto(corpo).split()
+                palavras = _sanitizar_texto(corpo, idioma=idioma).split()
                 linha_atual = ""
                 for palavra in palavras:
                     teste = f"{linha_atual} {palavra}".strip()
@@ -223,7 +304,7 @@ class GeradorPDFSoberano:
                                 largura=largura,
                                 altura=altura,
                                 cor_hex=self.cor_marca_dagua,
-                                texto=self.company_name.upper(),
+                                texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
                             )
                             y = altura - 60
                             c.setFont("Helvetica", 10)
@@ -239,7 +320,7 @@ class GeradorPDFSoberano:
                             largura=largura,
                             altura=altura,
                             cor_hex=self.cor_marca_dagua,
-                            texto=self.company_name.upper(),
+                            texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
                         )
                         y = altura - 60
                         c.setFont("Helvetica", 10)
@@ -250,9 +331,8 @@ class GeradorPDFSoberano:
             c.drawString(48, 42, f"SHA-256: {assinatura_hash}")
             c.save()
         except ImportError:
-            # Fallback PDF mínimo válido se reportlab não estiver instalado
             linhas_texto = [f"{self.company_name} ({idioma})"] + [f"{h}: {b}" for h, b in secoes]
-            conteudo_stream = "\n".join(_sanitizar_texto(x) for x in linhas_texto)
+            conteudo_stream = "\n".join(_sanitizar_texto(x, idioma=idioma) for x in linhas_texto)
             with open(destino, "wb") as f:
                 f.write(
                     b"%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"

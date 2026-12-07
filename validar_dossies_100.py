@@ -2,7 +2,7 @@
 """
 Compilador, Simulador e Validador Internacional — TTC Global
 Fluxo em 2 etapas:
-1. Diagnostica o que precisa ser feito, faz copia de seguranca e prepara cenario de simulacao.
+1. Diagnostica o que precisa ser feito e onde mexer, faz copia de seguranca e prepara cenario de simulacao.
 2. Aguarda seu OK no terminal (ou --ok) para aplicar e recompilar/auditar tudo ate 100%.
 """
 
@@ -14,7 +14,7 @@ import re
 import shutil
 import sys
 import time
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple, cast
 
 try:
     from pypdf import PdfReader, PdfWriter
@@ -106,6 +106,26 @@ def _cor_por_nota(valor: float) -> str:
         return Cor.AMARELO
     return Cor.VERMELHO
 
+
+TERMOS_DEMASIADOS: Tuple[str, ...] = (
+    "absoluto",
+    "absoluta",
+    "supremo",
+    "suprema",
+    "definitivo",
+    "definitiva",
+    "revolucionario",
+    "revolucionário",
+    "revolucionaria",
+    "revolucionária",
+    "incomparavel",
+    "incomparável",
+    "infalivel",
+    "infalível",
+    "milagroso",
+    "milagrosa",
+    "soberania absoluta",
+)
 
 TERMOS_PT_VAZANDO_EM_EN: Tuple[str, ...] = (
     "diagnostico", "diagnóstico", "projecao", "projeção",
@@ -252,6 +272,80 @@ SUBSTITUICOES_STREAM_EN: Tuple[Tuple[str, str], ...] = (
 )
 
 TERMOS_PROIBIDOS: Tuple[str, ...] = ("herpes", "simplex viral", "simplex virale")
+
+_CACHE_FONTE_POR_DOC: Dict[str, List[str]] = {}
+
+
+def _descobrir_arquivos_origem(chave_doc: str, trecho_pista: str = "") -> List[str]:
+    """Localiza rapidamente os arquivos .py que provavelmente geram o dossie ou contem o trecho."""
+    chave_up = (chave_doc or "").upper()
+    if chave_up in _CACHE_FONTE_POR_DOC:
+        return _CACHE_FONTE_POR_DOC[chave_up]
+
+    candidatos_nome: List[str] = []
+    if "TRICOLOGIA" in chave_up:
+        candidatos_nome.extend([
+            "core/tricologia_ultra_avancada.py",
+            "core/tricologia_dicionario.py",
+            "core/traducoes_ttc.py",
+            "core/gerador_dossies_master.py",
+        ])
+    elif "RETORNO" in chave_up or "ROI" in chave_up:
+        candidatos_nome.extend([
+            "core/retorno_financeiro.py",
+            "core/dicionario_retorno_financeiro.py",
+            "core/gerador_dossies_master.py",
+        ])
+    elif "CARTA" in chave_up:
+        candidatos_nome.extend([
+            "core/carta_internacional_engine.py",
+            "core/gerador_dossies_master.py",
+        ])
+    elif "CONTRATO" in chave_up:
+        candidatos_nome.extend([
+            "core/contrato_global_engine.py",
+            "core/gerador_dossies_master.py",
+        ])
+    else:
+        candidatos_nome.append("core/gerador_dossies_master.py")
+
+    encontrados: List[str] = []
+    for rel in candidatos_nome:
+        abs_p = os.path.join(ROOT_DIR, rel)
+        if os.path.isfile(abs_p) and rel not in encontrados:
+            encontrados.append(rel)
+
+    # Busca leve apenas nos candidatos (nunca varre o disco inteiro em loop)
+    pista_limpa = re.sub(r"^\.\.\.|\.\.\.$", "", trecho_pista or "").strip()
+    palavras_chave = [
+        w for w in re.findall(r"[A-Za-zÀ-ÿ0-9_]{4,}", pista_limpa)
+        if w.lower() not in {"pts", "modo", "trecho", "com", "para", "sem", "sob"}
+    ][:3]
+
+    if palavras_chave:
+        hits_diretos: List[str] = []
+        for rel in encontrados:
+            abs_p = os.path.join(ROOT_DIR, rel)
+            try:
+                with open(abs_p, "r", encoding="utf-8", errors="ignore") as f:
+                    conteudo = f.read().lower()
+                if all(pk.lower() in conteudo for pk in palavras_chave):
+                    hits_diretos.append(rel)
+            except Exception:
+                pass
+        if hits_diretos:
+            _CACHE_FONTE_POR_DOC[chave_up] = hits_diretos
+            return hits_diretos
+
+    _CACHE_FONTE_POR_DOC[chave_up] = encontrados
+    return encontrados
+
+
+def _formatar_onde_mexer(chave_doc: str, trecho_pista: str = "") -> str:
+    arquivos = _descobrir_arquivos_origem(chave_doc, trecho_pista)
+    if arquivos:
+        return f" | onde mexer: {', '.join(arquivos)}"
+    return ""
 
 
 def barra(valor: float, largura: int = 16) -> str:
@@ -472,14 +566,14 @@ def corrigir_pdf_en_pos_compilacao(caminho_pdf: str) -> bool:
         reader = PdfReader(caminho_pdf)
         if not reader.pages:
             return False
-        writer = PdfWriter()
+        writer = cast(Any, PdfWriter())
         houve_mudanca = False
 
         for page in reader.pages:
-            conteudo = page.get_contents()
+            conteudo: Any = page.get_contents()
             if _processar_objeto_conteudo(conteudo):
                 houve_mudanca = True
-            writer.add_page(page)
+            writer.add_page(cast(Any, page))
 
         if not houve_mudanca:
             return False
@@ -489,7 +583,8 @@ def corrigir_pdf_en_pos_compilacao(caminho_pdf: str) -> bool:
             writer.write(f_out)
         os.replace(tmp_path, caminho_pdf)
         return True
-    except Exception:
+    except Exception as exc:
+        print(f"  {Cor.AMARELO}[AVISO POS-FIX]{Cor.RESET} {os.path.basename(caminho_pdf)}: {exc}")
         return False
 
 
@@ -521,7 +616,27 @@ def compilar_internacional(idiomas: Tuple[str, ...] = ("PT", "EN"), force_rebuil
         )
 
 
-def _avaliar_naturalidade_en(texto: str) -> List[str]:
+def _avaliar_termos_demasiados(texto: str, idx_pag: int, chave_doc: str) -> Tuple[float, List[str]]:
+    penalidade = 0.0
+    acoes: List[str] = []
+    baixo = texto.lower()
+    vistos: Set[str] = set()
+
+    for termo in TERMOS_DEMASIADOS:
+        m = re.search(rf"\b{re.escape(termo)}\b", baixo)
+        if m and termo not in vistos:
+            vistos.add(termo)
+            ctx = _trecho_contexto(texto, m.start(), m.end())
+            penalidade += 5.0
+            acoes.append(
+                f"Pag. {idx_pag}: calibrar termo demasiado/inflado '{termo}' para tom tecnico sobrio "
+                f"| trecho: {ctx}{_formatar_onde_mexer(chave_doc, ctx)}"
+            )
+
+    return penalidade, acoes
+
+
+def _avaliar_naturalidade_en(texto: str, chave_doc: str, idx_pag: int) -> List[str]:
     achados: List[str] = []
     baixo = texto.lower()
 
@@ -530,7 +645,8 @@ def _avaliar_naturalidade_en(texto: str) -> List[str]:
         if m:
             ctx = _trecho_contexto(texto, m.start(), m.end())
             achados.append(
-                f"Substituir expressao literal '{expr}' por termo executivo em EN | trecho: {ctx}"
+                f"Pag. {idx_pag} [EN]: substituir expressao literal '{expr}' por termo executivo em EN "
+                f"| trecho: {ctx}{_formatar_onde_mexer(chave_doc, ctx)}"
             )
 
     matches_acentos = list(re.finditer(r"[ãõçáéíóúâêôà]", baixo))
@@ -539,7 +655,8 @@ def _avaliar_naturalidade_en(texto: str) -> List[str]:
         m0 = matches_acentos[0]
         ctx = _trecho_contexto(texto, m0.start(), m0.end())
         achados.append(
-            f"Acentos no modo EN [{chars_unicos}] ({len(matches_acentos)}x) | trecho: {ctx}"
+            f"Pag. {idx_pag} [EN]: acentos no modo EN [{chars_unicos}] ({len(matches_acentos)}x) "
+            f"| trecho: {ctx}{_formatar_onde_mexer(chave_doc, ctx)}"
         )
 
     palavras_pt_encontradas: List[str] = []
@@ -554,7 +671,8 @@ def _avaliar_naturalidade_en(texto: str) -> List[str]:
     if palavras_pt_encontradas:
         lista_pt = ", ".join(sorted(set(palavras_pt_encontradas)))
         achados.append(
-            f"Palavras em PT no modo EN [{lista_pt}] | trecho: {primeiro_ctx}"
+            f"Pag. {idx_pag} [EN]: palavras em PT no modo EN [{lista_pt}] "
+            f"| trecho: {primeiro_ctx}{_formatar_onde_mexer(chave_doc, primeiro_ctx)}"
         )
 
     return achados
@@ -591,7 +709,6 @@ def auditar_pdf_metricas(
     lang: str,
     chave_doc: str = "",
 ) -> Tuple[Dict[str, float], List[str], Dict[str, Any]]:
-    _ = chave_doc
     metricas: Dict[str, float] = {
         "idioma": 100.0,
         "visual": 100.0,
@@ -644,12 +761,24 @@ def auditar_pdf_metricas(
 
         if "##" in texto_limpo or "**" in texto_limpo:
             metricas["conformidade"] = float(metricas["conformidade"]) - 15.0
-            acoes.append(f"Pag. {idx}: limpar sintaxe Markdown crua ('##' ou '**').")
+            acoes.append(
+                f"Pag. {idx}: limpar sintaxe Markdown crua ('##' ou '**'){_formatar_onde_mexer(chave_doc)}"
+            )
 
         for proibido in TERMOS_PROIBIDOS:
-            if proibido in baixo:
+            m_p = re.search(rf"\b{re.escape(proibido)}\b", baixo)
+            if m_p:
+                ctx_p = _trecho_contexto(texto_limpo, m_p.start(), m_p.end())
                 metricas["conformidade"] = float(metricas["conformidade"]) - 35.0
-                acoes.append(f"Pag. {idx}: remover termo bloqueado '{proibido}'.")
+                acoes.append(
+                    f"Pag. {idx}: remover termo bloqueado '{proibido}' | trecho: {ctx_p}"
+                    f"{_formatar_onde_mexer(chave_doc, ctx_p)}"
+                )
+
+        pen_exagero, acoes_exagero = _avaliar_termos_demasiados(texto_limpo, idx, chave_doc)
+        if pen_exagero > 0:
+            metricas["conformidade"] = float(metricas["conformidade"]) - pen_exagero
+            acoes.extend(acoes_exagero)
 
         if idioma == "EN":
             vazamentos_detalhados: List[str] = []
@@ -669,15 +798,15 @@ def auditar_pdf_metricas(
                 metricas["idioma"] = float(metricas["idioma"]) - penalidade_pt
                 acoes.append(
                     f"Pag. {idx} [EN]: traduzir termos PT -> {', '.join(sorted(set(vazamentos_detalhados)))} "
-                    f"| trecho: {primeiro_vazamento_ctx}"
+                    f"| trecho: {primeiro_vazamento_ctx}{_formatar_onde_mexer(chave_doc, primeiro_vazamento_ctx)}"
                 )
 
-            for nota_en in _avaliar_naturalidade_en(texto_limpo):
+            for nota_en in _avaliar_naturalidade_en(texto_limpo, chave_doc, idx):
                 chave_alerta = f"{idx}:{nota_en}"
                 if chave_alerta not in alertas_en_vistos:
                     alertas_en_vistos.add(chave_alerta)
                     metricas["idioma"] = float(metricas["idioma"]) - 15.0
-                    acoes.append(f"Pag. {idx} [EN]: {nota_en}.")
+                    acoes.append(f"{nota_en}.")
 
     resumo_veracidade["chars_total"] = total_chars
     resumo_veracidade["marca_agua_ok"] = True
@@ -753,6 +882,7 @@ def _exibir_relatorio_auditoria(
                 "lang": lang,
                 "chave": chave,
                 "arquivo": os.path.abspath(caminho),
+                "arquivos_origem_sugeridos": _descobrir_arquivos_origem(chave),
                 "score_atual": total_doc,
                 "acoes": acoes,
             })
@@ -763,6 +893,13 @@ def _exibir_relatorio_auditoria(
     for pilar, vals in media_pilares.items():
         avg: float = (sum(vals) / float(len(vals))) if vals else 0.0
         print(f"  {pilar.replace('_', ' ').title():14s}: {barra(avg)}")
+
+    if itens_pendentes:
+        print(f"{Cor.AMARELO}" + "-" * 78 + f"{Cor.RESET}")
+        print(f"  {Cor.AMARELO}{Cor.BOLD}ONDE MEXER ANTES DE RECOMPILAR:{Cor.RESET}")
+        for item in itens_pendentes:
+            origens = ", ".join(item.get("arquivos_origem_sugeridos") or []) or "verificar motor do dossie"
+            print(f"  - [{item['lang']}] {item['chave']} ({item['score_atual']}%) -> {origens}")
 
     score_final: float = (sum(scores_gerais) / float(len(scores_gerais))) if scores_gerais else 0.0
     cor_final = _cor_por_nota(score_final)

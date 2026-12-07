@@ -14,7 +14,7 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 Módulo Unificado: monaco_modelagem_engine.py
 System: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.6.3 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinâmico & A4 Harmonizado)
+Versão: 6.6.4 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinâmico & A4 Harmonizado)
 Descrição: Motor unificado formatado no Padrão Executive Platinum (Fundo Claro / Clean),
            bordas douradas, métricas numéricas, quatro gráficos vetoriais distintos com linha pontilhada,
            projeção dinâmica a partir do momento do pedido (ex.: 3 meses, 5, 10 ou 15 anos) e laudo estruturado.
@@ -67,7 +67,7 @@ _REGEX_PROIBIDOS = re.compile(
     flags=re.IGNORECASE,
 )
 
-_MAPA_EN = (
+_MAPA_EN: Tuple[Tuple[str, str], ...] = (
     (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
     (r"\ban[aá]lise de lideran[cç]a facial e elite tier-1\b", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
     (r"\ban[aá]lise d[eé]rmica\b", "dermal analysis"),
@@ -81,6 +81,7 @@ _MAPA_EN = (
     (r"\brecomenda[çc][õo]es\b", "recommendations"),
     (r"\brecomenda[çc][ãa]o\b", "recommendation"),
     (r"\bcouro cabeludo\b", "scalp tissue"),
+    (r"\bcabeludo\b", "scalp"),
     (r"\bqueda capilar\b", "hair shedding"),
     (r"\bdensidade capilar\b", "follicular density"),
     (r"\bselamento de fios\b", "cuticle sealing"),
@@ -98,6 +99,7 @@ _MAPA_EN = (
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
     (r"\befl[úu]vio\b", "effluvium"),
+    (r"\bfinanceiro\b", "financial"),
     (r"\blicen[cç]a\b", "license"),
     (r"\blicenciamento\b", "licensing"),
     (r"\ban[aá]lise\b", "analysis"),
@@ -120,6 +122,7 @@ _MAPA_EN = (
     (r"\bpelas\b", "by"),
     (r"\baos\b", "to"),
     (r"\bao\b", "to"),
+    (r"\b[àa]s\b", "at"),
     (r"\banos\b", "years"),
     (r"\bano\b", "year"),
     (r"\bmeses\b", "months"),
@@ -147,15 +150,15 @@ def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
 
     if str(lang or "PT").strip().upper().startswith("EN"):
         for padrao, substituto in _MAPA_EN:
-            def _repl(match: re.Match) -> str:
+            def _repl(match: re.Match, sub: str = substituto, base_txt: str = limpo) -> str:
                 orig = match.group(0)
-                if re.search(rf"\b{re.escape(orig)}\.py\b", limpo, flags=re.IGNORECASE):
+                if re.search(rf"\b{re.escape(orig)}\.py\b", base_txt, flags=re.IGNORECASE):
                     return orig
                 if orig.isupper():
-                    return substituto.upper()
+                    return sub.upper()
                 if orig and orig[0].isupper():
-                    return substituto[0].upper() + substituto[1:]
-                return substituto
+                    return sub[0].upper() + sub[1:]
+                return sub
             limpo = re.sub(padrao, _repl, limpo, flags=re.IGNORECASE)
         limpo = _remover_acentos(limpo)
 
@@ -467,10 +470,10 @@ def _criar_grafico_03_governanca(fator: float, lang: str) -> Drawing:
 
         w_val = max(6.0, (val / 100.0) * barra_max_w)
         cor_f = colors.HexColor("#065F46") if eh_protecao else colors.HexColor("#B89B5E")
-        barra = cast(Any, Line(x_bar, y_row + 3.5, x_bar + w_val, y_row + 3.5))
-        barra.strokeColor = cor_f
-        barra.strokeWidth = 4.2
-        drawing.add(barra)
+        barra_linha = cast(Any, Line(x_bar, y_row + 3.5, x_bar + w_val, y_row + 3.5))
+        barra_linha.strokeColor = cor_f
+        barra_linha.strokeWidth = 4.2
+        drawing.add(barra_linha)
 
         no = cast(Any, Circle(x_bar + w_val, y_row + 3.5, 1.8))
         no.fillColor = colors.HexColor("#FFFFFF")
@@ -530,10 +533,10 @@ def _criar_grafico_04_custodia(fator: float, anos_efetivos: float, lang: str) ->
 
         w_val = max(6.0, (val / 100.0) * barra_max_w)
         cor_f = colors.HexColor("#065F46") if eh_protecao else colors.HexColor("#B89B5E")
-        barra = cast(Any, Line(x_bar, y_row + 2.8, x_bar + w_val, y_row + 2.8))
-        barra.strokeColor = cor_f
-        barra.strokeWidth = 3.4
-        drawing.add(barra)
+        barra_linha = cast(Any, Line(x_bar, y_row + 2.8, x_bar + w_val, y_row + 2.8))
+        barra_linha.strokeColor = cor_f
+        barra_linha.strokeWidth = 3.4
+        drawing.add(barra_linha)
 
         no = cast(Any, Circle(x_bar + w_val, y_row + 2.8, 1.6))
         no.fillColor = colors.HexColor("#FFFFFF")
@@ -568,7 +571,7 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "sumario_status": "<b>STATUS</b>",
         "sumario_texto": (
             "Este laudo consolida a varredura vetorial tridimensional, a valuation de ativos biogenéticos e o <b>Arcabouço Legal de Proteção de Propriedade Intelectual</b> "
-            "da <b>{company}</b> (horizonte dinâmico de <b>{horizon_texto}</b> a partir da emissão). O protocolo assegura a blindagem jurídica absoluta de dados biológicos, "
+            "da <b>{company}</b> (horizonte dinâmico de <b>{horizon_texto}</b> a partir da emissão). O protocolo assegura a blindagem jurídica integral de dados biológicos, "
             "algoritmos computacionais proprietários e registros institucionais via e-INPI sob governança soberana UHNW."
         ),
         "kpi_titulo": "<b>MÉTRICAS COMPUTACIONAIS CONSOLIDADAS (KPIs)</b>",
@@ -701,6 +704,14 @@ if ROOT_DIR not in sys.path:
     sys.path.insert(0, ROOT_DIR)
 
 
+def _formatar_data_emissao(lang: str) -> str:
+    is_en = str(lang or "PT").strip().upper().startswith("EN")
+    agora = datetime.datetime.now()
+    if is_en:
+        return agora.strftime("%d/%m/%Y at %H:%M:%S UTC")
+    return agora.strftime("%d/%m/%Y às %H:%M:%S UTC")
+
+
 class C2MonacoModelingEngine:
     def __init__(
         self,
@@ -746,7 +757,7 @@ class C2MonacoModelingEngine:
         self.horizon: int = int(round(self.horizon_info["anos_efetivos"])) if not self.horizon_info["eh_meses"] else int(self.horizon_info["meses"])
         self.operador: str = operador
 
-        self.emissao: str = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S UTC")
+        self.emissao: str = _formatar_data_emissao(self.lang)
 
         if any(keyword in market_segment.lower() for keyword in ["tecnologia", "varejo", "alimentos", "inovação", "financeiro"]):
             self.fator_degradacao: float = 1.25
@@ -763,6 +774,7 @@ class C2MonacoModelingEngine:
             if self.horizon_info["eh_meses"]
             else int(round(self.horizon_info["anos_efetivos"]))
         )
+        self.emissao = _formatar_data_emissao(self.lang)
 
     def calcular_geometria_espacial_3d(self) -> Dict[str, Any]:
         pontos_malha = 468
@@ -848,6 +860,7 @@ class C2MonacoModelingEngine:
         largura_util = A4[0] - (2 * margem_x)
 
         def desenhar_fundo_monaco(canvas, doc):
+            _ = doc
             titulo_wm = _sanitizar_texto_monaco(txt["marca_agua"], self.lang)
             subtitulo_wm = _sanitizar_texto_monaco(txt["marca_agua_sub"], self.lang)
             cor_hex = str(getattr(self, "cor_marca_dagua", "#046A38") or "#046A38").strip()
@@ -896,7 +909,7 @@ class C2MonacoModelingEngine:
         if pasta_destino:
             os.makedirs(pasta_destino, exist_ok=True)
 
-        self.emissao = datetime.datetime.now().strftime("%d/%m/%Y às %H:%M:%S UTC")
+        self.emissao = _formatar_data_emissao(self.lang)
         calc = self.calcular_geometria_espacial_3d()
 
         temp_amb = _sanitizar_texto_monaco(str(self.telemetria.get("temperatura_ambiente", "28.5 C")), self.lang)
