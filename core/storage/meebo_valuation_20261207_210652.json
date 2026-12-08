@@ -1,0 +1,268 @@
+{
+  "motor": "meebo_deep_valuation_engine.py",
+  "gerado_em": "07/12/2026 21:06:52",
+  "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
+  "origem_config": "config_pagamentos.py + legal/licenca.py",
+  "arquivos_auditados": 1367,
+  "linhas_uteis": 342945,
+  "horas_engenharia": 9798,
+  "indice_inovacao_pct": 100.0,
+  "multiplicador_inovacao": 4.2,
+  "regra_licenciamento": {
+    "vagas_globais": 10,
+    "nos_por_vaga": 1,
+    "raio_exclusividade_km": 100,
+    "vigencia_meses": 12,
+    "origem_config": "config_pagamentos.py + legal/licenca.py",
+    "no_desconta_vaga_extra": false,
+    "mantem_valor_unitario_ajustado_praca_pib": true,
+    "consolidado_e_caixa_fechado": false,
+    "conversao_cambial_indicativa": true,
+    "resumo_explicito": "1 licença = 1 vaga (das 10 no mundo) = 1 nó. Ativar o nó não desconta vaga extra das 10. Cada nova licença mantém o valor unitário ajustado pela praça/PIB (EUR ou USD)."
+  },
+  "leituras_separadas": {
+    "valor_1_licenca_vaga_na_praca": {
+      "descricao": "Preço de 1 licença/vaga ajustado por praça/PIB (EUR ou USD; base referência exibida abaixo)",
+      "base_referencia_usd": 1000000.0,
+      "base_referencia_eur": 999999.0,
+      "base_referencia_brl": 999999.0
+    },
+    "total_base_10_vagas": {
+      "descricao": "Soma de referência das 10 vagas globais na base unitária (não é preço de 1 licença única)",
+      "usd": 10000000.0,
+      "eur": 9999990.0,
+      "brl": 9999990.0
+    },
+    "valuation_por_inovacao": {
+      "descricao": "Parcela de valuation atribuída à engenharia e inovação auditada no código",
+      "usd": 10287900.0,
+      "eur": 9464868.0,
+      "brl": 57817998.0
+    },
+    "consolidado_ponderado": {
+      "descricao": "Leitura analítica ponderada (60% inovação + 40% base das 10 vagas) — conversão cambial indicativa, não é caixa fechado",
+      "usd": 10172740.0,
+      "eur": 9358920.8,
+      "brl": 57170798.8
+    }
+  },
+  "custo_base_engenharia_usd": 2449500.0,
+  "total_base_10_vagas_usd": 10000000.0,
+  "total_base_10_vagas_eur": 9999990.0,
+  "total_base_10_vagas_brl": 9999990.0,
+  "valuation_inovacao_usd": 10287900.0,
+  "valuation_inovacao_eur": 9464868.0,
+  "valuation_inovacao_brl": 57817998.0,
+  "consolidado_ponderado_usd": 10172740.0,
+  "consolidado_ponderado_eur": 9358920.8,
+  "consolidado_ponderado_brl": 57170798.8,
+  "criterios": [
+    {
+      "chave": "licenciamento_escassez_geofence",
+      "titulo": "Licenciamento Soberano, Escassez (10 Vagas) & Geofence (100 km)",
+      "peso": 1.25,
+      "evidencias": 56,
+      "validado": true
+    },
+    {
+      "chave": "seguranca_criptografia_integridade",
+      "titulo": "Segurança, Integridade Criptográfica & Zero-Trust",
+      "peso": 1.2,
+      "evidencias": 5020,
+      "validado": true
+    },
+    {
+      "chave": "biometria_visagismo_3d",
+      "titulo": "Biometria, Malha 3D & Visagismo Computacional",
+      "peso": 1.25,
+      "evidencias": 5043,
+      "validado": true
+    },
+    {
+      "chave": "telemetria_tricologia_clinica",
+      "titulo": "Telemetria Optical/rPPG & Tricologia Avançada",
+      "peso": 1.15,
+      "evidencias": 4267,
+      "validado": true
+    },
+    {
+      "chave": "dossies_automacao_cobranca",
+      "titulo": "Geração de Dossiês/Contratos & Gateway de Cobrança",
+      "peso": 1.15,
+      "evidencias": 10666,
+      "validado": true
+    }
+  ],
+  "tabela_17_pracas": [
+    {
+      "codigo": "MC",
+      "praca": "Mônaco",
+      "moeda": "EUR",
+      "pib_per_capita_usd": 240000.0,
+      "fator_pib": 4.8,
+      "valor_ajustado_moeda": 4799995.2,
+      "equivalente_usd": 5217386.09,
+      "cotacao_estimada": true
+    },
+    {
+      "codigo": "LU",
+      "praca": "Luxemburgo",
+      "moeda": "EUR",
+      "pib_per_capita_usd": 135000.0,
+      "fator_pib": 2.7,
+      "valor_ajustado_moeda": 2699997.3,
+      "equivalente_usd": 2934779.67,
+      "cotacao_estimada": true
+    },
+    {
+      "codigo": "CH",
+      "praca": "Suíça (Zurique / Genebra)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 100000.0,
+      "fator_pib": 2.0,
+      "valor_ajustado_moeda": 1999998.0,
+      "equivalente_usd": 1999998.0,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "NO",
+      "praca": "Noruega",
+      "moeda": "USD",
+      "pib_per_capita_usd": 88000.0,
+      "fator_pib": 1.76,
+      "valor_ajustado_moeda": 1759998.24,
+      "equivalente_usd": 1759998.24,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "SG",
+      "praca": "Singapura",
+      "moeda": "USD",
+      "pib_per_capita_usd": 88000.0,
+      "fator_pib": 1.76,
+      "valor_ajustado_moeda": 1759998.24,
+      "equivalente_usd": 1759998.24,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "US",
+      "praca": "Estados Unidos (NY / NJ)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 85000.0,
+      "fator_pib": 1.7,
+      "valor_ajustado_moeda": 1699998.3,
+      "equivalente_usd": 1699998.3,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "QA",
+      "praca": "Catar (Doha)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 80000.0,
+      "fator_pib": 1.6,
+      "valor_ajustado_moeda": 1599998.4,
+      "equivalente_usd": 1599998.4,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "HK",
+      "praca": "Hong Kong",
+      "moeda": "USD",
+      "pib_per_capita_usd": 54000.0,
+      "fator_pib": 1.08,
+      "valor_ajustado_moeda": 1079998.92,
+      "equivalente_usd": 1079998.92,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "AE",
+      "praca": "Emirados Árabes (Dubai)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 53000.0,
+      "fator_pib": 1.06,
+      "valor_ajustado_moeda": 1059998.94,
+      "equivalente_usd": 1059998.94,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "DE",
+      "praca": "Alemanha (Frankfurt)",
+      "moeda": "EUR",
+      "pib_per_capita_usd": 54000.0,
+      "fator_pib": 1.08,
+      "valor_ajustado_moeda": 1079998.92,
+      "equivalente_usd": 1173911.87,
+      "cotacao_estimada": true
+    },
+    {
+      "codigo": "UK",
+      "praca": "Reino Unido (Londres)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 51000.0,
+      "fator_pib": 1.02,
+      "valor_ajustado_moeda": 1019998.98,
+      "equivalente_usd": 1019998.98,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "AU",
+      "praca": "Austrália (Sydney)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 65000.0,
+      "fator_pib": 1.3,
+      "valor_ajustado_moeda": 1299998.7,
+      "equivalente_usd": 1299998.7,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "EU",
+      "praca": "União Europeia (Hub Euro)",
+      "moeda": "EUR",
+      "pib_per_capita_usd": 44000.0,
+      "fator_pib": 1.0,
+      "valor_ajustado_moeda": 999999.0,
+      "equivalente_usd": 1086955.43,
+      "cotacao_estimada": true
+    },
+    {
+      "codigo": "FR",
+      "praca": "França (Paris)",
+      "moeda": "EUR",
+      "pib_per_capita_usd": 46000.0,
+      "fator_pib": 1.0,
+      "valor_ajustado_moeda": 999999.0,
+      "equivalente_usd": 1086955.43,
+      "cotacao_estimada": true
+    },
+    {
+      "codigo": "KR",
+      "praca": "Coreia do Sul (Seul)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 36000.0,
+      "fator_pib": 1.0,
+      "valor_ajustado_moeda": 999999.0,
+      "equivalente_usd": 999999.0,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "JP",
+      "praca": "Japão (Tóquio)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 34000.0,
+      "fator_pib": 1.0,
+      "valor_ajustado_moeda": 999999.0,
+      "equivalente_usd": 999999.0,
+      "cotacao_estimada": false
+    },
+    {
+      "codigo": "BR",
+      "praca": "Brasil (São Paulo)",
+      "moeda": "USD",
+      "pib_per_capita_usd": 11000.0,
+      "fator_pib": 1.0,
+      "valor_ajustado_moeda": 999999.0,
+      "equivalente_usd": 999999.0,
+      "cotacao_estimada": false
+    }
+  ]
+}

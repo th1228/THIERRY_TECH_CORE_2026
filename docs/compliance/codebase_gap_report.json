@@ -1,0 +1,343 @@
+{
+  "generated_at_utc": "2026-12-08T00:58:38.607786+00:00",
+  "scanned_files_count": 1130,
+  "total_unique_paths_checked": 12,
+  "present_count": 12,
+  "missing_count": 0,
+  "ja_tem_no_codigo": [
+    {
+      "path": "/health",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 5,
+      "coordinates": [
+        {
+          "file": "backups_video_local/20261203_212929/main.py",
+          "line": 785,
+          "snippet": "print(f\"{CYAN}  HEALTH CHECK      : http://{ip_rede}:{TTC_PORT}/api/v1/health{RESET}\")"
+        },
+        {
+          "file": "backups_video_local/20261203_212929/main.py",
+          "line": 894,
+          "snippet": "@app.get(\"/api/v1/health\")"
+        },
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 45,
+          "snippet": "\"/health\","
+        },
+        {
+          "file": "main.py",
+          "line": 801,
+          "snippet": "print(f\"{CYAN}  HEALTH CHECK      : http://{ip_rede}:{TTC_PORT}/api/v1/health{RESET}\")"
+        },
+        {
+          "file": "main.py",
+          "line": 910,
+          "snippet": "@app.get(\"/api/v1/health\")"
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/jurisdiction/resolve",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 46,
+          "snippet": "\"/api/v1/jurisdiction/resolve\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/consent/record",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 47,
+          "snippet": "\"/api/v1/consent/record\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/trichology/assessment",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 48,
+          "snippet": "\"/api/v1/trichology/assessment\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/telemedicine/session",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 49,
+          "snippet": "\"/api/v1/telemedicine/session\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/billing/checkout",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 50,
+          "snippet": "\"/api/v1/billing/checkout\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/audit/integrity",
+      "required_by_cities_count": 17,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "Nova York (Estados Unidos)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 51,
+          "snippet": "\"/api/v1/audit/integrity\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/interop/fhir/export-ready",
+      "required_by_cities_count": 14,
+      "required_by_cities": [
+        "São Luís (Brasil)",
+        "São Paulo (Brasil)",
+        "Rio de Janeiro (Brasil)",
+        "Monte Carlo (Mônaco)",
+        "Frankfurt (Alemanha)",
+        "Paris (França)",
+        "Londres (Reino Unido)",
+        "Lisboa (Portugal)",
+        "New Jersey (Estados Unidos)",
+        "Miami (Estados Unidos)",
+        "Seul (Coreia do Sul)",
+        "Tóquio (Japão)",
+        "Singapura (Cingapura)",
+        "Cidade do México (México)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 62,
+          "snippet": "paths.append(\"/api/v1/interop/fhir/export-ready\")"
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/interop/fhir/metadata",
+      "required_by_cities_count": 3,
+      "required_by_cities": [
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Nova York (Estados Unidos)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 56,
+          "snippet": "\"/api/v1/interop/fhir/metadata\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/interop/fhir/Patient",
+      "required_by_cities_count": 3,
+      "required_by_cities": [
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Nova York (Estados Unidos)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 57,
+          "snippet": "\"/api/v1/interop/fhir/Patient\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/interop/fhir/Observation",
+      "required_by_cities_count": 3,
+      "required_by_cities": [
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Nova York (Estados Unidos)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 58,
+          "snippet": "\"/api/v1/interop/fhir/Observation\","
+        }
+      ]
+    },
+    {
+      "path": "/api/v1/interop/hl7/ingest",
+      "required_by_cities_count": 3,
+      "required_by_cities": [
+        "Dubai (Emirados Árabes Unidos)",
+        "Abu Dhabi (Emirados Árabes Unidos)",
+        "Nova York (Estados Unidos)"
+      ],
+      "occurrences_count": 1,
+      "coordinates": [
+        {
+          "file": "core/audit_17_cites.py",
+          "line": 59,
+          "snippet": "\"/api/v1/interop/hl7/ingest\","
+        }
+      ]
+    }
+  ],
+  "nao_tem_no_codigo": []
+}

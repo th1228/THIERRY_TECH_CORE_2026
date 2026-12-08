@@ -2,16 +2,15 @@
 """
 Módulo: contrato_global_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 22.19.4 - Global Executive Platinum Edition (Bilingue Blindado PT/EN)
+Versão: 22.21.0 - Global Executive Platinum Edition (Bilingue PT/EN)
 Descrição: Motor mestre de contrato jurídico com EULA na abertura,
-           cláusulas fluidas em PT/EN, respiro visual aprimorado e cartões
-           aplicados estritamente nos componentes tabulares.
+           identificação de titularidade/marca, separação B2B vs. consentimento
+           do usuário final, delimitação de escopo (estética/tricologia vs.
+           telemedicina/FHIR/HL7), governança de dados/retenção e emissão em PDF PT/EN.
 """
 
 import hashlib
 import os
-import re
-import unicodedata
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
@@ -32,7 +31,13 @@ from reportlab.platypus import (
     TableStyle,
 )
 
+TITULAR_RESPONSAVEL: str = "Genilson Rodrigues"
+ALIAS_PROFISSIONAL: str = "Thiêrry"
 LICENCIANTE_OFICIAL: str = "THIERRY TECHNOLOGY CONCEPT GLOBAL"
+LICENCIANTE_ASSINATURA: str = (
+    "Thierry Technology Concept Global (TCC Global) — "
+    "Titular/Responsável: Genilson Rodrigues (Marca/Alias: Thiêrry)"
+)
 PLACEHOLDER_LICENCIADO: str = "[A PREENCHER — NOME / RAZÃO SOCIAL DO LICENCIADO]"
 
 COR_ESMERALDA = colors.HexColor("#046A38")
@@ -42,86 +47,28 @@ COR_ZEBRADO = colors.HexColor("#FAFDFB")
 COR_TEXTO = colors.HexColor("#1E1E1E")
 COR_CINZA_MUTED = colors.HexColor("#555555")
 
-_MAPA_EN_CONTRATO: Tuple[Tuple[str, str], ...] = (
-    (r"\bdiagn[óo]sticos\b", "assessments"),
-    (r"\bdiagn[óo]stico\b", "assessment"),
-    (r"\bproje[çc][ãa]o\b", "projection"),
-    (r"\bproje[çc][õo]es\b", "projections"),
-    (r"\brecomenda[çc][õo]es\b", "recommendations"),
-    (r"\brecomenda[çc][ãa]o\b", "recommendation"),
-    (r"\bcouro cabeludo\b", "scalp tissue"),
-    (r"\bqueda capilar\b", "hair shedding"),
-    (r"\bdensidade capilar\b", "follicular density"),
-    (r"\bselamento de fios\b", "cuticle sealing"),
-    (r"\bhidrata[çc][ãa]o\b", "hydration"),
-    (r"\brefra[çc][ãa]o\b", "refraction"),
-    (r"\bancoragem\b", "anchoring"),
-    (r"\blongevidades\b", "longevities"),
-    (r"\blongevidade\b", "longevity"),
-    (r"\bdensidade\b", "density"),
-    (r"\bor[çc]amento\b", "budget"),
-    (r"\bpatrim[ôo]nio\b", "equity"),
-    (r"\brelat[óo]rio\b", "report"),
-    (r"\bt[íi]tular\b", "holder"),
-    (r"\bemiss[ãa]o\b", "issuance"),
-    (r"\bcapilar\b", "hair"),
-    (r"\bfios\b", "strands"),
-    (r"\befl[úu]vio\b", "effluvium"),
-    (r"\balopecia\b", "alopecia"),
-    (r"\blinhas\b", "lines"),
-    (r"\blinha\b", "line"),
-    (r"\ban[áa]lises\b", "analyses"),
-    (r"\ban[áa]lise\b", "analysis"),
-    (r"\bd[eé]rmica\b", "dermal"),
-    (r"\blicenciamento\b", "licensing"),
-    (r"\blicen[çc]a\b", "license"),
-    (r"\bpara\b", "for"),
-    (r"\bcom\b", "with"),
-    (r"\bsem\b", "without"),
-    (r"\bsob\b", "under"),
-    (r"\bcontra\b", "against"),
-    (r"\bentre\b", "between"),
-    (r"\bdos\b", "of"),
-    (r"\bdas\b", "of"),
-    (r"\bpelos\b", "by"),
-    (r"\bpelas\b", "by"),
-    (r"\bpelo\b", "by"),
-    (r"\bpela\b", "by"),
-    (r"\baos\b", "to"),
-    (r"\bao\b", "to"),
-    (r"\b\u00e0s\b", "at"),
-)
+IGNORED_DIRS = {
+    ".git",
+    ".hg",
+    ".svn",
+    "__pycache__",
+    ".venv",
+    "venv",
+    "env",
+    ".vscode",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    "dist",
+    "build",
+}
+IGNORED_PREFIXES = ("_", "backups_")
 
 
-def _remover_acentos(texto: str) -> str:
-    nfkd = unicodedata.normalize("NFKD", texto)
-    sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
-    return str(sem_acento.replace("°", ""))
-
-
-def _limpar_texto_contrato(texto: Any, lang: str = "PT", preservar_py: bool = True) -> str:
+def _formatar_texto(texto: Any, _lang: str = "PT") -> str:
     if texto is None:
         return ""
-    s: str = texto if isinstance(texto, str) else str(texto)
-    if not s.strip():
-        return ""
-
-    if str(lang or "PT").strip().upper().startswith("EN"):
-        for padrao, substituto in _MAPA_EN_CONTRATO:
-            def _repl(match: re.Match[str], _sub: str = substituto, _src: str = s) -> str:
-                orig: str = match.group(0)
-                if preservar_py and re.search(rf"\b{re.escape(orig)}\.py\b", _src, flags=re.IGNORECASE):
-                    return orig
-                if orig.isupper():
-                    return _sub.upper()
-                if orig and orig[0].isupper():
-                    return _sub[0].upper() + _sub[1:]
-                return _sub
-
-            s = re.sub(padrao, _repl, s, flags=re.IGNORECASE)
-        s = _remover_acentos(s)
-
-    return s
+    return texto if isinstance(texto, str) else str(texto)
 
 
 # =====================================================================
@@ -130,159 +77,210 @@ def _limpar_texto_contrato(texto: Any, lang: str = "PT", preservar_py: bool = Tr
 TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
     "PT": {
         "marca_agua": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
-        "marca_agua_sub": "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •",
-        "rodape_lei": "CONFORMIDADE TÉCNICA APEX • THIERRY TECHNOLOGY CONCEPT GLOBAL • LGPD / GDPR",
+        "marca_agua_sub": "• ANÁLISE DE LIDERANÇA FACIAL, TRICOLOGIA E ELITE TIER-1 •",
+        "rodape_lei": "CONFORMIDADE TÉCNICA APEX • THIERRY TECHNOLOGY CONCEPT GLOBAL • LGPD / GDPR / APDP",
         "rodape_folha": "Folha {pagina} de {total} • SHA-256 SECURED",
         "titulo_contrato": "THIERRY TECHNOLOGY CONCEPT GLOBAL — CONTRATO GLOBAL & DOSSIÊ SOBERANO",
         "sub_contrato": "INTERNATIONAL LICENSING & APEX TECHNICAL COMPLIANCE AGREEMENT",
         "eula_titulo": "CONTRATO GLOBAL DE LICENÇA DE USUÁRIO FINAL (EULA)",
-        "eula_licenciador": "LICENCIANTE: Thierry Technology Concept Global © 2026",
-        "eula_c1_titulo": "CLÁUSULA 1 — CONCESSÃO DE LICENÇA",
-        "eula_c1_txt": "Sujeito à quitação regular através do gateway autorizado (Stripe), o Licenciante concede uma licença não exclusiva, intransferível, temporária e estritamente limitada para instalar e operar uma (1) instância ativa do Sovereign Privacy Terminal v5.3.",
+        "eula_licenciador": (
+            "LICENCIANTE: Thierry Technology Concept Global (TCC Global) © 2026 | "
+            "Titular/Responsável: Genilson Rodrigues (Marca/Alias: Thiêrry)"
+        ),
+        "eula_c1_titulo": "CLÁUSULA 1 — CONCESSÃO DE LICENÇA (ESCOPO B2B / LICENCIADO)",
+        "eula_c1_txt": (
+            "Sujeito à quitação regular através do gateway autorizado (Stripe), o Licenciante "
+            "(Thierry Technology Concept Global, sob responsabilidade de Genilson Rodrigues) concede "
+            "ao Licenciado B2B uma licença não exclusiva, intransferível, temporária e estritamente "
+            "limitada para instalar e operar uma (1) instância ativa do Sovereign Privacy Terminal, "
+            "sem prejuízo do consentimento prévio e específico do usuário final na coleta de dados."
+        ),
         "eula_c2_titulo": "CLÁUSULA 2 — ANCORAGEM GEOGRÁFICA E RESTRIÇÃO DE PIB",
-        "eula_c2_txt": "Esta licença é eletronicamente travada e vinculada ao território metropolitano ou zona econômica específica selecionada no processo de aquisição. Operar, espelhar ou executar o motor principal fora do perímetro regional designado constitui infração material, resultando na revogação imediata e automatizada da Assinatura Criptográfica Core, sem direito a reembolso.",
+        "eula_c2_txt": "Esta licença é eletronicamente vinculada ao território metropolitano ou zona econômica específica selecionada no processo de aquisição. Operar, espelhar ou executar o motor principal fora do perímetro regional designado constitui infração contratual, podendo resultar na revogação imediata da Assinatura Criptográfica Core, sem prejuízo das medidas cabíveis.",
         "eula_c3_titulo": "CLÁUSULA 3 — PROPRIEDADE INTELECTUAL E PROTEÇÃO DE DEEP TECH",
-        "eula_c3_txt": "Todo o código-fonte, arquiteturas visuais, fluxos de painel de 3 estágios, emulações de matriz CRT/Phosphor, memórias JSON históricas e componentes de imunidade 'Evolution Scout' são propriedade intelectual exclusiva da Thierry Technology Concept Global, protegidos globalmente pela Convenção de Berna e tratados internacionais de direitos autorais. É estritamente vedado ao Licenciado:",
-        "eula_c3_a": "a) Copiar, duplicar, clonar ou distribuir o ecossistema de software.",
+        "eula_c3_txt": "Todo o código-fonte, arquiteturas visuais, fluxos de painel, registros estruturados e componentes de segurança são propriedade intelectual exclusiva da Thierry Technology Concept Global (titularidade/responsabilidade de Genilson Rodrigues), protegidos por tratados internacionais de direitos autorais. É estritamente vedado ao Licenciado:",
+        "eula_c3_a": "a) Copiar, duplicar, clonar ou distribuir o ecossistema de software além do escopo licenciado.",
         "eula_c3_b": "b) Realizar engenharia reversa, descompilação ou tentativa de violação do binário principal.",
         "eula_c3_c": "c) Sublicenciar, alugar ou arrendar nós de terminais sem prévia anuência por escrito do Licenciante.",
         "eula_c4_titulo": "CLÁUSULA 4 — CONFORMIDADE, TRIBUTAÇÃO E RESOLUÇÃO DE DISPUTAS",
-        "eula_c4_txt": "Todos os impostos regionais, Impostos sobre o Valor Agregado (VAT/IVA) e taxas de processamento digital são calculados e coletados automaticamente no ponto de venda via Stripe, atuando como Merchant of Record. Quaisquer disputas decorrentes deste contrato serão submetidas ao foro e às regras aplicáveis definidas na Cláusula 11, observadas as normas de proteção de dados e direito comercial aplicáveis. O uso não autorizado de marcas ou infração de direitos autorais fora do território licenciado sujeita o infrator às sanções e indenizações cabíveis na forma da lei e deste instrumento.",
+        "eula_c4_txt": "Tributos regionais, Impostos sobre o Valor Agregado (VAT/IVA) e taxas de processamento digital aplicáveis são tratados conforme o fluxo de cobrança autorizado. Quaisquer disputas decorrentes deste contrato serão submetidas às regras e ao foro definidos na Cláusula 11, observadas as normas imperativas de proteção de dados e direito aplicável.",
         "idioma_prevalecente": "<b>IDIOMA PREVALECENTE:</b> Quando este contrato ou dossiê for emitido ou assinado em versões em Português (PT) e Inglês (EN), a versão em <b>Inglês (EN)</b> prevalecerá em caso de divergência de interpretação, salvo disposição expressa em contrário exigida por lei local imperativa.",
-        "lbl_fundamentacao": "FUNDAMENTAÇÃO ESTRATÉGICA E ANÁLISE DE LIDERANÇA FACIAL",
+        "lbl_fundamentacao": "FUNDAMENTAÇÃO ESTRATÉGICA, ESCOPO E GOVERNANÇA",
         "c5_titulo": "CLÁUSULA 5 — ESCASSEZ MUNDIAL DE 10 VAGAS, 1 NÓ POR VAGA E BLOQUEIO DE 100 KM",
-        "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) vagas/licenças em todo o planeta Terra</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante auditoria de conformidade.",
-        "c5_p2": "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO E ANÁLISE PERCENTUAL SOBERANA):</b> O motor soberano realiza análises preditivas contínuas, detalhando a curva de valorização percentual do ativo para o ciclo de 12 meses.",
+        "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) vagas/licenças globais</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante verificação de conformidade.",
+        "c5_p2": "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO E ANÁLISE PERCENTUAL SOBERANA):</b> O motor realiza análises contínuas e projeções técnicas para o ciclo de 12 meses, de natureza indicativa e operacional.",
         "c5_p3": "<b>PARÁGRAFO 5.3 (CONCESSÃO ESTRITA DE 1 NÓ POR VAGA E MESMO VALOR INTEGRAL):</b> Cada vaga adquirida dá direito a <b>estritamente 01 (um) nó operacional</b> dentro da área autorizada. Caso o licenciado deseje um nó adicional, deverá adquirir uma nova vaga disponível dentro do limite global de 10, pelo <b>mesmo valor integral da licença principal</b>, sem desconto por volume.",
-        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO OBRIGATORIO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo franqueado/licenciado titular. Qualquer outra pessoa ou operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>.<br/><br/>Após a ativação do nó na área, o perímetro de 100 km fica <b>obrigatoriamente selado</b>, sendo expressamente vedada a abertura de novo nó ali — <b>mesmo que terceiros ou o próprio licenciado ofereçam valor superior (como R$ 5 milhões ou equivalente)</b>.",
+        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO OBRIGATÓRIO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo licenciado titular. Qualquer outra operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>.<br/><br/>Após a ativação do nó na área, o perímetro de 100 km fica <b>selado conforme a regra contratual</b>, sendo vedada a abertura de novo nó concorrente sem autorização expressa — <b>mesmo que haja oferta de valor superior (como R$ 5 milhões ou equivalente)</b>.",
         "anexo_titulo": "CLÁUSULA 6 — ANEXO TÉCNICO A: PILARES TECNOLÓGICOS E AUDITORIA DE MÓDULOS",
         "pilar_intro": "<b>Pilares Tecnológicos de Destaque:</b>",
-        "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Avaliação métrica da estrutura e liderança facial.",
-        "pilar_2": "• <i>Zero-Retention & Autodestruição Efêmera:</i> Purge imediato pós-sessão de vetores biométricos e imagens.",
-        "pilar_3": "• <i>Fator Climático & Ambiental:</i> Sincronização meteorológica em tempo real para ajuste analítico soberano.",
+        "pilar_1": "• <i>Análise Facial, Visagismo e Tricologia:</i> Avaliação métrica da estrutura facial, estética e parâmetros capilares/dérmicos.",
+        "pilar_2": "• <i>Tratamento Efêmero e Descarte Controlado:</i> Descarte imediato de capturas brutas quando configurado, conforme a política de retenção.",
+        "pilar_3": "• <i>Fator Climático e Ambiental:</i> Parâmetros ambientais auxiliares para calibração analítica.",
         "inventario_titulo": "INVENTÁRIO DOS COMPONENTES (CORE & SECURITY)",
         "t2_col1": "Parâmetro Institucional",
         "t2_col2": "Especificação Oficial Auditada",
-        "t2_l1": "Licenciado Autorizado",
+        "t2_l1": "Licenciado Autorizado (B2B)",
         "t2_l2": "Vigência Contratual Soberana",
         "t2_l2_val": "12 Meses (Renovação Anual Auditada)",
-        "t2_l3": "Valuation de Mercado Global (M&A)",
-        "t2_l3_val": "Padrão Tier-1 UHNW / R$ 999.999,00",
-        "t2_l4": "Trava de Hardware (Hardware ID)",
-        "t2_l5": "Valuation Consolidado Final do Contrato",
-        "c7_titulo": "CLÁUSULA 7 — METADADOS DE VALUATION E CURVA PERCENTUAL",
-        "c8_titulo": "CLÁUSULA 8 — BLINDAGEM DE RAM, ZERO-RETENTION E PROIBIÇÃO DE ENGENHARIA REVERSA",
-        "c8_intro": "Em estrita conformidade com as diretrizes técnicas globais e as normas de propriedade industrial:",
-        "c8_b1": "• <b>Blindagem Física de Memória (Memory Jail):</b> O motor de segurança soberana sobrescreve instantaneamente os buffers de RAM.",
-        "c8_b2": "• <b>Vedação Expressa de Engenharia Reversa:</b> É expressamente proibida a descompilação ou engenharia reversa.",
-        "c8_b3": "• <b>Processamento Efêmero (Zero-Retention):</b> Nenhum dado bruto é armazenado em disco; resíduos são purgados.",
-        "c9_titulo": "CLÁUSULA 9 — PROPRIEDADE INTELECTUAL E DOCUMENTOS EXECUTIVOS ANEXOS",
-        "c9_txt": "Fazem parte integrante deste instrumento os documentos institucionais de M&A e Compliance: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; e <b>3. PDF Enterprise Report</b>.",
-        "c10_titulo": "CLÁUSULA 10 — GOVERNANÇA PERIMETRAL, RESPOSTA A INCIDENTES E CONFORMIDADE APEX",
-        "c10_txt": "O ecossistema opera sob salvaguardas rigorosas de controle perimetral de 100 km, bloqueio obrigatorio pós-ativação, autorização expressa para terceiros na área, estrito limite de 10 vagas globais (1 nó por vaga), integridade sistêmica ativa e cumprimento estrito das diretrizes globais de conformidade. Violações resultam em revogação imediata.",
-        "c11_titulo": "CLÁUSULA 11 — FORO DE ELEIÇÃO E DISPOSIÇÕES GERAIS",
-        "c11_txt": "As partes elegem o foro e as diretrizes regulatórias aplicáveis para resolução de litígios decorrentes deste instrumento, respeitadas as normas imperativas de proteção de dados e ordem pública de cada jurisdição aplicável. Em caso de emissão ou assinatura em versões bilíngues (PT/EN), prevalece o texto em Inglês (EN), salvo exigência legal local em contrário.",
-        "c12_titulo": "CLÁUSULA 12 — PRIVACIDADE GLOBAL, GOVERNANÇA DE DADOS BIOMÉTRICOS E SEGURANÇA ON-PREMISE",
-        "c12_p1": "<b>12.1 PROCESSAMENTO DE CATEGORIA ESPECIAL DE DADOS:</b> O Sovereign Privacy Terminal (bem como os subsistemas de inteligência associados) processa imagens faciais, malhas tridimensionais estereofotogramétricas (3D meshes) e telemetria de tricologia estritamente para fins de análise estética avançada, simulações de visagismo e projeções cronológicas de envelhecimento executivo.",
-        "c12_p2": "<b>12.2 ARQUITETURA LOCAL SOBERANA (SEGURANÇA ON-PREMISE):</b> Em estrita conformidade com o Regulamento Geral de Proteção de Dados da União Europeia (GDPR Art. 9), a Lei Geral de Proteção de Dados Pessoais do Brasil (LGPD - Lei nº 13.709/2018) e o California Consumer Privacy Act (CCPA), a <b>Thierry Technology Concept Global</b> certifica que o ecossistema opera sob uma arquitetura 100% descentralizada e <i>local-first</i>.<br/><br/>Nenhuns dados biométricos, fotografias de pacientes/clientes ou registros clínicos serão transmitidos, armazenados ou roteados para nuvens externas ou servidores de terceiros. A custódia física dos dados pertence exclusivamente ao hardware da Instituição Licenciada.",
-        "c12_p3": "<b>12.3 CONSENTIMENTO PRÉVIO E EXPRESSO:</b> A captura de imagem, o processamento de malha facial (<i>face mesh</i>) ou o registro de telemetria biométrica/estética exigem <b>consentimento prévio, livre, informado e expresso</b> do titular dos dados (ou responsável legal), obtido por meio de aceite ativo ou termo específico antes da ativação da captura.<br/><br/>A simples abertura do terminal de câmera ou interação visual não substitui a coleta prévia do consentimento expresso pelo operador/instituição licenciada.",
+        "t2_l3": "Valor de Referência de Mercado",
+        "t2_l3_val": "Padrão Tier-1 / R$ 999.999,00",
+        "t2_l4": "Identificador de Hardware (Hardware ID)",
+        "t2_l5": "Valor Consolidado de Referência do Contrato",
+        "c7_titulo": "CLÁUSULA 7 — METADADOS DE VALOR E PARÂMETROS REGIONAIS",
+        "c8_titulo": "CLÁUSULA 8 — SEGURANÇA DE MEMÓRIA, TRATAMENTO EFÊMERO E PROIBIÇÃO DE ENGENHARIA REVERSA",
+        "c8_intro": "Em conformidade com as diretrizes técnicas e de propriedade intelectual:",
+        "c8_b1": "• <b>Controle de Memória e Sessão:</b> Limpeza e proteção de buffers voláteis ao encerrar o processamento.",
+        "c8_b2": "• <b>Vedação de Engenharia Reversa:</b> É proibida a descompilação, engenharia reversa ou alteração não autorizada.",
+        "c8_b3": "• <b>Descarte Efêmero vs. Registros Autorizados:</b> Capturas brutas efêmeras não são mantidas como mídia bruta após o ciclo; dossiês ou registros só são gravados quando houver base legal, consentimento e finalidade definida.",
+        "c9_titulo": "CLÁUSULA 9 — PROPRIEDADE INTELECTUAL E DOCUMENTOS ANEXOS",
+        "c9_txt": "Integram este instrumento, quando aplicáveis à operação: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; e <b>3. PDF Enterprise Report</b>.",
+        "c10_titulo": "CLÁUSULA 10 — GOVERNANÇA PERIMETRAL, INTEGRIDADE E CONFORMIDADE",
+        "c10_txt": "O ecossistema opera sob controle perimetral de 100 km, limite de 10 vagas globais (1 nó por vaga), verificação de integridade (SHA-256) e observância das políticas de conformidade. Violações contratuais podem acarretar suspensão ou revogação da licença.",
+        "c11_titulo": "CLÁUSULA 11 — FORO, LEI APLICÁVEL E DISPOSIÇÕES GERAIS",
+        "c11_txt": "As partes observarão a legislação aplicável e as normas imperativas de proteção de dados e ordem pública de cada jurisdição onde o sistema for operado, elegendo o foro ou meio de resolução de conflitos previsto no instrumento comercial específico. Em versões bilíngues (PT/EN), prevalece o texto em Inglês (EN), salvo exigência legal local em contrário.",
+        "c12_titulo": "CLÁUSULA 12 — PRIVACIDADE GLOBAL, DADOS BIOMÉTRICOS, TELEMEDICINA E INTEROPERABILIDADE",
+        "c12_p1": "<b>12.1 DELIMITAÇÃO DE ESCOPO (ESTÉTICA/TRICOLOGIA VS. TELEMEDICINA E FHIR/HL7):</b> O núcleo da plataforma destina-se a análise estética, visagismo, tricologia e apoio operacional, não substituindo diagnóstico médico, prescrição clínica ou ato privativo de profissional de saúde. Eventuais módulos ou rotas de telemedicina ou interoperabilidade clínica (como padrões <b>FHIR</b> e <b>HL7</b>) somente produzem efeitos clínicos quando expressamente habilitados e operados por profissional ou instituição legalmente habilitada na jurisdição correspondente, que assume integral responsabilidade assistencial e regulatória.",
+        "c12_p2": "<b>12.2 GOVERNANÇA DE DADOS, RETENÇÃO E ARQUITETURA LOCAL:</b> Observando a LGPD (Lei nº 13.709/2018), o GDPR (incluindo o Art. 9 para categorias especiais de dados), a Lei nº 1.565 / APDP (Mônaco) e demais leis locais aplicáveis, o ecossistema prioriza processamento local/controlado. Dados brutos de captura configurados como efêmeros são descartados após o processamento; registros ou dossiês gerados devem observar prazos de retenção mínimos necessários, segurança e controle de acesso da instituição operadora.",
+        "c12_p3": (
+            "<b>12.3 SEPARAÇÃO ENTRE LICENCIAMENTO B2B E CONSENTIMENTO PRÉVIO DO USUÁRIO FINAL:</b> "
+            "O aceite desta licença comercial B2B pelo Licenciado não substitui nem supre o consentimento "
+            "do usuário final (cliente/avaliado). A captura de imagem, mapeamento facial/capilar, registro "
+            "de dados sensíveis ou eventual fluxo de telemedicina/interoperabilidade exige <b>consentimento "
+            "prévio, livre, informado, específico e revogável</b> do titular (ou responsável legal), obtido "
+            "antes da coleta, não sendo substituído pela simples abertura da câmera ou da interface."
+        ),
         "col_modulo": "Módulo do Ecossistema",
         "col_linhas": "Linhas",
         "col_hash": "Hash SHA-256",
-        "col_status": "Status APEX",
-        "status_sec": "ATIVO • BLINDADO",
-        "status_core": "HOMOLOGADO",
+        "col_status": "Status",
+        "status_sec": "VERIFICADO • SEC",
+        "status_core": "VERIFICADO • CORE",
         "unidade_linhas": "linhas",
         "meta_token": "MASTER CRYPTOGRAPHIC TOKEN:",
         "meta_chancela": "CHANCELA APEX GLOBAL:",
         "meta_timestamp": "TIMESTAMP DE CERTIFICAÇÃO:",
         "meta_volume": "VOLUME CONSOLIDADO:",
-        "meta_entidade": "ENTIDADE ADQUIRENTE (LICENCIADA):",
-        "meta_jurisdicao": "JURISDIÇÃO TIER-1:",
-        "considerando_1": "<b>CONSIDERANDO</b> que a plataforma proprietária Thierry Technology Concept Global opera sob um ecossistema de <b>isolamento soberano estrito</b>, direcionado estritamente a operações corporativas e institucionais de alto padrão (Tier-1);",
-        "considerando_2": "<b>CONSIDERANDO</b> o módulo avançado de <b>Executive Facial Leadership Analytics</b>, que mapeia a geometria, simetria e marcadores osteométricos faciais em tempo real para gerar métricas de presença executiva, operando sob o conceito de <i>Zero-Retention</i> (destruição imediata dos dados pós-sessão);",
-        "cert_titulo": "<b>CERTIFICAÇÃO DIGITAL DE AUTENTICIDADE — DOSSIÊ SOBERANO (THIERRY TECHNOLOGY CONCEPT GLOBAL)</b>",
-        "cert_chancela": "Documento validado pelo Motor Apex Thierry Technology Concept Global.<br/><b>Chancela Pública:</b> <font name='Courier' size='7' color='#046A38'>{chancela}</font>",
-        "ass_tcc": "<b>THIERRY TECHNOLOGY CONCEPT GLOBAL AUTHORITY</b><br/>Diretoria de Engenharia e Compliance",
-        "ass_licenciado": "Hub Adquirente Autorizado / CEO",
+        "meta_entidade": "ENTIDADE ADQUIRENTE (LICENCIADA B2B):",
+        "meta_jurisdicao": "JURISDIÇÃO:",
+        "considerando_1": (
+            "<b>CONSIDERANDO</b> que a plataforma proprietária Thierry Technology Concept Global "
+            "(sob titularidade/responsabilidade de Genilson Rodrigues e atuação associada ao nome/alias "
+            "Thiêrry) opera com foco em isolamento controlado, integridade técnica e governança para "
+            "operações institucionais e profissionais;"
+        ),
+        "considerando_2": "<b>CONSIDERANDO</b> que os módulos de análise facial, visagismo, tricologia e eventual interoperabilidade devem operar com transparência de escopo, separação entre licença B2B e consentimento do usuário final, consentimento prévio e descarte efêmero quando aplicável;",
+        "cert_titulo": "<b>REGISTRO DIGITAL DE INTEGRIDADE — DOSSIÊ CONTRATUAL (THIERRY TECHNOLOGY CONCEPT GLOBAL)</b>",
+        "cert_chancela": "Registro técnico gerado pelo motor Thierry Technology Concept Global.<br/><b>Assinatura / Referência:</b> <font name='Courier' size='7' color='#046A38'>{chancela}</font>",
+        "ass_tcc": (
+            "<b>THIERRY TECHNOLOGY CONCEPT GLOBAL</b><br/>"
+            "Genilson Rodrigues (Titular / Responsável — Marca/Alias: Thiêrry)<br/>"
+            "Diretoria de Engenharia e Compliance"
+        ),
+        "ass_licenciado": "Licenciado Autorizado (B2B) / Representante Legal",
     },
     "EN": {
         "marca_agua": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
-        "marca_agua_sub": "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •",
-        "rodape_lei": "APEX TECHNICAL COMPLIANCE • THIERRY TECHNOLOGY CONCEPT GLOBAL • GDPR / CCPA / LGPD",
+        "marca_agua_sub": "• FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE •",
+        "rodape_lei": "APEX TECHNICAL COMPLIANCE • THIERRY TECHNOLOGY CONCEPT GLOBAL • LGPD / GDPR / APDP",
         "rodape_folha": "Page {pagina} of {total} • SHA-256 SECURED",
-        "titulo_contrato": "THIERRY TECHNOLOGY CONCEPT GLOBAL — SOVEREIGN INSTITUTIONAL DOSSIER",
+        "titulo_contrato": "THIERRY TECHNOLOGY CONCEPT GLOBAL — GLOBAL CONTRACT & SOVEREIGN DOSSIER",
         "sub_contrato": "INTERNATIONAL LICENSING & APEX TECHNICAL COMPLIANCE AGREEMENT",
         "eula_titulo": "GLOBAL END USER LICENSE AGREEMENT (EULA)",
-        "eula_licenciador": "LICENSOR: Thierry Technology Concept Global © 2026",
-        "eula_c1_titulo": "CLAUSE 1 — GRANT OF LICENSE",
-        "eula_c1_txt": "Subject to timely clearance through the authorized gateway (Stripe), Licensor grants a non-exclusive, non-transferable, temporary, and strictly limited license to install and operate one (1) active instance of the Sovereign Privacy Terminal v5.3.",
-        "eula_c2_titulo": "CLAUSE 2 — GEOGRAPHIC ANCHORING & GDP RESTRICTION",
-        "eula_c2_txt": "This license is electronically locked and bound to the specific metropolitan territory or economic zone selected during the acquisition process. Operating, mirroring, or executing the core engine outside the designated regional perimeter is a material breach and will result in the immediate and automated revocation of the Core Cryptographic Signature without a right to a refund.",
+        "eula_licenciador": (
+            "LICENSOR: Thierry Technology Concept Global (TCC Global) © 2026 | "
+            "Holder/Responsible: Genilson Rodrigues (Brand/Alias: Thiêrry)"
+        ),
+        "eula_c1_titulo": "CLAUSE 1 — GRANT OF LICENSE (B2B / LICENSEE SCOPE)",
+        "eula_c1_txt": (
+            "Subject to timely settlement through the authorized gateway (Stripe), Licensor "
+            "(Thierry Technology Concept Global, under the responsibility of Genilson Rodrigues) "
+            "grants the B2B Licensee a non-exclusive, non-transferable, temporary, and strictly "
+            "limited license to install and operate one (1) active instance of the Sovereign Privacy "
+            "Terminal, without replacing prior and specific end-user consent for data collection."
+        ),
+        "eula_c2_titulo": "CLAUSE 2 — GEOGRAPHIC ANCHORING & ECONOMIC ZONE RESTRICTION",
+        "eula_c2_txt": "This license is electronically bound to the metropolitan territory or economic zone selected during acquisition. Operating, mirroring, or running the core engine outside the designated regional perimeter constitutes a breach of contract and may result in immediate revocation of the Core Cryptographic Signature, without prejudice to available remedies.",
         "eula_c3_titulo": "CLAUSE 3 — INTELLECTUAL PROPERTY & DEEP TECH PROTECTION",
-        "eula_c3_txt": "All source code, visual architectures, 3-stage panel flows, CRT/Phosphor Matrix emulations, JSON historical memories, and 'Evolution Scout' immunity components are the exclusive intellectual property of Thierry Technology Concept Global, protected globally by the Berne Convention for the Protection of Literary and Artistic Works and international copyright treaties. The Licensee is strictly prohibited from:",
-        "eula_c3_a": "a) Copying, duplicating, cloning, or distributing the software ecosystem.",
-        "eula_c3_b": "b) Performing reverse engineering, decompilation, or attempting to breach the core binary.",
-        "eula_c3_c": "c) Sublicensing, renting, or leasing terminal nodes without prior written consent from the Licensor.",
+        "eula_c3_txt": "All source code, visual architectures, panel workflows, structured records, and security components are the exclusive intellectual property of Thierry Technology Concept Global (held/responsible by Genilson Rodrigues), protected under international copyright treaties. The Licensee is strictly prohibited from:",
+        "eula_c3_a": "a) Copying, duplicating, cloning, or distributing the software ecosystem beyond the licensed scope.",
+        "eula_c3_b": "b) Performing reverse engineering, decompilation, or attempting to bypass core security controls.",
+        "eula_c3_c": "c) Sublicensing, renting, or leasing terminal nodes without prior written consent from Licensor.",
         "eula_c4_titulo": "CLAUSE 4 — COMPLIANCE, TAXATION, AND DISPUTE RESOLUTION",
-        "eula_c4_txt": "All regional taxes, Value Added Taxes (VAT/IVA), and digital processing fees are calculated and collected automatically at the point of sale via Stripe acting as the Merchant of Record. Any legal disputes arising under this agreement shall be governed by the forum and applicable rules set forth in Clause 11, subject to applicable data protection and commercial laws. Unauthorized trademark deployment or copyright infringement outside the licensed territory triggers remedies and damages as provided by law and this agreement.",
+        "eula_c4_txt": "Applicable regional taxes, Value Added Taxes (VAT/IVA), and payment processing fees are handled according to the authorized billing flow. Any disputes arising under this agreement shall be governed by the rules and forum set forth in Clause 11, subject to mandatory data protection and applicable law.",
         "idioma_prevalecente": "<b>PREVAILING LANGUAGE:</b> Whenever this agreement or dossier is issued or executed in both Portuguese (PT) and English (EN), the <b>English (EN)</b> version shall prevail in the event of any conflict or discrepancy in interpretation, except where otherwise required by mandatory local law.",
-        "lbl_fundamentacao": "STRATEGIC FOUNDATION AND FACIAL LEADERSHIP ANALYSIS",
-        "c5_titulo": "CLAUSE 5 — WORLDWIDE SCARCITY OF 10 SLOTS, 1 NODE PER SLOT & 100 KM LOCK",
-        "c5_p1": "<b>PARAGRAPH 5.1 (WORLDWIDE SCARCITY OF 10 SLOTS & ANNUAL DURATION):</b> This licensing is governed by the principle that the ecosystem is restricted to a maximum ceiling of <b>only 10 (ten) active slots/licenses globally</b>, with a <b>12-month</b> contractual duration renewable upon compliance audit.",
-        "c5_p2": "<b>PARAGRAPH 5.2 (PROJECTION CURVE AND SOVEREIGN PERCENTAGE ANALYSIS):</b> The sovereign engine performs continuous predictive analysis detailing the asset percentage valuation curve for the 12-month cycle.",
-        "c5_p3": "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired slot grants <b>strictly 01 (one) operational node</b> within the authorized area. Any additional node requires acquiring another available slot within the 10-slot global cap at the <b>exact same full price as the primary license</b>, with no volume discount.",
-        "c5_p4": "<b>PARAGRAPH 5.4 (MANDATORY 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/franchisee may operate. Any other person or operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>.<br/><br/>Once activated within the area, the 100 km perimeter becomes <b>mandatorily sealed</b>, and opening another node there is strictly prohibited — <b>even if a third party or the licensee itself offers a higher amount (such as BRL 5 million or equivalent)</b>.",
+        "lbl_fundamentacao": "STRATEGIC FOUNDATION, SCOPE AND GOVERNANCE",
+        "c5_titulo": "CLAUSE 5 — GLOBAL CAP OF 10 SLOTS, 1 NODE PER SLOT & 100 KM LOCK",
+        "c5_p1": "<b>PARAGRAPH 5.1 (GLOBAL CAP OF 10 SLOTS & ANNUAL TERM):</b> This license is governed by a strict ceiling of <b>only 10 (ten) active slots/licenses globally</b>, with a <b>12-month</b> term renewable upon compliance verification.",
+        "c5_p2": "<b>PARAGRAPH 5.2 (PROJECTION CURVE AND ANALYTICAL MODEL):</b> The engine performs ongoing analytical modeling and 12-month projections for operational and indicative reference.",
+        "c5_p3": "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired slot grants <b>strictly 01 (one) operational node</b> within the authorized area. Any additional node requires acquiring another available slot within the 10-slot global cap at the <b>same full price as the primary license</b>, with no volume discount.",
+        "c5_p4": "<b>PARAGRAPH 5.4 (MANDATORY 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/licensee may operate. Any other operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>.<br/><br/>Once activated within the area, the 100 km perimeter is <b>sealed under the contract terms</b>, and opening another competing node there without express authorization is prohibited — <b>even if a higher offer is made (such as BRL 5 million or equivalent)</b>.",
         "anexo_titulo": "CLAUSE 6 — TECHNICAL ANNEX A: TECHNOLOGICAL PILLARS AND MODULE AUDIT",
         "pilar_intro": "<b>Key Technological Pillars:</b>",
-        "pilar_1": "• <i>Executive Facial Leadership Analytics:</i> Metric evaluation of facial structure and leadership.",
-        "pilar_2": "• <i>Zero-Retention & Ephemeral Self-Destruction:</i> Immediate post-session purge of biometric vectors and images.",
-        "pilar_3": "• <i>Climatic & Environmental Factor:</i> Real-time meteorological synchronization for sovereign analytical adjustment.",
+        "pilar_1": "• <i>Facial Analysis, Visagism & Trichology:</i> Metric evaluation of facial structure, aesthetics, and hair/dermal parameters.",
+        "pilar_2": "• <i>Ephemeral Handling & Controlled Purge:</i> Immediate discard of raw captures when configured, per retention policy.",
+        "pilar_3": "• <i>Climatic & Environmental Factor:</i> Auxiliary environmental parameters for analytical calibration.",
         "inventario_titulo": "COMPONENT INVENTORY (CORE & SECURITY)",
         "t2_col1": "Institutional Parameter",
         "t2_col2": "Audited Official Specification",
-        "t2_l1": "Authorized Licensee",
-        "t2_l2": "Sovereign Contract Term",
+        "t2_l1": "Authorized Licensee (B2B)",
+        "t2_l2": "Contract Term",
         "t2_l2_val": "12 Months (Audited Annual Renewal)",
-        "t2_l3": "Global Market Valuation (M&A)",
-        "t2_l3_val": "Tier-1 UHNW Standard / BRL R$ 999.999,00",
-        "t2_l4": "Hardware Lock (Hardware ID)",
-        "t2_l5": "Final Consolidated Contract Valuation",
-        "c7_titulo": "CLAUSE 7 — VALUATION METADATA AND PERCENTAGE CURVE",
-        "c8_titulo": "CLAUSE 8 — RAM SHIELDING, ZERO-RETENTION AND REVERSE ENGINEERING PROHIBITION",
-        "c8_intro": "In strict compliance with global technical standards and industrial property rules:",
-        "c8_b1": "• <b>Physical Memory Shielding (Memory Jail):</b> The sovereign security engine instantly overwrites RAM buffers.",
-        "c8_b2": "• <b>Express Reverse Engineering Prohibition:</b> Decompilation or reverse engineering is expressly prohibited.",
-        "c8_b3": "• <b>Ephemeral Processing (Zero-Retention):</b> No raw data is stored on disk; residues are purged.",
-        "c9_titulo": "CLAUSE 9 — INTELLECTUAL PROPERTY AND EXECUTIVE ANNEX DOCUMENTS",
-        "c9_txt": "An integral part of this instrument are the M&A and Compliance institutional documents: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; and <b>3. PDF Enterprise Report</b>.",
-        "c10_titulo": "CLAUSE 10 — PERIMETER GOVERNANCE, INCIDENT RESPONSE AND APEX COMPLIANCE",
-        "c10_txt": "The ecosystem operates under rigorous 100 km perimeter control safeguards, mandatory post-activation lock, express authorization for third parties within the area, strict 10-slot global cap (1 node per slot), active systemic integrity, and strict compliance with global governance guidelines. Violations result in immediate revocation.",
-        "c11_titulo": "CLAUSE 11 — JURISDICTION AND GENERAL PROVISIONS",
-        "c11_txt": "The parties elect the applicable forum and regulatory standards for dispute resolution under this agreement, subject to mandatory data protection and public policy rules in each applicable jurisdiction. Where issued or signed in bilingual (PT/EN) versions, the English (EN) text prevails unless otherwise required by mandatory local law.",
-        "c12_titulo": "CLAUSE 12 — GLOBAL PRIVACY, BIOMETRIC DATA GOVERNANCE & ON-PREMISE COMPLIANCE",
-        "c12_p1": "<b>12.1 SPECIAL CATEGORY DATA PROCESSING:</b> The Sovereign Privacy Terminal processes facial imagery, stereophotogrammetric 3D meshes, and trichology telemetries strictly for advanced aesthetic analysis, visagism simulation, and executive chronological aging projections.",
-        "c12_p2": "<b>12.2 SOVEREIGN LOCAL ARCHITECTURE (ON-PREMISE SECURITY):</b> In strict compliance with the European Union General Data Protection Regulation (GDPR Art. 9), the Brazilian General Data Protection Law (LGPD), and the California Consumer Privacy Act (CCPA), <b>Thierry Technology Concept Global</b> certifies that this software operates on a 100% decentralized, local-first framework.<br/><br/>No biometric data, patient photographs, or clinical records are transmitted, uploaded, or stored on external clouds or third-party servers. All data custody remains exclusively within the physical hardware of the Licensed Institution.",
-        "c12_p3": "<b>12.3 PRIOR AND EXPRESS CONSENT:</b> Image capture, <i>face mesh</i> processing, or biometric/aesthetic telemetry recording require <b>prior, free, informed, and express consent</b> from the data subject (or legal guardian), obtained via active opt-in or a specific consent form prior to enabling capture.<br/><br/>Simply opening the camera terminal or interacting with the screen does not replace prior express consent collected by the operator/licensed institution.",
+        "t2_l3": "Market Reference Value",
+        "t2_l3_val": "Tier-1 Standard / BRL R$ 999,999.00",
+        "t2_l4": "Hardware Identifier (Hardware ID)",
+        "t2_l5": "Consolidated Contract Reference Value",
+        "c7_titulo": "CLAUSE 7 — VALUE METADATA AND REGIONAL PARAMETERS",
+        "c8_titulo": "CLAUSE 8 — MEMORY PROTECTION, EPHEMERAL HANDLING AND REVERSE ENGINEERING PROHIBITION",
+        "c8_intro": "In accordance with technical and intellectual property rules:",
+        "c8_b1": "• <b>Memory & Session Control:</b> Clearing and protection of volatile buffers at the end of processing.",
+        "c8_b2": "• <b>Reverse Engineering Prohibition:</b> Decompilation, reverse engineering, or unauthorized modification is prohibited.",
+        "c8_b3": "• <b>Ephemeral Discard vs. Authorized Records:</b> Ephemeral raw captures are not retained as raw media after the cycle; dossiers or records are written only where a lawful basis, consent, and defined purpose exist.",
+        "c9_titulo": "CLAUSE 9 — INTELLECTUAL PROPERTY AND ANNEX DOCUMENTS",
+        "c9_txt": "Where applicable to the engagement, the following documents accompany this agreement: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; and <b>3. PDF Enterprise Report</b>.",
+        "c10_titulo": "CLAUSE 10 — PERIMETER GOVERNANCE, INTEGRITY AND COMPLIANCE",
+        "c10_txt": "The ecosystem operates under 100 km perimeter control, a 10-slot global cap (1 node per slot), integrity checks (SHA-256), and compliance policies. Breaches may result in license suspension or revocation.",
+        "c11_titulo": "CLAUSE 11 — JURISDICTION, GOVERNING LAW AND GENERAL PROVISIONS",
+        "c11_txt": "The parties shall observe applicable laws and mandatory data protection and public policy rules in each jurisdiction where the system operates, under the governing law and dispute forum specified in the applicable commercial terms. In bilingual versions (PT/EN), the English (EN) text prevails unless otherwise required by mandatory local law.",
+        "c12_titulo": "CLAUSE 12 — GLOBAL PRIVACY, BIOMETRIC DATA, TELEMEDICINE & INTEROPERABILITY",
+        "c12_p1": "<b>12.1 SCOPE BOUNDARY (AESTHETICS/TRICHOLOGY VS. TELEMEDICINE AND FHIR/HL7):</b> The core platform is designed for aesthetic analysis, visagism, trichology, and operational support, and does not replace medical diagnosis, clinical prescription, or acts reserved to licensed healthcare professionals. Any telemedicine or clinical interoperability modules or endpoints (such as <b>FHIR</b> and <b>HL7</b> standards) carry clinical effect only when expressly enabled and operated by a duly licensed professional or institution in the relevant jurisdiction, which bears full clinical and regulatory responsibility.",
+        "c12_p2": "<b>12.2 DATA GOVERNANCE, RETENTION AND LOCAL ARCHITECTURE:</b> Observing Brazil's LGPD, the EU GDPR (including Art. 9 on special categories of data), Monaco Law No. 1.565 / APDP, and other applicable local laws, the ecosystem prioritizes controlled/local processing. Raw captures configured as ephemeral are discarded after processing; generated records or dossiers must follow minimal necessary retention periods, security controls, and access governance by the operating institution.",
+        "c12_p3": (
+            "<b>12.3 SEPARATION BETWEEN B2B LICENSING AND PRIOR END-USER CONSENT:</b> "
+            "Acceptance of this B2B commercial license by the Licensee does not replace or satisfy "
+            "end-user (client/assessed individual) consent. Image capture, facial/hair mapping, "
+            "sensitive data recording, or any telemedicine/interoperability workflow requires "
+            "<b>prior, free, informed, specific, and revocable consent</b> from the data subject "
+            "(or legal guardian) prior to collection, and is not satisfied merely by opening a "
+            "camera or user interface."
+        ),
         "col_modulo": "Ecosystem Module",
         "col_linhas": "Lines",
         "col_hash": "SHA-256 Hash",
-        "col_status": "APEX Status",
-        "status_sec": "ACTIVE • SHIELDED",
-        "status_core": "APPROVED",
+        "col_status": "Status",
+        "status_sec": "VERIFIED • SEC",
+        "status_core": "VERIFIED • CORE",
         "unidade_linhas": "lines",
         "meta_token": "MASTER CRYPTOGRAPHIC TOKEN:",
         "meta_chancela": "APEX GLOBAL CHANCELLERY:",
         "meta_timestamp": "CERTIFICATION TIMESTAMP:",
         "meta_volume": "CONSOLIDATED VOLUME:",
-        "meta_entidade": "ACQUIRING ENTITY (LICENSEE):",
-        "meta_jurisdicao": "TIER-1 JURISDICTION:",
-        "considerando_1": "<b>WHEREAS</b> the Thierry Technology Concept Global proprietary platform operates under a <b>strict sovereign isolation ecosystem</b>, strictly tailored for high-standard corporate and institutional operations (Tier-1);",
-        "considerando_2": "<b>WHEREAS</b> the advanced <b>Executive Facial Leadership Analytics</b> module maps real-time facial geometry, symmetry, and osteometric markers to deliver executive presence metrics under a strict <i>Zero-Retention</i> protocol (immediate data destruction post-session);",
-        "cert_titulo": "<b>DIGITAL CERTIFICATION OF AUTHENTICITY — SOVEREIGN DOSSIER (THIERRY TECHNOLOGY CONCEPT GLOBAL)</b>",
-        "cert_chancela": "Document validated by the Thierry Technology Concept Global Apex Engine.<br/><b>Public Seal:</b> <font name='Courier' size='7' color='#046A38'>{chancela}</font>",
-        "ass_tcc": "<b>THIERRY TECHNOLOGY CONCEPT GLOBAL AUTHORITY</b><br/>Engineering and Compliance Directorate",
-        "ass_licenciado": "Authorized Acquiring Hub / CEO",
+        "meta_entidade": "ACQUIRING ENTITY (B2B LICENSEE):",
+        "meta_jurisdicao": "JURISDICTION:",
+        "considerando_1": (
+            "<b>WHEREAS</b> the proprietary Thierry Technology Concept Global platform "
+            "(held/responsible by Genilson Rodrigues and associated with the brand/alias Thiêrry) "
+            "operates with a focus on controlled isolation, technical integrity, and governance for "
+            "institutional and professional operations;"
+        ),
+        "considerando_2": "<b>WHEREAS</b> facial analysis, visagism, trichology, and potential interoperability modules must operate with clear scope boundaries, separation between B2B licensing and end-user consent, prior consent, and ephemeral discard where applicable;",
+        "cert_titulo": "<b>DIGITAL INTEGRITY RECORD — CONTRACT DOSSIER (THIERRY TECHNOLOGY CONCEPT GLOBAL)</b>",
+        "cert_chancela": "Technical record generated by the Thierry Technology Concept Global engine.<br/><b>Signature / Reference:</b> <font name='Courier' size='7' color='#046A38'>{chancela}</font>",
+        "ass_tcc": (
+            "<b>THIERRY TECHNOLOGY CONCEPT GLOBAL</b><br/>"
+            "Genilson Rodrigues (Holder / Responsible — Brand/Alias: Thiêrry)<br/>"
+            "Engineering and Compliance Directorate"
+        ),
+        "ass_licenciado": "Authorized B2B Licensee / Legal Representative",
     },
 }
 
@@ -303,8 +301,8 @@ PARAMETROS_LICENCA_CONTRATO: Dict[str, Any] = {
     "NOS_POR_VAGA": 1,
     "RAIO_EXCLUSIVIDADE_KM": 100,
     "BLOQUEIO_DEFINITIVO_POS_ATIVACAO": True,
-    "CONFORMIDADE_ALVO": "Thierry Technology Concept Global Apex Technical Compliance / LGPD / GDPR Art. 9",
-    "PROTOCOLO_DESCARTE": "Ephemeral immediate purge in volatile memory via ephemeral.py",
+    "CONFORMIDADE_ALVO": "Thierry Technology Concept Global Technical Compliance / LGPD / GDPR Art. 9 / APDP",
+    "PROTOCOLO_DESCARTE": "Ephemeral discard of raw capture where configured; governed records per retention policy",
 }
 
 TABELA_PIB: Dict[str, float] = {
@@ -325,7 +323,7 @@ TABELA_PIB: Dict[str, float] = {
 def resolver_licenciado(
     licenciado_nome: Optional[str], telemetria: Optional[Dict[str, Any]]
 ) -> str:
-    """Resolve o nome do Licenciado (adquirente) sem repetir o nome do Licenciante."""
+    """Resolve o nome do Licenciado (adquirente) sem repetir o nome do Licenciante ou do titular."""
     dados_telemetria: Dict[str, Any] = telemetria or {}
     candidato: str = str(
         licenciado_nome
@@ -337,6 +335,8 @@ def resolver_licenciado(
 
     if not candidato or candidato.upper() in {
         LICENCIANTE_OFICIAL,
+        TITULAR_RESPONSAVEL.upper(),
+        ALIAS_PROFISSIONAL.upper(),
         "THIERRY TECHNOLOGIC CONCEPT GLOBAL",
         "THIERRY TECHNOLOGY GLOBAL",
         "THIERRY GLOBAL",
@@ -391,8 +391,8 @@ class NumberedCanvas(canvas.Canvas):
         margem_x: float = 40.0
         x_direito: float = float(largura_pagina) - margem_x
 
-        titulo_wm = _limpar_texto_contrato(txt["marca_agua"], lang)
-        subtitulo_wm = _limpar_texto_contrato(txt["marca_agua_sub"], lang)
+        titulo_wm = _formatar_texto(txt["marca_agua"], lang)
+        subtitulo_wm = _formatar_texto(txt["marca_agua_sub"], lang)
         cor_hex = str(getattr(self, "cor_marca_dagua_ctx", "#046A38") or "#046A38").strip()
         eh_ouro = cor_hex.lower() in ("#8c6d3f", "#b89b5e", "#b8860b", "#a16207", "ouro", "ouro_champanhe")
         cor_base = colors.HexColor("#8C6D3F" if eh_ouro else cor_hex)
@@ -421,11 +421,11 @@ class NumberedCanvas(canvas.Canvas):
         self.setStrokeColor(COR_ESMERALDA)
         self.setLineWidth(0.75)
         self.line(margem_x, 35, x_direito, 35)
-        self.drawString(margem_x, 24, _limpar_texto_contrato(txt["rodape_lei"], lang))
+        self.drawString(margem_x, 24, _formatar_texto(txt["rodape_lei"], lang))
         self.drawRightString(
             x_direito,
             24,
-            _limpar_texto_contrato(
+            _formatar_texto(
                 txt["rodape_folha"].format(pagina=self._pageNumber, total=total_paginas),
                 lang,
             ),
@@ -444,6 +444,9 @@ class TCCSoftwareDualScanner:
         self.core_dir: str = os.path.join(self.root_dir, "core")
         self.security_dir: str = os.path.join(self.root_dir, "security")
 
+    def _ignorado(self, nome: str) -> bool:
+        return nome in IGNORED_DIRS or any(nome.startswith(p) for p in IGNORED_PREFIXES)
+
     def escanear_tudo(self) -> Dict[str, Any]:
         resultado: Dict[str, Any] = {
             "total_linhas_geral": 0,
@@ -452,9 +455,9 @@ class TCCSoftwareDualScanner:
         }
 
         try:
-            if os.path.exists(self.security_dir) and os.access(self.security_dir, os.R_OK):
+            if os.path.isdir(self.security_dir) and not self._ignorado(os.path.basename(self.security_dir)):
                 for arq in sorted(os.listdir(self.security_dir)):
-                    if arq.endswith(".py"):
+                    if arq.endswith(".py") and not self._ignorado(arq):
                         caminho: str = os.path.join(self.security_dir, arq)
                         linhas, hash_parcial = self._analisar_arquivo(caminho)
                         resultado["modulos_security"][arq] = {
@@ -463,9 +466,9 @@ class TCCSoftwareDualScanner:
                         }
                         resultado["total_linhas_geral"] += linhas
 
-            if os.path.exists(self.core_dir) and os.access(self.core_dir, os.R_OK):
+            if os.path.isdir(self.core_dir) and not self._ignorado(os.path.basename(self.core_dir)):
                 for arq in sorted(os.listdir(self.core_dir)):
-                    if arq.endswith(".py"):
+                    if arq.endswith(".py") and not self._ignorado(arq):
                         caminho = os.path.join(self.core_dir, arq)
                         linhas, hash_parcial = self._analisar_arquivo(caminho)
                         resultado["modulos_core"][arq] = {
@@ -477,32 +480,20 @@ class TCCSoftwareDualScanner:
         except (PermissionError, FileNotFoundError, OSError) as e:
             print(f"[AVISO DE COMPLIANCE] Restrição de ambiente detectada no Scanner: {e}")
 
-        if resultado["total_linhas_geral"] == 0:
-            resultado["total_linhas_geral"] = 43195
-            resultado["modulos_security"]["security_enclave.py"] = {
-                "linhas": 1520,
-                "hash": "AUTH-SECURE",
-            }
-            resultado["modulos_core"]["C2_sovereign_inteligencia.py"] = {
-                "linhas": 41675,
-                "hash": "ENCLAVE-OK",
-            }
-
         return resultado
 
     def _analisar_arquivo(self, caminho: str) -> Tuple[int, str]:
         linhas: int = 0
-        hash_arq: str = "PENDING-AUTH"
+        hash_arq: str = "UNREADABLE"
         try:
-            if os.path.exists(caminho) and os.access(caminho, os.R_OK):
-                with open(caminho, "rb") as f_bin:
-                    conteudo: bytes = f_bin.read()
-                    hash_arq = hashlib.sha256(conteudo).hexdigest()[:10].upper()
-                with open(caminho, "r", encoding="utf-8", errors="ignore") as f_txt:
-                    linhas = sum(1 for _ in f_txt)
-        except (PermissionError, UnicodeDecodeError, OSError):
-            linhas = 500
-            hash_arq = "SECURE-FALLBACK"
+            with open(caminho, "rb") as f_bin:
+                conteudo: bytes = f_bin.read()
+                hash_arq = hashlib.sha256(conteudo).hexdigest()[:10].upper()
+            texto: str = conteudo.decode("utf-8-sig", errors="replace")
+            linhas = len(texto.splitlines())
+        except (PermissionError, OSError):
+            linhas = 0
+            hash_arq = "ACCESS-DENIED"
         return linhas, hash_arq
 
 
@@ -545,11 +536,11 @@ class C2GlobalContractEngine:
         self.fator_pib: float = float(TABELA_PIB.get(self.pais, 1.00))
         self.valor_final_brl: float = self.valor_base_brl * self.fator_pib
 
-        total_linhas: int = int(self.dados_auditoria.get("total_linhas_geral", 43195))
+        total_linhas: int = int(self.dados_auditoria.get("total_linhas_geral", 0))
         assinatura_guardiao: str = (
             str(self.certificado_apex["assinatura_do_guardiao"])
             if self.certificado_apex and "assinatura_do_guardiao" in self.certificado_apex
-            else "APEX_STANDALONE"
+            else "LOCAL_VERIFIED"
         )
 
         payload: str = (
@@ -561,8 +552,8 @@ class C2GlobalContractEngine:
     def formatar_brl(self, valor: float) -> str:
         return f"BRL R$ {valor:,.2f}"
 
-    def _p(self, texto: Any, preservar_py: bool = True) -> str:
-        return _limpar_texto_contrato(texto, self.lang, preservar_py=preservar_py)
+    def _p(self, texto: Any, _preservar_py: bool = True) -> str:
+        return _formatar_texto(texto, self.lang)
 
     def gerar_contrato_pdf(self, caminho_salvamento: str, lang: Optional[str] = None) -> str:
         if lang:
@@ -573,7 +564,7 @@ class C2GlobalContractEngine:
         self.timestamp = datetime.now(timezone.utc).strftime(f"%d/%m/%Y {conector_hora} %H:%M:%S UTC")
 
         txt: Dict[str, str] = TEXTOS_CONTRATO[self.lang]
-        total_linhas_fmt: str = f"{int(self.dados_auditoria.get('total_linhas_geral', 43195)):,}"
+        total_linhas_fmt: str = f"{int(self.dados_auditoria.get('total_linhas_geral', 0)):,}"
 
         pasta_destino: str = os.path.dirname(os.path.abspath(caminho_salvamento))
         if pasta_destino:
@@ -698,14 +689,15 @@ class C2GlobalContractEngine:
         assinatura_exibicao: str = (
             str(self.certificado_apex["assinatura_do_guardiao"])
             if self.certificado_apex and "assinatura_do_guardiao" in self.certificado_apex
-            else "VALIDADO_LOCALMENTE"
+            else "LOCAL_VERIFIED"
         )
 
         meta_intro: str = (
             f"<b>{txt['meta_token']}</b> <font name='Courier' size='7' color='#046A38'>{self.token_hash}</font><br/>"
             f"<b>{txt['meta_chancela']}</b> <font name='Courier' size='7' color='#046A38'>{assinatura_exibicao}</font><br/>"
             f"<b>{txt['meta_timestamp']}</b> {self.timestamp} | <b>{txt['meta_volume']}</b> {total_linhas_fmt} {txt['unidade_linhas']}<br/>"
-            f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} (Thierry Technology Concept Global)"
+            f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} "
+            f"({LICENCIANTE_ASSINATURA})"
         )
         story.append(Paragraph(self._p(meta_intro), estilo_txt))
         story.append(Spacer(1, 6))
@@ -738,7 +730,7 @@ class C2GlobalContractEngine:
         for arq, info in self.dados_auditoria.get("modulos_security", {}).items():
             filas_inventario.append(
                 [
-                    Paragraph(self._p(f"[SEC] {arq}", preservar_py=True), estilo_cel),
+                    Paragraph(self._p(f"[SEC] {arq}"), estilo_cel),
                     Paragraph(str(info["linhas"]), estilo_cel),
                     Paragraph(f"<font name='Courier'>{info['hash']}</font>", estilo_cel),
                     Paragraph(self._p(txt["status_sec"]), estilo_cel_bold),
@@ -747,7 +739,7 @@ class C2GlobalContractEngine:
         for arq, info in self.dados_auditoria.get("modulos_core", {}).items():
             filas_inventario.append(
                 [
-                    Paragraph(self._p(f"[CORE] {arq}", preservar_py=True), estilo_cel),
+                    Paragraph(self._p(f"[CORE] {arq}"), estilo_cel),
                     Paragraph(str(info["linhas"]), estilo_cel),
                     Paragraph(f"<font name='Courier'>{info['hash']}</font>", estilo_cel),
                     Paragraph(self._p(txt["status_core"]), estilo_cel_bold),

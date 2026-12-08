@@ -1,0 +1,102 @@
+{
+  "generated_at_utc": "2026-12-08T01:10:38.215010+00:00",
+  "countries_folder": {
+    "found": false,
+    "folder_name": null,
+    "items_count": 0,
+    "items": []
+  },
+  "scanned_active_code_files": 1125,
+  "expected_routes_checked": 12,
+  "present_count": 1,
+  "missing_count": 11,
+  "present_routes": [
+    {
+      "route": "/api/v1/health",
+      "occurrences": 2,
+      "has_route_definition": true,
+      "coordinates": [
+        {
+          "file": "main.py",
+          "line": 801,
+          "is_route_definition": false,
+          "snippet": "print(f\"{CYAN}  HEALTH CHECK      : http://{ip_rede}:{TTC_PORT}/api/v1/health{RESET}\")"
+        },
+        {
+          "file": "main.py",
+          "line": 910,
+          "is_route_definition": true,
+          "snippet": "@app.get(\"/api/v1/health\")"
+        }
+      ]
+    }
+  ],
+  "missing_routes": [
+    {
+      "route": "/api/v1/jurisdiction/resolve",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/consent/record",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/trichology/assessment",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/telemedicine/session",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/billing/checkout",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/audit/integrity",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/interop/fhir/export-ready",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/interop/fhir/metadata",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/interop/fhir/Patient",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/interop/fhir/Observation",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    },
+    {
+      "route": "/api/v1/interop/hl7/ingest",
+      "occurrences": 0,
+      "has_route_definition": false,
+      "coordinates": []
+    }
+  ]
+}

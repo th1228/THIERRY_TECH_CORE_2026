@@ -1,7 +1,7 @@
 {
-    "codigo_iso": "US",
-    "nome_pais": "Estados Unidos",
-    "moeda": "USD",
-    "idioma": "en",
-    "lei_privacidade": "GDPR_USA"
+  "codigo_iso": "US",
+  "nome_pais": "Estados Unidos",
+  "moeda": "USD",
+  "idioma": "en",
+  "lei_privacidade": "US_STATE_PRIVACY_FRAMEWORK"
 }

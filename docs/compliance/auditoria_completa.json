@@ -1,0 +1,634 @@
+{
+  "generated_at_utc": "2026-12-08T01:53:39.257730+00:00",
+  "paises_audit": {
+    "found": true,
+    "folder": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\config\\paises",
+    "files_count": 17,
+    "items": [
+      {
+        "file": "AE.json",
+        "tipo": "pais",
+        "codigo_iso": "AE",
+        "nome_pais": "Emirados Árabes Unidos",
+        "moeda": "AED",
+        "idioma": "ar",
+        "lei_privacidade": "PDPL_UAE",
+        "issues": []
+      },
+      {
+        "file": "BR.json",
+        "tipo": "pais",
+        "codigo_iso": "BR",
+        "nome_pais": "Brasil",
+        "moeda": "BRL",
+        "idioma": "pt",
+        "lei_privacidade": "LGPD_BRASIL",
+        "issues": []
+      },
+      {
+        "file": "CH.json",
+        "tipo": "pais",
+        "codigo_iso": "CH",
+        "nome_pais": "Suíça",
+        "moeda": "CHF",
+        "idioma": "fr",
+        "lei_privacidade": "FADP_SUICA",
+        "issues": []
+      },
+      {
+        "file": "DE.json",
+        "tipo": "pais",
+        "codigo_iso": "DE",
+        "nome_pais": "Alemanha",
+        "moeda": "EUR",
+        "idioma": "de",
+        "lei_privacidade": "GDPR_ALEMANHA",
+        "issues": []
+      },
+      {
+        "file": "FR.json",
+        "tipo": "pais",
+        "codigo_iso": "FR",
+        "nome_pais": "França",
+        "moeda": "EUR",
+        "idioma": "fr",
+        "lei_privacidade": "GDPR_FRANCA",
+        "issues": []
+      },
+      {
+        "file": "KR.json",
+        "tipo": "parametro_regional",
+        "codigo_iso": "KR",
+        "nome_pais": "Coreia do Sul",
+        "moeda": "KRW",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": []
+      },
+      {
+        "file": "MC.json",
+        "tipo": "pais",
+        "codigo_iso": "MC",
+        "nome_pais": "Mônaco",
+        "moeda": "EUR",
+        "idioma": "fr",
+        "lei_privacidade": "GDPR_MONACO",
+        "issues": []
+      },
+      {
+        "file": "QA.json",
+        "tipo": "pais",
+        "codigo_iso": "QA",
+        "nome_pais": "Catar",
+        "moeda": "QAR",
+        "idioma": "ar",
+        "lei_privacidade": "PDPPL_QATAR",
+        "issues": []
+      },
+      {
+        "file": "SG.json",
+        "tipo": "pais",
+        "codigo_iso": "SG",
+        "nome_pais": "Singapura",
+        "moeda": "SGD",
+        "idioma": "en",
+        "lei_privacidade": "PDPA_SINGAPURA",
+        "issues": []
+      },
+      {
+        "file": "UK.json",
+        "tipo": "pais",
+        "codigo_iso": "UK",
+        "nome_pais": "Reino Unido",
+        "moeda": "GBP",
+        "idioma": "en",
+        "lei_privacidade": "UK_GDPR",
+        "issues": []
+      },
+      {
+        "file": "US-AS.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-AS",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Aspen",
+        "estado": "Colorado",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US-AT.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-AT",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Atherton",
+        "estado": "Califórnia",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US-BH.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-BH",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Beverly Hills",
+        "estado": "Califórnia",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US-HB.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-HB",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Hillsborough / Newport Beach",
+        "estado": "Califórnia",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US-PB.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-PB",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Palm Beach",
+        "estado": "Flórida",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US-RH.json",
+        "tipo": "enclave",
+        "codigo_iso": "US-RH",
+        "nome_pais": "Estados Unidos",
+        "moeda": "",
+        "idioma": "",
+        "lei_privacidade": "",
+        "issues": [],
+        "nome_enclave": "Rolling Hills / Bel-Air",
+        "estado": "Califórnia",
+        "nivel_uhnw": "Tier-1"
+      },
+      {
+        "file": "US.json",
+        "tipo": "pais",
+        "codigo_iso": "US",
+        "nome_pais": "Estados Unidos",
+        "moeda": "USD",
+        "idioma": "en",
+        "lei_privacidade": "US_STATE_PRIVACY_FRAMEWORK",
+        "issues": []
+      }
+    ],
+    "incomplete_items": []
+  },
+  "real_routes_count": 61,
+  "real_routes": [
+    {
+      "file": "core/api_server.py",
+      "line": 81,
+      "route": "/",
+      "definition": "@app.get(\"/\")"
+    },
+    {
+      "file": "core/api_server.py",
+      "line": 91,
+      "route": "/dossie",
+      "definition": "@app.get(\"/dossie\", response_class=HTMLResponse)"
+    },
+    {
+      "file": "core/api_server.py",
+      "line": 108,
+      "route": "/api/v1/checkout/criar-sessao",
+      "definition": "@app.post(\"/api/v1/checkout/criar-sessao\")"
+    },
+    {
+      "file": "core/api_server.py",
+      "line": 139,
+      "route": "/api/v1/telemetria/status",
+      "definition": "@app.get(\"/api/v1/telemetria/status\")"
+    },
+    {
+      "file": "core/api_server.py",
+      "line": 151,
+      "route": "/api/v1/camera/desligar",
+      "definition": "@app.post(\"/api/v1/camera/desligar\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 483,
+      "route": "/",
+      "definition": "@app.get(\"/\", response_class=HTMLResponse)"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 514,
+      "route": "/video_feed",
+      "definition": "@app.get(\"/video_feed\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 519,
+      "route": "/api/v1/camera/receber-frame",
+      "definition": "@app.post(\"/api/v1/camera/receber-frame\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 528,
+      "route": "/api/gateway/biogemeos",
+      "definition": "@app.post(\"/api/gateway/biogemeos\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 548,
+      "route": "/api/gateway/clinica",
+      "definition": "@app.post(\"/api/gateway/clinica\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 565,
+      "route": "/api/gateway/salao",
+      "definition": "@app.post(\"/api/gateway/salao\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 582,
+      "route": "/api/v1/stripe/webhook-notificacao",
+      "definition": "@app.post(\"/api/v1/stripe/webhook-notificacao\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 606,
+      "route": "/api/pdf/{tipo_relatorio}",
+      "definition": "@app.post(\"/api/pdf/{tipo_relatorio}\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 742,
+      "route": "/api/v1/gerar-report-monaco",
+      "definition": "@app.post(\"/api/v1/gerar-report-monaco\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 769,
+      "route": "/api/v1/compliance/verificar-ledger",
+      "definition": "@app.get(\"/api/v1/compliance/verificar-ledger\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 774,
+      "route": "/api/v1/fila-arquivos",
+      "definition": "@app.get(\"/api/v1/fila-arquivos\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 783,
+      "route": "/api/v1/pdfs/listar",
+      "definition": "@app.get(\"/api/v1/pdfs/listar\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 805,
+      "route": "/api/v1/pdfs/abrir/{nome_arquivo}",
+      "definition": "@app.get(\"/api/v1/pdfs/abrir/{nome_arquivo}\")"
+    },
+    {
+      "file": "core/biogemio_orquestrador.py",
+      "line": 813,
+      "route": "/api/v1/pdfs/renderizar/{nome_arquivo}",
+      "definition": "@app.get(\"/api/v1/pdfs/renderizar/{nome_arquivo}\")"
+    },
+    {
+      "file": "core/interface_dashboard.py",
+      "line": 94,
+      "route": "/",
+      "definition": "@app.get(\"/\")"
+    },
+    {
+      "file": "core/interface_dashboard.py",
+      "line": 100,
+      "route": "/ws/dados",
+      "definition": "@app.websocket(\"/ws/dados\")"
+    },
+    {
+      "file": "core/motor_biometrico.py",
+      "line": 124,
+      "route": "/ws/biometria",
+      "definition": "@app.websocket(\"/ws/biometria\")"
+    },
+    {
+      "file": "core/servidor_local.py",
+      "line": 130,
+      "route": "/ws/visagismo",
+      "definition": "@app.websocket(\"/ws/visagismo\")"
+    },
+    {
+      "file": "core/servidor_local.py",
+      "line": 312,
+      "route": "/",
+      "definition": "@app.get(\"/\")"
+    },
+    {
+      "file": "main.py",
+      "line": 895,
+      "route": "/api/v1/i18n/{lang}",
+      "definition": "@app.get(\"/api/v1/i18n/{lang}\")"
+    },
+    {
+      "file": "main.py",
+      "line": 908,
+      "route": "/api/v1/health",
+      "definition": "@app.get(\"/api/v1/health\")"
+    },
+    {
+      "file": "main.py",
+      "line": 932,
+      "route": "/favicon.ico",
+      "definition": "@app.get(\"/favicon.ico\", include_in_schema=False)"
+    },
+    {
+      "file": "main.py",
+      "line": 950,
+      "route": "/",
+      "definition": "@app.get(\"/\", response_class=HTMLResponse)"
+    },
+    {
+      "file": "main.py",
+      "line": 963,
+      "route": "/painel",
+      "definition": "@app.get(\"/painel\", response_class=HTMLResponse)"
+    },
+    {
+      "file": "main.py",
+      "line": 972,
+      "route": "/sovereign-elite.css",
+      "definition": "@app.get(\"/sovereign-elite.css\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1002,
+      "route": "/video_feed",
+      "definition": "@app.get(\"/video_feed\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1007,
+      "route": "/api/v1/camera/receber-frame",
+      "definition": "@app.post(\"/api/v1/camera/receber-frame\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1017,
+      "route": "/api/gateway/biogemeos",
+      "definition": "@app.post(\"/api/gateway/biogemeos\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1049,
+      "route": "/api/gateway/clinica",
+      "definition": "@app.post(\"/api/gateway/clinica\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1078,
+      "route": "/api/gateway/salao",
+      "definition": "@app.post(\"/api/gateway/salao\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1107,
+      "route": "/api/v1/processar-gerenciador-mibo",
+      "definition": "@app.post(\"/api/v1/processar-gerenciador-mibo\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1141,
+      "route": "/obter-link-licenca-executiva",
+      "definition": "@app.post(\"/obter-link-licenca-executiva\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1144,
+      "route": "/obter-link-stripe",
+      "definition": "@app.post(\"/obter-link-stripe\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1168,
+      "route": "/api/v1/stripe/webhook-notificacao",
+      "definition": "@app.post(\"/api/v1/stripe/webhook-notificacao\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1212,
+      "route": "/api/v1/legal/contrato-global",
+      "definition": "@app.get(\"/api/v1/legal/contrato-global\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1232,
+      "route": "/api/v1/legal/aceite",
+      "definition": "@app.post(\"/api/v1/legal/aceite\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1243,
+      "route": "/api/v1/voz/salvar-conduta",
+      "definition": "@app.post(\"/api/v1/voz/salvar-conduta\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1280,
+      "route": "/gerar-pdf",
+      "definition": "@app.api_route(\"/gerar-pdf\", methods=[\"GET\", \"POST\"])"
+    },
+    {
+      "file": "main.py",
+      "line": 1363,
+      "route": "/enviar-relatorio-canal",
+      "definition": "@app.post(\"/enviar-relatorio-canal\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1425,
+      "route": "/api/pdf/{tipo_relatorio}",
+      "definition": "@app.post(\"/api/pdf/{tipo_relatorio}\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1452,
+      "route": "/api/v1/gerar-relatorio-executivo",
+      "definition": "@app.post(\"/api/v1/gerar-relatorio-executivo\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1455,
+      "route": "/api/v1/gerar-relatorio-monaco",
+      "definition": "@app.post(\"/api/v1/gerar-relatorio-monaco\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1483,
+      "route": "/api/v1/salvar-estado-preditivo",
+      "definition": "@app.post(\"/api/v1/salvar-estado-preditivo\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1496,
+      "route": "/api/v1/compliance/verificar-ledger",
+      "definition": "@app.get(\"/api/v1/compliance/verificar-ledger\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1501,
+      "route": "/api/v1/admin/validar-senha",
+      "definition": "@app.post(\"/api/v1/admin/validar-senha\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1506,
+      "route": "/api/v1/admin/alterar-status",
+      "definition": "@app.post(\"/api/v1/admin/alterar-status\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1511,
+      "route": "/api/v1/admin/verificar-vigencia/{token_ou_empresa}",
+      "definition": "@app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1516,
+      "route": "/api/v1/admin/listar-empresas",
+      "definition": "@app.get(\"/api/v1/admin/listar-empresas\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1521,
+      "route": "/api/v1/fila-arquivos",
+      "definition": "@app.get(\"/api/v1/fila-arquivos\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1532,
+      "route": "/api/v1/pdfs/listar",
+      "definition": "@app.get(\"/api/v1/pdfs/listar\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1555,
+      "route": "/api/v1/pdfs/abrir/{nome_arquivo}",
+      "definition": "@app.get(\"/api/v1/pdfs/abrir/{nome_arquivo}\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1564,
+      "route": "/api/v1/pdfs/renderizar/{nome_arquivo}",
+      "definition": "@app.get(\"/api/v1/pdfs/renderizar/{nome_arquivo}\")"
+    },
+    {
+      "file": "main.py",
+      "line": 1588,
+      "route": "/video-demo",
+      "definition": "@app.get(\"/video-demo\")"
+    },
+    {
+      "file": "modulos_organizados/servidor_backend.py",
+      "line": 20,
+      "route": "/",
+      "definition": "@app.get(\"/\")"
+    },
+    {
+      "file": "preparar_video_local.py",
+      "line": 19,
+      "route": "/video-demo",
+      "definition": "@app.get(\"/video-demo\")"
+    },
+    {
+      "file": "tools/diagnostico_conexao.py",
+      "line": 37,
+      "route": "/obter-link-stripe",
+      "definition": "@app.post(\"/obter-link-stripe\")"
+    }
+  ],
+  "expected_routes_cross": {
+    "present": [
+      {
+        "route": "/api/v1/health",
+        "matches": [
+          {
+            "file": "main.py",
+            "line": 908,
+            "route": "/api/v1/health",
+            "definition": "@app.get(\"/api/v1/health\")"
+          }
+        ]
+      }
+    ],
+    "missing": [
+      {
+        "route": "/api/v1/jurisdiction/resolve",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/consent/record",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/trichology/assessment",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/telemedicine/session",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/billing/checkout",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/audit/integrity",
+        "category": "CORE_OPERACAO"
+      },
+      {
+        "route": "/api/v1/interop/fhir/export-ready",
+        "category": "INTEROP_FHIR_HL7"
+      },
+      {
+        "route": "/api/v1/interop/fhir/metadata",
+        "category": "INTEROP_FHIR_HL7"
+      },
+      {
+        "route": "/api/v1/interop/fhir/Patient",
+        "category": "INTEROP_FHIR_HL7"
+      },
+      {
+        "route": "/api/v1/interop/fhir/Observation",
+        "category": "INTEROP_FHIR_HL7"
+      },
+      {
+        "route": "/api/v1/interop/hl7/ingest",
+        "category": "INTEROP_FHIR_HL7"
+      }
+    ]
+  },
+  "checklist": [
+    "Verificar equivalentes ja existentes com outro nome ou implementar no nucleo apenas o que faz sentido agora: /api/v1/jurisdiction/resolve, /api/v1/consent/record, /api/v1/trichology/assessment, /api/v1/telemedicine/session, /api/v1/billing/checkout, /api/v1/audit/integrity.",
+    "Manter rotas FHIR/HL7 fora do nucleo imediato e so criar/ativar quando houver integracao clinica real exigindo.",
+    "Validar com apoio juridico e contabil o escopo (tricologia/estetica vs. telemedicina), dados sensiveis/biometricos e cobranca por praca antes de operar."
+  ]
+}

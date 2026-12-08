@@ -1,13 +1,13 @@
 {
-  "inscrito_em": "2026-12-07T19:18:00.965567",
-  "codigo_inscricao": "629420cb923dc802",
-  "hash_ledger": "543d41fb216b4a59af9d6e83b96dd6e669b5179de66e403113d6f4543218d9d3",
+  "inscrito_em": "2026-12-07T19:25:14.486372",
+  "codigo_inscricao": "c20db813f57b3685",
+  "hash_ledger": "45d21af999d643eef3325e5bb1c6993a464fed25417ccb3c320a37e920fd2b59",
   "git": {
     "disponivel": "sim",
     "branch": "main",
-    "commit_curto": "90202f1",
-    "commit_hash": "90202f165adbd134b130e95ff52e40bcd9516bb7",
-    "mensagem": "Ponto de restauracao: check-up 100/100 e organizacao em legado",
+    "commit_curto": "6fdb17d",
+    "commit_hash": "6fdb17dac0c15ee1b8d78d298d5c5391f8ab906b",
+    "mensagem": "chore: padroniza repositorio com guardiao (niveis 1-5) e isola legados",
     "limpo": "nao"
   },
   "artefatos_chave": {

@@ -1,0 +1,456 @@
+{
+  "generated_at_utc": "2026-12-08T00:46:46.186752+00:00",
+  "total_cities": 17,
+  "cities": [
+    {
+      "city": "São Luís",
+      "country": "Brasil",
+      "region_bloc": "BR",
+      "currency": "BRL",
+      "privacy_framework": "LGPD",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "MEDIUM",
+      "notes": "Base local e operação inicial no Brasil.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com LGPD (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em BRL, políticas de reembolso e emissão fiscal/recibo."
+      ]
+    },
+    {
+      "city": "São Paulo",
+      "country": "Brasil",
+      "region_bloc": "BR",
+      "currency": "BRL",
+      "privacy_framework": "LGPD",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Hub clínico e corporativo no Brasil; atenção a telemedicina e dados sensíveis.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com LGPD (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em BRL, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Rio de Janeiro",
+      "country": "Brasil",
+      "region_bloc": "BR",
+      "currency": "BRL",
+      "privacy_framework": "LGPD",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "MEDIUM",
+      "notes": "Mercado relevante; manter termos, consentimento e clareza de escopo.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com LGPD (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em BRL, políticas de reembolso e emissão fiscal/recibo."
+      ]
+    },
+    {
+      "city": "Dubai",
+      "country": "Emirados Árabes Unidos",
+      "region_bloc": "UAE_DUBAI",
+      "currency": "AED",
+      "privacy_framework": "PDPL / DIFC",
+      "health_interop_mode": "CLINICAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Ambiente de saúde exige atenção a interoperabilidade (HL7/FHIR), dados e licenciamento local.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/metadata",
+        "/api/v1/interop/fhir/Patient",
+        "/api/v1/interop/fhir/Observation",
+        "/api/v1/interop/hl7/ingest"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com PDPL / DIFC (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em AED, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país.",
+        "Interoperabilidade clínica: validar requisitos locais de troca de dados clínicos (HL7 / FHIR) e segurança de API."
+      ]
+    },
+    {
+      "city": "Abu Dhabi",
+      "country": "Emirados Árabes Unidos",
+      "region_bloc": "UAE_ABU_DHABI",
+      "currency": "AED",
+      "privacy_framework": "PDPL / ADHICS",
+      "health_interop_mode": "CLINICAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Regulação de saúde e segurança de dados rigorosa em fluxos clínicos.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/metadata",
+        "/api/v1/interop/fhir/Patient",
+        "/api/v1/interop/fhir/Observation",
+        "/api/v1/interop/hl7/ingest"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com PDPL / ADHICS (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em AED, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país.",
+        "Interoperabilidade clínica: validar requisitos locais de troca de dados clínicos (HL7 / FHIR) e segurança de API."
+      ]
+    },
+    {
+      "city": "Monte Carlo",
+      "country": "Mônaco",
+      "region_bloc": "EU",
+      "currency": "EUR",
+      "privacy_framework": "GDPR / Mônaco",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Público de alto padrão; privacidade rigorosa e transparência contratual.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com GDPR / Mônaco (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em EUR, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Frankfurt",
+      "country": "Alemanha",
+      "region_bloc": "EU",
+      "currency": "EUR",
+      "privacy_framework": "GDPR",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Conformidade GDPR estrita, minimização de dados e base legal clara.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com GDPR (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em EUR, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Paris",
+      "country": "França",
+      "region_bloc": "EU",
+      "currency": "EUR",
+      "privacy_framework": "GDPR / HDS",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Dados de saúde na França têm exigências adicionais (ex.: hospedagem/HDS quando aplicável).",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com GDPR / HDS (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em EUR, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Londres",
+      "country": "Reino Unido",
+      "region_bloc": "UK",
+      "currency": "GBP",
+      "privacy_framework": "UK GDPR",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Separar bem bem-estar/estética de prestação de serviço clínico/médico.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com UK GDPR (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em GBP, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Lisboa",
+      "country": "Portugal",
+      "region_bloc": "EU",
+      "currency": "EUR",
+      "privacy_framework": "GDPR",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "MEDIUM",
+      "notes": "Ponte de idioma português; seguir regras europeias de privacidade e saúde digital.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com GDPR (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em EUR, políticas de reembolso e emissão fiscal/recibo."
+      ]
+    },
+    {
+      "city": "Nova York",
+      "country": "Estados Unidos",
+      "region_bloc": "US",
+      "currency": "USD",
+      "privacy_framework": "HIPAA / State Laws",
+      "health_interop_mode": "CLINICAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Exigências estaduais de telessaúde, licenciamento e HIPAA se houver dados clínicos protegidos.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/metadata",
+        "/api/v1/interop/fhir/Patient",
+        "/api/v1/interop/fhir/Observation",
+        "/api/v1/interop/hl7/ingest"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com HIPAA / State Laws (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em USD, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país.",
+        "Interoperabilidade clínica: validar requisitos locais de troca de dados clínicos (HL7 / FHIR) e segurança de API."
+      ]
+    },
+    {
+      "city": "New Jersey",
+      "country": "Estados Unidos",
+      "region_bloc": "US",
+      "currency": "USD",
+      "privacy_framework": "HIPAA / State Laws",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Validar regras estaduais de telessaúde e proteção de dados antes de operar.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com HIPAA / State Laws (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em USD, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Miami",
+      "country": "Estados Unidos",
+      "region_bloc": "US",
+      "currency": "USD",
+      "privacy_framework": "HIPAA / State Laws",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Forte apelo estético/clínico; atenção à fronteira entre estética e ato médico.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com HIPAA / State Laws (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em USD, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Seul",
+      "country": "Coreia do Sul",
+      "region_bloc": "APAC",
+      "currency": "KRW",
+      "privacy_framework": "PIPA",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Regras rígidas de privacidade e restrições em telemedicina/diagnóstico.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com PIPA (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em KRW, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Tóquio",
+      "country": "Japão",
+      "region_bloc": "APAC",
+      "currency": "JPY",
+      "privacy_framework": "APPI",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Alta exigência de qualidade, privacidade e clareza regulatória em saúde/estética.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com APPI (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em JPY, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Singapura",
+      "country": "Cingapura",
+      "region_bloc": "APAC",
+      "currency": "SGD",
+      "privacy_framework": "PDPA / HCSA",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "HIGH",
+      "notes": "Regulação digital e de serviços de saúde bem estruturada.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com PDPA / HCSA (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em SGD, políticas de reembolso e emissão fiscal/recibo.",
+        "Telemedicina/saúde rigorosa: verificar habilitação profissional local, regras de atendimento remoto e restrições de país."
+      ]
+    },
+    {
+      "city": "Cidade do México",
+      "country": "México",
+      "region_bloc": "LATAM",
+      "currency": "MXN",
+      "privacy_framework": "LFPDPPP",
+      "health_interop_mode": "OPTIONAL_FHIR_HL7",
+      "telemed_strictness": "MEDIUM",
+      "notes": "Ajustar idioma/termos locais, privacidade e regras de teleorientação/telemedicina.",
+      "required_paths": [
+        "/health",
+        "/api/v1/jurisdiction/resolve",
+        "/api/v1/consent/record",
+        "/api/v1/trichology/assessment",
+        "/api/v1/telemedicine/session",
+        "/api/v1/billing/checkout",
+        "/api/v1/audit/integrity",
+        "/api/v1/interop/fhir/export-ready"
+      ],
+      "international_requirements": [
+        "Privacidade e dados sensíveis: validar conformidade com LFPDPPP (consentimento, retenção e exclusão).",
+        "Escopo clínico vs. tricologia/estética: deixar explícito no fluxo o que é avaliação/tricologia e o que é telemedicina.",
+        "Cobrança e câmbio: confirmar operação em MXN, políticas de reembolso e emissão fiscal/recibo."
+      ]
+    }
+  ]
+}

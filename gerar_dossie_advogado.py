@@ -1,17 +1,12 @@
-import logging
-
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s [%(levelname)s] %(message)s"
-)
-logger = logging.getLogger(__name__)
-
 # -*- coding: utf-8 -*-
 """
 Script: gerar_dossie_advogado.py
 Finalidade: Gera um PDF técnico-jurídico em formato A4 para apoiar a revisão
             de um advogado, exibindo saída estruturada no terminal e incluindo
             Glossário Técnico no PDF e no console, além de:
+            - Identificação de titularidade (Genilson Rodrigues) e marca (TCC Global / Thiêrry)
+            - Separação entre licenciamento B2B e consentimento prévio do usuário final
+            - Delimitação de escopo (estética/visagismo/tricologia vs. telemedicina/FHIR/HL7)
             - Inventário do sistema e hashes SHA-256
             - Leitura do contrato_global_engine.py e auditoria de PDFs
             - Tabela e resumo limpo (OK / FALTA) dos 17 enclaves/jurisdições
@@ -20,6 +15,7 @@ Finalidade: Gera um PDF técnico-jurídico em formato A4 para apoiar a revisão
 """
 
 import hashlib
+import logging
 import os
 import re
 from datetime import datetime, timezone
@@ -37,6 +33,16 @@ from reportlab.platypus import (
     Table,
     TableStyle,
 )
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+TITULAR_RESPONSAVEL: str = "Genilson Rodrigues"
+ALIAS_PROFISSIONAL: str = "Thiêrry"
+MARCA_PLATAFORMA: str = "Thierry Technology Concept Global (TCC Global)"
 
 PASTAS_IGNORADAS: Set[str] = {
     ".git",
@@ -71,8 +77,16 @@ GLOSSARIO_TECNICO: List[Tuple[str, str]] = [
         "Política/prática de não reter dados brutos ou sessões após o processamento, descartando ou limpando resíduos conforme o fluxo definido.",
     ),
     (
-        "EULA",
-        "End User License Agreement — contrato de licença de usuário final que define permissões, restrições e condições de uso do software.",
+        "EULA / Licença B2B",
+        "Contrato/condições de licença comercial de software (B2B) que regulam uso, limites de instância/nó, propriedade intelectual e obrigações do licenciado, sem substituir o consentimento prévio do usuário final.",
+    ),
+    (
+        "Consentimento Prévio do Usuário Final",
+        "Autorização prévia, livre, informada, específica e revogável obtida do titular/avaliado antes de qualquer captura, varredura, ação clínica ou registro de dados.",
+    ),
+    (
+        "FHIR / HL7 (Escopo Condicional)",
+        "Padrões de interoperabilidade/troca de dados em saúde; quando presentes ou referenciados, aplicam-se apenas de forma condicional e quando habilitados e operados por profissional ou instituição legalmente habilitada.",
     ),
     (
         "SHA-256",
@@ -385,7 +399,8 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
                 "encontrado no caminho esperado para conferência completa."
             ),
             "atencao": [
-                "Localizar ou gerar legal/contrato_global_engine.py e submeter à revisão de advogado."
+                f"Localizar ou gerar legal/contrato_global_engine.py e submeter à revisão de advogado "
+                f"(titular/responsável: {TITULAR_RESPONSAVEL} — marca/alias: {ALIAS_PROFISSIONAL} / {MARCA_PLATAFORMA})."
             ],
         }
 
@@ -416,15 +431,15 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
     if "lgpd" in low or "gdpr" in low or "ccpa" in low:
         presentes.append("Menções normativas de privacidade (LGPD / GDPR / CCPA)")
         pontos_positivos += 1
-    if "local-first" in low or "zero-retention" in low or "on-premise" in low:
-        presentes.append("Descrição de operação local-first / zero-retention / on-premise")
+    if "local-first" in low or "zero-retention" in low or "on-premise" in low or "efêmero" in low or "ephemeral" in low:
+        presentes.append("Descrição de operação local/controlada e descarte efêmero/retenção")
         pontos_positivos += 1
     if "mônaco" in low or "monaco" in low or "apdp" in low:
         presentes.append("Referências a Mônaco / APDP / Lei nº 1.565")
         pontos_positivos += 1
 
-    if "10 (dez) licenças" in low or "10 (ten) active licenses" in low:
-        estrutura_licencas.append("Teto de escassez declarado de 10 licenças/nós globais")
+    if "10 (dez) licenças" in low or "10 (ten) active licenses" in low or "10 (dez) vagas" in low or "10 slots" in low:
+        estrutura_licencas.append("Teto de escassez declarado de 10 licenças/vagas/nós globais")
         pontos_positivos += 1
     if "12 (doze) meses" in low or "12-month" in low:
         estrutura_licencas.append("Vigência contratual de 12 meses com renovação auditada")
@@ -445,8 +460,10 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
 
     justificativa_nota: str = (
         f"Nota técnica/documental indicativa: {nota_internacional:.1f} / 10,0. "
+        f"Titular/responsável identificado: {TITULAR_RESPONSAVEL}, atuando sob a marca "
+        f"{MARCA_PLATAFORMA} (nome/alias profissional: {ALIAS_PROFISSIONAL}). "
         "O contrato já apresenta boa base redacional (EULA, proteção contra engenharia reversa, "
-        "menção a LGPD/GDPR/CCPA, arquitetura local-first/zero-retention, teto de licenças e "
+        "menção a LGPD/GDPR/CCPA, arquitetura local/descarte efêmero, teto de licenças e "
         "vigência), mas não atinge nota máxima na análise automática porque escolhas de foro/lei "
         "estrangeira (Mônaco/APDP), aderência aos enclaves/países (incluindo os enclaves dos EUA), "
         "titularidade/estrutura empresarial e limites de responsabilidade dependem de validação jurídica "
@@ -454,16 +471,28 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
     )
 
     atencao.append(
+        f"Titularidade e enquadramento empresarial: confirmar quem assina e responde formalmente "
+        f"({TITULAR_RESPONSAVEL} em pessoa física ou via MEI/CNPJ, sob a marca {MARCA_PLATAFORMA} / "
+        f"alias {ALIAS_PROFISSIONAL}) e conferir registros (como INPI/direito autoral)."
+    )
+    atencao.append(
+        "Separação B2B x consentimento do usuário final: validar que o licenciamento comercial B2B "
+        "não se confunda com o consentimento prévio, livre, informado e revogável do usuário final "
+        "(cliente/avaliado) antes de captura, varredura, ação clínica ou registro de dados."
+    )
+    atencao.append(
+        "Delimitação de escopo (estética/visagismo/tricologia vs. telemedicina/FHIR/HL7): revisar "
+        "como o foco principal em estética, visagismo e tricologia se separa de módulos ou fluxos "
+        "condicionais de telemedicina e interoperabilidade (FHIR/HL7), exigindo profissional ou "
+        "instituição habilitada quando aplicáveis."
+    )
+    atencao.append(
         "Foro, lei aplicável e exequibilidade internacional: revisar a eleição de Mônaco/APDP "
         "e a prevalência de idioma frente às leis locais do comprador e do Brasil."
     )
     atencao.append(
         "Enclaves e jurisdições: conferir como os 17 enclaves (incluindo os enclaves dos EUA) "
         "se relacionam à lei aplicável, proteção de dados e restrição territorial/licença."
-    )
-    atencao.append(
-        "Titularidade, registro e regime da operação: conferir quem figura como titular/licenciante, "
-        "registros existentes e se o instrumento atende a licenciamento ou venda/cessão."
     )
     atencao.append(
         "Dados sensíveis/biometria e responsabilidade: revisar cláusulas de consentimento prévio/"
@@ -515,20 +544,33 @@ def avaliar_jurisdicao_internacional_1_a_100(
     )
     pts_arquitetura: float = (
         15.0
-        if any(k in codigo_low for k in ("local-first", "zero-retention", "on-premise"))
+        if any(
+            k in codigo_low
+            for k in ("local-first", "zero-retention", "on-premise", "efêmero", "ephemeral")
+        )
         else 0.0
     )
     pts_licenca: float = (
         15.0
         if any(
             k in codigo_low
-            for k in ("10 (dez) licenças", "10 (ten) active licenses", "12 (doze) meses", "stripe")
+            for k in (
+                "10 (dez) licenças",
+                "10 (ten) active licenses",
+                "10 (dez) vagas",
+                "10 slots",
+                "12 (doze) meses",
+                "stripe",
+            )
         )
         else 0.0
     )
     pts_pi_eula: float = (
         15.0
-        if ("eula" in codigo_low and ("engenharia reversa" in codigo_low or "reverse engineering" in codigo_low))
+        if (
+            "eula" in codigo_low
+            and ("engenharia reversa" in codigo_low or "reverse engineering" in codigo_low)
+        )
         else 0.0
     )
 
@@ -538,7 +580,12 @@ def avaliar_jurisdicao_internacional_1_a_100(
                 100.0,
                 max(
                     1.0,
-                    pts_enclaves + pts_motor + pts_privacidade + pts_arquitetura + pts_licenca + pts_pi_eula,
+                    pts_enclaves
+                    + pts_motor
+                    + pts_privacidade
+                    + pts_arquitetura
+                    + pts_licenca
+                    + pts_pi_eula,
                 ),
             )
         )
@@ -548,17 +595,19 @@ def avaliar_jurisdicao_internacional_1_a_100(
         f"Nota indicativa de prontidão jurisdicional internacional (varredura do sistema): "
         f"{nota_1_100} / 100 (enclaves presentes: {enclaves_ok}/{qtd_cidades}; base inspecionada: "
         f"{total_linhas} linhas em .py). "
+        f"Titular/responsável: {TITULAR_RESPONSAVEL} | Marca/alias: {ALIAS_PROFISSIONAL} / {MARCA_PLATAFORMA}. "
         "Do ponto de vista jurídico internacional, este programa é um ecossistema de software "
-        "focado em análise facial/visagismo, tricologia, simulações/projeções e controle perimetral, "
-        "estruturado para operar com foco local/on-premise, minimização/descarte de dados em nuvem "
-        "externa e segmentação por 17 enclaves/jurisdições (incluindo Brasil, enclaves sob os EUA, "
-        "Europa, Ásia, Oriente Médio e referências como Mônaco/APDP). "
-        "O que já existe no programa oferece um esboço técnico e contratual inicial (EULA, vedação "
-        "a engenharia reversa, referências a LGPD/GDPR/CCPA/APDP, parâmetros de licença/vigência e "
-        "tabela de 17 enclaves), mas uma nota abaixo de 100 na varredura indica que a validade, "
-        "a execução transfronteiriça, a escolha de foro/lei aplicável, a adequação a cada país/estado "
-        "(como regras estaduais dos EUA e normas da UE/Brasil), a titularidade formal do ativo e "
-        "as obrigações sobre dados sensíveis/biométricos exigem revisão e validação jurídica de um advogado."
+        "focado em estética, visagismo e tricologia, com mapeamento facial/telemetria, controle "
+        "perimetral e suporte condicional a fluxos de telemedicina e interoperabilidade (FHIR/HL7) "
+        "quando habilitados e conduzidos por profissional ou instituição habilitada. "
+        "O sistema separa licenciamento comercial B2B do consentimento prévio do usuário final e "
+        "prioriza processamento local/controlado com descarte efêmero quando configurado, além de "
+        "segmentar 17 enclaves/jurisdições (incluindo Brasil, enclaves sob os EUA, Europa, Ásia, "
+        "Oriente Médio e referências como Mônaco/APDP). "
+        "Uma nota abaixo de 100 na varredura indica que a validade, a execução transfronteiriça, "
+        "a escolha de foro/lei aplicável, a adequação a cada país/estado (como regras estaduais "
+        "dos EUA e normas da UE/Brasil), a titularidade formal do ativo e as obrigações sobre "
+        "dados sensíveis/biométricos ou telemedicina exigem revisão e validação de um advogado."
     )
 
     return {
@@ -620,11 +669,13 @@ def imprimir_resumo_terminal(
     logger.info("=" * 72)
     logger.info("DOSSIÊ TÉCNICO-JURÍDICO PARA REVISÃO ADVOCATÍCIA")
     logger.info("=" * 72)
-    logger.info(f"Raiz auditada     : {raiz}")
-    logger.info(f"PDF gerado        : {caminho_pdf}")
-    logger.info(f"Módulos .py       : {len(modulos)} | Total de linhas: {total_linhas}")
-    logger.info(f"PDFs inspecionados : {len(pdfs_encontrados)}")
-    logger.info(f"Nota licenças     : {auditoria_lic['nota_internacional']:.1f} / 10,0 (apoio técnico)")
+    logger.info(f"Titular / Responsável : {TITULAR_RESPONSAVEL} (Alias: {ALIAS_PROFISSIONAL})")
+    logger.info(f"Marca da Plataforma   : {MARCA_PLATAFORMA}")
+    logger.info(f"Raiz auditada         : {raiz}")
+    logger.info(f"PDF gerado            : {caminho_pdf}")
+    logger.info(f"Módulos .py           : {len(modulos)} | Total de linhas: {total_linhas}")
+    logger.info(f"PDFs inspecionados   : {len(pdfs_encontrados)}")
+    logger.info(f"Nota licenças         : {auditoria_lic['nota_internacional']:.1f} / 10,0 (apoio técnico)")
     logger.info("-" * 72)
     logger.info("17 ENCLAVES / JURISDIÇÕES:")
     for c in cidades_17:
@@ -718,6 +769,8 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
         Paragraph("DOSSIÊ TÉCNICO-JURÍDICO PARA REVISÃO ADVOCATÍCIA", st_titulo),
         Paragraph("SISTEMA, 17 ENCLAVES/JURISDIÇÕES, LICENÇAS E GLOSSÁRIO TÉCNICO", st_sub),
         Paragraph(
+            f"<b>Titular / Responsável:</b> {TITULAR_RESPONSAVEL} "
+            f"(Marca/Alias: {ALIAS_PROFISSIONAL} | Plataforma: {MARCA_PLATAFORMA})<br/>"
             f"<b>Raiz auditada:</b> {str(raiz)}<br/>"
             f"<b>Gerado em (UTC):</b> {str(agora_utc)}<br/>"
             f"<b>Módulos .py encontrados:</b> {len(modulos)} | "
@@ -727,16 +780,26 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
             f"parecer jurídico nem validação formal do profissional.",
             st_txt,
         ),
-        Paragraph("1. VISÃO GERAL DO PROGRAMA E ARQUITETURA", st_h2),
+        Paragraph("1. VISÃO GERAL DO PROGRAMA, ESCOPO E ARQUITETURA", st_h2),
         Paragraph(
-            "• <b>O que o programa faz:</b> Plataforma de software voltada a análise facial/visagismo, "
-            "tricologia, simulações/projeções e módulos de controle, segurança e emissão de relatórios/dossiês.",
+            f"• <b>Titularidade e marca:</b> Responsável/titular identificado como "
+            f"<b>{TITULAR_RESPONSAVEL}</b>, atuando sob a marca <b>{MARCA_PLATAFORMA}</b> "
+            f"(nome/alias profissional: <b>{ALIAS_PROFISSIONAL}</b>).",
             st_txt,
         ),
         Paragraph(
-            "• <b>Arquitetura e dados:</b> Projetada com foco em execução local/on-premise e "
-            "minimização/descarte de dados em nuvem externa, exigindo atenção jurídica quanto ao "
-            "consentimento do titular, tratamento de dados sensíveis/biométricos e responsabilidade operacional.",
+            "• <b>Escopo principal e delimitação:</b> Plataforma voltada a estética, visagismo e "
+            "tricologia, com mapeamento facial/telemetria, controle e emissão de relatórios/dossiês. "
+            "Eventuais fluxos ou protocolos de telemedicina e interoperabilidade (como FHIR/HL7) "
+            "são condicionais e aplicam-se apenas quando habilitados e operados por profissional ou "
+            "instituição legalmente habilitada.",
+            st_txt,
+        ),
+        Paragraph(
+            "• <b>Separação B2B x usuário final e dados:</b> O licenciamento comercial B2B rege o "
+            "uso da plataforma pelo licenciado e não substitui o consentimento prévio, livre, "
+            "informado e revogável do usuário final antes de captura, varredura, ação clínica ou "
+            "registro, priorizando arquitetura local/controlada e descarte efêmero quando configurado.",
             st_txt,
         ),
         Paragraph("2. BLOCO DE LICENÇAS, ESTRUTURA E NOTA DE PRONTIDÃO INTERNACIONAL", st_h2),
