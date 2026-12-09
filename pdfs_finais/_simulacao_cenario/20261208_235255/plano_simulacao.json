@@ -1,0 +1,23 @@
+{
+  "gerado_em": "2026-12-08 23:52:56",
+  "pasta_finais": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais",
+  "copia_base": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\_simulacao_cenario\\20261208_235255\\copia_base",
+  "total_arquivos_com_pendencia": 1,
+  "itens": [
+    {
+      "lang": "EN",
+      "chave": "06_Contrato_Licenciamento_Global_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\06_Contrato_Licenciamento_Global_EN.pdf",
+      "arquivos_origem_sugeridos": [],
+      "score_atual": 79.8,
+      "acoes": [
+        "Pag. 1 [EN]: acentos no modo EN ['ê'] (1x) | trecho: ...odrigues (Brand/Alias: Thiêrry) CLAUSE 1 — GRANT OF LICEN....",
+        "Pag. 2 [EN]: traduzir termos PT -> titular | trecho: ...ncept Global (TCC Global) — Titular/Responsável: Genilson Rodri...",
+        "Pag. 2 [EN]: acentos no modo EN ['á', 'ê', 'ô'] (4x) | trecho: ...E UHNW | JURISDICTION: MC (Mônaco) (Thierry Technology Co....",
+        "Pag. 4 [EN]: acentos no modo EN ['ã', 'ç'] (2x) | trecho: ...[CORE] analisador_MIBO_inovação.py 125 499AC40A02 VERIFIC....",
+        "Pag. 10 [EN]: acentos no modo EN ['ô'] (1x) | trecho: ...Currency / GDP Factor MC — Mônaco (EUR)  Fator PIB 5.76x....",
+        "Pag. 11 [EN]: acentos no modo EN ['ê'] (1x) | trecho: ...sponsible — Brand/Alias: Thiêrry) Engineering and Complia...."
+      ]
+    }
+  ]
+}

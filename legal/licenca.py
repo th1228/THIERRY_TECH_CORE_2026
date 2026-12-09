@@ -1,106 +1,479 @@
 # -*- coding: utf-8 -*-
 """
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
-distribution, reverse engineering, or usage without a signed NDA/License
-agreement is strictly prohibited under international copyright frameworks.
-===========================================================================
+Gerenciador de Licenciamento & Tokens Soberanos - TTC Global
+Auditoria e precificação alinhadas ao MIBO Deep Valuation (10 Vagas | 1 Nó/Vaga | 100 km | 15 Dias).
 """
 
-"""
-Módulo: Gerenciador de Licenciamento & Tokens Soberanos • Padrão Global UHNW
-Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 23.0.0 - Escopo Global Multiterritorial (10 Vagas | 1 Nó/Vaga | Raio 100 km | Fluxo Transacional)
-"""
-
+from contextlib import contextmanager
+from datetime import datetime, timedelta
+import fnmatch
 import json
 import math
 import os
+from pathlib import Path
+import re
 import sys
 import threading
 import time
+from typing import Any, Optional, cast
 import uuid
-from contextlib import contextmanager
-from datetime import datetime, timedelta
 
 if os.name == "nt":
     os.system("")
 
-GREEN = "\033[92m"
-BRIGHT_GREEN = "\033[1;92m"
-CYAN = "\033[96m"
-WHITE = "\033[97m"
-YELLOW = "\033[93m"
+VERDE = "\033[92m"
+AMARELO = "\033[93m"
+CIANO = "\033[96m"
+BRANCO = "\033[97m"
+CINZA = "\033[90m"
+NEGRITO = "\033[1m"
 RESET = "\033[0m"
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ARQUIVO_HISTORICO = os.path.join(BASE_DIR, "historico_licenciamento_global.json")
-ARQUIVO_REGISTRO_LICENCAS = os.path.join(BASE_DIR, "registro_tokens_ativos_global.json")
-ARQUIVO_LOCK_LICENCAS = os.path.join(BASE_DIR, "registro_tokens_ativos_global.lock")
+GREEN = VERDE
+BRIGHT_GREEN = f"{NEGRITO}{VERDE}"
+CYAN = CIANO
+WHITE = BRANCO
 
-# Fallbacks legados caso existam arquivos antigos gerados anteriormente
-ARQUIVO_HISTORICO_LEGADO = os.path.join(BASE_DIR, "historico_licenciamento_monaco.json")
-ARQUIVO_REGISTRO_LEGADO = os.path.join(BASE_DIR, "registro_tokens_ativos_monaco.json")
+BASE_DIR: str = os.path.dirname(os.path.abspath(__file__))
+ARQUIVO_HISTORICO: str = os.path.join(BASE_DIR, "historico_licenciamento_global.json")
+ARQUIVO_REGISTRO_LICENCAS: str = os.path.join(BASE_DIR, "registro_tokens_ativos_global.json")
+ARQUIVO_LOCK_LICENCAS: str = os.path.join(BASE_DIR, "registro_tokens_ativos_global.lock")
+ARQUIVO_HISTORICO_LEGADO: str = os.path.join(BASE_DIR, "historico_licenciamento_monaco.json")
+ARQUIVO_REGISTRO_LEGADO: str = os.path.join(BASE_DIR, "registro_tokens_ativos_monaco.json")
 
+PRAZO_BLOQUEIO_ATRASO_DIAS: int = 15
 _THREAD_LOCK = threading.RLock()
 
-try:
-    from config_pagamentos import (
-        PAYMENT_LINKS,
-        PRACAS_17_CONFIG,
-        calcular_preco_praca,
-        confirmar_evento_webhook_verificado,
-        registrar_reserva_pagamento,
-    )
-except ImportError:
-    PAYMENT_LINKS = {
-        "global_usd": "https://buy.stripe.com/dRm7sLc9A8XCbbCckzeZ20b",
-        "global_eur": "https://buy.stripe.com/dRmaEX4H80r64Ne1FVeZ20c",
-        "global_estrategica": "https://buy.stripe.com/3cI6oHehIfm05Ri98neZ207",
-        "global_supremacy": "https://buy.stripe.com/eVq4gz7Tkgq44Ne2JZeZ205",
-        "us_premium": "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206",
-    }
-    PRACAS_17_CONFIG = {
-        "MC": {"praca": "Mônaco", "moeda": "EUR", "pib_per_capita_usd": 240000.0},
-        "LU": {"praca": "Luxemburgo", "moeda": "EUR", "pib_per_capita_usd": 135000.0},
-        "CH": {"praca": "Suíça (Zurique / Genebra)", "moeda": "USD", "pib_per_capita_usd": 100000.0},
-        "NO": {"praca": "Noruega", "moeda": "USD", "pib_per_capita_usd": 88000.0},
-        "SG": {"praca": "Singapura", "moeda": "USD", "pib_per_capita_usd": 88000.0},
-        "US": {"praca": "Estados Unidos (NY / NJ)", "moeda": "USD", "pib_per_capita_usd": 85000.0},
-        "QA": {"praca": "Catar (Doha)", "moeda": "USD", "pib_per_capita_usd": 80000.0},
-        "AU": {"praca": "Austrália (Sydney)", "moeda": "USD", "pib_per_capita_usd": 65000.0},
-        "HK": {"praca": "Hong Kong", "moeda": "USD", "pib_per_capita_usd": 54000.0},
-        "DE": {"praca": "Alemanha (Frankfurt)", "moeda": "EUR", "pib_per_capita_usd": 54000.0},
-        "AE": {"praca": "Emirados Árabes (Dubai)", "moeda": "USD", "pib_per_capita_usd": 53000.0},
-        "UK": {"praca": "Reino Unido (Londres)", "moeda": "USD", "pib_per_capita_usd": 51000.0},
-        "FR": {"praca": "França (Paris)", "moeda": "EUR", "pib_per_capita_usd": 46000.0},
-        "EU": {"praca": "União Europeia (Hub Euro)", "moeda": "EUR", "pib_per_capita_usd": 44000.0},
-        "KR": {"praca": "Coreia do Sul (Seul)", "moeda": "USD", "pib_per_capita_usd": 36000.0},
-        "JP": {"praca": "Japão (Tóquio)", "moeda": "USD", "pib_per_capita_usd": 34000.0},
-        "BR": {"praca": "Brasil (São Paulo)", "moeda": "USD", "pib_per_capita_usd": 11000.0},
-    }
-    calcular_preco_praca = None
-    registrar_reserva_pagamento = None
-    confirmar_evento_webhook_verificado = None
+PASTAS_IGNORADAS = {
+    ".venv",
+    "venv",
+    "env",
+    "__pycache__",
+    ".git",
+    ".idea",
+    ".vscode",
+    "node_modules",
+    "testes_temp",
+    "sandbox_temp",
+    "build",
+    "dist",
+    "auditoria_avalista",
+}
 
-# Protocolo de Blindagem, Geodefesa e Multa Global
-PROTOCOLOS_SEGURANCA = {
-    "MULTA_GLOBAL_USD": 5000000.00,
-    "ACAO_VIOLACAO": "SUSPENDED_BY_GEO_VIOLATION",
-    "KILL_SWITCH": "Limpeza completa de memória RAM e registro em LogSeguro",
+PADROES_IGNORADOS = (
+    "_snapshot*",
+    "_cofre_recuperacao*",
+    "_simulacao_cenario*",
+    "_backup*",
+    "tempCodeRunnerFile*",
+    "th.prn",
+    "*.tmp",
+)
+
+EXTENSOES_TEXTO = {
+    ".py",
+    ".html",
+    ".htm",
+    ".js",
+    ".css",
+    ".json",
+    ".md",
+    ".txt",
+}
+
+EXTENSOES_IGNORADAS = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ico",
+    ".pdf",
+    ".mp4",
+    ".mp3",
+    ".exe",
+    ".dll",
+    ".bin",
+    ".zip",
+    ".log",
+}
+
+PRACAS_PIB_REFERENCIA: list[dict[str, Any]] = [
+    {"codigo": "MC", "praca": "Mônaco", "moeda": "EUR", "pib_per_capita_usd": 288000.0},
+    {"codigo": "LU", "praca": "Luxemburgo", "moeda": "EUR", "pib_per_capita_usd": 155733.0},
+    {"codigo": "CH", "praca": "Suíça (Zurique / Genebra)", "moeda": "USD", "pib_per_capita_usd": 145000.0},
+    {"codigo": "US", "praca": "Estados Unidos (NY / NJ)", "moeda": "USD", "pib_per_capita_usd": 129353.0},
+    {"codigo": "NO", "praca": "Noruega", "moeda": "USD", "pib_per_capita_usd": 115188.0},
+    {"codigo": "SG", "praca": "Singapura", "moeda": "USD", "pib_per_capita_usd": 109117.0},
+    {"codigo": "DE", "praca": "Alemanha (Frankfurt)", "moeda": "EUR", "pib_per_capita_usd": 105000.0},
+    {"codigo": "UK", "praca": "Reino Unido (Londres)", "moeda": "USD", "pib_per_capita_usd": 94488.0},
+    {"codigo": "FR", "praca": "França (Paris)", "moeda": "EUR", "pib_per_capita_usd": 74627.0},
+    {"codigo": "AU", "praca": "Austrália (Sydney)", "moeda": "USD", "pib_per_capita_usd": 71071.0},
+    {"codigo": "QA", "praca": "Catar (Doha)", "moeda": "USD", "pib_per_capita_usd": 63634.0},
+    {"codigo": "AE", "praca": "Emirados Árabes (Dubai)", "moeda": "USD", "pib_per_capita_usd": 62000.0},
+    {"codigo": "HK", "praca": "Hong Kong", "moeda": "USD", "pib_per_capita_usd": 59640.0},
+    {"codigo": "EU", "praca": "União Europeia (Hub Euro)", "moeda": "EUR", "pib_per_capita_usd": 50520.0},
+    {"codigo": "JP", "praca": "Japão (Tóquio)", "moeda": "USD", "pib_per_capita_usd": 40655.0},
+    {"codigo": "KR", "praca": "Coreia do Sul (Seul)", "moeda": "USD", "pib_per_capita_usd": 43512.0},
+    {"codigo": "BR", "praca": "Brasil (São Paulo)", "moeda": "USD", "pib_per_capita_usd": 17500.0},
+]
+
+PRACAS_17_CONFIG: dict[str, dict[str, Any]] = {
+    str(item["codigo"]): {
+        "praca": item["praca"],
+        "moeda": item["moeda"],
+        "pib_per_capita_usd": item["pib_per_capita_usd"],
+        "fator_pib": round(max(1.0, float(item["pib_per_capita_usd"]) / 50000.0), 2),
+    }
+    for item in PRACAS_PIB_REFERENCIA
+}
+
+CRITERIOS_INOVACAO: dict[str, dict[str, Any]] = {
+    "licenciamento_escassez_geofence": {
+        "titulo": "Licenciamento Soberano, Escassez (10 Vagas) & Geofence (100 km)",
+        "peso": 1.25,
+        "padroes": [
+            r"\blimite_total_vagas_mundo\b",
+            r"\braio_exclusividade_km\b",
+            r"\bhaversine\b",
+            r"\barea_selada\b",
+            r"\bnos_por_licenca\b",
+        ],
+    },
+    "seguranca_criptografia_integridade": {
+        "titulo": "Segurança, Integridade Criptográfica & Zero-Trust",
+        "peso": 1.20,
+        "padroes": [
+            r"\bsha256\b",
+            r"\bfernet\b",
+            r"\bcrypto\b",
+            r"\bintegridade\b",
+            r"\bkill_switch\b",
+        ],
+    },
+    "biometria_visagismo_3d": {
+        "titulo": "Biometria, Malha 3D & Visagismo Computacional",
+        "peso": 1.25,
+        "padroes": [
+            r"\b100[.,]380\b",
+            r"\bmediapipe\b",
+            r"\bb-spline\b",
+            r"\bvisagismo\b",
+            r"\bbiometr\w*\b",
+        ],
+    },
+    "telemetria_tricologia_clinica": {
+        "titulo": "Telemetria Optical/rPPG & Tricologia Avançada",
+        "peso": 1.15,
+        "padroes": [
+            r"\brppg\b",
+            r"\btricolog\w*\b",
+            r"\boximetr\w*\b",
+            r"\bfadiga\b",
+            r"\bhidratac\w*\b",
+        ],
+    },
+    "dossies_automacao_cobranca": {
+        "titulo": "Geração de Dossiês/Contratos & Gateway de Cobrança",
+        "peso": 1.15,
+        "padroes": [
+            r"\bstripe\b",
+            r"\breportlab\b",
+            r"\bdossie\w*\b",
+            r"\bcontrato\w*\b",
+            r"\bvaluation\b",
+        ],
+    },
+}
+
+PAYMENT_LINKS: dict[str, str] = {
+    "global_usd": "https://buy.stripe.com/dRm7sLc9A8XCbbCckzeZ20b",
+    "global_eur": "https://buy.stripe.com/dRmaEX4H80r64Ne1FVeZ20c",
+    "global_estrategica": "https://buy.stripe.com/3cI6oHehIfm05Ri98neZ207",
+    "global_supremacy": "https://buy.stripe.com/eVq4gz7Tkgq44Ne2JZeZ205",
+    "us_premium": "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206",
+}
+
+calcular_preco_praca: Any = None
+registrar_reserva_pagamento: Any = None
+confirmar_evento_webhook_verificado: Any = None
+resolver_origem_por_ip: Any = None
+
+CONFIGURACAO: dict[str, dict[str, Any]] = {
+    "BR_COMERCIAL": {
+        "descricao": "Operação Nacional & Internacional UHNW - 1 Nó por Vaga (12 Meses)",
+        "moeda": "R$",
+        "planos": {
+            "global_estrategica": {"valor": 999999.00, "meses": 12, "nos_permitidos": 1, "link_stripe": PAYMENT_LINKS["global_estrategica"]},
+            "global_supremacy": {"valor": 999999.00, "meses": 12, "nos_permitidos": 1, "link_stripe": PAYMENT_LINKS["global_supremacy"]},
+            "us_premium": {"valor": 999999.00, "meses": 12, "nos_permitidos": 1, "link_stripe": PAYMENT_LINKS["us_premium"]},
+        },
+    },
+    "GLOBAL_SOVEREIGN_TIERS": {
+        "descricao": "Hubs Globais & Enclaves Selecionados (10 Vagas no Mundo | 1 Nó/Vaga | Raio 100 km)",
+        "paises_suportados": list(PRACAS_17_CONFIG.keys()),
+        "limite_total_vagas_mundo": 10,
+        "valor_base_unitario_usd": 1000000.00,
+        "valor_base_unitario_eur": 999999.00,
+        "raio_exclusividade_km": 100,
+        "nos_por_licenca": 1,
+        "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
+        "bloqueio_definitivo_apos_ativacao": True,
+        "observacao_flexibilidade_regional": (
+            f"Limite de 10 vagas/nós no mundo (1 licença = 1 vaga = 1 nó), raio de 100 km, "
+            f"vigência de 12 meses e tolerância de {PRAZO_BLOQUEIO_ATRASO_DIAS} dias após o vencimento, sem multa automática."
+        ),
+    },
+}
+
+PROTOCOLOS_SEGURANCA: dict[str, Any] = {
+    "MULTA_AUTOMATICA_TENTATIVA": False,
+    "MULTA_AUTOMATICA_ATRASO": False,
+    "PRAZO_TOLERANCIA_ATRASO_DIAS": PRAZO_BLOQUEIO_ATRASO_DIAS,
+    "ACAO_VIOLACAO": "BLOCKED_BY_GEO_PERIMETER_100KM",
+    "KILL_SWITCH": "Bloqueio imediato da sessão/operação e registro em LogSeguro",
 }
 
 
+def deve_ignorar_caminho(caminho: Path, raiz: Path) -> bool:
+    try:
+        rel_parts = caminho.relative_to(raiz).parts
+    except ValueError:
+        rel_parts = caminho.parts
+
+    for parte in rel_parts:
+        if parte in PASTAS_IGNORADAS:
+            return True
+        if any(fnmatch.fnmatch(parte.lower(), pat.lower()) for pat in PADROES_IGNORADOS):
+            return True
+
+    if fnmatch.fnmatch(caminho.name.lower(), "th.prn"):
+        return True
+
+    return False
+
+
+def _localizar_raiz_projeto(inicio: Path) -> Path:
+    candidatos = [inicio, inicio.parent, Path.cwd()]
+    for cand in candidatos:
+        if (cand / "config_pagamentos.py").exists() or (cand / "legal" / "licenca.py").exists():
+            return cand
+    return inicio
+
+
+def _parametros_base_mibo() -> dict[str, Any]:
+    tiers = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]
+    planos_br = cast(dict[str, Any], CONFIGURACAO["BR_COMERCIAL"]["planos"])
+    valor_brl = 999999.00
+    for plano in planos_br.values():
+        if isinstance(plano, dict) and isinstance(plano.get("valor"), (int, float)):
+            valor_brl = float(plano["valor"])
+            break
+
+    return {
+        "vagas_globais": int(tiers["limite_total_vagas_mundo"]),
+        "nos_por_vaga": int(tiers["nos_por_licenca"]),
+        "raio_exclusividade_km": float(tiers["raio_exclusividade_km"]),
+        "vigencia_meses": 12,
+        "valor_unitario_usd": float(tiers["valor_base_unitario_usd"]),
+        "valor_unitario_eur": float(tiers["valor_base_unitario_eur"]),
+        "valor_unitario_brl": valor_brl,
+        "pib_base_referencia_usd": 50000.0,
+        "taxa_hora_usd": 250.00,
+        "horas_minimas": 1200,
+        "linhas_por_hora": 35,
+        "taxa_brl_usd": 5.62,
+        "taxa_eur_usd": 0.92,
+        "multiplicador_base_inovacao": 1.50,
+        "origem_config": "legal/licenca.py (MIBO embarcado)",
+    }
+
+
+def calcular_tabela_17_pracas(params: dict[str, Any]) -> list[dict[str, Any]]:
+    base_pib = max(1.0, float(params["pib_base_referencia_usd"]))
+    taxa_eur_usd = max(0.0001, float(params["taxa_eur_usd"]))
+    tabela: list[dict[str, Any]] = []
+
+    for item in PRACAS_PIB_REFERENCIA:
+        codigo = str(item["codigo"])
+        praca_nome = str(item["praca"])
+        moeda = str(item["moeda"]).upper()
+        pib_usd = float(item["pib_per_capita_usd"])
+        fator_pib = round(max(1.0, pib_usd / base_pib), 2)
+        valor_base_moeda = (
+            float(params["valor_unitario_eur"])
+            if moeda == "EUR"
+            else float(params["valor_unitario_usd"])
+        )
+        valor_ajustado_moeda = round(valor_base_moeda * fator_pib, 2)
+        equivalente_usd = (
+            round(valor_ajustado_moeda / taxa_eur_usd, 2)
+            if moeda == "EUR"
+            else valor_ajustado_moeda
+        )
+
+        tabela.append({
+            "codigo": codigo,
+            "praca": praca_nome,
+            "moeda": moeda,
+            "pib_per_capita_usd": pib_usd,
+            "fator_pib": fator_pib,
+            "valor_ajustado_moeda": valor_ajustado_moeda,
+            "equivalente_usd": equivalente_usd,
+            "cotacao_estimada": moeda == "EUR",
+        })
+
+    return tabela
+
+
+def auditar_projeto_e_inovacao(raiz: Path, params: dict[str, Any]) -> dict[str, Any]:
+    total_arquivos = 0
+    total_py = 0
+    total_html = 0
+    total_linhas_codigo = 0
+    ocorrencias_por_criterio: dict[str, int] = {chave: 0 for chave in CRITERIOS_INOVACAO}
+
+    for caminho in sorted(raiz.rglob("*")):
+        if deve_ignorar_caminho(caminho, raiz):
+            continue
+        if not caminho.is_file():
+            continue
+
+        ext = caminho.suffix.lower()
+        if ext in EXTENSOES_IGNORADAS:
+            continue
+
+        total_arquivos += 1
+        if ext == ".py":
+            total_py += 1
+        elif ext in {".html", ".htm"}:
+            total_html += 1
+
+        if ext not in EXTENSOES_TEXTO:
+            continue
+
+        try:
+            conteudo = caminho.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+
+        linhas = conteudo.splitlines()
+        linhas_uteis = [
+            ln for ln in linhas
+            if ln.strip() and not ln.strip().startswith("#")
+        ]
+        total_linhas_codigo += len(linhas_uteis)
+
+        for chave, spec in CRITERIOS_INOVACAO.items():
+            hits_arquivo = 0
+            for padrao in cast(list[str], spec["padroes"]):
+                matches = re.findall(padrao, conteudo, flags=re.IGNORECASE)
+                if matches:
+                    hits_arquivo += len(matches)
+            if hits_arquivo > 0:
+                ocorrencias_por_criterio[chave] += hits_arquivo
+
+    criterios_validados: list[dict[str, Any]] = []
+    peso_total_possivel = sum(float(s["peso"]) for s in CRITERIOS_INOVACAO.values())
+    peso_atingido = 0.0
+
+    for chave, spec in CRITERIOS_INOVACAO.items():
+        qtd_hits = ocorrencias_por_criterio[chave]
+        evidenciado = qtd_hits >= 2
+        peso_item = float(spec["peso"])
+        if evidenciado:
+            peso_atingido += peso_item
+        criterios_validados.append({
+            "chave": chave,
+            "titulo": spec["titulo"],
+            "peso": peso_item,
+            "evidencias": qtd_hits,
+            "validado": evidenciado,
+        })
+
+    indice_inovacao_pct = round((peso_atingido / peso_total_possivel) * 100, 1) if peso_total_possivel else 0.0
+    multiplicador_inovacao = round(
+        float(params["multiplicador_base_inovacao"]) + (peso_atingido * 0.45),
+        2,
+    )
+
+    horas_engenharia = max(
+        int(params["horas_minimas"]),
+        int(total_linhas_codigo / max(1, int(params["linhas_por_hora"]))),
+    )
+
+    vagas = max(1, int(params["vagas_globais"]))
+    total_base_10_vagas_usd = round(vagas * float(params["valor_unitario_usd"]), 2)
+    total_base_10_vagas_eur = round(vagas * float(params["valor_unitario_eur"]), 2)
+    total_base_10_vagas_brl = round(vagas * float(params["valor_unitario_brl"]), 2)
+
+    custo_base_engenharia_usd = round(horas_engenharia * float(params["taxa_hora_usd"]), 2)
+    valuation_inovacao_usd = round(custo_base_engenharia_usd * multiplicador_inovacao, 2)
+    valuation_inovacao_brl = round(valuation_inovacao_usd * float(params["taxa_brl_usd"]), 2)
+    valuation_inovacao_eur = round(valuation_inovacao_usd * float(params["taxa_eur_usd"]), 2)
+
+    consolidado_ponderado_usd = round((valuation_inovacao_usd * 0.60) + (total_base_10_vagas_usd * 0.40), 2)
+    consolidado_ponderado_brl = round(consolidado_ponderado_usd * float(params["taxa_brl_usd"]), 2)
+    consolidado_ponderado_eur = round(consolidado_ponderado_usd * float(params["taxa_eur_usd"]), 2)
+
+    tabela_pracas = calcular_tabela_17_pracas(params)
+
+    return {
+        "timestamp": datetime.now().strftime("%d/%m/%Y %H:%M:%S"),
+        "raiz": str(raiz),
+        "origem_config": params["origem_config"],
+        "fonte_valuation": "MIBO Deep Valuation (embarcado)",
+        "total_arquivos": total_arquivos,
+        "total_py": total_py,
+        "total_html": total_html,
+        "total_linhas_codigo": total_linhas_codigo,
+        "horas_engenharia": horas_engenharia,
+        "indice_inovacao_pct": indice_inovacao_pct,
+        "multiplicador_inovacao": multiplicador_inovacao,
+        "criterios_validados": criterios_validados,
+        "tabela_pracas": tabela_pracas,
+        "custo_base_engenharia_usd": custo_base_engenharia_usd,
+        "total_base_10_vagas_usd": total_base_10_vagas_usd,
+        "total_base_10_vagas_eur": total_base_10_vagas_eur,
+        "total_base_10_vagas_brl": total_base_10_vagas_brl,
+        "valuation_inovacao_usd": valuation_inovacao_usd,
+        "valuation_inovacao_brl": valuation_inovacao_brl,
+        "valuation_inovacao_eur": valuation_inovacao_eur,
+        "consolidado_ponderado_usd": consolidado_ponderado_usd,
+        "consolidado_ponderado_brl": consolidado_ponderado_brl,
+        "consolidado_ponderado_eur": consolidado_ponderado_eur,
+        "taxa_hora_usd": float(params["taxa_hora_usd"]),
+        "taxa_brl_usd": float(params["taxa_brl_usd"]),
+        "taxa_eur_usd": float(params["taxa_eur_usd"]),
+    }
+
+
+def imprimir_tabela_pracas(tabela_pracas: list[dict[str, Any]]) -> None:
+    print(f"\n{AMARELO}{NEGRITO}[ TABELA // 17 PRAÇAS POR PIB (EUR / USD) — BASE 10 VAGAS | 1 NÓ | 100 KM ]{RESET}")
+    print(
+        f"{CINZA}{'CÓD':<4} | {'PRAÇA / ENCLAVE':<27} | {'MOEDA':<5} | {'PIB PC (USD)':<12} | "
+        f"{'FATOR':<6} | {'VALOR 1 LIC./PRAÇA':<18} | {'EQ. USD (REF.)':<15}{RESET}"
+    )
+    print(CINZA + "-" * 100 + RESET)
+
+    for row in tabela_pracas:
+        simbolo = "€" if row["moeda"] == "EUR" else "US$"
+        valor_fmt = f"{simbolo} {float(row['valor_ajustado_moeda']):,.2f}"
+        eq_usd_fmt = f"US$ {float(row['equivalente_usd']):,.2f}"
+        pib_fmt = f"US$ {float(row['pib_per_capita_usd']):,.0f}"
+        fator_fmt = f"{float(row['fator_pib']):.2f}x"
+        print(
+            f"{BRANCO}{str(row['codigo']):<4} | {str(row['praca']):<27} | {CIANO}{str(row['moeda']):<5}{RESET} | "
+            f"{pib_fmt:<12} | {AMARELO}{fator_fmt:<6}{RESET} | {VERDE}{valor_fmt:<18}{RESET} | "
+            f"{eq_usd_fmt:<15}"
+        )
+
+
 @contextmanager
-def trava_exclusiva_banco(timeout_segundos=10.0):
-    """Garante exclusão mútua entre threads/processos durante reserva, emissão ou estorno."""
+def trava_exclusiva_banco(timeout_segundos: float = 10.0):
     with _THREAD_LOCK:
         inicio = time.monotonic()
-        fd = None
+        fd: Optional[int] = None
         while True:
             try:
                 fd = os.open(ARQUIVO_LOCK_LICENCAS, os.O_CREAT | os.O_EXCL | os.O_RDWR)
@@ -108,14 +481,13 @@ def trava_exclusiva_banco(timeout_segundos=10.0):
                 break
             except FileExistsError:
                 try:
-                    idade = time.time() - os.path.getmtime(ARQUIVO_LOCK_LICENCAS)
-                    if idade > 30.0:
+                    if (time.time() - os.path.getmtime(ARQUIVO_LOCK_LICENCAS)) > 30.0:
                         os.remove(ARQUIVO_LOCK_LICENCAS)
                         continue
                 except OSError:
                     pass
                 if (time.monotonic() - inicio) >= timeout_segundos:
-                    raise TimeoutError("Tempo esgotado aguardando trava exclusiva do banco de licenças.")
+                    raise TimeoutError("Tempo esgotado aguardando trava do banco de licenças.")
                 time.sleep(0.05)
         try:
             yield
@@ -132,539 +504,513 @@ def trava_exclusiva_banco(timeout_segundos=10.0):
                     pass
 
 
-def obter_hwid():
-    """Identifica o ID único da máquina para evitar cópias não autorizadas (Trava de Nó)."""
+def obter_hwid() -> str:
     return str(uuid.getnode())
 
 
-def verificar_integridade(node_id_atual, node_id_registrado):
-    """Valida se o hardware atual é o mesmo da ativação original."""
+def verificar_integridade(node_id_atual: str, node_id_registrado: str) -> bool:
     return node_id_atual == node_id_registrado
 
 
-def aplicar_multa(categoria_mercado, territorio=None):
-    """Gera o termo de penalidade por quebra contratual conforme o escopo do contrato."""
-    destino_txt = f" ({territorio})" if territorio else ""
-    if categoria_mercado != "BR":
-        return (
-            f"ALERTA CRÍTICO: Violação contratual detectada{destino_txt}. "
-            f"Penalidade de referência de USD {PROTOCOLOS_SEGURANCA['MULTA_GLOBAL_USD']:,.2f} "
-            f"sujeita às cláusulas do contrato internacional aplicável."
-        )
-    return "Penalidade aplicada conforme os termos do contrato comercial nacional."
+def registrar_bloqueio_sem_multa(categoria_mercado: str, territorio: Optional[str] = None) -> str:
+    _ = categoria_mercado
+    destino = f" ({territorio})" if territorio else ""
+    return f"BLOQUEIO TERRITORIAL{destino}: Perímetro de 100 km bloqueado sem multa automática."
 
 
-# CONFIGURAÇÃO DO ECOSSISTEMA TTC GLOBAL - ESCOPO MULTITERRITORIAL (10 VAGAS NO MUNDO)
-CONFIGURACAO = {
-    "BR_COMERCIAL": {
-        "descricao": "Operação Nacional & Internacional UHNW - 1 Nó por Vaga (12 Meses)",
-        "moeda": "R$",
-        "planos": {
-            "global_estrategica": {
-                "valor": 999999.00,
-                "meses": 12,
-                "nos_permitidos": 1,
-                "libera": ["salao_biometria", "clinica", "forense", "core_global"],
-                "link_stripe": PAYMENT_LINKS.get("global_estrategica", "https://buy.stripe.com/3cI6oHehIfm05Ri98neZ207"),
-            },
-            "global_supremacy": {
-                "valor": 999999.00,
-                "meses": 12,
-                "nos_permitidos": 1,
-                "libera": ["salao_biometria", "clinica", "forense", "core_global"],
-                "link_stripe": PAYMENT_LINKS.get("global_supremacy", "https://buy.stripe.com/eVq4gz7Tkgq44Ne2JZeZ205"),
-            },
-            "us_premium": {
-                "valor": 999999.00,
-                "meses": 12,
-                "nos_permitidos": 1,
-                "libera": ["salao_biometria", "clinica", "forense", "core_global"],
-                "link_stripe": PAYMENT_LINKS.get("us_premium", "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206"),
-            },
-        },
-    },
-    "GLOBAL_SOVEREIGN_TIERS": {
-        "descricao": "Hubs Globais & Enclaves Selecionados (Apenas 10 Vagas no Mundo | 1 Nó/Vaga | Raio 100 km)",
-        "paises_suportados": list(PRACAS_17_CONFIG.keys()),
-        "limite_total_vagas_mundo": 10,
-        "valor_base_unitario_usd": 1000000.00,
-        "valor_base_unitario_eur": 999999.00,
-        "raio_exclusividade_km": 100,
-        "nos_por_licenca": 1,
-        "bloqueio_definitivo_apos_ativacao": True,
-        "observacao_flexibilidade_regional": (
-            "REGRA DE ESCASSEZ GLOBAL & ENCLAVES: Limitado estritamente a 10 vagas/nós no mundo "
-            "(1 licença = 1 vaga = 1 nó; ativar o nó não desconta vaga extra), "
-            "com bloqueio territorial definitivo de 100 km após ativação. "
-            "Cada nova licença mantém o valor unitário ajustado pela praça/PIB (EUR ou USD), "
-            "com vigência de 12 meses prevista no contrato."
-        ),
-    },
-}
+def verificar_bloqueio_por_atraso(
+    data_vencimento_iso: Optional[str],
+    dias_tolerancia: int = PRAZO_BLOQUEIO_ATRASO_DIAS,
+    agora: Optional[datetime] = None,
+) -> dict[str, Any]:
+    limite_dias = max(0, int(dias_tolerancia))
+    if not data_vencimento_iso:
+        return {"bloqueado": False, "status": "sem_vencimento", "dias_atraso": 0, "limite_dias": limite_dias}
+    try:
+        venc_dt = datetime.fromisoformat(str(data_vencimento_iso))
+    except ValueError:
+        return {"bloqueado": False, "status": "vencimento_invalido", "dias_atraso": 0, "limite_dias": limite_dias}
+
+    ref = agora or datetime.utcnow()
+    dias_atraso = max(0, (ref.date() - venc_dt.date()).days)
+    if ref > (venc_dt + timedelta(days=limite_dias)):
+        return {
+            "bloqueado": True,
+            "status": "bloqueado_por_atraso",
+            "dias_atraso": dias_atraso,
+            "limite_dias": limite_dias,
+            "mensagem": f"Acesso bloqueado por atraso ({dias_atraso} dia(s); tolerância: {limite_dias} dia(s)).",
+        }
+    return {"bloqueado": False, "status": "dentro_tolerancia_atraso", "dias_atraso": dias_atraso, "limite_dias": limite_dias}
+
+
+def _resolver_contexto_ip(
+    ip_cliente: Optional[str] = None,
+    categoria_fallback: Optional[str] = None,
+    latitude_fallback: Optional[float] = None,
+    longitude_fallback: Optional[float] = None,
+    exigir_ip_valido: bool = False,
+) -> dict[str, Any]:
+    cat = (categoria_fallback or "").strip().upper() or None
+    if ip_cliente:
+        if resolver_origem_por_ip is None:
+            if exigir_ip_valido or not cat:
+                return {"status": "erro", "codigo_erro": "bloqueado_ip", "mensagem": "Endereço de IP não validado no backend."}
+            return {
+                "status": "ok",
+                "ip": ip_cliente,
+                "codigo_pais": cat,
+                "latitude": latitude_fallback,
+                "longitude": longitude_fallback,
+                "fonte_geo": "fallback_sem_ip_publico",
+            }
+        res = cast(dict[str, Any], resolver_origem_por_ip(ip_cliente))
+        if res.get("status") != "ok":
+            if exigir_ip_valido or not cat:
+                return {"status": "erro", "codigo_erro": "bloqueado_ip", "mensagem": str(res.get("mensagem", "IP inválido."))}
+            return {
+                "status": "ok",
+                "ip": ip_cliente,
+                "codigo_pais": cat,
+                "latitude": latitude_fallback,
+                "longitude": longitude_fallback,
+                "fonte_geo": "fallback_sem_ip_publico",
+            }
+        return {
+            "status": "ok",
+            "ip": res.get("ip", ip_cliente),
+            "codigo_pais": str(res.get("codigo_pais") or "").upper() or cat,
+            "latitude": res.get("latitude") if res.get("latitude") is not None else latitude_fallback,
+            "longitude": res.get("longitude") if res.get("longitude") is not None else longitude_fallback,
+            "fonte_geo": res.get("fonte", "ip_backend"),
+        }
+    if exigir_ip_valido:
+        return {"status": "erro", "codigo_erro": "bloqueado_ip", "mensagem": "IP do cliente obrigatório."}
+    return {
+        "status": "ok",
+        "ip": None,
+        "codigo_pais": cat,
+        "latitude": latitude_fallback,
+        "longitude": longitude_fallback,
+        "fonte_geo": "parametros_diretos",
+    }
 
 
 class GerenciadorLicenciamentoForensico:
-    """Motor forense unificado com cálculo de valuation de escassez global ajustado por região."""
+    """Executa auditoria e licenciamento alinhados ao MIBO Deep Valuation sem dependência externa."""
 
-    def __init__(self):
-        self.diretorio_base = os.getcwd()
+    def __init__(self, motor_valuation: Any = None):
+        self.diretorio_base: str = str(_localizar_raiz_projeto(Path(__file__).resolve().parent))
+        self.motor_valuation: Any = motor_valuation
 
-    def varrer_core_projeto(self):
-        total_arquivos = 0
-        linhas_codigo_limpas = 0
-        modulos_com_seguranca = 0
-        extensoes_validas = [".py", ".html", ".js", ".css", ".json"]
-        pastas_ignoradas = {".git", "__pycache__", "venv", ".venv", ".vscode", "build", "dist"}
-        termos_seguranca = ("seguranca", "security", "cripto", "crypt", "auth", "blindagem", "cofre", "ledger")
+    def _obter_metricas_do_motor_principal(self) -> dict[str, Any]:
+        params = _parametros_base_mibo()
+        raiz = Path(self.diretorio_base)
+        return auditar_projeto_e_inovacao(raiz, params)
 
-        for root, dirs, files in os.walk(self.diretorio_base):
-            dirs[:] = [d for d in dirs if d not in pastas_ignoradas]
-            if any(exc in root.split(os.sep) for exc in pastas_ignoradas):
-                continue
-            for file in files:
-                ext = os.path.splitext(file)[1].lower()
-                if ext in extensoes_validas:
-                    total_arquivos += 1
-                    caminho_completo = os.path.join(root, file)
-                    caminho_lower = caminho_completo.lower()
-                    if any(termo in caminho_lower for termo in termos_seguranca):
-                        modulos_com_seguranca += 1
-                    try:
-                        with open(caminho_completo, "r", encoding="utf-8", errors="ignore") as f:
-                            linhas = [l for l in f if l.strip() and not l.strip().startswith("#")]
-                            linhas_codigo_limpas += len(linhas)
-                    except Exception:
-                        pass
+    def varrer_core_projeto(self) -> tuple[int, int, int]:
+        d = self._obter_metricas_do_motor_principal()
+        criterios = cast(list[dict[str, Any]], d.get("criterios_validados") or [])
+        validados = sum(1 for c in criterios if isinstance(c, dict) and c.get("validado"))
+        return int(d.get("total_arquivos", 0)), int(d.get("total_linhas_codigo", 0)), validados
 
-        return total_arquivos, linhas_codigo_limpas, modulos_com_seguranca
-
-    def processar_memoria_estavel(self, linhas_atuais, arquivos_atuais):
-        horas_estaveis = max(1200, int(linhas_atuais / 32))
-        dados_historicos = {
+    def processar_memoria_estavel(self, linhas_atuais: int, arquivos_atuais: int, horas_motor: Any = None) -> tuple[int, int]:
+        horas = int(horas_motor) if horas_motor is not None else max(1200, int(linhas_atuais / 35))
+        payload = {
             "estado_atual": {
                 "linhas_codigo": linhas_atuais,
                 "total_arquivos": arquivos_atuais,
-                "horas_acumuladas": horas_estaveis,
+                "horas_acumuladas": horas,
+                "fonte_valuation": "MIBO Deep Valuation (embarcado)",
                 "ultima_atualizacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             }
         }
         try:
             with open(ARQUIVO_HISTORICO, "w", encoding="utf-8") as f:
-                json.dump(dados_historicos, f, indent=4, ensure_ascii=False)
+                json.dump(payload, f, indent=4, ensure_ascii=False)
         except Exception:
             pass
-        return 1, horas_estaveis
+        return 1, horas
 
-    def executar_auditoria_completa(self):
-        total_arq, total_linhas, modulos_sec = self.varrer_core_projeto()
-        _, horas_totais = self.processar_memoria_estavel(total_linhas, total_arq)
+    def executar_auditoria_completa(self) -> dict[str, Any]:
+        d = self._obter_metricas_do_motor_principal()
+        total_arq = int(d.get("total_arquivos", 0))
+        total_py = int(d.get("total_py", 0))
+        total_html = int(d.get("total_html", 0))
+        total_linhas = int(d.get("total_linhas_codigo", 0))
+        _, horas = self.processar_memoria_estavel(total_linhas, total_arq, d.get("horas_engenharia"))
+        taxa_h = float(d.get("taxa_hora_usd", 250.00))
+        taxa_brl = float(d.get("taxa_brl_usd", 5.62))
+        taxa_eur = float(d.get("taxa_eur_usd", 0.92))
+        custo = float(d.get("custo_base_engenharia_usd", horas * taxa_h))
+        mult = float(d.get("multiplicador_inovacao", 1.50))
+        idx = float(d.get("indice_inovacao_pct", 0.0))
+        val_inov = float(d.get("valuation_inovacao_usd", custo * mult))
+        val_inov_brl = float(d.get("valuation_inovacao_brl", val_inov * taxa_brl))
+        val_inov_eur = float(d.get("valuation_inovacao_eur", val_inov * taxa_eur))
+        tiers = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]
+        vagas = int(tiers["limite_total_vagas_mundo"])
+        vgv = float(d.get("total_base_10_vagas_usd", vagas * float(tiers["valor_base_unitario_usd"])))
+        vgv_eur = float(d.get("total_base_10_vagas_eur", vagas * float(tiers["valor_base_unitario_eur"])))
+        vgv_brl = float(d.get("total_base_10_vagas_brl", vgv))
+        cons = float(d.get("consolidado_ponderado_usd", (val_inov * 0.60) + (vgv * 0.40)))
+        cons_brl = float(d.get("consolidado_ponderado_brl", cons * taxa_brl))
+        cons_eur = float(d.get("consolidado_ponderado_eur", cons * taxa_eur))
+        criterios = cast(list[dict[str, Any]], d.get("criterios_validados") or [])
+        pilares_ok = sum(1 for c in criterios if isinstance(c, dict) and c.get("validado"))
+        fonte = str(d.get("fonte_valuation", "MIBO Deep Valuation (embarcado)"))
+        timestamp = str(d.get("timestamp", datetime.now().strftime("%d/%m/%Y %H:%M:%S")))
+        tabela_pracas = cast(list[dict[str, Any]], d.get("tabela_pracas") or [])
+        borda_dupla = "=" * 100
+        borda_simples = "-" * 100
 
-        TAXA_HORA_USD = 250.00
-        COTACAO_BRL = 5.62
+        print(VERDE + borda_dupla + RESET)
+        print(AMARELO + NEGRITO + "   MEEBO DEEP VALUATION ENGINE • INOVAÇÃO, PIB (17 PRAÇAS) & PRECIFICAÇÃO" + RESET)
+        print(CIANO + NEGRITO + "   THIERRY TECHNOLOGY CONCEPT GLOBAL • MIBO SOVEREIGN FRAMEWORK" + RESET)
+        print(CINZA + f"   AUDITORIA EM {timestamp} | FONTE: {fonte} | BASE LIMPA" + RESET)
+        print(VERDE + borda_dupla + RESET)
 
-        custo_reposicao_usd = horas_totais * TAXA_HORA_USD
-        MULTIPLICADOR_INOVACAO_GLOBAL = 15.00
-        valuation_tecnico_usd = custo_reposicao_usd * MULTIPLICADOR_INOVACAO_GLOBAL
+        print(f"\n{AMARELO}{NEGRITO}[ 01 // EVIDÊNCIAS REAIS DO PROJETO ]{RESET}")
+        print(f"  • Arquivos Auditados:     {CIANO}{total_arq}{RESET} ({total_py} .py | {total_html} .html)")
+        print(f"  • Linhas Úteis (Code):    {CIANO}{total_linhas:,}{RESET} linhas (sem comentários/vazias)")
+        print(f"  • Horas de Engenharia:    {CIANO}{horas:,} h{RESET}  |  Taxa Ref.: US$ {taxa_h:,.2f}/h")
+        print(f"  • Custo Base Estimado:    {VERDE}US$ {custo:,.2f}{RESET}")
 
-        valor_unitario_base_usd = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["valor_base_unitario_usd"]
-        licencas_globais_exclusivas = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"]
-        vgv_licenciamento_usd = licencas_globais_exclusivas * valor_unitario_base_usd
+        print(f"\n{AMARELO}{NEGRITO}[ 02 // PILARES DE INOVAÇÃO VERIFICADOS NO CÓDIGO ]{RESET}")
+        for item in criterios:
+            status = f"{VERDE}[OK]{RESET}" if item.get("validado") else f"{CINZA}[--]{RESET}"
+            print(
+                f"  {status} {BRANCO}{item.get('titulo')}{RESET} "
+                f"{CINZA}(peso {float(item.get('peso', 0.0)):.2f} | {int(item.get('evidencias', 0))} evidências){RESET}"
+            )
+        print(
+            f"  {CIANO}• Índice de Inovação Evidenciada:{RESET} {AMARELO}{NEGRITO}{idx:.1f}%{RESET} "
+            f"| {CIANO}Multiplicador de Inovação:{RESET} {VERDE}{NEGRITO}{mult:.2f}x{RESET}"
+        )
 
-        valuation_final_usd = (valuation_tecnico_usd * 0.50) + (vgv_licenciamento_usd * 0.50)
-        valuation_final_brl = valuation_final_usd * COTACAO_BRL
+        imprimir_tabela_pracas(tabela_pracas)
 
-        divisor = "═" * 100
-        data_atual_str = datetime.now().strftime("%d/%m/%Y %H:%M:%S")
-
-        relatorio_texto = f"""
-{CYAN}{divisor}{RESET}
-{BRIGHT_GREEN} ⚜️  GLOBAL PRIVATE EQUITY // DUE DILIGENCE E VALUATION DE ESCASSEZ GLOBAL (2026){RESET}
-{CYAN}{divisor}{RESET}
-
-{WHITE}[SEÇÃO I] - CADEIA DE TITULARIDADE E CARREIRA SOLO (KEY-MAN RISK){RESET}
- -> Data/Hora da Auditoria:     {data_atual_str}
- -> Modelo Estrutural:          Carreira Solo / Engenheiro de Software Principal Único
- -> Horas Validadas de Código:  {horas_totais:,} horas líquidas de engenharia sênior (Base Estável)
- -> Volume Real Varrido (LOC):  {total_linhas:,} linhas limpas ativas ({total_arq} arquivos estruturados)
-
-{WHITE}[SEÇÃO II] - FUNDAMENTAÇÃO MATEMÁTICA DO VALUATION (FÓRMULA 15X){RESET}
- -> Paridade de Mercado Sênior: USD $ {TAXA_HORA_USD:,.2f} / hora técnica especializada
- -> Custo Base de Reposição ($C): USD$ {custo_reposicao_usd:,.2f} [Fórmula: Horas × Taxa Hora]
- -> Multiplicador de Inovação (M): {MULTIPLICADOR_INOVACAO_GLOBAL:.2f}x (Ágio de Inovação Exclusiva)
- -> Valor Técnico do IP ($C x M):  USD$ {valuation_tecnico_usd:,.2f}
-
-{WHITE}[SEÇÃO III] - VGV COMERCIAL DE ESCASSEZ GLOBAL (APENAS 10 VAGAS / 1 NÓ POR VAGA){RESET}
- -> Mapeamento de Praças:       17 países-alvo / enclaves selecionados (Raio de Exclusividade: 100 km)
- -> Regra de Equivalência:      1 licença = 1 vaga (das 10 no mundo) = 1 nó (ativar o nó não desconta vaga extra)
- -> Valor Base por Vaga/Nó:     USD $ {valor_unitario_base_usd:,.2f} (ajustado pela praça/PIB em EUR ou USD)
- -> Vagas Globais Restritas:    {licencas_globais_exclusivas} vagas (1 nó cada)
- -> VGV Comercial Consolidado:  USD $ {vgv_licenciamento_usd:,.2f} (Soma de referência das 10 vagas base)
-
-{WHITE}[SEÇÃO IV] - SEGURANÇA, COMPLIANCE E GOVERNANÇA DE MERCADO{RESET}
- -> Módulos de Blindagem:       {modulos_sec} estruturas relacionadas a segurança/criptografia detectadas
- -> Arquitetura de Autenticação:  {GREEN}ZERO TRUST (Privilégio Mínimo e Proteção de Trade Secret){RESET}
- -> Prontidão Comercial:        {GREEN}HOMOLOGADO PARA HUBS GLOBAIS (VIGÊNCIA DE 12 MESES){RESET}
-
-{CYAN}----------------------------------------------------------------------------------------------------{RESET}
-{WHITE}📊 PARECER FINANCEIRO CONSOLIDADO (M&A PONDERADO - ESCASSEZ GLOBAL):{RESET}
-{BRIGHT_GREEN} ⚜️  CONSOLIDADO PONDERADO DO ATIVO: USD $ {valuation_final_usd:,.2f}{RESET}
-{BRIGHT_GREEN} ⚜️  CONSOLIDADO EM MOEDA NACIONAL:  BRL R$ {valuation_final_brl:,.2f} (Câmbio Comercial Corrente){RESET}
-{CYAN}{divisor}{RESET}
-"""
-        sys.stdout.write(relatorio_texto)
+        print(f"\n{VERDE}{borda_simples}{RESET}")
+        print(f"{AMARELO}{NEGRITO}[ 03 // RESUMO DE LICENÇAS, LEITURA DE VALORES & VALUATION DE INOVAÇÃO ]{RESET}")
+        print(
+            f"  • Regra Global:           {AMARELO}{vagas} vagas globais{RESET} | "
+            f"1 nó/vaga | Raio 100 km | Vigência 12 meses | Tolerância atraso: {PRAZO_BLOQUEIO_ATRASO_DIAS} dias (sem multa automática)"
+        )
+        print(
+            f"  • Equivalência (1=1=1):  {BRANCO}1 licença = 1 vaga (das {vagas} no mundo) = "
+            f"1 nó{RESET} {CINZA}(ativar o nó NÃO desconta vaga extra){RESET}"
+        )
+        print(
+            f"  • Regra p/ Nova Licença:  {BRANCO}Cada nova licença mantém o valor unitário ajustado pela praça/PIB "
+            f"(EUR ou USD){RESET}"
+        )
+        print(
+            f"  • Nota Cambial:           {CINZA}Valores convertidos em EUR/BRL são indicativos de referência "
+            f"(taxa ref. EUR/USD={taxa_eur} | BRL/USD={taxa_brl}){RESET}"
+        )
+        print(f"\n  {CIANO}{NEGRITO}Leituras separadas (não confundir preço de 1 licença, soma das 10 vagas e métrica ponderada):{RESET}")
+        print(
+            f"    1) 1 Licença/Vaga (Praça):  Ajustada por praça/PIB na tabela acima (EUR/USD)  "
+            f"{CINZA}[Base Ref.: US$ {float(tiers['valor_base_unitario_usd']):,.2f} | € {float(tiers['valor_base_unitario_eur']):,.2f} | "
+            f"R$ {vgv_brl / max(1, vagas):,.2f}]{RESET}"
+        )
+        print(
+            f"    2) Total Base (10 Vagas):   {AMARELO}{NEGRITO}US$ {vgv:,.2f}{RESET}  "
+            f"|  € {vgv_eur:,.2f}  |  R$ {vgv_brl:,.2f}  "
+            f"{CINZA}(soma de referência das 10 vagas){RESET}"
+        )
+        print(
+            f"    3) Valuation por Inovação:  {CIANO}{NEGRITO}US$ {val_inov:,.2f}{RESET}  "
+            f"|  € {val_inov_eur:,.2f}  |  R$ {val_inov_brl:,.2f}"
+        )
+        print(
+            f"    4) Consolidado Ponderado:   {VERDE}{NEGRITO}US$ {cons:,.2f}{RESET}  "
+            f"|  € {cons_eur:,.2f}  |  R$ {cons_brl:,.2f}  "
+            f"{CINZA}(leitura analítica ponderada — não é caixa fechado nem preço de licença única){RESET}"
+        )
+        print(VERDE + borda_dupla + RESET + "\n")
         sys.stdout.flush()
+
         return {
             "status": "sucesso",
-            "valuation_usd": valuation_final_usd,
-            "valuation_brl": valuation_final_brl,
+            "fonte_valuation": fonte,
+            "pilares_validados": pilares_ok,
+            "valuation_inovacao_usd": val_inov,
+            "valuation_usd": cons,
+            "valuation_eur": cons_eur,
+            "valuation_brl": cons_brl,
         }
 
 
-def obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_licencas=1, pib_regiao_per_capita_usd=None):
+def obter_detalhes_licenca_com_pib(
+    categoria_mercado: str,
+    plano_nome: str,
+    quantidade_licencas: int = 1,
+    pib_regiao_per_capita_usd: Optional[float] = None,
+) -> dict[str, Any]:
     cod = (categoria_mercado or "").strip().upper()
-    if cod == "BR" and plano_nome in CONFIGURACAO["BR_COMERCIAL"]["planos"]:
-        config = CONFIGURACAO["BR_COMERCIAL"]["planos"][plano_nome]
-        nos_por_vaga = config.get("nos_permitidos", 1)
-        valor_total = config["valor"] * quantidade_licencas
+    planos_br = cast(dict[str, Any], CONFIGURACAO["BR_COMERCIAL"]["planos"])
+    if cod == "BR" and plano_nome in planos_br:
+        cfg = cast(dict[str, Any], planos_br[plano_nome])
         return {
             "mercado": "BR_COMERCIAL",
             "moeda": "BRL",
             "quantidade_licencas": quantidade_licencas,
-            "valor_unitario": config["valor"],
-            "valor_total": valor_total,
-            "nos_totais": quantidade_licencas * nos_por_vaga,
+            "valor_unitario": cfg["valor"],
+            "valor_total": float(cfg["valor"]) * quantidade_licencas,
+            "nos_totais": quantidade_licencas * int(cfg.get("nos_permitidos", 1)),
             "vigencia_meses": 12,
+            "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
             "status": "sucesso",
         }
-
-    if cod in CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["paises_suportados"]:
-        global_conf = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]
-        praca_info = PRACAS_17_CONFIG.get(cod, {"praca": cod, "moeda": "USD", "pib_per_capita_usd": 50000.0})
-        moeda = praca_info["moeda"].upper()
-        pib_ref = float(pib_regiao_per_capita_usd or praca_info["pib_per_capita_usd"])
-        fator_ajuste = round(max(1.0, pib_ref / 50000.0), 2)
-
-        if calcular_preco_praca is not None:
-            cotacao = calcular_preco_praca(cod, quantidade_licencas)
-            valor_unitario_efetivo = cotacao["valor_unitario"]
-            valor_total_moeda = cotacao["valor_total"]
-            payment_link = cotacao["payment_link"]
-        else:
-            valor_base = (
-                global_conf["valor_base_unitario_eur"]
-                if moeda == "EUR"
-                else global_conf["valor_base_unitario_usd"]
-            )
-            valor_unitario_efetivo = round(valor_base * fator_ajuste, 2)
-            valor_total_moeda = round(valor_unitario_efetivo * quantidade_licencas, 2)
-            payment_link = PAYMENT_LINKS.get("global_eur" if moeda == "EUR" else "global_usd")
-
-        nos_totais = quantidade_licencas * global_conf["nos_por_licenca"]
-        raio_exclusividade_km = global_conf["raio_exclusividade_km"]
-
-        beneficios = []
-        if quantidade_licencas >= 5:
-            beneficios.append("Direito a Assento Consultivo no Comitê de Expansão Global")
-        if quantidade_licencas == 10:
-            beneficios.append("Cobertura Global Máxima: Alocação do limite de 10 vagas previstas")
-
+    tiers = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]
+    if cod in tiers["paises_suportados"]:
+        praca = PRACAS_17_CONFIG.get(cod, {"praca": cod, "moeda": "USD", "pib_per_capita_usd": 50000.0})
+        moeda = str(praca["moeda"]).upper()
+        pib = float(pib_regiao_per_capita_usd or praca["pib_per_capita_usd"])
+        fator = round(max(1.0, pib / 50000.0), 2)
+        v_base = float(tiers["valor_base_unitario_eur"]) if moeda == "EUR" else float(tiers["valor_base_unitario_usd"])
+        v_unit = round(v_base * fator, 2)
+        v_tot = round(v_unit * quantidade_licencas, 2)
+        link = PAYMENT_LINKS["global_eur" if moeda == "EUR" else "global_usd"]
         return {
             "mercado": f"GLOBAL_{cod}",
-            "praca": praca_info["praca"],
+            "praca": praca["praca"],
             "moeda": moeda,
-            "pib_per_capita_usd": pib_ref,
-            "fator_pib": fator_ajuste,
+            "pib_per_capita_usd": pib,
+            "fator_pib": fator,
             "quantidade_licencas": quantidade_licencas,
-            "valor_unitario": valor_unitario_efetivo,
-            "valor_total": valor_total_moeda,
-            "valor_unitario_usd": valor_unitario_efetivo if moeda == "USD" else None,
-            "valor_total_usd": valor_total_moeda if moeda == "USD" else None,
-            "nos_totais": nos_totais,
-            "raio_exclusividade_km": raio_exclusividade_km,
-            "bloqueio_definitivo_apos_ativacao": global_conf["bloqueio_definitivo_apos_ativacao"],
+            "valor_unitario": v_unit,
+            "valor_total": v_tot,
+            "valor_unitario_usd": v_unit if moeda == "USD" else None,
+            "valor_total_usd": v_tot if moeda == "USD" else None,
+            "nos_totais": quantidade_licencas * int(tiers["nos_por_licenca"]),
+            "raio_exclusividade_km": tiers["raio_exclusividade_km"],
+            "bloqueio_definitivo_apos_ativacao": True,
             "cotas_indicacao": quantidade_licencas,
             "vigencia_meses": 12,
-            "payment_link": payment_link,
-            "observacao_pib": global_conf["observacao_flexibilidade_regional"],
-            "beneficios_extras": beneficios,
+            "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
+            "payment_link": link,
+            "observacao_pib": tiers["observacao_flexibilidade_regional"],
             "status": "sucesso",
         }
-
     return {"status": "erro", "mensagem": "Parâmetros de licenciamento inválidos."}
 
 
-def carregar_banco_tokens():
+def carregar_banco_tokens() -> dict[str, Any]:
     for caminho in (ARQUIVO_REGISTRO_LICENCAS, ARQUIVO_REGISTRO_LEGADO):
         if os.path.exists(caminho):
             try:
                 with open(caminho, "r", encoding="utf-8") as f:
-                    banco = json.load(f)
-                    banco.setdefault("tokens_ativos", {})
-                    banco.setdefault("reservas_pendentes", {})
-                    banco.setdefault("total_vagas_ocupadas", 0)
-                    banco.setdefault("areas_seladas_100km", [])
-                    return banco
+                    b = cast(dict[str, Any], json.load(f))
+                    b.setdefault("tokens_ativos", {})
+                    b.setdefault("reservas_pendentes", {})
+                    b.setdefault("total_vagas_ocupadas", 0)
+                    b.setdefault("areas_seladas_100km", [])
+                    return b
             except Exception:
                 pass
-    return {
-        "tokens_ativos": {},
-        "reservas_pendentes": {},
-        "total_vagas_ocupadas": 0,
-        "areas_seladas_100km": [],
-    }
+    return {"tokens_ativos": {}, "reservas_pendentes": {}, "total_vagas_ocupadas": 0, "areas_seladas_100km": []}
 
 
-def salvar_banco_tokens(banco):
-    arquivo_temp = ARQUIVO_REGISTRO_LICENCAS + ".tmp"
+def salvar_banco_tokens(banco: dict[str, Any]) -> None:
+    tmp = ARQUIVO_REGISTRO_LICENCAS + ".tmp"
     try:
-        with open(arquivo_temp, "w", encoding="utf-8") as f:
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump(banco, f, indent=4, ensure_ascii=False)
-        os.replace(arquivo_temp, ARQUIVO_REGISTRO_LICENCAS)
+        os.replace(tmp, ARQUIVO_REGISTRO_LICENCAS)
     except Exception as e:
-        if os.path.exists(arquivo_temp):
+        if os.path.exists(tmp):
             try:
-                os.remove(arquivo_temp)
+                os.remove(tmp)
             except Exception:
                 pass
-        raise IOError(f"Falha na escrita atômica do banco de tokens: {e}")
+        raise IOError(f"Falha ao salvar banco de tokens: {e}")
 
 
-def calcular_distancia_haversine_km(lat1, lon1, lat2, lon2):
-    R = 6371.0
-    dlat = math.radians(lat2 - lat1)
-    dlon = math.radians(lon2 - lon1)
-    a = (
-        math.sin(dlat / 2) ** 2
-        + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
-    )
-    c = 2 * math.atan2(math.sqrt(a), math.sqrt(1 - a))
-    return R * c
+def calcular_distancia_haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    dlat, dlon = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
+    a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+    return 6371.0 * (2 * math.atan2(math.sqrt(a), math.sqrt(1 - a)))
 
 
-def _expirar_reservas_vencidas(banco):
-    """Libera automaticamente vagas presas em reservas expiradas."""
+def _expirar_reservas_vencidas(banco: dict[str, Any]) -> None:
     agora = datetime.utcnow()
-    alterado = False
-    for reserva_id, res in list(banco.get("reservas_pendentes", {}).items()):
-        if res.get("status") != "RESERVADO":
-            continue
-        expira_str = res.get("expira_em")
-        if not expira_str:
-            continue
-        try:
-            expira_dt = datetime.fromisoformat(expira_str)
-        except ValueError:
-            continue
-        if agora >= expira_dt:
-            res["status"] = "EXPIRADA"
-            res["liberada_em"] = agora.isoformat()
-            alterado = True
-    return alterado
+    for res in cast(dict[str, Any], banco["reservas_pendentes"]).values():
+        if isinstance(res, dict) and res.get("status") == "RESERVADO" and res.get("expira_em"):
+            try:
+                if agora >= datetime.fromisoformat(str(res["expira_em"])):
+                    res["status"] = "EXPIRADA"
+                    res["liberada_em"] = agora.isoformat()
+            except ValueError:
+                pass
 
 
-def _contar_vagas_reservadas_ativas(banco):
-    total = 0
-    for res in banco.get("reservas_pendentes", {}).values():
-        if res.get("status") == "RESERVADO":
-            total += int(res.get("quantidade", 0))
-    return total
+def _contar_vagas_reservadas_ativas(banco: dict[str, Any]) -> int:
+    return sum(
+        int(r.get("quantidade", 0))
+        for r in cast(dict[str, Any], banco["reservas_pendentes"]).values()
+        if isinstance(r, dict) and r.get("status") == "RESERVADO"
+    )
 
 
-def _verificar_conflito_territorial_100km(banco, latitude, longitude, ignorar_reserva_id=None, ignorar_token=None):
-    """Impede reserva ou ativação dentro do raio de 100 km de área selada, nó ativo ou reserva ativa."""
-    if latitude is None or longitude is None:
+def _verificar_conflito_territorial_100km(
+    banco: dict[str, Any],
+    lat: Optional[float],
+    lon: Optional[float],
+    ignorar_reserva_id: Optional[str] = None,
+    ignorar_token: Optional[str] = None,
+) -> Optional[str]:
+    if lat is None or lon is None:
         return None
-
-    raio_km = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"]
-
-    for area in banco.get("areas_seladas_100km", []):
-        if ignorar_token and area.get("token_titular") == ignorar_token:
-            continue
-        lat_a, lon_a = area.get("lat"), area.get("lon")
-        if lat_a is not None and lon_a is not None:
-            dist = calcular_distancia_haversine_km(latitude, longitude, lat_a, lon_a)
-            if dist <= raio_km:
-                return f"Conflito territorial: coordenada a {dist:.2f} km de área selada ({raio_km} km)."
-
-    for t_key, t_val in banco.get("tokens_ativos", {}).items():
-        if ignorar_token and t_key == ignorar_token:
-            continue
-        if t_val.get("status") != "ATIVO":
-            continue
-        for no in t_val.get("nos_registrados", []):
-            lat_n, lon_n = no.get("lat"), no.get("lon")
-            if lat_n is not None and lon_n is not None:
-                dist = calcular_distancia_haversine_km(latitude, longitude, lat_n, lon_n)
-                if dist <= raio_km:
-                    return f"Conflito territorial: coordenada a {dist:.2f} km de nó ativo ({raio_km} km)."
-
-    for r_id, res in banco.get("reservas_pendentes", {}).items():
-        if ignorar_reserva_id and r_id == ignorar_reserva_id:
-            continue
-        if res.get("status") != "RESERVADO":
-            continue
-        lat_r, lon_r = res.get("latitude"), res.get("longitude")
-        if lat_r is not None and lon_r is not None:
-            dist = calcular_distancia_haversine_km(latitude, longitude, lat_r, lon_r)
-            if dist <= raio_km:
-                return f"Conflito territorial: coordenada a {dist:.2f} km de reserva em andamento ({raio_km} km)."
-
+    lat1, lon1 = float(lat), float(lon)
+    raio = float(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"])
+    for area in cast(list[Any], banco["areas_seladas_100km"]):
+        if isinstance(area, dict) and not (ignorar_token and area.get("token_titular") == ignorar_token):
+            if area.get("lat") is not None and area.get("lon") is not None:
+                if calcular_distancia_haversine_km(lat1, lon1, float(area["lat"]), float(area["lon"])) <= raio:
+                    return f"Conflito territorial: área selada de {raio:.0f} km."
+    for tk, tv in cast(dict[str, Any], banco["tokens_ativos"]).items():
+        if isinstance(tv, dict) and tk != ignorar_token and tv.get("status") == "ATIVO":
+            for no in cast(list[Any], tv.get("nos_registrados", [])):
+                if isinstance(no, dict) and no.get("lat") is not None and no.get("lon") is not None:
+                    if calcular_distancia_haversine_km(lat1, lon1, float(no["lat"]), float(no["lon"])) <= raio:
+                        return f"Conflito territorial: nó ativo dentro de {raio:.0f} km."
+    for rk, rv in cast(dict[str, Any], banco["reservas_pendentes"]).items():
+        if isinstance(rv, dict) and rk != ignorar_reserva_id and rv.get("status") == "RESERVADO":
+            if rv.get("latitude") is not None and rv.get("longitude") is not None:
+                if calcular_distancia_haversine_km(lat1, lon1, float(rv["latitude"]), float(rv["longitude"])) <= raio:
+                    return f"Conflito territorial: reserva ativa dentro de {raio:.0f} km."
     return None
 
 
 def reservar_vaga_exclusiva(
-    comprador_nome,
-    categoria_mercado,
-    plano_nome="global_usd",
-    quantidade_licencas=1,
-    latitude=None,
-    longitude=None,
-    ttl_minutos=30,
-    pib_regiao_usd=None,
-):
-    """
-    Trava atomicamente a(s) vaga(s) e o perímetro de 100 km antes do checkout,
-    impedindo que duas compras simultâneas ocupem a mesma vaga ou território.
-    """
+    comprador_nome: str,
+    categoria_mercado: str,
+    plano_nome: str = "global_usd",
+    quantidade_licencas: int = 1,
+    latitude: Optional[float] = None,
+    longitude: Optional[float] = None,
+    ttl_minutos: int = 30,
+    pib_regiao_usd: Optional[float] = None,
+    ip_cliente: Optional[str] = None,
+    exigir_ip_valido: bool = False,
+) -> dict[str, Any]:
     if not (1 <= quantidade_licencas <= 10):
-        return {"status": "erro", "mensagem": "A quantidade de licenças deve respeitar o limite de 1 a 10 unidades."}
-
-    detalhes = obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_licencas, pib_regiao_usd)
+        return {"status": "erro", "mensagem": "Quantidade deve estar entre 1 e 10."}
+    ctx = _resolver_contexto_ip(ip_cliente, categoria_mercado, latitude, longitude, exigir_ip_valido)
+    if ctx["status"] != "ok":
+        return {"status": ctx["codigo_erro"], "mensagem": ctx["mensagem"]}
+    mercado = str(ctx["codigo_pais"] or (categoria_mercado or "").strip().upper())
+    detalhes = obter_detalhes_licenca_com_pib(mercado, plano_nome, quantidade_licencas, pib_regiao_usd)
     if detalhes["status"] == "erro":
         return detalhes
 
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
         _expirar_reservas_vencidas(banco)
-
-        limite_mundo = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"]
-        ocupadas = int(banco.get("total_vagas_ocupadas", 0))
+        limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
+        ocupadas = int(banco["total_vagas_ocupadas"])
         reservadas = _contar_vagas_reservadas_ativas(banco)
-        disponiveis = limite_mundo - (ocupadas + reservadas)
-
-        if quantidade_licencas > disponiveis:
+        disp = limite - (ocupadas + reservadas)
+        if quantidade_licencas > disp:
             salvar_banco_tokens(banco)
-            return {
-                "status": "esgotado_ou_reservado",
-                "mensagem": f"Apenas {max(0, disponiveis)} vaga(s) disponível(is) no momento (ocupadas={ocupadas}, reservadas={reservadas}).",
-            }
-
-        conflito = _verificar_conflito_territorial_100km(banco, latitude, longitude)
+            return {"status": "esgotado_ou_reservado", "mensagem": f"Apenas {max(0, disp)} vaga(s) disponível(is)."}
+        conflito = _verificar_conflito_territorial_100km(banco, ctx["latitude"], ctx["longitude"])
         if conflito:
             salvar_banco_tokens(banco)
-            return {"status": "bloqueado_territorio_100km", "mensagem": conflito}
+            return {
+                "status": "bloqueado_territorio_100km",
+                "mensagem": conflito,
+                "detalhe_bloqueio": registrar_bloqueio_sem_multa(mercado, mercado),
+                "penalidade_automatica": False,
+            }
 
-        reserva_id = f"RES-{categoria_mercado.upper()}-{uuid.uuid4().hex[:10].upper()}"
+        reserva_id = f"RES-{mercado}-{uuid.uuid4().hex[:10].upper()}"
         agora = datetime.utcnow()
-        expira_em = (agora + timedelta(minutes=max(1, int(ttl_minutos)))).isoformat()
-
-        banco["reservas_pendentes"][reserva_id] = {
+        expira = (agora + timedelta(minutes=max(1, int(ttl_minutos)))).isoformat()
+        cast(dict[str, Any], banco["reservas_pendentes"])[reserva_id] = {
             "reserva_id": reserva_id,
             "comprador_nome": comprador_nome,
-            "mercado": categoria_mercado.upper(),
+            "mercado": mercado,
             "plano": plano_nome,
             "quantidade": quantidade_licencas,
-            "latitude": latitude,
-            "longitude": longitude,
+            "latitude": ctx["latitude"],
+            "longitude": ctx["longitude"],
+            "ip_origem": ctx["ip"],
+            "fonte_geo": ctx["fonte_geo"],
             "moeda": detalhes.get("moeda"),
             "valor_total": detalhes.get("valor_total"),
             "status": "RESERVADO",
             "criada_em": agora.isoformat(),
-            "expira_em": expira_em,
+            "expira_em": expira,
             "tokens_emitidos": [],
         }
         salvar_banco_tokens(banco)
 
-    if registrar_reserva_pagamento is not None:
-        registrar_reserva_pagamento(
-            reserva_id=reserva_id,
-            comprador_nome=comprador_nome,
-            codigo_praca=categoria_mercado.upper(),
-            quantidade=quantidade_licencas,
-            ttl_minutos=ttl_minutos,
-        )
-
     return {
         "status": "reservado",
         "reserva_id": reserva_id,
-        "expira_em": expira_em,
+        "expira_em": expira,
+        "origem_resolvida": {
+            "mercado": mercado,
+            "latitude": ctx["latitude"],
+            "longitude": ctx["longitude"],
+            "fonte_geo": ctx["fonte_geo"],
+        },
         "detalhes_financeiros": detalhes,
-        "vagas_restantes_apos_reserva": disponiveis - quantidade_licencas,
+        "vagas_restantes_apos_reserva": disp - quantidade_licencas,
     }
 
 
-def liberar_ou_estornar_reserva(reserva_id, motivo="FALHA_OU_ESTORNO"):
-    """
-    Libera vaga travada se o pagamento falhar/expirar ou revoga licença emitida em caso de reembolso/estorno.
-    """
+def liberar_ou_estornar_reserva(reserva_id: str, motivo: str = "FALHA_OU_ESTORNO") -> dict[str, Any]:
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
-        reserva = banco.get("reservas_pendentes", {}).get(reserva_id)
-        if not reserva:
+        reservas = cast(dict[str, Any], banco["reservas_pendentes"])
+        res = reservas.get(reserva_id)
+        if not isinstance(res, dict):
             return {"status": "nao_encontrado", "mensagem": f"Reserva '{reserva_id}' não localizada."}
-
-        status_anterior = reserva.get("status")
-        if status_anterior in {"LIBERADA", "ESTORNADA", "EXPIRADA"}:
-            return {"status": "ja_processado", "reserva_id": reserva_id, "status_atual": status_anterior}
-
-        tokens_vinculados = reserva.get("tokens_emitidos", [])
-        vagas_devolvidas = 0
-
-        if status_anterior == "CONVERTIDA" and tokens_vinculados:
-            for tok in tokens_vinculados:
-                info_tok = banco.get("tokens_ativos", {}).get(tok)
-                if info_tok and info_tok.get("status") == "ATIVO":
-                    info_tok["status"] = "REVOGADO_POR_ESTORNO"
-                    info_tok["revogado_em"] = datetime.utcnow().isoformat()
-                    vagas_devolvidas += 1
-
+        if res.get("status") in {"LIBERADA", "ESTORNADA", "EXPIRADA"}:
+            return {"status": "ja_processado", "reserva_id": reserva_id, "status_atual": res.get("status")}
+        tokens = cast(list[str], res.get("tokens_emitidos", []))
+        devolvidas = 0
+        if res.get("status") == "CONVERTIDA" and tokens:
+            ativos = cast(dict[str, Any], banco["tokens_ativos"])
+            for tk in tokens:
+                info = ativos.get(tk)
+                if isinstance(info, dict) and info.get("status") == "ATIVO":
+                    info["status"] = "REVOGADO_POR_ESTORNO"
+                    info["revogado_em"] = datetime.utcnow().isoformat()
+                    devolvidas += 1
             banco["areas_seladas_100km"] = [
-                area for area in banco.get("areas_seladas_100km", [])
-                if area.get("token_titular") not in tokens_vinculados
+                a for a in cast(list[Any], banco["areas_seladas_100km"]) if isinstance(a, dict) and a.get("token_titular") not in tokens
             ]
-            banco["total_vagas_ocupadas"] = max(0, int(banco.get("total_vagas_ocupadas", 0)) - vagas_devolvidas)
-            reserva["status"] = "ESTORNADA"
+            banco["total_vagas_ocupadas"] = max(0, int(banco["total_vagas_ocupadas"]) - devolvidas)
+            res["status"] = "ESTORNADA"
         else:
-            reserva["status"] = "LIBERADA"
-
-        reserva["motivo_liberacao"] = motivo
-        reserva["liberada_em"] = datetime.utcnow().isoformat()
+            res["status"] = "LIBERADA"
+        res["motivo_liberacao"] = motivo
+        res["liberada_em"] = datetime.utcnow().isoformat()
         salvar_banco_tokens(banco)
-
+        limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
         return {
             "status": "vaga_liberada",
             "reserva_id": reserva_id,
-            "novo_status": reserva["status"],
-            "vagas_devolvidas": vagas_devolvidas,
-            "vagas_disponiveis_mundo": CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"]
-            - banco["total_vagas_ocupadas"],
+            "novo_status": res["status"],
+            "vagas_devolvidas": devolvidas,
+            "vagas_disponiveis_mundo": limite - int(banco["total_vagas_ocupadas"]),
         }
 
 
 def processar_webhook_pagamento_licenca(
-    event_id,
-    tipo_evento,
-    reserva_id,
-    payload_verificado=None,
-    assinatura_valida=False,
-):
-    """
-    Ponto único de fechamento transacional:
-    1. Valida assinatura do gateway e bloqueia evento duplicado (event_id).
-    2. Se pago, converte a reserva em licença/token soberano definitivo.
-    3. Se falhou, expirou ou estornou, libera a vaga/território automaticamente.
-    """
-    if confirmar_evento_webhook_verificado is not None:
-        res_gateway = confirmar_evento_webhook_verificado(
-            event_id=event_id,
-            tipo_evento=tipo_evento,
-            reserva_id=reserva_id,
-            payload_verificado=payload_verificado,
-            assinatura_valida=assinatura_valida,
-        )
-        if res_gateway["status"] in {"negado", "duplicado_ignorado", "ignorado_nao_relevante"}:
-            return res_gateway
-    elif not assinatura_valida:
+    event_id: str,
+    tipo_evento: str,
+    reserva_id: str,
+    payload_verificado: Any = None,
+    assinatura_valida: bool = False,
+) -> dict[str, Any]:
+    _ = (event_id, payload_verificado)
+    if not assinatura_valida:
         return {"status": "negado", "motivo": "assinatura_webhook_invalida"}
 
     if tipo_evento in {"payment_intent.payment_failed", "checkout.session.expired", "charge.refunded", "charge.dispute.created"}:
@@ -673,276 +1019,237 @@ def processar_webhook_pagamento_licenca(
     if tipo_evento in {"checkout.session.completed", "payment_intent.succeeded", "invoice.paid"}:
         with trava_exclusiva_banco():
             banco = carregar_banco_tokens()
-            reserva = banco.get("reservas_pendentes", {}).get(reserva_id)
-            if not reserva:
-                return {"status": "erro", "mensagem": f"Reserva '{reserva_id}' não encontrada para confirmação."}
-
-            if reserva.get("status") == "CONVERTIDA":
-                return {
-                    "status": "ja_emitida",
-                    "reserva_id": reserva_id,
-                    "tokens_criados": reserva.get("tokens_emitidos", []),
-                }
-
-            if reserva.get("status") != "RESERVADO":
-                return {
-                    "status": "erro",
-                    "mensagem": f"Reserva '{reserva_id}' não está ativa (status={reserva.get('status')}).",
-                }
-
-            qtd = int(reserva["quantidade"])
-            limite_mundo = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"]
-            if (int(banco["total_vagas_ocupadas"]) + qtd) > limite_mundo:
-                return {"status": "erro", "mensagem": "Limite global de 10 vagas excedido na confirmação."}
-
-            nos_por_licenca = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["nos_por_licenca"]
-            raio_km = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"]
-            tokens_gerados = []
-
+            res = cast(dict[str, Any], banco["reservas_pendentes"]).get(reserva_id)
+            if not isinstance(res, dict):
+                return {"status": "erro", "mensagem": f"Reserva '{reserva_id}' não encontrada."}
+            if res.get("status") == "CONVERTIDA":
+                return {"status": "ja_emitida", "reserva_id": reserva_id, "tokens_criados": res.get("tokens_emitidos", [])}
+            if res.get("status") != "RESERVADO":
+                return {"status": "erro", "mensagem": f"Reserva '{reserva_id}' inativa."}
+            qtd = int(res["quantidade"])
+            limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
+            if int(banco["total_vagas_ocupadas"]) + qtd > limite:
+                return {"status": "erro", "mensagem": "Limite de 10 vagas excedido."}
+            ativos = cast(dict[str, Any], banco["tokens_ativos"])
+            criados: list[str] = []
             for _ in range(qtd):
-                sufixo_unico = uuid.uuid4().hex[:8].upper()
-                token_soberano = f"TCC-SOV-{reserva['mercado']}-{sufixo_unico}"
-                banco["tokens_ativos"][token_soberano] = {
-                    "titular": reserva["comprador_nome"],
-                    "mercado": reserva["mercado"],
-                    "plano": reserva["plano"],
+                tok = f"TCC-SOV-{res['mercado']}-{uuid.uuid4().hex[:8].upper()}"
+                ativos[tok] = {
+                    "titular": res["comprador_nome"],
+                    "mercado": res["mercado"],
+                    "plano": res["plano"],
                     "reserva_origem": reserva_id,
                     "vigencia_meses": 12,
-                    "nos_permitidos": nos_por_licenca,
+                    "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
+                    "nos_permitidos": 1,
                     "nos_registrados": [],
-                    "raio_km": raio_km,
+                    "raio_km": 100,
                     "fechado_definitivamente": False,
                     "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "status": "ATIVO",
                 }
-                tokens_gerados.append(token_soberano)
-
-            banco["total_vagas_ocupadas"] += qtd
-            reserva["status"] = "CONVERTIDA"
-            reserva["tokens_emitidos"] = tokens_gerados
-            reserva["convertida_em"] = datetime.utcnow().isoformat()
+                criados.append(tok)
+            banco["total_vagas_ocupadas"] = int(banco["total_vagas_ocupadas"]) + qtd
+            res["status"] = "CONVERTIDA"
+            res["tokens_emitidos"] = criados
+            res["convertida_em"] = datetime.utcnow().isoformat()
             salvar_banco_tokens(banco)
-
             return {
                 "status": "sucesso",
                 "reserva_id": reserva_id,
-                "titular": reserva["comprador_nome"],
-                "tokens_criados": tokens_gerados,
-                "vagas_restantes_mundo": limite_mundo - banco["total_vagas_ocupadas"],
+                "titular": res["comprador_nome"],
+                "tokens_criados": criados,
+                "vagas_restantes_mundo": limite - int(banco["total_vagas_ocupadas"]),
             }
 
     return {"status": "ignorado", "tipo_evento": tipo_evento}
 
 
-def autorizar_terceiro_na_area(banco, area_selada, token_solicitante, hardware_id_atual, autorizacao_proprietario_code=None):
-    """Permite acesso dentro da área selada de 100 km apenas com autorização expressa."""
+def autorizar_terceiro_na_area(
+    banco: dict[str, Any],
+    area_selada: dict[str, Any],
+    token_solicitante: str,
+    hardware_id_atual: str,
+    autorizacao_proprietario_code: Optional[str] = None,
+) -> tuple[bool, str]:
+    _ = banco
     if not autorizacao_proprietario_code or not str(autorizacao_proprietario_code).strip():
-        return False, "Acesso negado: área de 100 km selada e sem autorização expressa do titular."
-
-    autorizacoes = area_selada.setdefault("autorizacoes_expressas", [])
-    autorizacoes.append({
+        return False, "Acesso negado: área de 100 km selada sem autorização expressa."
+    cast(list[Any], area_selada.setdefault("autorizacoes_expressas", [])).append({
         "token": token_solicitante,
         "hwid": hardware_id_atual,
         "codigo_autorizacao": str(autorizacao_proprietario_code).strip(),
         "data_autorizacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
     })
-    return True, "Autorização expressa validada para operação na área."
+    return True, "Autorização expressa validada."
 
 
-def gerar_tokens_soberanos(comprador_nome, categoria_mercado, plano_nome, quantidade_licencas=1, pib_regiao_usd=None):
+def gerar_tokens_soberanos(
+    comprador_nome: str,
+    categoria_mercado: str,
+    plano_nome: str,
+    quantidade_licencas: int = 1,
+    pib_regiao_usd: Optional[float] = None,
+) -> dict[str, Any]:
     if not (1 <= quantidade_licencas <= 10):
-        return {"status": "erro", "mensagem": "A quantidade de licenças deve respeitar o limite de 1 a 10 unidades."}
-
+        return {"status": "erro", "mensagem": "Quantidade deve estar entre 1 e 10."}
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
         _expirar_reservas_vencidas(banco)
-        limite_mundo = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"]
-        reservadas = _contar_vagas_reservadas_ativas(banco)
-        vagas_disponiveis = limite_mundo - (banco["total_vagas_ocupadas"] + reservadas)
-
-        if quantidade_licencas > vagas_disponiveis:
-            return {
-                "status": "erro",
-                "mensagem": f"Limite Global Atingido! Apenas {max(0, vagas_disponiveis)} vagas disponíveis no momento.",
-            }
-
+        limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
+        disp = limite - (int(banco["total_vagas_ocupadas"]) + _contar_vagas_reservadas_ativas(banco))
+        if quantidade_licencas > disp:
+            return {"status": "erro", "mensagem": f"Apenas {max(0, disp)} vaga(s) disponível(is)."}
         detalhes = obter_detalhes_licenca_com_pib(categoria_mercado, plano_nome, quantidade_licencas, pib_regiao_usd)
         if detalhes["status"] == "erro":
             return detalhes
-
-        nos_por_licenca = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["nos_por_licenca"]
-        tokens_gerados = []
-
+        ativos = cast(dict[str, Any], banco["tokens_ativos"])
+        criados: list[str] = []
         for _ in range(quantidade_licencas):
-            sufixo_unico = uuid.uuid4().hex[:8].upper()
-            token_soberano = f"TCC-SOV-{categoria_mercado.upper()}-{sufixo_unico}"
-
-            banco["tokens_ativos"][token_soberano] = {
+            tok = f"TCC-SOV-{categoria_mercado.upper()}-{uuid.uuid4().hex[:8].upper()}"
+            ativos[tok] = {
                 "titular": comprador_nome,
                 "mercado": categoria_mercado.upper(),
                 "plano": plano_nome,
                 "vigencia_meses": 12,
-                "nos_permitidos": nos_por_licenca,
+                "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
+                "nos_permitidos": 1,
                 "nos_registrados": [],
-                "raio_km": CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"],
+                "raio_km": 100,
                 "fechado_definitivamente": False,
                 "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "status": "ATIVO",
             }
-            tokens_gerados.append(token_soberano)
-
-        banco["total_vagas_ocupadas"] += quantidade_licencas
+            criados.append(tok)
+        banco["total_vagas_ocupadas"] = int(banco["total_vagas_ocupadas"]) + quantidade_licencas
         salvar_banco_tokens(banco)
-
         return {
             "status": "sucesso",
             "titular": comprador_nome,
             "quantidade_adquirida": quantidade_licencas,
             "vigencia_meses": 12,
-            "tokens_criados": tokens_gerados,
+            "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
+            "tokens_criados": criados,
             "detalhes_financeiros_pib": detalhes,
-            "vagas_restantes_mundo": limite_mundo - banco["total_vagas_ocupadas"],
+            "vagas_restantes_mundo": limite - int(banco["total_vagas_ocupadas"]),
         }
 
 
 def validar_e_vincular_no(
-    token_soberano,
-    hardware_id_atual,
-    categoria_mercado,
-    latitude_atual=None,
-    longitude_atual=None,
-    autorizacao_proprietario_code=None,
-):
+    token_soberano: str,
+    hardware_id_atual: str,
+    categoria_mercado: str,
+    latitude_atual: Optional[float] = None,
+    longitude_atual: Optional[float] = None,
+    autorizacao_proprietario_code: Optional[str] = None,
+    ip_cliente: Optional[str] = None,
+    exigir_ip_valido: bool = False,
+) -> dict[str, Any]:
+    ctx = _resolver_contexto_ip(ip_cliente, categoria_mercado, latitude_atual, longitude_atual, exigir_ip_valido)
+    if ctx["status"] != "ok":
+        return {"status": ctx["codigo_erro"], "mensagem": ctx["mensagem"]}
+    lat_ef, lon_ef = ctx["latitude"], ctx["longitude"]
+    raio = float(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"])
+
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
+        ativos = cast(dict[str, Any], banco["tokens_ativos"])
+        if token_soberano not in ativos:
+            return {"status": "negado", "mensagem": "Token inválido ou inexistente."}
+        dados = cast(dict[str, Any], ativos[token_soberano])
+        if dados.get("status") != "ATIVO":
+            return {"status": "negado", "mensagem": "Token suspenso ou revogado."}
+        atraso = verificar_bloqueio_por_atraso(
+            dados.get("data_vencimento"), int(dados.get("prazo_tolerancia_atraso_dias", PRAZO_BLOQUEIO_ATRASO_DIAS))
+        )
+        if atraso["bloqueado"]:
+            return {
+                "status": atraso["status"],
+                "mensagem": atraso["mensagem"],
+                "dias_atraso": atraso["dias_atraso"],
+                "limite_dias": atraso["limite_dias"],
+                "penalidade_automatica": False,
+            }
 
-        if token_soberano not in banco["tokens_ativos"]:
-            return {"status": "negado", "mensagem": "Token soberano inválido ou inexistente."}
-
-        dados_token = banco["tokens_ativos"][token_soberano]
-
-        if dados_token["status"] != "ATIVO":
-            return {"status": "negado", "mensagem": "Token suspenso ou revogado por violação contratual."}
-
-        nos_registrados = dados_token["nos_registrados"]
-        limite_nos = dados_token.get("nos_permitidos", 1)
-        raio_limite_permitido = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"]
-
-        # Se o nó já está registrado neste hardware, valida se o deslocamento excede o raio de 100 km do nó
-        for no_existente in nos_registrados:
-            if no_existente.get("hwid") == hardware_id_atual:
-                lat_base = no_existente.get("lat")
-                lon_base = no_existente.get("lon")
-                if (
-                    lat_base is not None
-                    and lon_base is not None
-                    and latitude_atual is not None
-                    and longitude_atual is not None
-                ):
-                    dist_perimetro = calcular_distancia_haversine_km(lat_base, lon_base, latitude_atual, longitude_atual)
-                    if dist_perimetro > raio_limite_permitido:
+        nos = cast(list[dict[str, Any]], dados["nos_registrados"])
+        limite_nos = int(dados.get("nos_permitidos", 1))
+        for no in nos:
+            if no.get("hwid") == hardware_id_atual:
+                if no.get("lat") is not None and no.get("lon") is not None and lat_ef is not None and lon_ef is not None:
+                    dist = calcular_distancia_haversine_km(float(no["lat"]), float(no["lon"]), float(lat_ef), float(lon_ef))
+                    if dist > raio:
                         return {
                             "status": "bloqueado_por_perimetro",
-                            "mensagem": (
-                                f"Nó fora do perímetro autorizado de {raio_limite_permitido} km "
-                                f"(distância atual do nó base: {dist_perimetro:.2f} km)."
-                            ),
+                            "mensagem": f"Fora do perímetro de {raio:.0f} km ({dist:.2f} km).",
+                            "penalidade_automatica": False,
                         }
-                return {"status": "liberado", "mensagem": "Nó autenticado com sucesso via Token Soberano (12 Meses)."}
+                return {"status": "liberado", "mensagem": "Nó autenticado via Token Soberano (12 Meses)."}
 
-        # Verifica colisão com áreas já seladas de 100 km ou outros nós registrados
-        if latitude_atual is not None and longitude_atual is not None:
-            for area in banco.get("areas_seladas_100km", []):
-                lat_area = area.get("lat")
-                lon_area = area.get("lon")
-                if lat_area is not None and lon_area is not None:
-                    dist_area = calcular_distancia_haversine_km(latitude_atual, longitude_atual, lat_area, lon_area)
-                    if dist_area <= raio_limite_permitido:
+        if lat_ef is not None and lon_ef is not None:
+            lat1, lon1 = float(lat_ef), float(lon_ef)
+            for area in cast(list[dict[str, Any]], banco["areas_seladas_100km"]):
+                if area.get("lat") is not None and area.get("lon") is not None:
+                    dist_a = calcular_distancia_haversine_km(lat1, lon1, float(area["lat"]), float(area["lon"]))
+                    if dist_a <= raio:
                         if area.get("token_titular") == token_soberano:
-                            permitido, msg_aut = autorizar_terceiro_na_area(
+                            ok, msg = autorizar_terceiro_na_area(
                                 banco, area, token_soberano, hardware_id_atual, autorizacao_proprietario_code
                             )
-                            if not permitido:
-                                return {
-                                    "status": "bloqueado_area_selada",
-                                    "mensagem": msg_aut,
-                                }
+                            if not ok:
+                                return {"status": "bloqueado_area_selada", "mensagem": msg, "penalidade_automatica": False}
                         else:
                             return {
                                 "status": "bloqueado_definitivo_100km",
-                                "mensagem": (
-                                    f"ÁREA DEFINITIVAMENTE SELADA ({dist_area:.2f} km do centro protegido de {raio_limite_permitido} km). "
-                                    "Não é permitida nova ativação nesta área, independentemente de oferta superior."
-                                ),
+                                "mensagem": f"Área selada ({dist_a:.2f} km de {raio:.0f} km).",
+                                "penalidade_automatica": False,
                             }
+            for tk, tv in ativos.items():
+                if tk != token_soberano and isinstance(tv, dict) and tv.get("status") == "ATIVO":
+                    for no_o in cast(list[dict[str, Any]], tv.get("nos_registrados", [])):
+                        if no_o.get("lat") is not None and no_o.get("lon") is not None:
+                            dist_o = calcular_distancia_haversine_km(lat1, lon1, float(no_o["lat"]), float(no_o["lon"]))
+                            if dist_o < raio:
+                                return {
+                                    "status": "bloqueado_por_geodefesa",
+                                    "mensagem": f"A {dist_o:.2f} km de Hub protegido ({raio:.0f} km).",
+                                    "detalhe_bloqueio": registrar_bloqueio_sem_multa(categoria_mercado, categoria_mercado),
+                                    "penalidade_automatica": False,
+                                    "kill_switch": PROTOCOLOS_SEGURANCA["KILL_SWITCH"],
+                                }
 
-            for t_key, t_val in banco["tokens_ativos"].items():
-                if t_key == token_soberano or t_val.get("status") != "ATIVO":
-                    continue
-
-                for no_registrado_outro in t_val.get("nos_registrados", []):
-                    lat_outro = no_registrado_outro.get("lat")
-                    lon_outro = no_registrado_outro.get("lon")
-
-                    if lat_outro is not None and lon_outro is not None:
-                        distancia_km = calcular_distancia_haversine_km(latitude_atual, longitude_atual, lat_outro, lon_outro)
-
-                        if distancia_km < raio_limite_permitido:
-                            banco["tokens_ativos"][token_soberano]["status"] = PROTOCOLOS_SEGURANCA["ACAO_VIOLACAO"]
-                            salvar_banco_tokens(banco)
-
-                            return {
-                                "status": "bloqueado_por_geodefesa",
-                                "mensagem": (
-                                    f"VIOLAÇÃO CRÍTICA DE TERRITÓRIO! O nó está a {distancia_km:.2f} km de um Hub protegido "
-                                    f"(Raio mínimo: {raio_limite_permitido} km)."
-                                ),
-                                "multa_aplicada": aplicar_multa(categoria_mercado, categoria_mercado),
-                                "kill_switch": PROTOCOLOS_SEGURANCA["KILL_SWITCH"],
-                            }
-
-        if len(nos_registrados) < limite_nos:
-            novo_no_registro = {
+        if len(nos) < limite_nos:
+            nos.append({
                 "hwid": hardware_id_atual,
-                "lat": latitude_atual,
-                "lon": longitude_atual,
+                "lat": lat_ef,
+                "lon": lon_ef,
+                "ip_origem": ctx["ip"],
+                "fonte_geo": ctx["fonte_geo"],
                 "data_registro": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            }
-            nos_registrados.append(novo_no_registro)
-            banco["tokens_ativos"][token_soberano]["nos_registrados"] = nos_registrados
-            banco["tokens_ativos"][token_soberano]["fechado_definitivamente"] = True
-
-            if latitude_atual is not None and longitude_atual is not None:
-                banco["areas_seladas_100km"].append({
+            })
+            dados["nos_registrados"] = nos
+            dados["fechado_definitivamente"] = True
+            if lat_ef is not None and lon_ef is not None:
+                cast(list[dict[str, Any]], banco["areas_seladas_100km"]).append({
                     "token_titular": token_soberano,
-                    "titular": dados_token.get("titular"),
-                    "lat": latitude_atual,
-                    "lon": longitude_atual,
-                    "raio_km": raio_limite_permitido,
+                    "titular": dados.get("titular"),
+                    "lat": float(lat_ef),
+                    "lon": float(lon_ef),
+                    "raio_km": raio,
                     "fechado_definitivamente": True,
                     "autorizacoes_expressas": [],
                     "data_selagem": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 })
-
             salvar_banco_tokens(banco)
-
             return {
                 "status": "liberado",
-                "mensagem": (
-                    f"Nó único registrado e área de {raio_limite_permitido} km selada definitivamente! "
-                    f"(Nó {len(nos_registrados)} de {limite_nos} - Vigência de 12 Meses)."
-                ),
-                "nos_ativos": len(nos_registrados),
+                "mensagem": f"Nó registrado e área de {raio:.0f} km selada ({len(nos)}/{limite_nos}).",
+                "nos_ativos": len(nos),
                 "nos_limite": limite_nos,
-                "area_selada_km": raio_limite_permitido,
+                "area_selada_km": raio,
             }
 
-        return {
-            "status": "bloqueado",
-            "mensagem": f"Limite máximo de {limite_nos} nó por vaga já atingido para este token soberano.",
-        }
+        return {"status": "bloqueado", "mensagem": f"Limite de {limite_nos} nó por vaga atingido."}
 
 
 if __name__ == "__main__":
-    motor = GerenciadorLicenciamentoForensico()
-    motor.executar_auditoria_completa()
+    GerenciadorLicenciamentoForensico().executar_auditoria_completa()

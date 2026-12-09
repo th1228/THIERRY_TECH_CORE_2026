@@ -1,25 +1,22 @@
 # -*- coding: utf-8 -*-
 """
 Script: gerar_dossie_advogado.py
-Finalidade: Gera um PDF técnico-jurídico em formato A4 para apoiar a revisão
-            de um advogado, exibindo saída estruturada no terminal e incluindo
-            Glossário Técnico no PDF e no console, além de:
-            - Identificação de titularidade (Genilson Rodrigues) e marca (TCC Global / Thiêrry)
-            - Separação entre licenciamento B2B e consentimento prévio do usuário final
-            - Delimitação de escopo (estética/visagismo/tricologia vs. telemedicina/FHIR/HL7)
-            - Inventário do sistema e hashes SHA-256
-            - Leitura do contrato_global_engine.py e auditoria de PDFs
-            - Tabela e resumo limpo (OK / FALTA) dos 17 enclaves/jurisdições
-            - Bloco de licenças, estrutura atual e nota de prontidão internacional
-            - Encerramento com ponto de vista jurídico internacional e nota de 1 a 100.
+Finalidade: Gera um dossiê técnico-jurídico para apoiar a revisão de um
+            advogado em dois formatos simultâneos:
+            - PDF em formato A4 em `pdfs_finais/Dossie_Tecnico_Advogado.pdf`
+            - Markdown em `docs/05_DOSSIE_JURIDICO_ADVOGADO.md`
+            Sincronizado com as métricas de PIB (base US$ 50.000, EUR/USD),
+            17 praças/enclaves, 10 vagas globais, 1 nó por vaga, perímetro de
+            100 km e tolerância de 15 dias sem multa automática.
 """
 
 import hashlib
 import logging
 import os
 import re
+import sys
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Set, Tuple, TypedDict
+from typing import Any, Dict, List, Optional, Set, Tuple, TypedDict
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY
@@ -55,6 +52,8 @@ PASTAS_IGNORADAS: Set[str] = {
     ".pytest_cache",
     "_reserva_segura",
     "_cofre_recuperacao_zerados",
+    "pdfs_finais",
+    "docs",
 }
 
 EXTENSOES_TEXTO: Set[str] = {
@@ -78,7 +77,7 @@ GLOSSARIO_TECNICO: List[Tuple[str, str]] = [
     ),
     (
         "EULA / Licença B2B",
-        "Contrato/condições de licença comercial de software (B2B) que regulam uso, limites de instância/nó, propriedade intelectual e obrigações do licenciado, sem substituir o consentimento prévio do usuário final.",
+        "Contrato/condições de licença comercial de software (B2B) que regulam uso, limite de 10 vagas globais (1 nó por vaga), perímetro de 100 km, tolerância de 15 dias sem multa automática e propriedade intelectual, sem substituir o consentimento prévio do usuário final.",
     ),
     (
         "Consentimento Prévio do Usuário Final",
@@ -108,123 +107,123 @@ GLOSSARIO_TECNICO: List[Tuple[str, str]] = [
 
 ENCLAVES_17_BASE: List[Tuple[str, str, str, str, List[str]]] = [
     (
-        "Dubai / Abu Dhabi",
-        "Emirados Árabes Unidos",
-        "AE.json",
-        "Enclave internacional de isolamento e operação",
-        ["ae.json", "dubai", "abu dhabi", "emirados"],
+        "Mônaco",
+        "Mônaco",
+        "MC",
+        "Enclave soberano (EUR) e referência regulatória/contratual (APDP / Lei nº 1.565)",
+        ["mc", "mônaco", "monaco", "apdp", "1.565"],
     ),
     (
-        "São Luís / Matriz Global",
-        "Brasil",
-        "BR.json",
-        "Base operacional / matriz e referência nacional (LGPD)",
-        ["br.json", "são luís", "sao luis", "brasil", "lgpd"],
+        "Luxemburgo",
+        "Luxemburgo",
+        "LU",
+        "Praça financeira europeia (EUR) sob regime da UE",
+        ["lu", "luxemburgo", "luxembourg"],
     ),
     (
         "Zurique / Genebra",
         "Suíça",
-        "CH.json",
-        "Enclave internacional de referência",
-        ["ch.json", "zurique", "zurich", "genebra", "suíça", "suica"],
+        "CH",
+        "Praça internacional de referência (USD)",
+        ["ch", "zurique", "zurich", "genebra", "suíça", "suica"],
     ),
     (
-        "Frankfurt / Munique",
+        "NY / NJ",
+        "Estados Unidos (US)",
+        "US",
+        "Núcleo de mercado norte-americano (USD)",
+        ["us", "estados unidos", "new york", "ny"],
+    ),
+    (
+        "Oslo / Noruega",
+        "Noruega",
+        "NO",
+        "Praça europeia fora da UE (USD)",
+        ["no", "noruega", "norway"],
+    ),
+    (
+        "Singapura",
+        "Singapura",
+        "SG",
+        "Praça financeira e tecnológica na Ásia (USD)",
+        ["sg", "singapura", "singapore"],
+    ),
+    (
+        "Frankfurt",
         "Alemanha",
-        "DE.json",
-        "Enclave europeu (GDPR)",
-        ["de.json", "frankfurt", "munique", "alemanha", "gdpr"],
+        "DE",
+        "Praça europeia (EUR / GDPR)",
+        ["de", "frankfurt", "alemanha", "gdpr"],
     ),
     (
-        "Paris / Global Border",
+        "Londres",
+        "Reino Unido",
+        "UK",
+        "Praça no Reino Unido (USD)",
+        ["uk", "londres", "london", "reino unido"],
+    ),
+    (
+        "Paris",
         "França",
-        "FR.json",
-        "Enclave europeu e fronteira global",
-        ["fr.json", "paris", "frança", "franca"],
+        "FR",
+        "Praça europeia (EUR / GDPR)",
+        ["fr", "paris", "frança", "franca"],
     ),
     (
-        "Seul",
-        "Coreia do Sul",
-        "KR.json",
-        "Enclave asiático de referência",
-        ["kr.json", "seul", "coreia do sul"],
-    ),
-    (
-        "Europa Central - Tier-1 Sovereign",
-        "Global / Mônaco",
-        "MC.json",
-        "Enclave soberano e referência regulatória/contratual",
-        ["mc.json", "mônaco", "monaco", "apdp", "1.565", "tier-1 sovereign"],
+        "Sydney",
+        "Austrália",
+        "AU",
+        "Praça na Oceania (USD)",
+        ["au", "sydney", "austrália", "australia"],
     ),
     (
         "Doha",
         "Catar",
-        "QA.json",
-        "Enclave no Oriente Médio",
-        ["qa.json", "doha", "catar", "qatar"],
+        "QA",
+        "Praça no Oriente Médio (USD)",
+        ["qa", "doha", "catar", "qatar"],
     ),
     (
-        "Singapura",
-        "Singapura",
-        "SG.json",
-        "Enclave financeiro e tecnológico na Ásia",
-        ["sg.json", "singapura", "singapore"],
+        "Dubai",
+        "Emirados Árabes Unidos",
+        "AE",
+        "Praça internacional no Oriente Médio (USD)",
+        ["ae", "dubai", "emirados"],
     ),
     (
-        "Londres / Mayfair",
-        "Reino Unido",
-        "UK.json",
-        "Enclave no Reino Unido",
-        ["uk.json", "londres", "london", "mayfair", "reino unido"],
+        "Hong Kong",
+        "China / Hong Kong",
+        "HK",
+        "Praça financeira asiática (USD)",
+        ["hk", "hong kong"],
     ),
     (
-        "Alaska Sovereign",
-        "Estados Unidos (US)",
-        "US-AS.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-as.json", "alaska sovereign", "alaska"],
+        "União Europeia (Hub Euro)",
+        "União Europeia",
+        "EU",
+        "Bloco econômico europeu (EUR / GDPR)",
+        ["eu", "união europeia", "euro hub", "gdpr"],
     ),
     (
-        "Atlanta Hub",
-        "Estados Unidos (US)",
-        "US-AT.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-at.json", "atlanta hub", "atlanta"],
+        "Tóquio",
+        "Japão",
+        "JP",
+        "Praça asiática de referência (USD)",
+        ["jp", "tóquio", "tokyo", "japão", "japan"],
     ),
     (
-        "Beverly Hills UHNW",
-        "Estados Unidos (US)",
-        "US-BH.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-bh.json", "beverly hills uhnw", "beverly hills"],
+        "Seul",
+        "Coreia do Sul",
+        "KR",
+        "Praça asiática de referência (USD)",
+        ["kr", "seul", "seoul", "coreia do sul"],
     ),
     (
-        "New York / Harbor",
-        "Estados Unidos (US)",
-        "US-HB.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-hb.json", "new york / harbor", "new york", "harbor"],
-    ),
-    (
-        "Palm Beach",
-        "Estados Unidos (US)",
-        "US-PB.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-pb.json", "palm beach"],
-    ),
-    (
-        "Reno / High-Tech",
-        "Estados Unidos (US)",
-        "US-RH.json",
-        "Enclave regional sob a jurisdição dos EUA",
-        ["us-rh.json", "reno / high-tech", "reno"],
-    ),
-    (
-        "Federal Core",
-        "Estados Unidos (US)",
-        "US.json",
-        "Núcleo federal sob a jurisdição dos EUA",
-        ["us.json", "federal core", "estados unidos", "ccpa"],
+        "São Paulo / Matriz",
+        "Brasil",
+        "BR",
+        "Mercado nacional (USD / LGPD)",
+        ["br", "são paulo", "sao paulo", "brasil", "lgpd"],
     ),
 ]
 
@@ -248,12 +247,69 @@ class CidadeJurisdicaoItem(TypedDict):
     cidade: str
     pais_jurisdicao: str
     codigo: str
+    moeda: str
+    pib_per_capita_usd: float
+    fator_pib: float
+    valor_unitario_fmt: str
     funcao: str
     no_programa: str
 
 
 def _normalizar_rel(rel: str) -> str:
     return str(rel).replace("\\", "/").strip().lower()
+
+
+def _carregar_metricas_oficiais(raiz: str) -> Dict[str, Any]:
+    """Carrega métricas de legal/licenca.py ou contrato_global_engine.py quando disponíveis."""
+    caminhos_add = [raiz, os.path.join(raiz, "legal"), os.path.join(raiz, "core")]
+    for p in caminhos_add:
+        if os.path.isdir(p) and p not in sys.path:
+            sys.path.insert(0, p)
+
+    pib_base = 50000.0
+    val_usd = 1000000.0
+    val_eur = 999999.0
+    taxa_eur_usd = 0.92
+    tolerancia_dias = 15
+    limite_vagas = 10
+    raio_km = 100
+    pracas_cfg: Optional[Dict[str, Dict[str, Any]]] = None
+
+    try:
+        import legal.licenca as lic  # type: ignore
+
+        pracas_cfg = getattr(lic, "PRACAS_17_CONFIG", None)
+        tolerancia_dias = int(getattr(lic, "PRAZO_BLOQUEIO_ATRASO_DIAS", tolerancia_dias))
+        cfg_global = getattr(lic, "CONFIGURACAO", {}) or {}
+        tiers = cfg_global.get("GLOBAL_SOVEREIGN_TIERS", {}) or {}
+        limite_vagas = int(tiers.get("limite_total_vagas_mundo", limite_vagas))
+        raio_km = int(tiers.get("raio_exclusividade_km", raio_km))
+    except Exception:
+        pass
+
+    try:
+        import contrato_global_engine as ctr  # type: ignore
+
+        pib_base = float(getattr(ctr, "PIB_BASE_REFERENCIA_USD", pib_base))
+        val_usd = float(getattr(ctr, "VALOR_BASE_UNITARIO_USD", val_usd))
+        val_eur = float(getattr(ctr, "VALOR_BASE_UNITARIO_EUR", val_eur))
+        taxa_eur_usd = float(getattr(ctr, "TAXA_EUR_USD", taxa_eur_usd))
+        tolerancia_dias = int(getattr(ctr, "PRAZO_BLOQUEIO_ATRASO_DIAS", tolerancia_dias))
+        if not pracas_cfg:
+            pracas_cfg = getattr(ctr, "PRACAS_17_CONFIG", None)
+    except Exception:
+        pass
+
+    return {
+        "pib_base_usd": pib_base,
+        "valor_base_usd": val_usd,
+        "valor_base_eur": val_eur,
+        "taxa_eur_usd": taxa_eur_usd,
+        "tolerancia_dias": tolerancia_dias,
+        "limite_vagas": limite_vagas,
+        "raio_km": raio_km,
+        "pracas_cfg": pracas_cfg or {},
+    }
 
 
 def _extrair_texto_pdf(caminho_pdf: str) -> Tuple[int, str]:
@@ -324,10 +380,10 @@ def coletar_modulos_python(raiz: str) -> Tuple[List[ModuloInfo], int, Dict[str, 
     return modulos, total_linhas, por_extensao
 
 
-def _coletar_arquivos_e_corpus(raiz: str, pdf_rel_atual: str) -> Tuple[Set[str], str]:
+def _coletar_arquivos_e_corpus(raiz: str, ignorar_rels: Set[str]) -> Tuple[Set[str], str]:
     arquivos_rel_low: Set[str] = set()
     partes: List[str] = []
-    alvo_norm: str = _normalizar_rel(pdf_rel_atual)
+    ignorar_norm: Set[str] = {_normalizar_rel(p) for p in ignorar_rels if p}
 
     for atual, dirs, arquivos in os.walk(raiz):
         dirs[:] = [d for d in sorted(dirs) if d not in PASTAS_IGNORADAS]
@@ -337,11 +393,12 @@ def _coletar_arquivos_e_corpus(raiz: str, pdf_rel_atual: str) -> Tuple[Set[str],
                 continue
             rel: str = os.path.relpath(caminho, raiz).replace("\\", "/")
             rel_low: str = _normalizar_rel(rel)
+            if rel_low in ignorar_norm:
+                continue
+
             arquivos_rel_low.add(rel_low)
             arquivos_rel_low.add(nome.lower())
 
-            if rel_low == alvo_norm:
-                continue
             ext: str = os.path.splitext(nome)[1].lower()
             try:
                 if ext in EXTENSOES_TEXTO:
@@ -357,25 +414,47 @@ def _coletar_arquivos_e_corpus(raiz: str, pdf_rel_atual: str) -> Tuple[Set[str],
     return arquivos_rel_low, "\n".join(partes)
 
 
-def mapear_17_cidades_jurisdicoes(raiz: str, pdf_rel_atual: str) -> List[CidadeJurisdicaoItem]:
-    """
-    Mapeia os 17 enclaves/cidades/jurisdições e retorna 'OK' se existir/estiver
-    referenciado no projeto, ou 'FALTA' caso contrário.
-    """
-    arquivos_low, corpus = _coletar_arquivos_e_corpus(raiz, pdf_rel_atual)
+def mapear_17_cidades_jurisdicoes(
+    raiz: str, ignorar_rels: Set[str], metricas: Optional[Dict[str, Any]] = None
+) -> List[CidadeJurisdicaoItem]:
+    m = metricas or _carregar_metricas_oficiais(raiz)
+    pib_base = float(m.get("pib_base_usd", 50000.0))
+    val_usd = float(m.get("valor_base_usd", 1000000.0))
+    val_eur = float(m.get("valor_base_eur", 999999.0))
+    pracas_cfg: Dict[str, Dict[str, Any]] = m.get("pracas_cfg") or {}
+
+    arquivos_low, corpus = _coletar_arquivos_e_corpus(raiz, ignorar_rels)
     corpus_low: str = corpus.lower()
 
     itens: List[CidadeJurisdicaoItem] = []
-    for idx, (cidade, pais, codigo, funcao, termos) in enumerate(ENCLAVES_17_BASE, start=1):
+    for idx, (cidade_base, pais_base, codigo, funcao, termos) in enumerate(ENCLAVES_17_BASE, start=1):
+        cfg = pracas_cfg.get(codigo, {})
+        cidade_nome = str(cfg.get("praca") or cidade_base)
+        moeda = str(cfg.get("moeda") or ("EUR" if codigo in {"MC", "LU", "DE", "FR", "EU"} else "USD")).upper()
+        pib_pc = float(cfg.get("pib_per_capita_usd") or pib_base)
+        fator = round(max(1.0, pib_pc / pib_base), 2)
+        base_moeda = val_eur if moeda == "EUR" else val_usd
+        valor_unit = round(base_moeda * fator, 2)
+        simbolo = "€" if moeda == "EUR" else "US$"
+        valor_fmt = f"{moeda} {simbolo} {valor_unit:,.2f} ({fator:.2f}x)"
+
         cod_low: str = codigo.lower()
-        existe: bool = (cod_low in arquivos_low) or any(t in corpus_low for t in termos)
+        existe: bool = (
+            bool(cfg)
+            or (f"{cod_low}.json" in arquivos_low)
+            or any(t in corpus_low for t in termos)
+        )
 
         itens.append(
             {
                 "indice": idx,
-                "cidade": cidade,
-                "pais_jurisdicao": pais,
+                "cidade": cidade_nome,
+                "pais_jurisdicao": pais_base,
                 "codigo": codigo,
+                "moeda": moeda,
+                "pib_per_capita_usd": pib_pc,
+                "fator_pib": fator,
+                "valor_unitario_fmt": valor_fmt,
                 "funcao": funcao,
                 "no_programa": "OK" if existe else "FALTA",
             }
@@ -384,7 +463,15 @@ def mapear_17_cidades_jurisdicoes(raiz: str, pdf_rel_atual: str) -> List[CidadeJ
     return itens
 
 
-def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
+def auditar_contrato_e_licencas(
+    raiz: str, metricas: Optional[Dict[str, Any]] = None
+) -> Dict[str, Any]:
+    m = metricas or _carregar_metricas_oficiais(raiz)
+    pib_base = float(m.get("pib_base_usd", 50000.0))
+    tolerancia_dias = int(m.get("tolerancia_dias", 15))
+    limite_vagas = int(m.get("limite_vagas", 10))
+    raio_km = int(m.get("raio_km", 100))
+
     caminho_engine: str = os.path.join(raiz, "legal", "contrato_global_engine.py")
     if not os.path.isfile(caminho_engine):
         return {
@@ -431,22 +518,37 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
     if "lgpd" in low or "gdpr" in low or "ccpa" in low:
         presentes.append("Menções normativas de privacidade (LGPD / GDPR / CCPA)")
         pontos_positivos += 1
-    if "local-first" in low or "zero-retention" in low or "on-premise" in low or "efêmero" in low or "ephemeral" in low:
+    if (
+        "local-first" in low
+        or "zero-retention" in low
+        or "on-premise" in low
+        or "efêmero" in low
+        or "ephemeral" in low
+    ):
         presentes.append("Descrição de operação local/controlada e descarte efêmero/retenção")
         pontos_positivos += 1
     if "mônaco" in low or "monaco" in low or "apdp" in low:
         presentes.append("Referências a Mônaco / APDP / Lei nº 1.565")
         pontos_positivos += 1
 
-    if "10 (dez) licenças" in low or "10 (ten) active licenses" in low or "10 (dez) vagas" in low or "10 slots" in low:
-        estrutura_licencas.append("Teto de escassez declarado de 10 licenças/vagas/nós globais")
+    if (
+        "10 (dez) licenças" in low
+        or "10 (ten) active licenses" in low
+        or "10 (dez) vagas" in low
+        or "10 slots" in low
+    ):
+        estrutura_licencas.append(
+            f"Teto global de {limite_vagas} vagas/licenças (1 nó por vaga, raio de {raio_km} km)"
+        )
         pontos_positivos += 1
     if "12 (doze) meses" in low or "12-month" in low:
-        estrutura_licencas.append("Vigência contratual de 12 meses com renovação auditada")
-        pontos_positivos += 1
-    if "stripe" in low or "tabela_pib" in low:
         estrutura_licencas.append(
-            "Cobrança/gateway referenciando Stripe e multiplicadores regionais/PIB"
+            f"Vigência anual de 12 meses e tolerância de {tolerancia_dias} dias sem multa automática"
+        )
+        pontos_positivos += 1
+    if "stripe" in low or "pracas_17_config" in low or "pib_base_referencia_usd" in low:
+        estrutura_licencas.append(
+            f"Cobrança/gateway Stripe e 17 praças (EUR/USD) com base de PIB em US$ {pib_base:,.0f}"
         )
         pontos_positivos += 1
     if "engenharia reversa" in low or "reverse engineering" in low:
@@ -462,12 +564,11 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
         f"Nota técnica/documental indicativa: {nota_internacional:.1f} / 10,0. "
         f"Titular/responsável identificado: {TITULAR_RESPONSAVEL}, atuando sob a marca "
         f"{MARCA_PLATAFORMA} (nome/alias profissional: {ALIAS_PROFISSIONAL}). "
-        "O contrato já apresenta boa base redacional (EULA, proteção contra engenharia reversa, "
-        "menção a LGPD/GDPR/CCPA, arquitetura local/descarte efêmero, teto de licenças e "
-        "vigência), mas não atinge nota máxima na análise automática porque escolhas de foro/lei "
-        "estrangeira (Mônaco/APDP), aderência aos enclaves/países (incluindo os enclaves dos EUA), "
-        "titularidade/estrutura empresarial e limites de responsabilidade dependem de validação jurídica "
-        "formal por advogado."
+        f"Parâmetros alinhados: teto de {limite_vagas} vagas globais, 1 nó por vaga, bloqueio "
+        f"de {raio_km} km, vigência de 12 meses, tolerância de {tolerancia_dias} dias sem multa "
+        f"automática e 17 praças (EUR/USD, base de PIB US$ {pib_base:,.0f}). "
+        "A validação jurídica formal por advogado continua indispensável para foro, lei "
+        "aplicável, enclaves/jurisdições e dados sensíveis/biométricos."
     )
 
     atencao.append(
@@ -491,8 +592,9 @@ def auditar_contrato_e_licencas(raiz: str) -> Dict[str, Any]:
         "e a prevalência de idioma frente às leis locais do comprador e do Brasil."
     )
     atencao.append(
-        "Enclaves e jurisdições: conferir como os 17 enclaves (incluindo os enclaves dos EUA) "
-        "se relacionam à lei aplicável, proteção de dados e restrição territorial/licença."
+        "Enclaves e jurisdições: conferir como as 17 praças/enclaves e a regra de PIB (base "
+        f"US$ {pib_base:,.0f}, EUR/USD) se relacionam à lei aplicável, proteção de dados e restrição "
+        f"territorial de {raio_km} km."
     )
     atencao.append(
         "Dados sensíveis/biometria e responsabilidade: revisar cláusulas de consentimento prévio/"
@@ -519,12 +621,14 @@ def avaliar_jurisdicao_internacional_1_a_100(
     auditoria_lic: Dict[str, Any],
     cidades_17: List[CidadeJurisdicaoItem],
     total_linhas: int,
+    metricas: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """
-    Calcula uma nota indicativa de 1 a 100 do que o programa já reúne no código,
-    contrato e mapeamento de enclaves sob a ótica da jurisdição internacional,
-    e gera um texto explicativo baseado no que o programa é.
-    """
+    m = metricas or _carregar_metricas_oficiais(raiz)
+    pib_base = float(m.get("pib_base_usd", 50000.0))
+    tolerancia_dias = int(m.get("tolerancia_dias", 15))
+    limite_vagas = int(m.get("limite_vagas", 10))
+    raio_km = int(m.get("raio_km", 100))
+
     caminho_engine: str = os.path.join(raiz, "legal", "contrato_global_engine.py")
     codigo_low: str = ""
     if os.path.isfile(caminho_engine):
@@ -561,6 +665,7 @@ def avaliar_jurisdicao_internacional_1_a_100(
                 "10 slots",
                 "12 (doze) meses",
                 "stripe",
+                "pracas_17_config",
             )
         )
         else 0.0
@@ -593,21 +698,18 @@ def avaliar_jurisdicao_internacional_1_a_100(
 
     texto_juridico_internacional: str = (
         f"Nota indicativa de prontidão jurisdicional internacional (varredura do sistema): "
-        f"{nota_1_100} / 100 (enclaves presentes: {enclaves_ok}/{qtd_cidades}; base inspecionada: "
-        f"{total_linhas} linhas em .py). "
+        f"{nota_1_100} / 100 (praças/enclaves presentes: {enclaves_ok}/{qtd_cidades}; base inspecionada: "
+        f"{total_linhas} linhas em .py; base de PIB US$ {pib_base:,.0f}; teto de {limite_vagas} vagas, "
+        f"1 nó/vaga, {raio_km} km e tolerância de {tolerancia_dias} dias sem multa automática). "
         f"Titular/responsável: {TITULAR_RESPONSAVEL} | Marca/alias: {ALIAS_PROFISSIONAL} / {MARCA_PLATAFORMA}. "
         "Do ponto de vista jurídico internacional, este programa é um ecossistema de software "
         "focado em estética, visagismo e tricologia, com mapeamento facial/telemetria, controle "
         "perimetral e suporte condicional a fluxos de telemedicina e interoperabilidade (FHIR/HL7) "
         "quando habilitados e conduzidos por profissional ou instituição habilitada. "
         "O sistema separa licenciamento comercial B2B do consentimento prévio do usuário final e "
-        "prioriza processamento local/controlado com descarte efêmero quando configurado, além de "
-        "segmentar 17 enclaves/jurisdições (incluindo Brasil, enclaves sob os EUA, Europa, Ásia, "
-        "Oriente Médio e referências como Mônaco/APDP). "
-        "Uma nota abaixo de 100 na varredura indica que a validade, a execução transfronteiriça, "
-        "a escolha de foro/lei aplicável, a adequação a cada país/estado (como regras estaduais "
-        "dos EUA e normas da UE/Brasil), a titularidade formal do ativo e as obrigações sobre "
-        "dados sensíveis/biométricos ou telemedicina exigem revisão e validação de um advogado."
+        "prioriza processamento local/controlado com descarte efêmero quando configurado. "
+        "A execução transfronteiriça, escolha de foro/lei aplicável, adequação a cada jurisdição "
+        "e tratamento de dados sensíveis/biométricos exigem revisão e validação de um advogado."
     )
 
     return {
@@ -618,9 +720,9 @@ def avaliar_jurisdicao_internacional_1_a_100(
     }
 
 
-def auditar_pdfs(raiz: str, pdf_rel_atual: str) -> List[PdfResumo]:
+def auditar_pdfs(raiz: str, ignorar_rels: Set[str]) -> List[PdfResumo]:
     resumos: List[PdfResumo] = []
-    alvo_norm: str = _normalizar_rel(pdf_rel_atual)
+    ignorar_norm: Set[str] = {_normalizar_rel(p) for p in ignorar_rels if p}
 
     for atual, dirs, arquivos in os.walk(raiz):
         dirs[:] = [d for d in sorted(dirs) if d not in PASTAS_IGNORADAS]
@@ -629,7 +731,7 @@ def auditar_pdfs(raiz: str, pdf_rel_atual: str) -> List[PdfResumo]:
                 continue
             caminho: str = os.path.join(atual, nome)
             rel: str = os.path.relpath(caminho, raiz).replace("\\", "/")
-            if _normalizar_rel(rel) == alvo_norm or not os.path.isfile(caminho):
+            if _normalizar_rel(rel) in ignorar_norm or not os.path.isfile(caminho):
                 continue
 
             tam_bytes: int = os.path.getsize(caminho)
@@ -656,8 +758,128 @@ def auditar_pdfs(raiz: str, pdf_rel_atual: str) -> List[PdfResumo]:
     return resumos
 
 
+def gerar_markdown_advogado(
+    caminho_md: str,
+    caminho_pdf: str,
+    raiz: str,
+    agora_utc: str,
+    modulos: List[ModuloInfo],
+    total_linhas: int,
+    por_ext: Dict[str, int],
+    auditoria_lic: Dict[str, Any],
+    cidades_17: List[CidadeJurisdicaoItem],
+    pdfs_encontrados: List[PdfResumo],
+    avaliacao_intl: Dict[str, Any],
+) -> str:
+    pasta_md: str = os.path.dirname(os.path.abspath(caminho_md))
+    if pasta_md:
+        os.makedirs(pasta_md, exist_ok=True)
+
+    rel_pdf: str = os.path.relpath(caminho_pdf, raiz).replace("\\", "/")
+    rel_md: str = os.path.relpath(caminho_md, raiz).replace("\\", "/")
+
+    linhas_md: List[str] = [
+        "# 05 - Dossiê Técnico-Jurídico para Revisão Advocatícia",
+        "",
+        "> Documento técnico-documental para apoiar a revisão de advogado; não substitui parecer jurídico nem validação formal do profissional.",
+        "",
+        f"- **Titular / Responsável:** {TITULAR_RESPONSAVEL} (Marca/Alias: {ALIAS_PROFISSIONAL} | Plataforma: {MARCA_PLATAFORMA})",
+        f"- **Raiz auditada:** `{raiz}`",
+        f"- **Gerado em (UTC):** {agora_utc}",
+        f"- **PDF gerado:** `{rel_pdf}`",
+        f"- **Markdown gerado:** `{rel_md}`",
+        f"- **Módulos `.py` encontrados:** {len(modulos)} | **Total de linhas em `.py`:** {total_linhas} | **PDFs inspecionados:** {len(pdfs_encontrados)}",
+        "",
+        "## 1. Visão Geral do Programa, Escopo e Arquitetura",
+        f"- **Titularidade e marca:** Responsável/titular identificado como **{TITULAR_RESPONSAVEL}**, atuando sob a marca **{MARCA_PLATAFORMA}** (nome/alias profissional: **{ALIAS_PROFISSIONAL}**).",
+        "- **Escopo principal e delimitação:** Plataforma voltada a estética, visagismo e tricologia, com mapeamento facial/telemetria, controle e emissão de relatórios/dossiês. Eventuais fluxos ou protocolos de telemedicina e interoperabilidade (como FHIR/HL7) são condicionais e aplicam-se apenas quando habilitados e operados por profissional ou instituição legalmente habilitada.",
+        "- **Separação B2B x usuário final e dados:** O licenciamento comercial B2B rege o uso da plataforma pelo licenciado e não substitui o consentimento prévio, livre, informado e revogável do usuário final antes de captura, varredura, ação clínica ou registro, priorizando arquitetura local/controlada e descarte efêmero quando configurado.",
+        "",
+        "## 2. Bloco de Licenças, Estrutura e Nota de Prontidão Internacional",
+        auditoria_lic["justificativa_nota"],
+        "",
+    ]
+
+    for item_lic in auditoria_lic["estrutura_licencas"]:
+        linhas_md.append(f"- **Licenças / Estrutura:** {item_lic}")
+    for item_pres in auditoria_lic["presentes"]:
+        linhas_md.append(f"- **Consta no motor:** {item_pres}")
+    for item_at in auditoria_lic["atencao"]:
+        linhas_md.append(f"- **Conferir com advogado:** {item_at}")
+
+    linhas_md.extend(
+        [
+            "",
+            "## 3. Mapeamento das 17 Praças / Enclaves, Métricas de PIB e Status",
+            "",
+            "| # | Código | País / Jurisdição | Praça / Enclave | Moeda | PIB per Capita (USD) | Fator PIB / Valor Unitário | Status |",
+            "|---|---|---|---|---|---|---|---|",
+        ]
+    )
+    for c in cidades_17:
+        linhas_md.append(
+            f"| {c['indice']} | `{c['codigo']}` | {c['pais_jurisdicao']} | {c['cidade']} | {c['moeda']} | US$ {c['pib_per_capita_usd']:,.0f} | {c['valor_unitario_fmt']} | **{c['no_programa']}** |"
+        )
+
+    linhas_md.extend(["", "## 4. Glossário Técnico", ""])
+    for termo, definicao in GLOSSARIO_TECNICO:
+        linhas_md.append(f"- **{termo}:** {definicao}")
+
+    linhas_md.extend(["", "## 5. PDFs Encontrados no Projeto", ""])
+    if pdfs_encontrados:
+        for p in pdfs_encontrados[:25]:
+            linhas_md.append(
+                f"- **`{p['arquivo']}`** ({p['tamanho_kb']} KB, {p['paginas']} pág., {p['chars']} chars): {p['observacao']}"
+            )
+    else:
+        linhas_md.append("- Nenhum outro PDF localizado fora deste relatório no momento.")
+
+    linhas_md.extend(
+        [
+            "",
+            "## 6. Resumo por Extensão",
+            "",
+            "| Extensão | Qtd. |",
+            "|---|---|",
+        ]
+    )
+    for ext, qtd in sorted(por_ext.items(), key=lambda x: (-x[1], x[0]))[:15]:
+        linhas_md.append(f"| `{ext}` | {qtd} |")
+
+    linhas_md.extend(
+        [
+            "",
+            "## 7. Inventário de Módulos Python (`.py`)",
+            "",
+            "| Arquivo | Linhas | SHA-256 (12) |",
+            "|---|---|---|",
+        ]
+    )
+    for m in modulos[:120]:
+        linhas_md.append(f"| `{m['caminho']}` | {m['linhas']} | `{m['sha256_12']}` |")
+
+    if len(modulos) > 120:
+        linhas_md.append(f"\n*Exibindo os primeiros 120 de {len(modulos)} arquivos `.py`.*")
+
+    linhas_md.extend(
+        [
+            "",
+            f"## 8. Ponto de Vista Jurídico Internacional (Nota Indicativa: {avaliacao_intl['nota_1_100']} / 100)",
+            "",
+            avaliacao_intl["texto_juridico_internacional"],
+            "",
+        ]
+    )
+
+    with open(caminho_md, "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas_md))
+
+    return caminho_md
+
+
 def imprimir_resumo_terminal(
     caminho_pdf: str,
+    caminho_md: str,
     raiz: str,
     modulos: List[ModuloInfo],
     total_linhas: int,
@@ -673,15 +895,16 @@ def imprimir_resumo_terminal(
     logger.info(f"Marca da Plataforma   : {MARCA_PLATAFORMA}")
     logger.info(f"Raiz auditada         : {raiz}")
     logger.info(f"PDF gerado            : {caminho_pdf}")
+    logger.info(f"Markdown gerado       : {caminho_md}")
     logger.info(f"Módulos .py           : {len(modulos)} | Total de linhas: {total_linhas}")
     logger.info(f"PDFs inspecionados   : {len(pdfs_encontrados)}")
     logger.info(f"Nota licenças         : {auditoria_lic['nota_internacional']:.1f} / 10,0 (apoio técnico)")
     logger.info("-" * 72)
-    logger.info("17 ENCLAVES / JURISDIÇÕES:")
+    logger.info("17 PRAÇAS / ENCLAVES:")
     for c in cidades_17:
         logger.info(
-            f"  {c['indice']:02d}. {c['codigo']:<10} | {c['pais_jurisdicao']:<22} | "
-            f"{c['cidade']:<32} | {c['no_programa']}"
+            f"  {c['indice']:02d}. {c['codigo']:<5} | {c['moeda']:<3} | "
+            f"{c['cidade']:<28} | {c['valor_unitario_fmt']:<28} | {c['no_programa']}"
         )
     logger.info("-" * 72)
     logger.info("GLOSSÁRIO TÉCNICO:")
@@ -694,21 +917,37 @@ def imprimir_resumo_terminal(
     logger.info("=" * 72)
 
 
-def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
+def gerar_relatorio_advogado(
+    caminho_pdf: str,
+    raiz: str,
+    caminho_md: str | None = None,
+) -> Tuple[str, str]:
     pasta_saida: str = os.path.dirname(os.path.abspath(caminho_pdf))
     if pasta_saida:
         os.makedirs(pasta_saida, exist_ok=True)
 
-    pdf_rel_atual: str = os.path.relpath(caminho_pdf, raiz).replace("\\", "/")
+    destino_md: str = (
+        caminho_md
+        if caminho_md
+        else os.path.join(raiz, "docs", "05_DOSSIE_JURIDICO_ADVOGADO.md")
+    )
+
+    ignorar_rels: Set[str] = {
+        os.path.relpath(caminho_pdf, raiz).replace("\\", "/"),
+        os.path.relpath(destino_md, raiz).replace("\\", "/"),
+    }
+
+    metricas = _carregar_metricas_oficiais(raiz)
     modulos, total_linhas, por_ext = coletar_modulos_python(raiz)
-    auditoria_lic = auditar_contrato_e_licencas(raiz)
-    cidades_17 = mapear_17_cidades_jurisdicoes(raiz, pdf_rel_atual)
-    pdfs_encontrados = auditar_pdfs(raiz, pdf_rel_atual)
+    auditoria_lic = auditar_contrato_e_licencas(raiz, metricas=metricas)
+    cidades_17 = mapear_17_cidades_jurisdicoes(raiz, ignorar_rels, metricas=metricas)
+    pdfs_encontrados = auditar_pdfs(raiz, ignorar_rels)
     avaliacao_intl = avaliar_jurisdicao_internacional_1_a_100(
         raiz=raiz,
         auditoria_lic=auditoria_lic,
         cidades_17=cidades_17,
         total_linhas=total_linhas,
+        metricas=metricas,
     )
 
     agora_utc: str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M:%S UTC")
@@ -767,7 +1006,7 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
 
     story: List[Flowable] = [
         Paragraph("DOSSIÊ TÉCNICO-JURÍDICO PARA REVISÃO ADVOCATÍCIA", st_titulo),
-        Paragraph("SISTEMA, 17 ENCLAVES/JURISDIÇÕES, LICENÇAS E GLOSSÁRIO TÉCNICO", st_sub),
+        Paragraph("SISTEMA, 17 PRAÇAS/PIB, LICENÇAS E GLOSSÁRIO TÉCNICO", st_sub),
         Paragraph(
             f"<b>Titular / Responsável:</b> {TITULAR_RESPONSAVEL} "
             f"(Marca/Alias: {ALIAS_PROFISSIONAL} | Plataforma: {MARCA_PLATAFORMA})<br/>"
@@ -813,11 +1052,11 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
     for item_at in auditoria_lic["atencao"]:
         story.append(Paragraph(f"• <b>Conferir com advogado:</b> {str(item_at)}", st_txt))
 
-    story.append(Paragraph("3. MAPEAMENTO DOS 17 ENCLAVES, JURISDIÇÕES, FUNÇÕES E STATUS", st_h2))
+    story.append(Paragraph("3. MAPEAMENTO DAS 17 PRAÇAS, MÉTRICAS DE PIB E STATUS", st_h2))
     story.append(
         Paragraph(
-            "Tabela com os 17 enclaves/praças (incluindo os enclaves sob a jurisdição dos EUA), "
-            "código/arquivo .json, função e status no projeto (OK / FALTA):",
+            f"Tabela com as 17 praças/enclaves (base de PIB US$ {float(metricas.get('pib_base_usd', 50000.0)):,.0f}, "
+            "moedas EUR/USD, fator de PIB, valor unitário de referência e status no projeto):",
             st_txt,
         )
     )
@@ -825,10 +1064,11 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
     cid_rows: List[List[Paragraph]] = [
         [
             Paragraph("<b>#</b>", st_cel_h),
-            Paragraph("<b>Código / JSON</b>", st_cel_h),
-            Paragraph("<b>País / Jurisdição</b>", st_cel_h),
-            Paragraph("<b>Cidade / Praça</b>", st_cel_h),
-            Paragraph("<b>Função</b>", st_cel_h),
+            Paragraph("<b>Cód.</b>", st_cel_h),
+            Paragraph("<b>Praça / Enclave</b>", st_cel_h),
+            Paragraph("<b>Moeda</b>", st_cel_h),
+            Paragraph("<b>PIB per Capita</b>", st_cel_h),
+            Paragraph("<b>Fator / Valor Unit.</b>", st_cel_h),
             Paragraph("<b>Status</b>", st_cel_h),
         ]
     ]
@@ -837,9 +1077,10 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
             [
                 Paragraph(str(c["indice"]), st_cel),
                 Paragraph(str(c["codigo"]), st_cel),
-                Paragraph(str(c["pais_jurisdicao"]), st_cel),
                 Paragraph(str(c["cidade"]), st_cel),
-                Paragraph(str(c["funcao"]), st_cel),
+                Paragraph(str(c["moeda"]), st_cel),
+                Paragraph(f"US$ {c['pib_per_capita_usd']:,.0f}", st_cel),
+                Paragraph(str(c["valor_unitario_fmt"]), st_cel),
                 Paragraph(str(c["no_programa"]), st_cel),
             ]
         )
@@ -848,10 +1089,11 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
         cid_rows,
         colWidths=[
             largura_util * 0.05,
-            largura_util * 0.13,
-            largura_util * 0.18,
-            largura_util * 0.21,
-            largura_util * 0.34,
+            largura_util * 0.08,
+            largura_util * 0.25,
+            largura_util * 0.09,
+            largura_util * 0.16,
+            largura_util * 0.28,
             largura_util * 0.09,
         ],
     )
@@ -955,8 +1197,24 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
     story.append(Paragraph(str(avaliacao_intl["texto_juridico_internacional"]), st_txt))
 
     doc.build(story)
+
+    gerar_markdown_advogado(
+        caminho_md=destino_md,
+        caminho_pdf=caminho_pdf,
+        raiz=raiz,
+        agora_utc=agora_utc,
+        modulos=modulos,
+        total_linhas=total_linhas,
+        por_ext=por_ext,
+        auditoria_lic=auditoria_lic,
+        cidades_17=cidades_17,
+        pdfs_encontrados=pdfs_encontrados,
+        avaliacao_intl=avaliacao_intl,
+    )
+
     imprimir_resumo_terminal(
         caminho_pdf=caminho_pdf,
+        caminho_md=destino_md,
         raiz=raiz,
         modulos=modulos,
         total_linhas=total_linhas,
@@ -965,13 +1223,14 @@ def gerar_relatorio_advogado(caminho_pdf: str, raiz: str) -> str:
         pdfs_encontrados=pdfs_encontrados,
         avaliacao_intl=avaliacao_intl,
     )
-    return caminho_pdf
+    return caminho_pdf, destino_md
 
 
-def executar_dossie_advogado() -> str:
+def executar_dossie_advogado() -> Tuple[str, str]:
     raiz: str = os.path.abspath(os.path.dirname(__file__))
-    destino: str = os.path.join(raiz, "pdfs_finais", "Dossie_Tecnico_Advogado.pdf")
-    return gerar_relatorio_advogado(destino, raiz)
+    destino_pdf: str = os.path.join(raiz, "pdfs_finais", "Dossie_Tecnico_Advogado.pdf")
+    destino_md: str = os.path.join(raiz, "docs", "05_DOSSIE_JURIDICO_ADVOGADO.md")
+    return gerar_relatorio_advogado(destino_pdf, raiz, destino_md)
 
 
 if __name__ == "__main__":

@@ -80,25 +80,25 @@ EXTENSOES_IGNORADAS = {
 }
 
 # Tabela explícita das 17 praças / enclaves (EUR para zona do euro / enclaves europeus, USD para demais)
-# PIB per capita de referência (USD) usado como índice de ponderação contratual sobre base de US$ 50.000
+# PIB per capita nominal atualizado (Referência 2025/2026) — base de referência US$ 50.000
 PRACAS_PIB_REFERENCIA = [
-    {"codigo": "MC", "praca": "Mônaco", "moeda": "EUR", "pib_per_capita_usd": 240000.0},
-    {"codigo": "LU", "praca": "Luxemburgo", "moeda": "EUR", "pib_per_capita_usd": 135000.0},
-    {"codigo": "CH", "praca": "Suíça (Zurique / Genebra)", "moeda": "USD", "pib_per_capita_usd": 100000.0},
-    {"codigo": "NO", "praca": "Noruega", "moeda": "USD", "pib_per_capita_usd": 88000.0},
-    {"codigo": "SG", "praca": "Singapura", "moeda": "USD", "pib_per_capita_usd": 88000.0},
-    {"codigo": "US", "praca": "Estados Unidos (NY / NJ)", "moeda": "USD", "pib_per_capita_usd": 85000.0},
-    {"codigo": "QA", "praca": "Catar (Doha)", "moeda": "USD", "pib_per_capita_usd": 80000.0},
-    {"codigo": "HK", "praca": "Hong Kong", "moeda": "USD", "pib_per_capita_usd": 54000.0},
-    {"codigo": "AE", "praca": "Emirados Árabes (Dubai)", "moeda": "USD", "pib_per_capita_usd": 53000.0},
-    {"codigo": "DE", "praca": "Alemanha (Frankfurt)", "moeda": "EUR", "pib_per_capita_usd": 54000.0},
-    {"codigo": "UK", "praca": "Reino Unido (Londres)", "moeda": "USD", "pib_per_capita_usd": 51000.0},
-    {"codigo": "AU", "praca": "Austrália (Sydney)", "moeda": "USD", "pib_per_capita_usd": 65000.0},
-    {"codigo": "EU", "praca": "União Europeia (Hub Euro)", "moeda": "EUR", "pib_per_capita_usd": 44000.0},
-    {"codigo": "FR", "praca": "França (Paris)", "moeda": "EUR", "pib_per_capita_usd": 46000.0},
-    {"codigo": "KR", "praca": "Coreia do Sul (Seul)", "moeda": "USD", "pib_per_capita_usd": 36000.0},
-    {"codigo": "JP", "praca": "Japão (Tóquio)", "moeda": "USD", "pib_per_capita_usd": 34000.0},
-    {"codigo": "BR", "praca": "Brasil (São Paulo)", "moeda": "USD", "pib_per_capita_usd": 11000.0},
+    {"codigo": "MC", "praca": "Mônaco", "moeda": "EUR", "pib_per_capita_usd": 288000.0},
+    {"codigo": "LU", "praca": "Luxemburgo", "moeda": "EUR", "pib_per_capita_usd": 155733.0},
+    {"codigo": "CH", "praca": "Suíça (Zurique / Genebra)", "moeda": "USD", "pib_per_capita_usd": 145000.0},
+    {"codigo": "US", "praca": "Estados Unidos (NY / NJ)", "moeda": "USD", "pib_per_capita_usd": 129353.0},
+    {"codigo": "NO", "praca": "Noruega", "moeda": "USD", "pib_per_capita_usd": 115188.0},
+    {"codigo": "SG", "praca": "Singapura", "moeda": "USD", "pib_per_capita_usd": 109117.0},
+    {"codigo": "DE", "praca": "Alemanha (Frankfurt)", "moeda": "EUR", "pib_per_capita_usd": 105000.0},
+    {"codigo": "UK", "praca": "Reino Unido (Londres)", "moeda": "USD", "pib_per_capita_usd": 94488.0},
+    {"codigo": "FR", "praca": "França (Paris)", "moeda": "EUR", "pib_per_capita_usd": 74627.0},
+    {"codigo": "AU", "praca": "Austrália (Sydney)", "moeda": "USD", "pib_per_capita_usd": 71071.0},
+    {"codigo": "QA", "praca": "Catar (Doha)", "moeda": "USD", "pib_per_capita_usd": 63634.0},
+    {"codigo": "AE", "praca": "Emirados Árabes (Dubai)", "moeda": "USD", "pib_per_capita_usd": 62000.0},
+    {"codigo": "HK", "praca": "Hong Kong", "moeda": "USD", "pib_per_capita_usd": 59640.0},
+    {"codigo": "EU", "praca": "União Europeia (Hub Euro)", "moeda": "EUR", "pib_per_capita_usd": 50520.0},
+    {"codigo": "JP", "praca": "Japão (Tóquio)", "moeda": "USD", "pib_per_capita_usd": 40655.0},
+    {"codigo": "KR", "praca": "Coreia do Sul (Seul)", "moeda": "USD", "pib_per_capita_usd": 43512.0},
+    {"codigo": "BR", "praca": "Brasil (São Paulo)", "moeda": "USD", "pib_per_capita_usd": 17500.0},
 ]
 
 CRITERIOS_INOVACAO = {
@@ -211,6 +211,9 @@ def carregar_parametros_comerciais(raiz: Path | None = None) -> dict:
         "nos_por_vaga": 1,
         "raio_exclusividade_km": 100,
         "vigencia_meses": 12,
+        "prazo_tolerancia_atraso_dias": 15,
+        "multa_automatica_atraso": False,
+        "multa_automatica_tentativa": False,
         "valor_unitario_usd": 1_000_000.00,
         "valor_unitario_eur": 999_999.00,
         "valor_unitario_brl": 999_999.00,
@@ -279,6 +282,8 @@ def carregar_parametros_comerciais(raiz: Path | None = None) -> dict:
             params["valor_unitario_usd"] = float(tiers["valor_base_unitario_usd"])
         if isinstance(tiers.get("valor_base_unitario_eur"), (int, float)):
             params["valor_unitario_eur"] = float(tiers["valor_base_unitario_eur"])
+        if isinstance(getattr(mod_licenca, "PRAZO_BLOQUEIO_ATRASO_DIAS", None), int):
+            params["prazo_tolerancia_atraso_dias"] = int(mod_licenca.PRAZO_BLOQUEIO_ATRASO_DIAS)
 
         planos_br = br_conf.get("planos", {}) if isinstance(br_conf, dict) else {}
         for plano in planos_br.values():
@@ -292,41 +297,25 @@ def carregar_parametros_comerciais(raiz: Path | None = None) -> dict:
 def calcular_tabela_17_pracas(params: dict) -> list[dict]:
     """
     Gera a tabela explícita das 17 praças com fator de PIB e valor na moeda da praça (EUR ou USD),
-    utilizando calcular_preco_praca quando disponível para manter consistência com o pagamento.
+    mantendo os valores de referência e moedas atualizados de PRACAS_PIB_REFERENCIA.
     """
     base_pib = max(1.0, float(params["pib_base_referencia_usd"]))
     taxa_eur_usd = max(0.0001, float(params["taxa_eur_usd"]))
-    calc_externo = params.get("_calcular_preco_praca")
-    pracas_ext = params.get("_pracas_config") or {}
     tabela = []
 
     for item in PRACAS_PIB_REFERENCIA:
         codigo = item["codigo"]
-        info_ext = pracas_ext.get(codigo) if isinstance(pracas_ext, dict) else None
-        praca_nome = (info_ext or {}).get("praca", item["praca"])
-        moeda = str((info_ext or {}).get("moeda", item["moeda"])).upper()
-        pib_usd = float((info_ext or {}).get("pib_per_capita_usd", item["pib_per_capita_usd"]))
+        praca_nome = item["praca"]
+        moeda = str(item["moeda"]).upper()
+        pib_usd = float(item["pib_per_capita_usd"])
         fator_pib = round(max(1.0, pib_usd / base_pib), 2)
 
-        cotacao_externa = None
-        if callable(calc_externo):
-            try:
-                res = calc_externo(codigo, 1)
-                if isinstance(res, dict) and res.get("status") == "sucesso":
-                    cotacao_externa = res
-            except Exception:
-                cotacao_externa = None
-
-        if cotacao_externa is not None:
-            fator_pib = float(cotacao_externa.get("fator_pib", fator_pib))
-            valor_ajustado_moeda = round(float(cotacao_externa["valor_unitario"]), 2)
-        else:
-            valor_base_moeda = (
-                float(params["valor_unitario_eur"])
-                if moeda == "EUR"
-                else float(params["valor_unitario_usd"])
-            )
-            valor_ajustado_moeda = round(valor_base_moeda * fator_pib, 2)
+        valor_base_moeda = (
+            float(params["valor_unitario_eur"])
+            if moeda == "EUR"
+            else float(params["valor_unitario_usd"])
+        )
+        valor_ajustado_moeda = round(valor_base_moeda * fator_pib, 2)
 
         equivalente_usd = (
             round(valor_ajustado_moeda / taxa_eur_usd, 2)
@@ -444,6 +433,9 @@ def auditar_projeto_e_inovacao(raiz: Path, params: dict) -> dict:
         "nos_por_vaga": params["nos_por_vaga"],
         "raio_exclusividade_km": params["raio_exclusividade_km"],
         "vigencia_meses": params["vigencia_meses"],
+        "prazo_tolerancia_atraso_dias": params["prazo_tolerancia_atraso_dias"],
+        "multa_automatica_atraso": False,
+        "multa_automatica_tentativa": False,
         "origem_config": params["origem_config"],
         "no_desconta_vaga_extra": False,
         "mantem_valor_unitario_ajustado_praca_pib": True,
@@ -452,6 +444,7 @@ def auditar_projeto_e_inovacao(raiz: Path, params: dict) -> dict:
         "resumo_explicito": (
             f"1 licença = 1 vaga (das {vagas} no mundo) = {params['nos_por_vaga']} nó. "
             f"Ativar o nó não desconta vaga extra das {vagas}. "
+            f"Tolerância de atraso: {params['prazo_tolerancia_atraso_dias']} dias sem multa automática. "
             f"Cada nova licença mantém o valor unitário ajustado pela praça/PIB (EUR ou USD)."
         ),
     }
@@ -573,7 +566,7 @@ def executar_meebo_deep_valuation(salvar_laudo: bool = True) -> dict:
     print(
         f"  • Regra Global:           {AMARELO}{params['vagas_globais']} vagas globais{RESET} | "
         f"{params['nos_por_vaga']} nó/vaga | Raio {params['raio_exclusividade_km']} km | "
-        f"Vigência {params['vigencia_meses']} meses"
+        f"Vigência {params['vigencia_meses']} meses | Tolerância {params['prazo_tolerancia_atraso_dias']} dias (sem multa automática)"
     )
     print(
         f"  • Equivalência (1=1=1):  {BRANCO}1 licença = 1 vaga (das {params['vagas_globais']} no mundo) = "

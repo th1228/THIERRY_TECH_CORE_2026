@@ -2,15 +2,18 @@
 """
 Módulo: contrato_global_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 22.21.0 - Global Executive Platinum Edition (Bilingue PT/EN)
+Versão: 22.22.0 - Global Executive Platinum Edition (Bilíngue PT/EN)
 Descrição: Motor mestre de contrato jurídico com EULA na abertura,
            identificação de titularidade/marca, separação B2B vs. consentimento
            do usuário final, delimitação de escopo (estética/tricologia vs.
-           telemedicina/FHIR/HL7), governança de dados/retenção e emissão em PDF PT/EN.
+           telemedicina/FHIR/HL7), tolerância de 15 dias sem multa automática,
+           precificação por 17 praças/PIB (EUR/USD) alinhada a legal/licenca.py
+           e emissão em PDF PT/EN.
 """
 
 import hashlib
 import os
+import unicodedata
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
@@ -64,11 +67,40 @@ IGNORED_DIRS = {
 }
 IGNORED_PREFIXES = ("_", "backups_")
 
+NOMES_PRACAS_EN: Dict[str, str] = {
+    "MC": "Monaco",
+    "LU": "Luxembourg",
+    "CH": "Switzerland (Zurich / Geneva)",
+    "US": "United States (NY / NJ)",
+    "NO": "Norway",
+    "SG": "Singapore",
+    "DE": "Germany (Frankfurt)",
+    "UK": "United Kingdom (London)",
+    "FR": "France (Paris)",
+    "AU": "Australia (Sydney)",
+    "QA": "Qatar (Doha)",
+    "AE": "United Arab Emirates (Dubai)",
+    "HK": "Hong Kong",
+    "EU": "European Union (Euro Hub)",
+    "JP": "Japan (Tokyo)",
+    "KR": "South Korea (Seoul)",
+    "BR": "Brazil (Sao Paulo)",
+}
 
-def _formatar_texto(texto: Any, _lang: str = "PT") -> str:
+
+def _remover_acentos(texto: str) -> str:
+    normalizado = unicodedata.normalize("NFKD", texto)
+    return "".join(ch for ch in normalizado if not unicodedata.combining(ch))
+
+
+def _formatar_texto(texto: Any, lang: str = "PT") -> str:
     if texto is None:
         return ""
-    return texto if isinstance(texto, str) else str(texto)
+    s = texto if isinstance(texto, str) else str(texto)
+    if str(lang).upper() == "EN":
+        s = s.replace("Thiêrry", "Thierry").replace("THIÊRRY", "THIERRY")
+        s = _remover_acentos(s)
+    return s
 
 
 # =====================================================================
@@ -95,22 +127,70 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
             "limitada para instalar e operar uma (1) instância ativa do Sovereign Privacy Terminal, "
             "sem prejuízo do consentimento prévio e específico do usuário final na coleta de dados."
         ),
-        "eula_c2_titulo": "CLÁUSULA 2 — ANCORAGEM GEOGRÁFICA E RESTRIÇÃO DE PIB",
-        "eula_c2_txt": "Esta licença é eletronicamente vinculada ao território metropolitano ou zona econômica específica selecionada no processo de aquisição. Operar, espelhar ou executar o motor principal fora do perímetro regional designado constitui infração contratual, podendo resultar na revogação imediata da Assinatura Criptográfica Core, sem prejuízo das medidas cabíveis.",
+        "eula_c2_titulo": "CLÁUSULA 2 — ANCORAGEM GEOGRÁFICA, PRAÇA E RESTRIÇÃO DE PIB",
+        "eula_c2_txt": (
+            "Esta licença é eletronicamente vinculada ao território metropolitano, praça ou zona "
+            "econômica específica selecionada no processo de aquisição, conforme os parâmetros de "
+            "praça/PIB (EUR ou USD). Operar, espelhar ou executar o motor principal fora do "
+            "perímetro regional designado constitui infração contratual, podendo resultar na "
+            "suspensão ou revogação da Assinatura Criptográfica Core, sem aplicação de multa "
+            "punitiva automática."
+        ),
         "eula_c3_titulo": "CLÁUSULA 3 — PROPRIEDADE INTELECTUAL E PROTEÇÃO DE DEEP TECH",
-        "eula_c3_txt": "Todo o código-fonte, arquiteturas visuais, fluxos de painel, registros estruturados e componentes de segurança são propriedade intelectual exclusiva da Thierry Technology Concept Global (titularidade/responsabilidade de Genilson Rodrigues), protegidos por tratados internacionais de direitos autorais. É estritamente vedado ao Licenciado:",
+        "eula_c3_txt": (
+            "Todo o código-fonte, arquiteturas visuais, fluxos de painel, registros estruturados e "
+            "componentes de segurança são propriedade intelectual exclusiva da Thierry Technology "
+            "Concept Global (titularidade/responsabilidade de Genilson Rodrigues), protegidos por "
+            "tratados internacionais de direitos autorais. É estritamente vedado ao Licenciado:"
+        ),
         "eula_c3_a": "a) Copiar, duplicar, clonar ou distribuir o ecossistema de software além do escopo licenciado.",
         "eula_c3_b": "b) Realizar engenharia reversa, descompilação ou tentativa de violação do binário principal.",
         "eula_c3_c": "c) Sublicenciar, alugar ou arrendar nós de terminais sem prévia anuência por escrito do Licenciante.",
         "eula_c4_titulo": "CLÁUSULA 4 — CONFORMIDADE, TRIBUTAÇÃO E RESOLUÇÃO DE DISPUTAS",
-        "eula_c4_txt": "Tributos regionais, Impostos sobre o Valor Agregado (VAT/IVA) e taxas de processamento digital aplicáveis são tratados conforme o fluxo de cobrança autorizado. Quaisquer disputas decorrentes deste contrato serão submetidas às regras e ao foro definidos na Cláusula 11, observadas as normas imperativas de proteção de dados e direito aplicável.",
-        "idioma_prevalecente": "<b>IDIOMA PREVALECENTE:</b> Quando este contrato ou dossiê for emitido ou assinado em versões em Português (PT) e Inglês (EN), a versão em <b>Inglês (EN)</b> prevalecerá em caso de divergência de interpretação, salvo disposição expressa em contrário exigida por lei local imperativa.",
+        "eula_c4_txt": (
+            "Tributos regionais, Impostos sobre o Valor Agregado (VAT/IVA) e taxas de processamento "
+            "digital aplicáveis são tratados conforme o fluxo de cobrança autorizado. Quaisquer "
+            "disputas decorrentes deste contrato serão submetidas às regras e ao foro definidos na "
+            "Cláusula 11, observadas as normas imperativas de proteção de dados e direito aplicável."
+        ),
+        "idioma_prevalecente": (
+            "<b>IDIOMA PREVALECENTE:</b> Quando este contrato ou dossiê for emitido ou assinado em "
+            "versões em Português (PT) e Inglês (EN), a versão em <b>Inglês (EN)</b> prevalecerá em "
+            "caso de divergência de interpretação, salvo disposição expressa em contrário exigida por "
+            "lei local imperativa."
+        ),
         "lbl_fundamentacao": "FUNDAMENTAÇÃO ESTRATÉGICA, ESCOPO E GOVERNANÇA",
-        "c5_titulo": "CLÁUSULA 5 — ESCASSEZ MUNDIAL DE 10 VAGAS, 1 NÓ POR VAGA E BLOQUEIO DE 100 KM",
-        "c5_p1": "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS & VIGÊNCIA ANUAL):</b> O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto máximo de <b>apenas 10 (dez) vagas/licenças globais</b>, com vigência contratual estipulada em <b>12 (doze) meses</b> renováveis mediante verificação de conformidade.",
-        "c5_p2": "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO E ANÁLISE PERCENTUAL SOBERANA):</b> O motor realiza análises contínuas e projeções técnicas para o ciclo de 12 meses, de natureza indicativa e operacional.",
-        "c5_p3": "<b>PARÁGRAFO 5.3 (CONCESSÃO ESTRITA DE 1 NÓ POR VAGA E MESMO VALOR INTEGRAL):</b> Cada vaga adquirida dá direito a <b>estritamente 01 (um) nó operacional</b> dentro da área autorizada. Caso o licenciado deseje um nó adicional, deverá adquirir uma nova vaga disponível dentro do limite global de 10, pelo <b>mesmo valor integral da licença principal</b>, sem desconto por volume.",
-        "c5_p4": "<b>PARÁGRAFO 5.4 (BLOQUEIO OBRIGATÓRIO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área de <b>100 km</b> vinculada ao nó, só pode operar o respectivo licenciado titular. Qualquer outra operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia do titular/licenciante</b>.<br/><br/>Após a ativação do nó na área, o perímetro de 100 km fica <b>selado conforme a regra contratual</b>, sendo vedada a abertura de novo nó concorrente sem autorização expressa — <b>mesmo que haja oferta de valor superior (como R$ 5 milhões ou equivalente)</b>.",
+        "c5_titulo": "CLÁUSULA 5 — ESCASSEZ MUNDIAL DE 10 VAGAS, 1 NÓ POR VAGA, TOLERÂNCIA E BLOQUEIO DE 100 KM",
+        "c5_p1": (
+            "<b>PARÁGRAFO 5.1 (ESCASSEZ MUNDIAL DE 10 VAGAS, VIGÊNCIA ANUAL & TOLERÂNCIA DE 15 DIAS):</b> "
+            "O presente licenciamento rege-se pelo princípio de que o ecossistema restringe-se a um teto "
+            "máximo de <b>apenas 10 (dez) vagas/licenças globais</b>, com vigência contratual estipulada em "
+            "<b>12 (doze) meses</b> renováveis mediante verificação de conformidade, e prazo de "
+            "tolerância de <b>15 (quinze) dias</b> após o vencimento, sem cobrança de multa automática."
+        ),
+        "c5_p2": (
+            "<b>PARÁGRAFO 5.2 (CURVA DE PROJEÇÃO, PREÇO NA PRAÇA E LEITURAS ANALÍTICAS):</b> O motor "
+            "realiza análises contínuas e projeções técnicas para o ciclo de 12 meses. O preço de "
+            "1 licença/vaga segue o ajuste por praça e PIB (EUR ou USD); a soma base das 10 vagas, "
+            "o valuation por inovação e o consolidado ponderado são referências analíticas e não se "
+            "confundem com o preço de uma licença única nem com caixa fechado."
+        ),
+        "c5_p3": (
+            "<b>PARÁGRAFO 5.3 (CONCESSÃO ESTRITA DE 1 NÓ POR VAGA E MESMO VALOR INTEGRAL):</b> Cada vaga "
+            "adquirida dá direito a <b>estritamente 01 (um) nó operacional</b> dentro da área autorizada. "
+            "Ativar o nó não desconta vaga extra das 10 vagas globais. Caso o licenciado deseje um "
+            "nó adicional, deverá adquirir uma nova vaga disponível dentro do limite global de 10, "
+            "mantendo o valor unitário ajustado pela praça/PIB, sem desconto por volume."
+        ),
+        "c5_p4": (
+            "<b>PARÁGRAFO 5.4 (BLOQUEIO OBRIGATÓRIO DE 100 KM E AUTORIZAÇÃO EXPRESSA):</b> Dentro da área "
+            "de <b>100 km</b> vinculada ao nó, só pode operar o respectivo licenciado titular. Qualquer "
+            "outra operação dentro desse mesmo raio de 100 km exige <b>autorização expressa prévia "
+            "do titular/licenciante</b>, sem imposição de multa punitiva automática.<br/><br/>Após a "
+            "ativação do nó na área, o perímetro de 100 km fica <b>selado conforme a regra "
+            "contratual</b>, sendo vedada a abertura de novo nó concorrente sem autorização expressa "
+            "— <b>mesmo que haja oferta de valor superior (como R$ 5 milhões ou equivalente)</b>."
+        ),
         "anexo_titulo": "CLÁUSULA 6 — ANEXO TÉCNICO A: PILARES TECNOLÓGICOS E AUDITORIA DE MÓDULOS",
         "pilar_intro": "<b>Pilares Tecnológicos de Destaque:</b>",
         "pilar_1": "• <i>Análise Facial, Visagismo e Tricologia:</i> Avaliação métrica da estrutura facial, estética e parâmetros capilares/dérmicos.",
@@ -120,12 +200,11 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "t2_col1": "Parâmetro Institucional",
         "t2_col2": "Especificação Oficial Auditada",
         "t2_l1": "Licenciado Autorizado (B2B)",
-        "t2_l2": "Vigência Contratual Soberana",
-        "t2_l2_val": "12 Meses (Renovação Anual Auditada)",
-        "t2_l3": "Valor de Referência de Mercado",
-        "t2_l3_val": "Padrão Tier-1 / R$ 999.999,00",
+        "t2_l2": "Vigência e Tolerância de Atraso",
+        "t2_l2_val": "12 Meses • Tolerância 15 Dias (Sem Multa Automática)",
+        "t2_l3": "Praça / Moeda / Fator PIB",
         "t2_l4": "Identificador de Hardware (Hardware ID)",
-        "t2_l5": "Valor Consolidado de Referência do Contrato",
+        "t2_l5": "Valor de Referência da Praça / Contrato",
         "c7_titulo": "CLÁUSULA 7 — METADADOS DE VALOR E PARÂMETROS REGIONAIS",
         "c8_titulo": "CLÁUSULA 8 — SEGURANÇA DE MEMÓRIA, TRATAMENTO EFÊMERO E PROIBIÇÃO DE ENGENHARIA REVERSA",
         "c8_intro": "Em conformidade com as diretrizes técnicas e de propriedade intelectual:",
@@ -135,7 +214,12 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c9_titulo": "CLÁUSULA 9 — PROPRIEDADE INTELECTUAL E DOCUMENTOS ANEXOS",
         "c9_txt": "Integram este instrumento, quando aplicáveis à operação: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; e <b>3. PDF Enterprise Report</b>.",
         "c10_titulo": "CLÁUSULA 10 — GOVERNANÇA PERIMETRAL, INTEGRIDADE E CONFORMIDADE",
-        "c10_txt": "O ecossistema opera sob controle perimetral de 100 km, limite de 10 vagas globais (1 nó por vaga), verificação de integridade (SHA-256) e observância das políticas de conformidade. Violações contratuais podem acarretar suspensão ou revogação da licença.",
+        "c10_txt": (
+            "O ecossistema opera sob controle perimetral de 100 km, limite de 10 vagas globais "
+            "(1 nó por vaga), tolerância de 15 dias no atraso sem multa automática, verificação de "
+            "integridade (SHA-256) e observância das políticas de conformidade. Violações contratuais "
+            "podem acarretar suspensão ou revogação da licença, sem cobrança de multa automática."
+        ),
         "c11_titulo": "CLÁUSULA 11 — FORO, LEI APLICÁVEL E DISPOSIÇÕES GERAIS",
         "c11_txt": "As partes observarão a legislação aplicável e as normas imperativas de proteção de dados e ordem pública de cada jurisdição onde o sistema for operado, elegendo o foro ou meio de resolução de conflitos previsto no instrumento comercial específico. Em versões bilíngues (PT/EN), prevalece o texto em Inglês (EN), salvo exigência legal local em contrário.",
         "c12_titulo": "CLÁUSULA 12 — PRIVACIDADE GLOBAL, DADOS BIOMÉTRICOS, TELEMEDICINA E INTEROPERABILIDADE",
@@ -188,7 +272,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "eula_titulo": "GLOBAL END USER LICENSE AGREEMENT (EULA)",
         "eula_licenciador": (
             "LICENSOR: Thierry Technology Concept Global (TCC Global) © 2026 | "
-            "Holder/Responsible: Genilson Rodrigues (Brand/Alias: Thiêrry)"
+            "Holder/Responsible: Genilson Rodrigues (Brand/Alias: Thierry)"
         ),
         "eula_c1_titulo": "CLAUSE 1 — GRANT OF LICENSE (B2B / LICENSEE SCOPE)",
         "eula_c1_txt": (
@@ -198,22 +282,69 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
             "limited license to install and operate one (1) active instance of the Sovereign Privacy "
             "Terminal, without replacing prior and specific end-user consent for data collection."
         ),
-        "eula_c2_titulo": "CLAUSE 2 — GEOGRAPHIC ANCHORING & ECONOMIC ZONE RESTRICTION",
-        "eula_c2_txt": "This license is electronically bound to the metropolitan territory or economic zone selected during acquisition. Operating, mirroring, or running the core engine outside the designated regional perimeter constitutes a breach of contract and may result in immediate revocation of the Core Cryptographic Signature, without prejudice to available remedies.",
+        "eula_c2_titulo": "CLAUSE 2 — GEOGRAPHIC ANCHORING, MARKET PLACE & GDP RESTRICTION",
+        "eula_c2_txt": (
+            "This license is electronically bound to the metropolitan territory, market place, or "
+            "specific economic zone selected during acquisition, according to the market place/GDP "
+            "(EUR or USD) parameters. Operating, mirroring, or running the core engine outside the "
+            "designated regional perimeter constitutes a breach of contract and may result in "
+            "suspension or revocation of the Core Cryptographic Signature, without any automatic "
+            "punitive fine."
+        ),
         "eula_c3_titulo": "CLAUSE 3 — INTELLECTUAL PROPERTY & DEEP TECH PROTECTION",
-        "eula_c3_txt": "All source code, visual architectures, panel workflows, structured records, and security components are the exclusive intellectual property of Thierry Technology Concept Global (held/responsible by Genilson Rodrigues), protected under international copyright treaties. The Licensee is strictly prohibited from:",
+        "eula_c3_txt": (
+            "All source code, visual architectures, panel workflows, structured records, and "
+            "security components are the exclusive intellectual property of Thierry Technology "
+            "Concept Global (held/responsible by Genilson Rodrigues), protected under international "
+            "copyright treaties. The Licensee is strictly prohibited from:"
+        ),
         "eula_c3_a": "a) Copying, duplicating, cloning, or distributing the software ecosystem beyond the licensed scope.",
         "eula_c3_b": "b) Performing reverse engineering, decompilation, or attempting to bypass core security controls.",
         "eula_c3_c": "c) Sublicensing, renting, or leasing terminal nodes without prior written consent from Licensor.",
         "eula_c4_titulo": "CLAUSE 4 — COMPLIANCE, TAXATION, AND DISPUTE RESOLUTION",
-        "eula_c4_txt": "Applicable regional taxes, Value Added Taxes (VAT/IVA), and payment processing fees are handled according to the authorized billing flow. Any disputes arising under this agreement shall be governed by the rules and forum set forth in Clause 11, subject to mandatory data protection and applicable law.",
-        "idioma_prevalecente": "<b>PREVAILING LANGUAGE:</b> Whenever this agreement or dossier is issued or executed in both Portuguese (PT) and English (EN), the <b>English (EN)</b> version shall prevail in the event of any conflict or discrepancy in interpretation, except where otherwise required by mandatory local law.",
+        "eula_c4_txt": (
+            "Applicable regional taxes, Value Added Taxes (VAT/IVA), and payment processing fees "
+            "are handled according to the authorized billing flow. Any disputes arising under this "
+            "agreement shall be governed by the rules and forum set forth in Clause 11, subject to "
+            "mandatory data protection and applicable law."
+        ),
+        "idioma_prevalecente": (
+            "<b>PREVAILING LANGUAGE:</b> Whenever this agreement or dossier is issued or executed in "
+            "both Portuguese (PT) and English (EN), the <b>English (EN)</b> version shall prevail "
+            "in the event of any conflict or discrepancy in interpretation, except where otherwise "
+            "required by mandatory local law."
+        ),
         "lbl_fundamentacao": "STRATEGIC FOUNDATION, SCOPE AND GOVERNANCE",
-        "c5_titulo": "CLAUSE 5 — GLOBAL CAP OF 10 SLOTS, 1 NODE PER SLOT & 100 KM LOCK",
-        "c5_p1": "<b>PARAGRAPH 5.1 (GLOBAL CAP OF 10 SLOTS & ANNUAL TERM):</b> This license is governed by a strict ceiling of <b>only 10 (ten) active slots/licenses globally</b>, with a <b>12-month</b> term renewable upon compliance verification.",
-        "c5_p2": "<b>PARAGRAPH 5.2 (PROJECTION CURVE AND ANALYTICAL MODEL):</b> The engine performs ongoing analytical modeling and 12-month projections for operational and indicative reference.",
-        "c5_p3": "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired slot grants <b>strictly 01 (one) operational node</b> within the authorized area. Any additional node requires acquiring another available slot within the 10-slot global cap at the <b>same full price as the primary license</b>, with no volume discount.",
-        "c5_p4": "<b>PARAGRAPH 5.4 (MANDATORY 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the <b>100 km</b> radius bound to the node, only the designated holder/licensee may operate. Any other operation within that same 100 km radius requires <b>prior express authorization from the holder/licensor</b>.<br/><br/>Once activated within the area, the 100 km perimeter is <b>sealed under the contract terms</b>, and opening another competing node there without express authorization is prohibited — <b>even if a higher offer is made (such as BRL 5 million or equivalent)</b>.",
+        "c5_titulo": "CLAUSE 5 — GLOBAL CAP OF 10 SLOTS, 1 NODE PER SLOT, GRACE PERIOD & 100 KM LOCK",
+        "c5_p1": (
+            "<b>PARAGRAPH 5.1 (GLOBAL CAP OF 10 SLOTS, ANNUAL TERM & 15-DAY GRACE PERIOD):</b> This "
+            "license is governed by a strict ceiling of <b>only 10 (ten) active slots/licenses "
+            "globally</b>, with a <b>12-month</b> term renewable upon compliance verification, and a "
+            "<b>15-day</b> grace period past due date with no automatic late fee."
+        ),
+        "c5_p2": (
+            "<b>PARAGRAPH 5.2 (PROJECTION CURVE, MARKET PLACE PRICING & ANALYTICAL READINGS):</b> The "
+            "engine performs ongoing analytical modeling and 12-month projections. Single-slot pricing "
+            "follows the market place/GDP adjustment (EUR or USD); the 10-slot base sum, innovation "
+            "valuation, and weighted consolidated reading are analytical references and do not "
+            "represent single-license price or closed cash."
+        ),
+        "c5_p3": (
+            "<b>PARAGRAPH 5.3 (STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE):</b> Each acquired "
+            "slot grants <b>strictly 01 (one) operational node</b> within the authorized area. "
+            "Activating the node does not deduct an extra slot from the 10 global slots. Any "
+            "additional node requires acquiring another available slot within the 10-slot global cap "
+            "at the market place/GDP-adjusted unit price, with no volume discount."
+        ),
+        "c5_p4": (
+            "<b>PARAGRAPH 5.4 (MANDATORY 100 KM LOCK AND EXPRESS AUTHORIZATION):</b> Within the "
+            "<b>100 km</b> radius bound to the node, only the designated holder/licensee may operate. "
+            "Any other operation within that same 100 km radius requires <b>prior express "
+            "authorization from the holder/licensor</b>, with no automatic punitive fine.<br/><br/>"
+            "Once activated within the area, the 100 km perimeter is <b>sealed under the contract "
+            "terms</b>, and opening another competing node there without express authorization is "
+            "prohibited — <b>even if a higher offer is made (such as BRL 5 million or equivalent)</b>."
+        ),
         "anexo_titulo": "CLAUSE 6 — TECHNICAL ANNEX A: TECHNOLOGICAL PILLARS AND MODULE AUDIT",
         "pilar_intro": "<b>Key Technological Pillars:</b>",
         "pilar_1": "• <i>Facial Analysis, Visagism & Trichology:</i> Metric evaluation of facial structure, aesthetics, and hair/dermal parameters.",
@@ -223,12 +354,11 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "t2_col1": "Institutional Parameter",
         "t2_col2": "Audited Official Specification",
         "t2_l1": "Authorized Licensee (B2B)",
-        "t2_l2": "Contract Term",
-        "t2_l2_val": "12 Months (Audited Annual Renewal)",
-        "t2_l3": "Market Reference Value",
-        "t2_l3_val": "Tier-1 Standard / BRL R$ 999,999.00",
+        "t2_l2": "Term & Late Grace Period",
+        "t2_l2_val": "12 Months • 15-Day Grace Period (No Automatic Fine)",
+        "t2_l3": "Market Place / Currency / GDP Factor",
         "t2_l4": "Hardware Identifier (Hardware ID)",
-        "t2_l5": "Consolidated Contract Reference Value",
+        "t2_l5": "Market Place / Contract Reference Value",
         "c7_titulo": "CLAUSE 7 — VALUE METADATA AND REGIONAL PARAMETERS",
         "c8_titulo": "CLAUSE 8 — MEMORY PROTECTION, EPHEMERAL HANDLING AND REVERSE ENGINEERING PROHIBITION",
         "c8_intro": "In accordance with technical and intellectual property rules:",
@@ -238,7 +368,12 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "c9_titulo": "CLAUSE 9 — INTELLECTUAL PROPERTY AND ANNEX DOCUMENTS",
         "c9_txt": "Where applicable to the engagement, the following documents accompany this agreement: <b>1. ROI Projection Letter</b>; <b>2. Executive Pitch Deck</b>; and <b>3. PDF Enterprise Report</b>.",
         "c10_titulo": "CLAUSE 10 — PERIMETER GOVERNANCE, INTEGRITY AND COMPLIANCE",
-        "c10_txt": "The ecosystem operates under 100 km perimeter control, a 10-slot global cap (1 node per slot), integrity checks (SHA-256), and compliance policies. Breaches may result in license suspension or revocation.",
+        "c10_txt": (
+            "The ecosystem operates under 100 km perimeter control, a 10-slot global cap (1 node per "
+            "slot), a 15-day late grace period with no automatic fine, integrity checks (SHA-256), and "
+            "compliance policies. Breaches may result in license suspension or revocation, without any "
+            "automatic fine."
+        ),
         "c11_titulo": "CLAUSE 11 — JURISDICTION, GOVERNING LAW AND GENERAL PROVISIONS",
         "c11_txt": "The parties shall observe applicable laws and mandatory data protection and public policy rules in each jurisdiction where the system operates, under the governing law and dispute forum specified in the applicable commercial terms. In bilingual versions (PT/EN), the English (EN) text prevails unless otherwise required by mandatory local law.",
         "c12_titulo": "CLAUSE 12 — GLOBAL PRIVACY, BIOMETRIC DATA, TELEMEDICINE & INTEROPERABILITY",
@@ -268,7 +403,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "meta_jurisdicao": "JURISDICTION:",
         "considerando_1": (
             "<b>WHEREAS</b> the proprietary Thierry Technology Concept Global platform "
-            "(held/responsible by Genilson Rodrigues and associated with the brand/alias Thiêrry) "
+            "(held/responsible by Genilson Rodrigues and associated with the brand/alias Thierry) "
             "operates with a focus on controlled isolation, technical integrity, and governance for "
             "institutional and professional operations;"
         ),
@@ -277,7 +412,7 @@ TEXTOS_CONTRATO: Dict[str, Dict[str, str]] = {
         "cert_chancela": "Technical record generated by the Thierry Technology Concept Global engine.<br/><b>Signature / Reference:</b> <font name='Courier' size='7' color='#046A38'>{chancela}</font>",
         "ass_tcc": (
             "<b>THIERRY TECHNOLOGY CONCEPT GLOBAL</b><br/>"
-            "Genilson Rodrigues (Holder / Responsible — Brand/Alias: Thiêrry)<br/>"
+            "Genilson Rodrigues (Holder / Responsible — Brand/Alias: Thierry)<br/>"
             "Engineering and Compliance Directorate"
         ),
         "ass_licenciado": "Authorized B2B Licensee / Legal Representative",
@@ -294,29 +429,54 @@ except ImportError:
     APDPMonacoApexEngine = None
     APEX_DISPONIVEL = False
 
+PRAZO_BLOQUEIO_ATRASO_DIAS: int = 15
+PIB_BASE_REFERENCIA_USD: float = 50000.0
+VALOR_BASE_UNITARIO_USD: float = 1000000.00
+VALOR_BASE_UNITARIO_EUR: float = 999999.00
+VALOR_REFERENCIA_BRL: float = 999999.00
+TAXA_BRL_USD: float = 5.62
+TAXA_EUR_USD: float = 0.92
+
+PRACAS_17_CONFIG: Dict[str, Dict[str, Any]] = {
+    "MC": {"praca": "Mônaco", "moeda": "EUR", "pib_per_capita_usd": 288000.0},
+    "LU": {"praca": "Luxemburgo", "moeda": "EUR", "pib_per_capita_usd": 155733.0},
+    "CH": {"praca": "Suíça (Zurique / Genebra)", "moeda": "USD", "pib_per_capita_usd": 145000.0},
+    "US": {"praca": "Estados Unidos (NY / NJ)", "moeda": "USD", "pib_per_capita_usd": 129353.0},
+    "NO": {"praca": "Noruega", "moeda": "USD", "pib_per_capita_usd": 115188.0},
+    "SG": {"praca": "Singapura", "moeda": "USD", "pib_per_capita_usd": 109117.0},
+    "DE": {"praca": "Alemanha (Frankfurt)", "moeda": "EUR", "pib_per_capita_usd": 105000.0},
+    "UK": {"praca": "Reino Unido (Londres)", "moeda": "USD", "pib_per_capita_usd": 94488.0},
+    "FR": {"praca": "França (Paris)", "moeda": "EUR", "pib_per_capita_usd": 74627.0},
+    "AU": {"praca": "Austrália (Sydney)", "moeda": "USD", "pib_per_capita_usd": 71071.0},
+    "QA": {"praca": "Catar (Doha)", "moeda": "USD", "pib_per_capita_usd": 63634.0},
+    "AE": {"praca": "Emirados Árabes (Dubai)", "moeda": "USD", "pib_per_capita_usd": 62000.0},
+    "HK": {"praca": "Hong Kong", "moeda": "USD", "pib_per_capita_usd": 59640.0},
+    "EU": {"praca": "União Europeia (Hub Euro)", "moeda": "EUR", "pib_per_capita_usd": 50520.0},
+    "JP": {"praca": "Japão (Tóquio)", "moeda": "USD", "pib_per_capita_usd": 40655.0},
+    "KR": {"praca": "Coreia do Sul (Seul)", "moeda": "USD", "pib_per_capita_usd": 43512.0},
+    "BR": {"praca": "Brasil (São Paulo)", "moeda": "USD", "pib_per_capita_usd": 17500.0},
+}
+
+TABELA_PIB: Dict[str, float] = {
+    cod: round(max(1.0, float(cfg["pib_per_capita_usd"]) / PIB_BASE_REFERENCIA_USD), 2)
+    for cod, cfg in PRACAS_17_CONFIG.items()
+}
+
 PARAMETROS_LICENCA_CONTRATO: Dict[str, Any] = {
-    "VALOR_REFERENCIA_BRL": 999999.00,
+    "VALOR_REFERENCIA_BRL": VALOR_REFERENCIA_BRL,
+    "VALOR_BASE_UNITARIO_USD": VALOR_BASE_UNITARIO_USD,
+    "VALOR_BASE_UNITARIO_EUR": VALOR_BASE_UNITARIO_EUR,
+    "PIB_BASE_REFERENCIA_USD": PIB_BASE_REFERENCIA_USD,
     "VIGENCIA_MESES": 12,
+    "PRAZO_TOLERANCIA_ATRASO_DIAS": PRAZO_BLOQUEIO_ATRASO_DIAS,
+    "MULTA_AUTOMATICA_ATRASO": False,
+    "MULTA_AUTOMATICA_TENTATIVA": False,
     "LIMITE_VAGAS_GLOBAIS": 10,
     "NOS_POR_VAGA": 1,
     "RAIO_EXCLUSIVIDADE_KM": 100,
     "BLOQUEIO_DEFINITIVO_POS_ATIVACAO": True,
     "CONFORMIDADE_ALVO": "Thierry Technology Concept Global Technical Compliance / LGPD / GDPR Art. 9 / APDP",
     "PROTOCOLO_DESCARTE": "Ephemeral discard of raw capture where configured; governed records per retention policy",
-}
-
-TABELA_PIB: Dict[str, float] = {
-    "MC": 2.34,
-    "CH": 1.95,
-    "QA": 1.80,
-    "US": 1.65,
-    "AE": 1.60,
-    "SG": 1.55,
-    "EU": 1.30,
-    "DE": 1.70,
-    "FR": 1.50,
-    "UK": 1.60,
-    "BR": 1.00,
 }
 
 
@@ -532,9 +692,31 @@ class C2GlobalContractEngine:
             except Exception:
                 pass
 
+        praca_cfg = PRACAS_17_CONFIG.get(
+            self.pais,
+            {"praca": self.pais, "moeda": "USD", "pib_per_capita_usd": PIB_BASE_REFERENCIA_USD},
+        )
+        praca_bruta: str = str(praca_cfg["praca"])
+        if self.lang == "EN":
+            self.praca_nome: str = _remover_acentos(NOMES_PRACAS_EN.get(self.pais, praca_bruta))
+        else:
+            self.praca_nome = praca_bruta
+        self.moeda_praca: str = str(praca_cfg["moeda"]).upper()
+        self.pib_per_capita_usd: float = float(praca_cfg["pib_per_capita_usd"])
+        self.fator_pib: float = float(
+            TABELA_PIB.get(self.pais, round(max(1.0, self.pib_per_capita_usd / PIB_BASE_REFERENCIA_USD), 2))
+        )
+
+        valor_base_moeda = VALOR_BASE_UNITARIO_EUR if self.moeda_praca == "EUR" else VALOR_BASE_UNITARIO_USD
+        self.valor_praca_moeda: float = round(valor_base_moeda * self.fator_pib, 2)
+        self.valor_equivalente_usd: float = (
+            round(self.valor_praca_moeda / TAXA_EUR_USD, 2)
+            if self.moeda_praca == "EUR"
+            else self.valor_praca_moeda
+        )
+
         self.valor_base_brl: float = float(PARAMETROS_LICENCA_CONTRATO["VALOR_REFERENCIA_BRL"])
-        self.fator_pib: float = float(TABELA_PIB.get(self.pais, 1.00))
-        self.valor_final_brl: float = self.valor_base_brl * self.fator_pib
+        self.valor_final_brl: float = round(self.valor_equivalente_usd * TAXA_BRL_USD, 2)
 
         total_linhas: int = int(self.dados_auditoria.get("total_linhas_geral", 0))
         assinatura_guardiao: str = (
@@ -544,13 +726,27 @@ class C2GlobalContractEngine:
         )
 
         payload: str = (
-            f"{self.licenciado}|{self.pais}|{self.plano}|{self.hwid_atual}|"
-            f"{self.valor_final_brl:.2f}|{total_linhas}|{assinatura_guardiao}|{self.lang}"
+            f"{self.licenciado}|{self.pais}|{self.moeda_praca}|{self.plano}|{self.hwid_atual}|"
+            f"{self.valor_praca_moeda:.2f}|{total_linhas}|{assinatura_guardiao}|{self.lang}"
         )
         self.token_hash: str = hashlib.sha256(payload.encode("utf-8")).hexdigest().upper()
 
+    def _licenciante_assinatura_fmt(self) -> str:
+        if self.lang == "EN":
+            return (
+                "Thierry Technology Concept Global (TCC Global) — "
+                "Holder/Responsible: Genilson Rodrigues (Brand/Alias: Thierry)"
+            )
+        return LICENCIANTE_ASSINATURA
+
     def formatar_brl(self, valor: float) -> str:
         return f"BRL R$ {valor:,.2f}"
+
+    def formatar_valor_praca(self) -> str:
+        simbolo = "€" if self.moeda_praca == "EUR" else "US$"
+        if self.moeda_praca == "EUR":
+            return f"EUR € {self.valor_praca_moeda:,.2f} (Ref. USD {self.valor_equivalente_usd:,.2f} / BRL R$ {self.valor_final_brl:,.2f})"
+        return f"USD {simbolo} {self.valor_praca_moeda:,.2f} (Ref. BRL R$ {self.valor_final_brl:,.2f})"
 
     def _p(self, texto: Any, _preservar_py: bool = True) -> str:
         return _formatar_texto(texto, self.lang)
@@ -559,6 +755,17 @@ class C2GlobalContractEngine:
         if lang:
             lang_novo: str = str(lang).upper().strip()
             self.lang = lang_novo if lang_novo in TEXTOS_CONTRATO else "PT"
+
+        praca_cfg = PRACAS_17_CONFIG.get(
+            self.pais,
+            {"praca": self.pais, "moeda": "USD", "pib_per_capita_usd": PIB_BASE_REFERENCIA_USD},
+        )
+        praca_bruta: str = str(praca_cfg["praca"])
+        self.praca_nome = (
+            _remover_acentos(NOMES_PRACAS_EN.get(self.pais, praca_bruta))
+            if self.lang == "EN"
+            else praca_bruta
+        )
 
         conector_hora = "at" if self.lang == "EN" else "às"
         self.timestamp = datetime.now(timezone.utc).strftime(f"%d/%m/%Y {conector_hora} %H:%M:%S UTC")
@@ -696,8 +903,8 @@ class C2GlobalContractEngine:
             f"<b>{txt['meta_token']}</b> <font name='Courier' size='7' color='#046A38'>{self.token_hash}</font><br/>"
             f"<b>{txt['meta_chancela']}</b> <font name='Courier' size='7' color='#046A38'>{assinatura_exibicao}</font><br/>"
             f"<b>{txt['meta_timestamp']}</b> {self.timestamp} | <b>{txt['meta_volume']}</b> {total_linhas_fmt} {txt['unidade_linhas']}<br/>"
-            f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} "
-            f"({LICENCIANTE_ASSINATURA})"
+            f"<b>{txt['meta_entidade']}</b> <b>{self.licenciado}</b> | <b>{txt['meta_jurisdicao']}</b> {self.pais} ({self.praca_nome}) "
+            f"({self._licenciante_assinatura_fmt()})"
         )
         story.append(Paragraph(self._p(meta_intro), estilo_txt))
         story.append(Spacer(1, 6))
@@ -753,6 +960,7 @@ class C2GlobalContractEngine:
 
         story.append(Paragraph(self._p(txt["c7_titulo"]), estilo_h1))
 
+        rotulo_fator = "GDP Factor" if self.lang == "EN" else "Fator PIB"
         dados_tabela: List[List[Paragraph]] = [
             [
                 Paragraph(self._p(txt["t2_col1"]), estilo_cel_head),
@@ -768,7 +976,12 @@ class C2GlobalContractEngine:
             ],
             [
                 Paragraph(self._p(f"<b>{txt['t2_l3']}</b>"), estilo_cel),
-                Paragraph(self._p(f"<b>{txt['t2_l3_val']}</b>"), estilo_cel_bold),
+                Paragraph(
+                    self._p(
+                        f"<b>{self.pais} — {self.praca_nome} ({self.moeda_praca}) • {rotulo_fator} {self.fator_pib:.2f}x</b>"
+                    ),
+                    estilo_cel_bold,
+                ),
             ],
             [
                 Paragraph(self._p(f"<b>{txt['t2_l4']}</b>"), estilo_cel),
@@ -776,7 +989,7 @@ class C2GlobalContractEngine:
             ],
             [
                 Paragraph(self._p(f"<b>{txt['t2_l5']}</b>"), estilo_cel),
-                Paragraph(self._p(f"<b>{self.formatar_brl(self.valor_final_brl)}</b>"), estilo_cel_bold),
+                Paragraph(self._p(f"<b>{self.formatar_valor_praca()}</b>"), estilo_cel_bold),
             ],
         ]
 
