@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import datetime, hashlib, json, os, time, unicodedata
+import datetime, hashlib, json, os, re, time, unicodedata
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Union
 from reportlab.lib import colors
@@ -116,15 +116,23 @@ def _remover_acentos(texto: str) -> str:
     return "".join(ch for ch in norm if not unicodedata.combining(ch)).encode("ascii", "ignore").decode("ascii")
 
 
+def _fmt_dec(texto: str, lang: str) -> str:
+    if not texto:
+        return texto
+    if (lang or "PT").strip().upper() == "EN":
+        return re.sub(r"(?<=\d),(?=\d)", ".", texto)
+    return re.sub(r"(?<=\d)\.(?=\d)", ",", texto)
+
+
 def _txt_c2(texto: Any, lang: str = "PT") -> str:
     if texto is None or texto == "":
         return ""
     s = str(texto)
     if (lang or "PT").strip().upper() != "EN":
-        return s
+        return _fmt_dec(s, "PT")
     for pt_termo, en_termo in _SUBSTITUICOES_EN:
         s = s.replace(pt_termo, en_termo)
-    return _remover_acentos(s)
+    return _fmt_dec(_remover_acentos(s), "EN")
 
 
 def _sanitizar_estrutura_en(obj: Any, lang: str) -> Any:
@@ -366,7 +374,7 @@ class C2SovereignIntelligenceEngine:
             "metadata": {
                 "lider": self.lider, "entidade": self.entidade, "setor": self.segment,
                 "horizonte_alvo": f"{self.horizon} {self._txt('Anos')}",
-                "aum_global": f"{self.aum:.2f} {self._txt('Milhões')}",
+                "aum_global": self._txt(f"{self.aum:.2f} {self._txt('Milhões')}"),
                 "vertices_monitorados": self.pontos_base, "fator_ameaca": self.ameaca,
                 "iep_cliente": self.iep, "oximetria_cliente": self.oximetria,
             },
@@ -430,6 +438,15 @@ class C2SovereignIntelligenceEngine:
             aplicar_estilo_tabela_luxo(tabela, alinhar_numericos_direita=False)
         return tabela
 
+    def _bloco_aviso_preventivo(self, estilo_nota: ParagraphStyle) -> Paragraph:
+        t, en = self._txt, self.lang == "EN"
+        msg = (
+            "<b>Preventive Notice:</b> Decision-support analytical reading; does not constitute medical diagnosis or clinical act."
+            if en else
+            "<b>Aviso Preventivo:</b> Leitura analítica de apoio à decisão; não constitui diagnóstico clínico nem ato médico."
+        )
+        return Paragraph(t(msg), estilo_nota)
+
     def _gerar_blocos_governanca_e_financeiro_final(self) -> List[Any]:
         t, en = self._txt, self.lang == "EN"
         fator_iep = max(0.75, min(1.25, self.iep / 92.4))
@@ -456,7 +473,7 @@ class C2SovereignIntelligenceEngine:
             criar_kpis_executivos(
                 dados_kpis=[
                     [t("GROSS MARGIN" if en else "MARGEM BRUTA"), t("LTV / CAC"), t("GLOBAL CAP" if en else "CAP GLOBAL"), t("TARGET PAYBACK" if en else "PAYBACK ALVO")],
-                    [f"{margem_bruta}%", ltv_cac, cap_vagas, payback],
+                    [t(f"{margem_bruta}%"), t(ltv_cac), cap_vagas, payback],
                 ],
                 larguras_colunas=[124, 124, 124, 124],
             ),
@@ -475,7 +492,7 @@ class C2SovereignIntelligenceEngine:
             [Paragraph(t("Quarter" if en else "Trimestre"), st_hdr), Paragraph(t("Activation" if en else "Ativação"), st_hdr), Paragraph(t("Operational Milestone" if en else "Marco Operacional"), st_hdr), Paragraph(t("Return Status" if en else "Status de Retorno"), st_hdr)],
             [Paragraph("Q1", st_cel_dest), Paragraph(t("1-2 Clients" if en else "1-2 Clientes"), st_cel), Paragraph(t("Telemetry setup, C2 calibration and executive onboarding." if en else "Setup de telemetria, calibração C2 e onboarding executivo."), st_cel), Paragraph(t("Initial Deployment" if en else "Implantação Inicial"), st_cel)],
             [Paragraph("Q2", st_cel_dest), Paragraph(t("3-4 Clients" if en else "3-4 Clientes"), st_cel), Paragraph(t("Consolidation of biometric benchmarks and active protocols." if en else "Consolidação de benchmarks biométricos e protocolos ativos."), st_cel), Paragraph(t("Approaching Break-Even" if en else "Aproximação Break-Even"), st_cel)],
-            [Paragraph("Q3", st_cel_dest), Paragraph(t("5-7 Clients" if en else "5-7 Clientes"), st_cel), Paragraph(t("Multi-regional scale and operational margin optimization." if en else "Escala multirregional e otimização de margem operacional."), st_cel), Paragraph(t("Break-Even / Payback"), st_cel_dest)],
+            [Paragraph("Q3", st_cel_dest), Paragraph(t("5-7 Clients" if en else "5-7 Clientes"), st_cel), Paragraph(t("Multi-regional scale and operational margin optimization." if en else "Escala multirregional e otimização de margem operacional."), st_cel), Paragraph(t("Break-Even / Payback" if en else "Break-Even / Payback"), st_cel_dest)],
             [Paragraph("Q4", st_cel_dest), Paragraph(t("8-10 Clients" if en else "8-10 Clientes"), st_cel), Paragraph(t("Global cap closing and annual valuation audit." if en else "Fechamento do cap global e auditoria anual de valuation."), st_cel), Paragraph(t("Net Expansion" if en else "Expansão Líquida"), st_cel_dest)],
         ], colWidths=[62, 82, 232, 120])
         aplicar_estilo_tabela_luxo(t_cron, alinhar_numericos_direita=False)
@@ -503,7 +520,7 @@ class C2SovereignIntelligenceEngine:
             Paragraph(t(f"<b>{t('Análise de Sensibilidade (3 Cenários)')}</b>"), st_hdr), Spacer(1, 2), t_sens, Spacer(1, 5),
             Paragraph(t(f"<b>{t('Cronograma de Implantação e Retorno (Payback)')}</b>"), st_hdr), Spacer(1, 2), t_cron, Spacer(1, 5),
             Paragraph(t(f"<b>{t('Matriz de Riscos e Mitigação')}</b>"), st_hdr), Spacer(1, 2), t_riscos, Spacer(1, 5),
-            Paragraph(nota_metodologica, st_nota),
+            Paragraph(nota_metodologica, st_nota), Spacer(1, 4), self._bloco_aviso_preventivo(st_nota),
         ])
         return elementos
 
@@ -765,8 +782,8 @@ class C2SovereignIntelligenceEngine:
             (t("Oximetria Tecidual Conectada"), t(f"{self.oximetria}%"), t("Input Metric" if en else "Métrica de Entrada"), t("Resiliência Máxima")),
             (t("Dia Ápice Regenerativo"), t(str(dia_apice_val)), t("Janela de Ouro (830nm)"), t("Pico Circadiano")),
             (t("Frequência Sônica 528Hz"), t(f"{self.frequencia_sonica} Hz ({t('Ativo')})"), t("Ressonância Biogênica"), t("Frequência de Deus")),
-            (t("Hidratação Intercelular"), t("98.4%"), t("Manto Hidrolipídico"), t("Resiliência Cutânea")),
-            (t("Integridade do Manto"), t("100.0%"), t("Escudo Epidérmico"), t("Resiliência Cutânea")),
+            (t("Hidratação Intercelular"), t(t("98.4%")), t("Manto Hidrolipídico"), t("Resiliência Cutânea")),
+            (t("Integridade do Manto"), t(t("100.0%")), t("Escudo Epidérmico"), t("Resiliência Cutânea")),
         ]
         linhas_cards = []
         for i in range(0, len(items_cards), 2):
