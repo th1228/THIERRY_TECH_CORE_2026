@@ -1,13 +1,43 @@
 # -*- coding: utf-8 -*-
-'Foco exclusivo em 03_Tricologia_Avancada:\n- Conformidade (remove/substitui termos\n\nbloqueados)\n- Idioma EN (traduz termos residuais e remove acentos)\n- Visual/Espaço\n\n(quebra blocos densos em parágrafos com respiro)'
+"""Foco exclusivo em 03_Tricologia_Avancada:
+- Conformidade (remove/substitui termos bloqueados)
+- Idioma EN (traduz termos residuais e remove acentos)
+- Visual/Espaço (quebra blocos densos em parágrafos com respiro)
+"""
 
 from pathlib import Path
 import os
 import py_compile
+import re as _re_raiz_tric_en
 import re
 import shutil
 import subprocess
 import sys
+from typing import List as _List_trico_ultra
+
+
+def _normalizar_decimal_raiz_en(texto: str, idioma: str = "EN") -> str:
+    if not isinstance(texto, str) or not texto:
+        return texto
+    if not (idioma or "").strip().upper().startswith("EN"):
+        return texto
+
+    protegido = _re_raiz_tric_en.sub(
+        r"\b(\d{1,3}),(\d{3})(?!,\d{3})\b",
+        r"\1__RMIL__\2",
+        texto,
+    )
+    sem_data = _re_raiz_tric_en.sub(
+        r"\b(\d{1,2})\.(\d{1,2})\.(\d{2,4})\b",
+        r"\1__RDT__\2__RDT__\3",
+        protegido,
+    )
+    convertido = _re_raiz_tric_en.sub(
+        r"(?<![A-Za-z0-9_.])(\d+),(\d+)(?![A-Za-z0-9_])",
+        r"\1.\2",
+        sem_data,
+    )
+    return convertido.replace("__RDT__", ".").replace("__RMIL__", ",")
 
 
 REGRAS_TRICOLOGIA = [
@@ -192,12 +222,8 @@ def main() -> None:
                 print(" ", linha.strip())
 
 
-if __name__ == "__main__":
-    main()
-
 # === INICIO QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===
-import re as _re_trico_ultra
-from typing import List as _List_trico_ultra
+_re_trico_ultra = re
 
 
 def _quebrar_maximo_tricologia_ultra(
@@ -245,4 +271,10 @@ def _quebrar_maximo_tricologia_ultra(
 
     sep = "<br/><br/>" if respiro_duplo else "<br/>"
     return sep.join(pedacos)
+
+
 # === FIM QUEBRA MAXIMA TRICOLOGIA ULTRA (REPARAR_TRICOLOGIA_ULTRA_AVANCADA) ===
+
+
+if __name__ == "__main__":
+    main()

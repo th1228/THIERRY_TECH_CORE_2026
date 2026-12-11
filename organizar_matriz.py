@@ -8,13 +8,16 @@ Uso:
   python organizar_matriz.py --desfazer
 """
 
+from __future__ import annotations
+
 import argparse
 import ast
+from datetime import datetime
 import os
 import py_compile
 import shutil
 import sys
-from datetime import datetime
+from typing import Optional, Tuple
 
 MARCADOR_INI = "# === [MATRIZ NUTRACEUTICA] INICIO ==="
 MARCADOR_FIM = "# === [MATRIZ NUTRACEUTICA] FIM ==="
@@ -28,12 +31,16 @@ BLOCO_MATRIZ = f"""{MARCADOR_INI}
                 umidade_ar=getattr(self, "umidade_ar", 62.0),
                 fator_cortisol=getattr(self, "fator_cortisol", 1.35),
             )
-            if _graf_matriz is not None:
+            if _graf_matriz is not None and "story" in locals():
                 story.append(_graf_matriz)
         except Exception:
             pass
 {MARCADOR_FIM}
 """
+
+
+def _limpar_bom(conteudo: str) -> str:
+    return conteudo.lstrip("\ufeff")
 
 
 def achar_alvo() -> str:
@@ -43,7 +50,18 @@ def achar_alvo() -> str:
     raise FileNotFoundError("Arquivo tricologia_ultra_avancada.py não encontrado.")
 
 
-def ultimo_backup(alvo: str) -> str | None:
+def localizar_matriz_nutraceutica(alvo: str) -> Optional[str]:
+    candidatos = [
+        os.path.join(os.path.dirname(alvo), "matriz_nutraceutica.py"),
+        os.path.join(os.getcwd(), "core", "matriz_nutraceutica.py"),
+    ]
+    for c in candidatos:
+        if os.path.isfile(c):
+            return os.path.abspath(c)
+    return None
+
+
+def ultimo_backup(alvo: str) -> Optional[str]:
     pasta = os.path.dirname(alvo)
     prefixo = os.path.basename(alvo) + ".bak_"
     baks = [
@@ -66,19 +84,36 @@ def desfazer(alvo: str) -> int:
     return 0
 
 
-def preparar_codigo(texto: str) -> tuple[str, int]:
-    ast.parse(texto)
-    if MARCADOR_INI in texto:
+def preparar_codigo(texto: str) -> Tuple[str, int]:
+    texto_limpo = _limpar_bom(texto)
+    ast.parse(texto_limpo)
+    if MARCADOR_INI in texto_limpo:
         raise RuntimeError("O bloco da matriz nutracêutica já está aplicado.")
-    linhas = texto.splitlines()
-    idx_alvo = None
+
+    linhas = texto_limpo.splitlines()
+    idx_alvo: Optional[int] = None
+    indent_alvo = "        "
     for i, linha in enumerate(linhas):
         if "doc.build(" in linha:
             idx_alvo = i
+            indent_alvo = linha[: len(linha) - len(linha.lstrip(" "))] or "        "
             break
+
     if idx_alvo is None:
         raise RuntimeError("Não encontrei 'doc.build(' para inserir o bloco com segurança.")
-    novo = "\n".join(linhas[:idx_alvo]) + "\n" + BLOCO_MATRIZ + "\n".join(linhas[idx_alvo:]) + "\n"
+
+    bloco_ajustado = "\n".join(
+        (indent_alvo + ln.lstrip()) if ln.strip() else ""
+        for ln in BLOCO_MATRIZ.strip("\n").splitlines()
+    )
+    novo = (
+        "\n".join(linhas[:idx_alvo])
+        + "\n"
+        + bloco_ajustado
+        + "\n"
+        + "\n".join(linhas[idx_alvo:])
+        + "\n"
+    )
     ast.parse(novo)
     return novo, idx_alvo + 1
 
@@ -93,13 +128,14 @@ def main() -> int:
 
     try:
         alvo = achar_alvo()
-        modulo_ok = os.path.isfile(os.path.join(os.path.dirname(alvo), "matriz_nutraceutica.py"))
+        caminho_matriz = localizar_matriz_nutraceutica(alvo)
+        modulo_ok = caminho_matriz is not None
 
         if args.desfazer:
             return desfazer(alvo)
 
         with open(alvo, "r", encoding="utf-8") as f:
-            texto = f.read()
+            texto = _limpar_bom(f.read())
 
         ast.parse(texto)
         ja_aplicado = MARCADOR_INI in texto

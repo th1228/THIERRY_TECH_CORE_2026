@@ -1,0 +1,18 @@
+{
+  "modo": "simulacao",
+  "total_alvos_encontrados": 74,
+  "total_com_ajustes": 10,
+  "ficheiros": [
+    "resumo_tricologia_para_colar.txt",
+    "_copia_teste_ajuste_final/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_definitivo/core/motor_biometrico.py",
+    "_copia_teste_definitivo/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_fechar/core/motor_biometrico.py",
+    "_copia_teste_fechar/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_limpo/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_reparo/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_tricologia/core/tricologia_disruptiva_engine.py",
+    "_copia_teste_trinca/core/tricologia_disruptiva_engine.py"
+  ],
+  "backup": null
+}

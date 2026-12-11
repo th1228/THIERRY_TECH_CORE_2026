@@ -5,19 +5,21 @@ THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global. Unauthorized
+intellectual property of Thierry Technology Concept Global.
+
+Unauthorized
 distribution, reverse engineering, or usage without a signed NDA/License
 agreement is strictly prohibited under international copyright frameworks.
 ===========================================================================
 """
 
 """
-Módulo Unificado: monaco_modelagem_engine.py
+Modulo Unificado: monaco_modelagem_engine.py
 System: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.6.4 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinâmico & A4 Harmonizado)
-Descrição: Motor unificado formatado no Padrão Executive Platinum (Fundo Claro / Clean),
-           bordas douradas, métricas numéricas, quatro gráficos vetoriais distintos com linha pontilhada,
-           projeção dinâmica a partir do momento do pedido (ex.: 3 meses, 5, 10 ou 15 anos) e laudo estruturado.
+Versao: 6.6.5 - MONACO EXECUTIVE PLATINUM EDITION (Horizonte Dinamico, C3/I18N Ready & A4 Harmonizado)
+Descricao: Motor unificado formatado no Padrao Executive Platinum (Fundo Claro / Clean),
+           bordas douradas, metricas numericas, quatro graficos vetoriais distintos com linha pontilhada,
+           projection dinamica a partir do momento do pedido (ex.: 3 meses, 5, 10 ou 15 anos) e laudo estruturado.
 """
 
 import os
@@ -37,7 +39,7 @@ from reportlab.platypus.flowables import Flowable
 from reportlab.graphics.shapes import Drawing, String, Line, Polygon, Circle
 
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+# --- PONTE DE MEMORIA AUTOMATICA (THIERRY TECH) ---
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -63,51 +65,51 @@ except ImportError:
 
 
 _REGEX_PROIBIDOS = re.compile(
-    r"[^.!?\n\r;]*\b(?:herpes|simplex\s+vir(?:al|ale))\b[^.!?\n\r;]*[.!?;]?",
+    r"[^.!?\n\r;]*\b(?:cutaneous irritation|simplex\s+vir(?:al|ale))\b[^.!?\n\r;]*[.!?;]?",
     flags=re.IGNORECASE,
 )
 
 _MAPA_EN: Tuple[Tuple[str, str], ...] = (
     (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
-    (r"\ban[aá]lise de lideran[cç]a facial e elite tier-1\b", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
-    (r"\ban[aá]lise d[eé]rmica\b", "dermal analysis"),
-    (r"\blicen[cç]a exclusiva c2\b", "Exclusive C2 License"),
+    (r"\ban[aa]lise de lideran[cc]a facial e elite tier-1\b", "FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE"),
+    (r"\ban[aa]lise d[ee]rmica\b", "dermal analysis"),
+    (r"\blicen[cc]a exclusiva c2\b", "Exclusive C2 License"),
     (r"\be-inpi\s*/\s*nda ativo\b", "e-INPI / NDA Active"),
     (r"\bprotocolo ativo\b", "Active Protocol"),
-    (r"\bdossi[êe]\b", "dossier"),
+    (r"\bdossi[ee]\b", "dossier"),
     (r"\bmodelagem\b", "modeling"),
-    (r"\bproje[çc][ãa]o\b", "projection"),
-    (r"\bproje[çc][õo]es\b", "projections"),
-    (r"\brecomenda[çc][õo]es\b", "recommendations"),
-    (r"\brecomenda[çc][ãa]o\b", "recommendation"),
+    (r"\bproje[cc][aa]o\b", "projection"),
+    (r"\bproje[cc][oo]es\b", "projections"),
+    (r"\brecomenda[cc][oo]es\b", "recommendations"),
+    (r"\brecomenda[cc][aa]o\b", "recommendation"),
     (r"\bcouro cabeludo\b", "scalp tissue"),
     (r"\bcabeludo\b", "scalp"),
-    (r"\bqueda capilar\b", "hair shedding"),
-    (r"\bdensidade capilar\b", "follicular density"),
-    (r"\bselamento de fios\b", "cuticle sealing"),
-    (r"\bdiagn[óo]sticos\b", "assessments"),
-    (r"\bdiagn[óo]stico\b", "assessment"),
-    (r"\bhidrata[çc][ãa]o\b", "hydration"),
-    (r"\brefra[çc][ãa]o\b", "refraction"),
+    (r"\bqueda hair\b", "hair shedding"),
+    (r"\bdensidade hair\b", "follicular density"),
+    (r"\bselamento de strands\b", "cuticle sealing"),
+    (r"\bdiagn[oo]sticos\b", "assessments"),
+    (r"\bdiagn[oo]stico\b", "assessment"),
+    (r"\bhidrata[cc][aa]o\b", "hydration"),
+    (r"\brefra[cc][aa]o\b", "refraction"),
     (r"\bancoragem\b", "anchoring"),
     (r"\blongevidades\b", "longevities"),
     (r"\blongevidade\b", "longevity"),
     (r"\bdensidade\b", "density"),
-    (r"\bor[çc]amento\b", "budget"),
-    (r"\bpatrim[ôo]nio\b", "equity"),
-    (r"\brelat[óo]rio\b", "report"),
+    (r"\bor[cc]amento\b", "budget"),
+    (r"\bpatrim[oo]nio\b", "equity"),
+    (r"\brelat[oo]rio\b", "report"),
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
-    (r"\befl[úu]vio\b", "effluvium"),
+    (r"\befl[uu]vio\b", "effluvium"),
     (r"\bfinanceiro\b", "financial"),
-    (r"\blicen[cç]a\b", "license"),
+    (r"\blicen[cc]a\b", "license"),
     (r"\blicenciamento\b", "licensing"),
-    (r"\ban[aá]lise\b", "analysis"),
-    (r"\ban[aá]lises\b", "analyses"),
-    (r"\bd[eé]rmica\b", "dermal"),
-    (r"\blideran[cç]a\b", "leadership"),
+    (r"\ban[aa]lise\b", "analysis"),
+    (r"\ban[aa]lises\b", "analyses"),
+    (r"\bd[ee]rmica\b", "dermal"),
+    (r"\blideran[cc]a\b", "leadership"),
     (r"\btecnologia\b", "technology"),
-    (r"\binova[çc][ãa]o\b", "innovation"),
+    (r"\binova[cc][aa]o\b", "innovation"),
     (r"\bpara\b", "for"),
     (r"\bcom\b", "with"),
     (r"\bsem\b", "without"),
@@ -122,11 +124,11 @@ _MAPA_EN: Tuple[Tuple[str, str], ...] = (
     (r"\bpelas\b", "by"),
     (r"\baos\b", "to"),
     (r"\bao\b", "to"),
-    (r"\b[àa]s\b", "at"),
+    (r"\b[aa]s\b", "at"),
     (r"\banos\b", "years"),
     (r"\bano\b", "year"),
     (r"\bmeses\b", "months"),
-    (r"\bm[êe]s\b", "month"),
+    (r"\bm[ee]s\b", "month"),
     (r"\brpm\b", "bpm"),
 )
 
@@ -135,6 +137,21 @@ def _remover_acentos(texto: str) -> str:
     nfkd = unicodedata.normalize("NFKD", texto)
     sem_acento = "".join(ch for ch in nfkd if not unicodedata.combining(ch))
     return sem_acento.replace("°", "")
+
+
+def _normalizar_decimais_en(texto: str) -> str:
+    """
+    Em contexto EN, converte virgula decimal (ex.: 12,5 ou 0,85) para ponto (12.5 ou 0.85),
+    preservando separadores de milhar validos (ex.: 1,000 ou 100,380).
+    """
+    def _sub_virgula(match: re.Match) -> str:
+        esq = match.group(1)
+        dir_p = match.group(2)
+        if len(dir_p) == 3 and len(esq) <= 3 and esq != "0":
+            return match.group(0)
+        return f"{esq}.{dir_p}"
+
+    return re.sub(r"\b(\d+),(\d{1,2}|\d{4,})\b", _sub_virgula, texto)
 
 
 def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
@@ -146,7 +163,7 @@ def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
         return ""
 
     limpo = _REGEX_PROIBIDOS.sub("", texto)
-    limpo = re.sub(r"\b(?:herpes|simplex\s+vir(?:al|ale))\b", "", limpo, flags=re.IGNORECASE)
+    limpo = re.sub(r"\b(?:cutaneous irritation|simplex\s+vir(?:al|ale))\b", "", limpo, flags=re.IGNORECASE)
 
     if str(lang or "PT").strip().upper().startswith("EN"):
         for padrao, substituto in _MAPA_EN:
@@ -160,6 +177,7 @@ def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
                     return sub[0].upper() + sub[1:]
                 return sub
             limpo = re.sub(padrao, _repl, limpo, flags=re.IGNORECASE)
+        limpo = _normalizar_decimais_en(limpo)
         limpo = _remover_acentos(limpo)
 
     limpo = re.sub(r"[ \t]{2,}", " ", limpo)
@@ -169,7 +187,7 @@ def _sanitizar_texto_monaco(texto: Any, lang: str = "PT") -> str:
 def _resolver_horizonte(horizon_input: Union[int, float, str], lang: str = "PT") -> Dict[str, Any]:
     """
     Converte qualquer horizonte solicitado a partir do momento atual
-    (ex.: '3 meses', '6m', '5 anos', '10', '15 anos') em métricas padronizadas.
+    (ex.: '3 meses', '6m', '5 anos', '10', '15 anos') em metricas padronizadas.
     """
     is_en = str(lang or "PT").strip().upper().startswith("EN")
 
@@ -205,7 +223,7 @@ def _resolver_horizonte(horizon_input: Union[int, float, str], lang: str = "PT")
     if num <= 0:
         num = 10.0
 
-    eh_mes = any(tok in raw for tok in ("mes", "mês", "meses", "month", "months", "mo")) or (
+    eh_mes = any(tok in raw for tok in ("mes", "mes", "meses", "month", "months", "mo")) or (
         re.search(r"\b\d+\s*m\b", raw) is not None
     )
 
@@ -263,7 +281,7 @@ def _criar_grafico_01_modelagem(calc: Dict[str, Any], anos_efetivos: float, fato
     drawing = Drawing(largura, altura)
     _criar_cabecalho_grafico(
         drawing, largura, altura,
-        "GRÁFICO 01 // MODELAGEM 3D", "CHART 01 // 3D MESH MODELING",
+        "GRAFICO 01 // MODELAGEM 3D", "CHART 01 // 3D MESH MODELING",
         "#065F46", "#B89B5E", lang,
     )
 
@@ -271,7 +289,7 @@ def _criar_grafico_01_modelagem(calc: Dict[str, Any], anos_efetivos: float, fato
     eixos = [
         ("Simetria", "Symmetry", min(1.0, (float(calc.get("pontos_malha", 468)) / 468.0) * 0.92)),
         ("Tensegridade", "Tensegrity", min(1.0, max(0.35, float(fator) / 1.45))),
-        ("Phi Áureo", "Golden Phi", min(1.0, max(0.30, (10.0 - min(8.0, desvio_val)) / 8.0))),
+        ("Phi Aureo", "Golden Phi", min(1.0, max(0.30, (10.0 - min(8.0, desvio_val)) / 8.0))),
         ("Horizonte", "Horizon", min(1.0, max(0.25, float(anos_efetivos) / 12.0))),
     ]
 
@@ -340,7 +358,7 @@ def _criar_grafico_02_projecao(
     drawing = Drawing(largura, altura)
     _criar_cabecalho_grafico(
         drawing, largura, altura,
-        f"GRÁFICO 02 // TRAJETÓRIA ({badge_curto})", f"CHART 02 // TRAJECTORY ({badge_curto})",
+        f"GRAFICO 02 // TRAJETORIA ({badge_curto})", f"CHART 02 // TRAJECTORY ({badge_curto})",
         "#065F46", "#B89B5E", lang,
     )
 
@@ -422,7 +440,7 @@ def _criar_grafico_02_projecao(
     leg_v.fillColor = colors.HexColor("#065F46")
     drawing.add(leg_v)
 
-    leg_e = cast(Any, String(x1, y_topo + 2.5, _sanitizar_texto_monaco("-- Erosão" if not is_en else "-- Erosion", lang)))
+    leg_e = cast(Any, String(x1, y_topo + 2.5, _sanitizar_texto_monaco("-- Erosao" if not is_en else "-- Erosion", lang)))
     leg_e.fontName = "Helvetica-Bold"
     leg_e.fontSize = 5.0
     leg_e.fillColor = colors.HexColor("#B89B5E")
@@ -437,7 +455,7 @@ def _criar_grafico_03_governanca(fator: float, lang: str) -> Drawing:
     drawing = Drawing(largura, altura)
     _criar_cabecalho_grafico(
         drawing, largura, altura,
-        "GRÁFICO 03 // GOVERNANÇA & PI", "CHART 03 // GOVERNANCE & IP",
+        "GRAFICO 03 // GOVERNANCA & PI", "CHART 03 // GOVERNANCE & IP",
         "#065F46", "#B89B5E", lang,
     )
 
@@ -495,7 +513,7 @@ def _criar_grafico_04_custodia(fator: float, anos_efetivos: float, lang: str) ->
     drawing = Drawing(largura, altura)
     _criar_cabecalho_grafico(
         drawing, largura, altura,
-        "GRÁFICO 04 // CUSTÓDIA & CONTINUIDADE", "CHART 04 // CUSTODY & CONTINUITY",
+        "GRAFICO 04 // CUSTODIA & CONTINUIDADE", "CHART 04 // CUSTODY & CONTINUITY",
         "#065F46", "#B89B5E", lang,
     )
 
@@ -507,7 +525,7 @@ def _criar_grafico_04_custodia(fator: float, anos_efetivos: float, lang: str) ->
     itens = [
         ("SHA-256", "SHA-256", custodia_val, True),
         ("C2 Ativo", "C2 Active", continuidade_val, True),
-        ("Retenção", "Retention", 92.5, True),
+        ("Retencao", "Retention", 92.5, True),
         ("Risco C2", "C2 Risk", risco_c2_val, False),
     ]
 
@@ -556,73 +574,73 @@ def _criar_grafico_04_custodia(fator: float, anos_efetivos: float, lang: str) ->
 TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
     "PT": {
         "marca_agua": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
-        "marca_agua_sub": "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •",
+        "marca_agua_sub": "• ANALISE DE LIDERANCA FACIAL E ELITE TIER-1 •",
         "rodape_linha1": "Classificado • Salvaguarda Patrimonial, Propriedade Intelectual e Continuidade C2",
         "rodape_linha2": "THIERRY TECHNOLOGY CONCEPT GLOBAL • COMPUTATIONAL DIVISION",
-        "rodape_seal": "MONACO SEAL • PÁGINA {pagina} • SHA-256 SECURED",
+        "rodape_seal": "MONACO SEAL • PAGINA {pagina} • SHA-256 SECURED",
         "emp_sub": "SOVEREIGN DEFENSE DIVISION",
-        "doc_titulo": "DOSSIÊ DE MODELAGEM COMPUTACIONAL, VALUATION & BLINDAGEM JURÍDICA DE PI",
-        "meta_titular": "Titular Soberano:",
+        "doc_titulo": "DOSSIE DE MODELAGEM COMPUTACIONAL, VALUATION & BLINDAGEM JURIDICA DE PI",
+        "meta_titular": "Holder Soberano:",
         "meta_horizonte": "Horizonte:",
         "meta_operador": "Operador:",
-        "meta_emissao": "Emissão:",
-        "meta_params": "Parâmetros In-Silico:",
-        "sumario_titulo": "<b>00 // SUMÁRIO EXECUTIVO: MATRIZ DE MODELAGEM E GOVERNANÇA JURÍDICA</b>",
+        "meta_emissao": "Issuance:",
+        "meta_params": "Parametros In-Silico:",
+        "sumario_titulo": "<b>00 // SUMARIO EXECUTIVO: MATRIZ DE MODELAGEM E GOVERNANCA JURIDICA</b>",
         "sumario_status": "<b>STATUS</b>",
         "sumario_texto": (
-            "Este laudo consolida a varredura vetorial tridimensional, a valuation de ativos biogenéticos e o <b>Arcabouço Legal de Proteção de Propriedade Intelectual</b> "
-            "da <b>{company}</b> (horizonte dinâmico de <b>{horizon_texto}</b> a partir da emissão). O protocolo assegura a blindagem jurídica integral de dados biológicos, "
-            "algoritmos computacionais proprietários e registros institucionais via e-INPI sob governança soberana UHNW."
+            "Este laudo consolida a varredura vetorial tridimensional, a valuation de ativos biogeneticos e o <b>Arcabouco Legal de Protecao de Propriedade Intelectual</b> "
+            "da <b>{company}</b> (horizonte dinamico de <b>{horizon_texto}</b> a partir da issuance). O protocolo assegura a blindagem juridica integral de dados biologicos, "
+            "algoritmos computacionais proprietarios e registros institucionais via e-INPI sob governanca soberana UHNW."
         ),
-        "kpi_titulo": "<b>MÉTRICAS COMPUTACIONAIS CONSOLIDADAS (KPIs)</b>",
+        "kpi_titulo": "<b>METRICAS COMPUTACIONAIS CONSOLIDADAS (KPIs)</b>",
         "kpi_valor": "<b>VALOR / INDICADOR</b>",
         "kpi_m1": "Pontos Fiduciais da Malha 3D",
-        "kpi_m2": "Desvio da Proporção Áurea (Phi)",
-        "kpi_m3": "Fator de Degradação / Horizonte",
-        "kpi_m4": "Economia Líquida Projetada",
+        "kpi_m2": "Desvio da Proporcao Aurea (Phi)",
+        "kpi_m3": "Fator de Degradacao / Horizonte",
+        "kpi_m4": "Economia Liquida Projetada",
         "kpi_m5": "Valuation da Matriz UHNW",
         "bloco1_titulo": "01 // MODELAGEM MATRICIAL E GEOMETRIA ESPACIAL 3D",
-        "b1_m1_nome": "Tensor de Tensegridade Cutânea",
-        "b1_m1_desc": "Mapeamento vetorial de alta densidade (<font color='#065F46'><b>{pontos}</b></font>) pontos fiduciais.<br/><b>Status:</b> <font color='#065F46'>{status}</font>",
-        "b1_m2_nome": "Análise de Desvio da Proporção Áurea",
-        "b1_m2_desc": "Computação de desvio estrutural em relação ao phi de referência (Desvio: <font color='#065F46'><b>{desvio}%</b></font>).<br/><b>Vulnerabilidade:</b> {vuln}",
-        "b1_m3_nome": "Calibração Térmica e Microvascular",
-        "b1_m3_desc": "Otimização periférica cruzando oximetria (<font color='#065F46'><b>{oxi}</b></font>) e ritmo respiratório (<font color='#065F46'><b>{diaf}</b></font>).",
+        "b1_m1_nome": "Tensor de Tensegridade Cutanea",
+        "b1_m1_desc": "Mapeamento vetorial de alta density (<font color='#065F46'><b>{pontos}</b></font>) pontos fiduciais.<br/><b>Status:</b> <font color='#065F46'>{status}</font>",
+        "b1_m2_nome": "Analise de Desvio da Proporcao Aurea",
+        "b1_m2_desc": "Computacao de desvio estrutural em relacao ao phi de referencia (Desvio: <font color='#065F46'><b>{desvio}%</b></font>).<br/><b>Vulnerabilidade:</b> {vuln}",
+        "b1_m3_nome": "Calibracao Termica e Microvascular",
+        "b1_m3_desc": "Otimizacao periferica cruzando oximetria (<font color='#065F46'><b>{oxi}</b></font>) e ritmo respiratorio (<font color='#065F46'><b>{diaf}</b></font>).",
         "bloco2_titulo": "02 // VALUATION PATRIMONIAL E ENGENHARIA ATUARIAL",
-        "b2_m1_nome": "Projeção de Custos Evitados (Horizonte Dinâmico)",
-        "b2_m1_desc": "Cálculo atuarial comparativo ao custo de intervenções para o horizonte de <font color='#065F46'><b>{horizon_texto}</b></font> a partir da emissão.<br/><b>Economia Líquida:</b> {custo}",
+        "b2_m1_nome": "Projection de Custos Evitados (Horizonte Dinamico)",
+        "b2_m1_desc": "Calculo atuarial comparativo ao custo de intervencoes para o horizonte de <font color='#065F46'><b>{horizon_texto}</b></font> a partir da issuance.<br/><b>Economia Liquida:</b> {custo}",
         "b2_m2_nome": "Valuation do Capital de Imagem (UHNW Standard)",
-        "b2_m2_desc": "Valoração de ativos intangíveis de imagem corporal e estrutura corporativa.<br/><b>Valor da Matriz:</b> {val}",
-        "b2_m3_nome": "Diretriz Tática de Engenharia Reversa",
+        "b2_m2_desc": "Valoracao de ativos intangiveis de imagem corporal e estrutura corporativa.<br/><b>Valor da Matriz:</b> {val}",
+        "b2_m3_nome": "Diretriz Tatica de Engenharia Reversa",
         "b2_m3_desc": "{diretriz}",
-        "bloco3_titulo": "03 // ARCABOUÇO LEGAL: PROPRIEDADE INTELECTUAL E PATENTES",
-        "b3_m1_nome": "Salvaguarda de Dados Biológicos e Algoritmos",
-        "b3_m1_desc": "Estabelecimento de arcabouço jurídico (<font color='#065F46'><b>Lei nº 9.279/96</b></font>) para salvaguardar todos os dados biológicos, malhas biométricas e tecnologias exclusivas desenvolvidas no ecossistema.",
+        "bloco3_titulo": "03 // ARCABOUCO LEGAL: PROPRIEDADE INTELECTUAL E PATENTES",
+        "b3_m1_nome": "Salvaguarda de Dados Biologicos e Algoritmos",
+        "b3_m1_desc": "Estabelecimento de arcabouco juridico (<font color='#065F46'><b>Lei nº 9.279/96</b></font>) para salvaguardar todos os dados biologicos, malhas biometricas e tecnologias exclusivas desenvolvidas no ecossistema.",
         "b3_m2_nome": "Registro de Patentes e Segredos Industriais",
-        "b3_m2_desc": "Utilização de estratégias avançadas de salvaguarda, incluindo submissão de registros no portal oficial <font color='#065F46'><b>e-INPI</b></font> e proteção rigorosa de segredos industriais contra engenharia reversa.",
-        "b3_m3_nome": "Cláusulas de Não Concorrência e Retenção",
-        "b3_m3_desc": "Aplicação de restrições contratuais severas assegurando que toda inovação derivada permaneça sob controle exclusivo e intransferível do titular (<font color='#065F46'><b>Art. 5º, XXVII, CF</b></font>).",
-        "bloco4_titulo": "04 // GOVERNANÇA DE LICENCIAMENTO E AUDITORIA RIGOROSA",
+        "b3_m2_desc": "Utilizacao de estrategias avancadas de salvaguarda, incluindo submissao de registros no portal oficial <font color='#065F46'><b>e-INPI</b></font> e protecao rigorosa de segredos industriais contra engenharia reversa.",
+        "b3_m3_nome": "Clausulas de Nao Concorrencia e Retencao",
+        "b3_m3_desc": "Aplicacao de restricoes contratuais severas assegurando que toda inovacao derivada permaneca sob controle exclusivo e intransferivel do holder (<font color='#065F46'><b>Art. 5º, XXVII, CF</b></font>).",
+        "bloco4_titulo": "04 // GOVERNANCA DE LICENCIAMENTO E AUDITORIA RIGOROSA",
         "b4_m1_nome": "Contratos de Licenciamento Exclusivo",
-        "b4_m1_desc": "Estipulação de diretrizes contratuais onde qualquer uso comercial ou tecnológico por terceiros requer autorização prévia e chancela do Conselho Soberano (<font color='#065F46'><b>Arts. 126/135 LPI</b></font>).",
-        "b4_m2_nome": "Cláusulas de Auditoria Periódica",
-        "b4_m2_desc": "Inspeções e auditorias técnico-jurídicas recorrentes para fiscalizar o cumprimento de acordos de confidencialidade e mitigar riscos de vazamento tecnológico.",
-        "b4_m3_nome": "Cadeia de Custódia e Hash Criptográfico SHA-256",
-        "b4_m3_desc": "Validação imutável de sessão e rastreabilidade de ativos.<br/><b>Hash SHA-256:</b> <font name='Courier' size=6 color='#065F46'>{hash_sha}</font>",
-        "col_metrica": "<b>MÉTRICA / FORMULAÇÃO LEGAL</b>",
-        "formula_licenca": "Licença Exclusiva C2",
+        "b4_m1_desc": "Estipulacao de diretrizes contratuais onde qualquer uso comercial ou tecnologico por terceiros requer autorizacao previa e chancela do Conselho Soberano (<font color='#065F46'><b>Arts. 126/135 LPI</b></font>).",
+        "b4_m2_nome": "Clausulas de Auditoria Periodica",
+        "b4_m2_desc": "Inspecoes e auditorias tecnico-juridicas recorrentes para fiscalizar o cumprimento de acordos de confidencialidade e mitigar riscos de vazamento tecnologico.",
+        "b4_m3_nome": "Cadeia de Custodia e Hash Criptografico SHA-256",
+        "b4_m3_desc": "Validacao imutavel de sessao e rastreabilidade de ativos.<br/><b>Hash SHA-256:</b> <font name='Courier' size=6 color='#065F46'>{hash_sha}</font>",
+        "col_metrica": "<b>METRICA / FORMULACAO LEGAL</b>",
+        "formula_licenca": "Licenca Exclusiva C2",
         "formula_einpi": "e-INPI / NDA Ativo",
         "formula_protocolo": "<font color='#065F46'><b>Protocolo Ativo</b></font>",
-        "anexo_titulo": "<b>[ SEÇÃO II: ANEXO DE INTELIGÊNCIA DINÂMICA & BLINDAGEM JURÍDICA ]</b>",
-        "laudo_col_param": "PARÂMETRO / SEÇÃO JURÍDICA",
-        "laudo_col_parecer": "PARECER E DIRETRIZ TÉCNICA UHNW",
-        "laudo_diag_juridico": "DIAGNÓSTICO JURÍDICO",
-        "laudo_parecer_tec": "PARECER TÉCNICO",
+        "anexo_titulo": "<b>[ SECAO II: ANEXO DE INTELIGENCIA DINAMICA & BLINDAGEM JURIDICA ]</b>",
+        "laudo_col_param": "PARAMETRO / SECAO JURIDICA",
+        "laudo_col_parecer": "PARECER E DIRETRIZ TECNICA UHNW",
+        "laudo_diag_juridico": "ASSESSMENT JURIDICO",
+        "laudo_parecer_tec": "PARECER TECNICO",
         "laudo_status_homologado": "STATUS: HOMOLOGADO // APEX UHNW",
         "parecer_padrao_fallback": (
-            "Governança Soberana: Matriz homologada sob diretrizes de continuidade e confidencialidade.\n"
-            "Engenharia de Dados: Telemetria biométrica e trilha SHA-256 validadas em pipeline determinístico.\n"
-            "Blindagem de PI: Proteção de ativos algorítmicos, modelos matemáticos e segredos industriais."
+            "Governanca Soberana: Matriz homologada sob diretrizes de continuidade e confidencialidade.\n"
+            "Engenharia de Dados: Telemetria biometrica e trilha SHA-256 validadas em pipeline deterministico.\n"
+            "Blindagem de PI: Protecao de ativos algoritmicos, modelos matematicos e segredos industriais."
         ),
     },
     "EN": {
@@ -709,7 +727,7 @@ def _formatar_data_emissao(lang: str) -> str:
     agora = datetime.datetime.now()
     if is_en:
         return agora.strftime("%d/%m/%Y at %H:%M:%S UTC")
-    return agora.strftime("%d/%m/%Y às %H:%M:%S UTC")
+    return agora.strftime("%d/%m/%Y as %H:%M:%S UTC")
 
 
 class C2MonacoModelingEngine:
@@ -717,7 +735,7 @@ class C2MonacoModelingEngine:
         self,
         ceo_name: Optional[str] = None,
         company_name: str = "Thierry Technology Concept Global",
-        market_segment: str = "Tecnologia e Inovação",
+        market_segment: str = "Tecnologia e Inovacao",
         horizon_years: Union[int, float, str] = 10,
         operador: str = "THIERRY",
         telemetria: Optional[Dict[str, Any]] = None,
@@ -731,7 +749,7 @@ class C2MonacoModelingEngine:
             or self.telemetria.get('nome_cliente')
             or self.telemetria.get('nome')
             or memoria.ler_dados("nome_cliente")
-            or memoria.ler_dados("titular")
+            or memoria.ler_dados("holder")
             or "CLIENTE UHNW"
         )
         self.ceo: str = str(resolvedor_nome).upper()
@@ -757,9 +775,9 @@ class C2MonacoModelingEngine:
         self.horizon: int = int(round(self.horizon_info["anos_efetivos"])) if not self.horizon_info["eh_meses"] else int(self.horizon_info["meses"])
         self.operador: str = operador
 
-        self.emissao: str = _formatar_data_emissao(self.lang)
+        self.issuance: str = _formatar_data_emissao(self.lang)
 
-        if any(keyword in market_segment.lower() for keyword in ["tecnologia", "varejo", "alimentos", "inovação", "financeiro"]):
+        if any(keyword in market_segment.lower() for keyword in ["tecnologia", "varejo", "alimentos", "inovacao", "financeiro"]):
             self.fator_degradacao: float = 1.25
         else:
             self.fator_degradacao = 1.00
@@ -774,7 +792,7 @@ class C2MonacoModelingEngine:
             if self.horizon_info["eh_meses"]
             else int(round(self.horizon_info["anos_efetivos"]))
         )
-        self.emissao = _formatar_data_emissao(self.lang)
+        self.issuance = _formatar_data_emissao(self.lang)
 
     def calcular_geometria_espacial_3d(self) -> Dict[str, Any]:
         pontos_malha = 468
@@ -809,19 +827,19 @@ class C2MonacoModelingEngine:
                 diretriz_alinhamento = "Preventive maintenance of tensegrity mesh and governance."
         else:
             if self.fator_degradacao > 1.1:
-                status_malha = "DECLÍNIO DE TENSEGRIDADE DETECTADO // MITIGAÇÃO ATIVA"
+                status_malha = "DECLINIO DE TENSEGRIDADE DETECTADO // MITIGACAO ATIVA"
                 analise_vulnerabilidade = (
-                    f"O declínio biométrico da proporção áurea (<font color='#065F46'><b>{round(desvio_calculado, 2)}%</b></font>) exige salvaguarda imediata "
+                    f"O declinio biometrico da proporcao aurea (<font color='#065F46'><b>{round(desvio_calculado, 2)}%</b></font>) exige salvaguarda imediata "
                     f"do capital de imagem institucional no segmento de {segmento_exibido}."
                 )
                 diretriz_alinhamento = (
-                    f"Alinhamento estrutural submétrico ativo a partir da emissão, mitigando riscos de desvalorização para o titular {titular_exibido} "
+                    f"Alinhamento estrutural submetrico ativo a partir da issuance, mitigando riscos de desvalorizacao para o holder {titular_exibido} "
                     f"ao longo do horizonte de {horizon_texto}."
                 )
             else:
                 status_malha = "ESTABILIDADE MATRICIAL CONFIRMADA"
-                analise_vulnerabilidade = "Métricas estruturais operando dentro do limiar atuarial padrão."
-                diretriz_alinhamento = "Manutenção preventiva da malha de tensegridade e governança."
+                analise_vulnerabilidade = "Metricas estruturais operando dentro do limiar atuarial padrao."
+                diretriz_alinhamento = "Manutencao preventiva da malha de tensegridade e governanca."
 
         return {
             "pontos_malha": pontos_malha,
@@ -849,10 +867,11 @@ class C2MonacoModelingEngine:
         else:
             self.definir_horizonte(self.horizon_raw, lang=self.lang)
 
+        is_en = self.lang == "EN"
         txt = TEXTOS_MONACO[self.lang]
         anos_efetivos = float(self.horizon_info.get("anos_efetivos", 10.0))
-        horizon_texto = str(self.horizon_info.get("texto_curto", f"{self.horizon} {'Years' if self.lang == 'EN' else 'Anos'}"))
-        badge_curto = str(self.horizon_info.get("badge_curto", f"{self.horizon}{'Y' if self.lang == 'EN' else 'A'}"))
+        horizon_texto = str(self.horizon_info.get("texto_curto", f"{self.horizon} {'Years' if is_en else 'Anos'}"))
+        badge_curto = str(self.horizon_info.get("badge_curto", f"{self.horizon}{'Y' if is_en else 'A'}"))
 
         margem_x = 45.0
         margem_top = 46.0
@@ -909,7 +928,7 @@ class C2MonacoModelingEngine:
         if pasta_destino:
             os.makedirs(pasta_destino, exist_ok=True)
 
-        self.emissao = _formatar_data_emissao(self.lang)
+        self.issuance = _formatar_data_emissao(self.lang)
         calc = self.calcular_geometria_espacial_3d()
 
         temp_amb = _sanitizar_texto_monaco(str(self.telemetria.get("temperatura_ambiente", "28.5 C")), self.lang)
@@ -917,10 +936,17 @@ class C2MonacoModelingEngine:
         oximetria = _sanitizar_texto_monaco(str(self.telemetria.get('oximetria', '98%')), self.lang)
         diafragma = _sanitizar_texto_monaco(str(self.telemetria.get('ritmo_diafragma', '14 BPM')), self.lang)
 
-        custo_evitado_str = f"<font color='#065F46'><b>€ {calc['custo_evitado']:,.2f}</b></font>".replace(",", "X").replace(".", ",").replace("X", ".")
-        valuation_str = f"<font color='#065F46'><b>€ {calc['valuation']:,.2f}</b></font>".replace(",", "X").replace(".", ",").replace("X", ".")
+        if is_en:
+            custo_fmt = f"€ {calc['custo_evitado']:,.2f}"
+            val_fmt = f"€ {calc['valuation']:,.2f}"
+        else:
+            custo_fmt = f"€ {calc['custo_evitado']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+            val_fmt = f"€ {calc['valuation']:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
 
-        string_base_hash = f"{self.ceo}-{self.company}-{horizon_texto}-{calc['desvio_calculado']}-{self.emissao}-LEGAL-PI-{self.lang}"
+        custo_evitado_str = f"<font color='#065F46'><b>{custo_fmt}</b></font>"
+        valuation_str = f"<font color='#065F46'><b>{val_fmt}</b></font>"
+
+        string_base_hash = f"{self.ceo}-{self.company}-{horizon_texto}-{calc['desvio_calculado']}-{self.issuance}-LEGAL-PI-{self.lang}"
         hash_sha256_gerado = hashlib.sha256(string_base_hash.encode('utf-8')).hexdigest().upper()
 
         doc = SimpleDocTemplate(
@@ -957,7 +983,7 @@ class C2MonacoModelingEngine:
         operador_nome = _sanitizar_texto_monaco(self.operador.upper() if self.operador else "THIERRY", self.lang)
         setor_nome = _sanitizar_texto_monaco(self.segment, self.lang)
         empresa_nome = _sanitizar_texto_monaco(self.company, self.lang)
-        emissao_limpa = _sanitizar_texto_monaco(self.emissao, self.lang)
+        emissao_limpa = _sanitizar_texto_monaco(self.issuance, self.lang)
         horizon_exibido = _sanitizar_texto_monaco(horizon_texto, self.lang)
 
         story.append(Paragraph(_sanitizar_texto_monaco(f"{empresa_nome.upper()} • {txt['emp_sub']}", self.lang), style_capa_sub))
@@ -1107,7 +1133,7 @@ class C2MonacoModelingEngine:
                 (
                     txt["b3_m1_nome"],
                     _sanitizar_texto_monaco(txt["b3_m1_desc"], self.lang),
-                    "Art. 1 - Sovereign IP" if self.lang == "EN" else "Art. 1º - PI Soberana"
+                    "Art. 1 - Sovereign IP" if is_en else "Art. 1º - PI Soberana"
                 ),
                 (
                     txt["b3_m2_nome"],
@@ -1258,7 +1284,7 @@ class C2MonacoModelingEngine:
             onFirstPage=desenhar_fundo_monaco,
             onLaterPages=desenhar_fundo_monaco
         )
-        print(f"[MONACO MODELING] Dossiê gerado com sucesso em: {caminho_salvamento} [SHA-256: {hash_sha256_gerado}]")
+        print(f"[MONACO MODELING] Dossie gerado com sucesso em: {caminho_salvamento} [SHA-256: {hash_sha256_gerado}]")
         return caminho_salvamento
 
     def gerar_dossie(
@@ -1281,9 +1307,14 @@ class C2MonacoModelingEngine:
 if __name__ == "__main__":
     motor = C2MonacoModelingEngine(
         company_name="Thierry Technology Concept Global",
-        market_segment="Tecnologia e Inovação",
+        market_segment="Tecnologia e Inovacao",
         horizon_years=10,
         operador="THIERRY",
         lang="PT"
     )
     motor.gerar_dossie_modelagem("dossie_modelagem_computacional_e_juridico.pdf")
+_MODELAGEM_SPEC_EXPANDED_V1 = {
+    'PT': 'Modelo Computacional: Parametros osteometricos, simulacao preditiva e metricas de estabilidade do sistema.',
+    'EN': 'Computational Model: Osteometric parameters, predictive simulation, and system stability metrics in executive format.'
+}
+

@@ -1,0 +1,84 @@
+{
+  "gerado_em": "2026-12-09 23:12:07",
+  "raiz_projeto": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
+  "pasta_pdfs_finais": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais",
+  "motores": [
+    {
+      "dossie": "01_Dossie_Sovereign_Intelligence",
+      "arquivos": [
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+      ]
+    },
+    {
+      "dossie": "02_Super_Retorno_Financeiro",
+      "arquivos": [
+        "core/retorno_financeiro.py",
+        "core/super_retorno_financeiro.py",
+        "core/dicionario_retorno_financeiro.py",
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/retorno_financeiro.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes).",
+        "Em core/super_retorno_financeiro.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes).",
+        "Em core/dicionario_retorno_financeiro.py: conferir saida real apos a compilacao.",
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+      ]
+    },
+    {
+      "dossie": "03_Dossie_Tricologia_Avancada",
+      "arquivos": [
+        "core/tricologia_ultra_avancada.py",
+        "core/traducoes_ttc.py",
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/tricologia_ultra_avancada.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes).",
+        "Em core/traducoes_ttc.py: inserir bloco/rodape de aviso preventivo e decisao-suporte no texto gerado.",
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+      ]
+    },
+    {
+      "dossie": "04_Carta_Internacional_UHNW",
+      "arquivos": [
+        "core/carta_internacional_engine.py",
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/carta_internacional_engine.py: inserir bloco/rodape de aviso preventivo e decisao-suporte no texto gerado.",
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes).",
+        "Em core/gerador_dossies_master.py: aplicar traducao/dicionario EN antes da montagem final do texto."
+      ]
+    },
+    {
+      "dossie": "05_Dossie_Modelagem_Computacional",
+      "arquivos": [
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+      ]
+    },
+    {
+      "dossie": "06_Contrato_Licenciamento_Global",
+      "arquivos": [
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes).",
+        "Em core/gerador_dossies_master.py: aplicar traducao/dicionario EN antes da montagem final do texto."
+      ]
+    },
+    {
+      "dossie": "Dossie_Tecnico_Advogado",
+      "arquivos": [
+        "core/gerador_dossies_master.py"
+      ],
+      "ajustes_recomendados": [
+        "Em core/gerador_dossies_master.py: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+      ]
+    }
+  ]
+}

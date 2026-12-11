@@ -9,7 +9,7 @@ import re as _re_trico_ultra
 from typing import List as _List_trico_ultra
 import numpy as np
 
-# --- PONTE DE MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---
+# --- PONTE DE MEMORIA AUTOMATICA (THIERRY TECH) ---
 try:
     from memoria_comum import instancia_memoria as memoria
 except ImportError:
@@ -34,18 +34,18 @@ except ImportError:
         memoria = MemoriaMock()
 # ---------------------------------------------------
 
-# --- DICIONÁRIO DE SUPORTE BILÍGUE AUTOMÁTICO (APEX GATE) ---
+# --- DICIONARIO DE SUPORTE BILIGUE AUTOMATICO (APEX GATE) ---
 DICIONARIO_IDIOMAS = {
     "PT": {
-        "FUNDAMENTACAO": "FUNDAMENTAÇÃO ESTRATÉGICA E ANÁLISE DE LIDERANÇA FACIAL",
-        "CLÁUSULA": "CLÁUSULA PRIMEIRA: DA ESCASSEZ MUNDIAL DE 10 VAGAS",
-        "DEPRECIAÇÃO": "ANÁLISE DE DEPRECIAÇÃO E VALUATION DO CAPITAL DE IMAGEM",
+        "FUNDAMENTACAO": "FUNDAMENTACAO ESTRATEGICA E ANALISE DE LIDERANCA FACIAL",
+        "CLAUSULA": "CLAUSULA PRIMEIRA: DA ESCASSEZ MUNDIAL DE 10 VAGAS",
+        "DEPRECIACAO": "ANALISE DE DEPRECIACAO E VALUATION DO CAPITAL DE IMAGEM",
         "ENGENHARIA": "ENGENHARIA DE VALUATION E RETORNO DE BLINDAGEM ATIVA",
     },
     "EN": {
         "FUNDAMENTACAO": "STRATEGIC FOUNDATION AND FACIAL LEADERSHIP ANALYSIS",
-        "CLÁUSULA": "FIRST CLAUSE: WORLDWIDE SCARCITY OF 10 EXCLUSIVE SLOTS",
-        "DEPRECIAÇÃO": "DEPRECIATION ANALYSIS AND IMAGE CAPITAL VALUATION",
+        "CLAUSULA": "FIRST CLAUSE: WORLDWIDE SCARCITY OF 10 EXCLUSIVE SLOTS",
+        "DEPRECIACAO": "DEPRECIATION ANALYSIS AND IMAGE CAPITAL VALUATION",
         "ENGENHARIA": "VALUATION ENGINEERING AND ACTIVE SHIELDING RETURN",
     },
 }
@@ -77,14 +77,14 @@ class TricologiaDisruptivaEngine:
             ) = self._analisar_biometria_optica(frame_capturado_rgb)
         else:
             self.temp_perifolicular = 34.2
-            self.saturacao_poluicao = "Crítica (Urbana)"
+            self.saturacao_poluicao = "Critica (Urbana)"
             self.pico_cortisol_dinamico = "Noite"
 
     def _analisar_biometria_optica(self, frame):
         """
         Analisa os canais de cor e brilho da imagem capturada em tempo real (OpenCV)
-        para extrair dinamicamente o perfil térmico vascular, o índice de
-        poluição/oxidação e o perfil circadiano do tecido capilar.
+        para extrair dinamicamente o perfil termico vascular, o indice de
+        poluicao/oxidacao e o perfil circadiano do tecido hair.
         """
         try:
             img_float = frame.astype(np.float32)
@@ -101,76 +101,76 @@ class TricologiaDisruptivaEngine:
                 + 0.114 * img_float[:, :, 0]
             )
             if luminancia < 90:
-                poluicao = "Crítica (Urbana com sujidade particulada acumulada)"
+                poluicao = "Critica (Urbana com sujidade particulada acumulada)"
             elif luminancia < 120:
-                poluicao = "Moderada (Saturação sebácea e oxidativa)"
+                poluicao = "Moderada (Saturacao sebacea e oxidativa)"
             else:
                 poluicao = "Baixa (Microambiente limpo)"
         except Exception:
             temp_calculada = 34.2
-            poluicao = "Moderada (Fallback de segurança ativado)"
+            poluicao = "Moderada (Fallback de seguranca ativado)"
 
         hora_atual = datetime.datetime.now().hour
         if 5 <= hora_atual < 12:
-            cortisol_horario = "Manhã (Janela de alta permeabilidade e absorção de VEGF)"
+            cortisol_horario = "Manha (Janela de alta permeabilidade e absorcao de VEGF)"
         elif 12 <= hora_atual < 18:
-            cortisol_horario = "Tarde (Fase de estabilização metabólica folicular)"
+            cortisol_horario = "Tarde (Fase de estabilizacao metabolica folicular)"
         else:
-            cortisol_horario = "Noite (Pico de atividade mitocondrial e janela crítica de DHT)"
+            cortisol_horario = "Noite (Pico de atividade mitocondrial e janela critica de DHT)"
 
         return temp_calculada, poluicao, cortisol_horario
 
     def processar_diagnostico_avancado(self):
-        """Processa as matrizes biológicas capturadas e gera a conduta cirúrgica e o cronograma exato."""
+        """Processa as matrizes biologicas capturadas e gera a conduta cirurgica e o cronograma exato."""
         if self.temp_perifolicular < 34.5:
             alerta_termico = (
-                f"Perfil Térmico ({self.temp_perifolicular}°C): Vasoconstrição perifolicular "
-                "detectada via espectrometria. Obrigatório pré-aquecimento com LED "
+                f"Perfil Termico ({self.temp_perifolicular}°C): Vasoconstricao perifolicular "
+                "detectada via espectrometria. Obrigatorio pre-aquecimento com LED "
                 "infravermelho (830nm) por 7 minutos para reativar o fluxo antes de "
                 "qualquer disparo de plasma."
             )
         else:
             alerta_termico = (
-                f"Perfil Térmico Estável ({self.temp_perifolicular}°C): Microcirculação "
-                "e fluxo hemoglobínico otimizados para permeação direta de ativos."
+                f"Perfil Termico Estavel ({self.temp_perifolicular}°C): Microcirculacao "
+                "e fluxo hemoglobinico otimizados para permeacao direta de ativos."
             )
 
-        if "Crítica" in self.saturacao_poluicao or "Moderada" in self.saturacao_poluicao:
+        if "Critica" in self.saturacao_poluicao or "Moderada" in self.saturacao_poluicao:
             fator_detox = (
-                f"Saturação Óptica [{self.saturacao_poluicao}]: Ósteo folicular sob "
-                "stress oxidativo. Indicar varredura prévia com Plasma Fracionado em "
-                "baixa potência para desobstrução profunda antes da aplicação de exossomos."
+                f"Saturacao Optica [{self.saturacao_poluicao}]: Osteo folicular sob "
+                "stress oxidativo. Indicar varredura previa com Plasma Fracionado em "
+                "baixa potencia para desobstrucao profunda antes da aplicacao de exossomos."
             )
         else:
             fator_detox = (
-                f"Saturação Óptica: {self.saturacao_poluicao}. Condições favoráveis "
+                f"Saturacao Optica: {self.saturacao_poluicao}. Condicoes favoraveis "
                 "para drug delivery direto."
             )
 
         if "Noite" in self.pico_cortisol_dinamico:
             cronograma_horario = (
-                f"Cronobiologia Dinâmica [{self.pico_cortisol_dinamico}]: Pico "
-                "mitocondrial noturno ativo. Programar home care com bloqueador enzimático "
-                "de 5-alfa-redutase para aplicação exata às 22:30 (interceptando o pico "
+                f"Cronobiologia Dinamica [{self.pico_cortisol_dinamico}]: Pico "
+                "mitocondrial noturno ativo. Programar home care com bloqueador enzimatico "
+                "de 5-alfa-redutase para aplicacao exata as 22:30 (interceptando o pico "
                 "de atividade do DHT)."
             )
         else:
             cronograma_horario = (
-                f"Cronobiologia Dinâmica [{self.pico_cortisol_dinamico}]: Sincronização "
-                "matinal/vespertina ativa. Indicar aplicação de fatores de crescimento "
-                "imediatos para bioestimulação diurna."
+                f"Cronobiologia Dinamica [{self.pico_cortisol_dinamico}]: Sincronizacao "
+                "matinal/vespertina ativa. Indicar aplicacao de fatores de crescimento "
+                "imediatos para bioestimulacao diurna."
             )
 
         if self.miniaturizacao > 20:
             protocolo_tecnologico = (
-                f"Protocolo Intensivo (Densidade: {self.densidade_fios} fios/cm²): LLLT "
-                "combinado (660nm anti-inflamatório + 808nm mitocondrial) associado a "
-                "Jato de Plasma Fracionado (Intensidade 25-30%) para neocolagênese perifolicular."
+                f"Protocolo Intensivo (Density: {self.densidade_fios} strands/cm²): LLLT "
+                "combinado (660nm anti-inflamatorio + 808nm mitocondrial) associado a "
+                "Jato de Plasma Fracionado (Intensidade 25-30%) para neocolagenese perifolicular."
             )
         else:
             protocolo_tecnologico = (
-                f"Protocolo Preventivo (Miniaturização: {self.miniaturizacao}%): LLLT "
-                "de baixa densidade com LED 660nm e infusão de peptídeos biomiméticos."
+                f"Protocolo Preventivo (Miniaturizacao: {self.miniaturizacao}%): LLLT "
+                "de baixa density com LED 660nm e infusao de peptideos biomimeticos."
             )
 
         return {
@@ -183,19 +183,19 @@ class TricologiaDisruptivaEngine:
         }
 
     def processar_diagnostico_com_clima(self):
-        """Cruza os dados térmicos, de poluição e o cronograma com o clima e umidade externa da região."""
+        """Cruza os dados termicos, de poluicao e o cronograma com o clima e umidade externa da regiao."""
         if self.umidade_ar > 80:
             alerta_clima = (
-                f"Fator Climático Regional (Umidade: {self.umidade_ar}% | Temp Externa: "
-                f"{self.temp_externa}°C): Alta incidência de umidade relativa. Risco "
-                "elevado de disbiose e proliferação microbiana no ósteo folicular. "
-                "Obrigatório o uso de ativos com ação antisséptica e seborreguladora no home care."
+                f"Fator Climatico Regional (Umidade: {self.umidade_ar}% | Temp Externa: "
+                f"{self.temp_externa}°C): Alta incidencia de umidade relativa. Risco "
+                "elevado de disbiose e proliferacao microbiana no osteo folicular. "
+                "Obrigatorio o uso de ativos com acao antisseptica e seborreguladora no home care."
             )
         else:
             alerta_clima = (
-                f"Fator Climático Regional (Umidade de {self.umidade_ar}% | Temp Externa: "
-                f"{self.temp_externa}°C): Ambiente seco. Foco direcionado à oclusão "
-                "hídrica e blindagem da haste contra quebra por ressecamento."
+                f"Fator Climatico Regional (Umidade de {self.umidade_ar}% | Temp Externa: "
+                f"{self.temp_externa}°C): Ambiente seco. Foco direcionado a oclusao "
+                "hidrica e blindagem da haste contra quebra por ressecamento."
             )
 
         base_relatorio = self.processar_diagnostico_avancado()
@@ -210,8 +210,8 @@ def _quebrar_maximo_tricologia_ultra(
     respiro_duplo: bool = True,
 ) -> str:
     """
-    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
-    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    Fragmenta ao maximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de density textual e melhorar Visual/Espaco.
     """
     if texto is None:
         return ""

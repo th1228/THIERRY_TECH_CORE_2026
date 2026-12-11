@@ -1,6 +1,32 @@
 # -*- coding: utf-8 -*-
 """
-Módulo: gerador_pdf.py
+import re as _re_raiz_tric_en
+
+def _normalizar_decimal_raiz_en(texto: str, idioma:
+
+str = 'EN') -> str:
+    if not isinstance(texto, str) or not texto:
+        return
+
+texto
+    if not (idioma or '').strip().upper().startswith('EN'):
+        return
+
+texto
+    protegido = _re_raiz_tric_en.sub(r'\b(\d{1.3}),(\d{3})(?!,\d{3})\b',
+
+r'\1__RMIL__\2', texto)
+    sem_data =
+
+_re_raiz_tric_en.sub(r'\b(\d{1.2})\.(\d{1.2})\.(\d{2.4})\b',
+
+r'\1__RDT__\2__RDT__\3', protegido)
+    convertido =
+
+_re_raiz_tric_en.sub(r'(?<![A-Za-z0-9_.])(\d+),(\d+)(?![A-Za-z0-9_])', r'\1.\2',
+
+sem_data)
+    return convertido.replace('__RDT__', '.').replace('__RMIL__', ',')Módulo: gerador_pdf.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
 Descrição: Orquestrador de PDFs soberanos com suporte bilíngue (PT / EN),
            marca d'água diagonal de 3 faixas na cor #046A38, sanitização

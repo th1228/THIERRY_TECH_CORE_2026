@@ -2,7 +2,7 @@
 """
 Módulo Mestre: gerador_dossies_master.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.9.9 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
+Versão: 6.9.10 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
 """
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -53,6 +53,47 @@ except ImportError:
                 return self.ler_dados(chave)
 
         memoria = MemoriaMock()
+
+try:
+    from core.i18n_catalogo import obter_texto as _i18n_obter_texto  # type: ignore
+except ImportError:
+    try:
+        from i18n_catalogo import obter_texto as _i18n_obter_texto  # type: ignore
+    except ImportError:
+        _i18n_obter_texto = None
+
+_AVISO_PREVENTIVO_FALLBACK: Dict[str, str] = {
+    "PT": (
+        "Aviso preventivo: análise técnica e de governança para fins informativos; "
+        "não substitui avaliação clínica, financeira, contábil ou jurídica especializada."
+    ),
+    "EN": (
+        "Preventive notice: technical and governance analysis for informational purposes; "
+        "does not replace specialized clinical, financial, accounting, or legal advice."
+    ),
+}
+
+
+def _obter_aviso_preventivo_master(lang: str = "PT") -> str:
+    idioma = "EN" if str(lang or "PT").strip().upper().startswith("EN") else "PT"
+    padrao = _AVISO_PREVENTIVO_FALLBACK[idioma]
+    if callable(_i18n_obter_texto):
+        for fn_args in (("rodape.aviso_preventivo", idioma),):
+            try:
+                val = _i18n_obter_texto(*fn_args, default=padrao)
+                if isinstance(val, str) and val.strip():
+                    return val.strip()
+            except TypeError:
+                try:
+                    val = _i18n_obter_texto(*fn_args)
+                    if isinstance(val, str) and val.strip():
+                        return val.strip()
+                except Exception:
+                    pass
+            except Exception:
+                pass
+    return padrao
+
 
 MOTORES_STATUS: Dict[str, str] = {}
 
@@ -133,6 +174,9 @@ _REGEX_REMOVER_HERPES = re.compile(
 
 _MAPA_TRADUCAO_EN = (
     (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+    (r"\bsuper retorno financeiro\b", "Executive ROI & Capital Valuation"),
+    (r"\bretorno financeiro\b", "Executive ROI"),
+    (r"\blicenciamento\b", "licensing"),
     (r"\bcouro cabeludo\b", "scalp tissue"),
     (r"\bqueda capilar\b", "hair shedding"),
     (r"\bdensidade capilar\b", "follicular density"),
@@ -157,7 +201,7 @@ _MAPA_TRADUCAO_EN = (
     (r"\bperfusao\b", "perfusion"),
     (r"\bestresse\b", "stress"),
     (r"\bsob\b", "under"),
-    (r"\best[aá]vel\b", "stable"),
+    (r"\best[áa]vel\b", "stable"),
     (r"\baten[çc][ãa]o\b", "attention"),
     (r"\bconten[çc][ãa]o\b", "containment"),
     (r"\bmeta\b", "target"),
@@ -433,10 +477,15 @@ def _garantir_marca_agua_integral(
         if not reader.pages:
             return
         idioma_en = str(lang or "PT").strip().upper().startswith("EN")
+        idioma_sigla = "EN" if idioma_en else "PT"
         subtitulo_wm = (
             "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •"
             if idioma_en else "• ANÁLISE DE LIDERANÇA FACIAL E ELITE TIER-1 •"
         )
+        aviso_txt = _obter_aviso_preventivo_master(idioma_sigla)
+        if idioma_en:
+            aviso_txt = _normalizar_idioma_en_texto(aviso_txt)
+
         cor_hex = str(cor_marca_dagua or "#046A38").strip()
         eh_ouro = cor_hex.lower() in ("#8c6d3f", "#b89b5e", "#b8860b", "#a16207", "ouro", "ouro_champanhe")
         cor_base = rl_colors.HexColor("#8C6D3F" if eh_ouro else cor_hex)
@@ -447,27 +496,35 @@ def _garantir_marca_agua_integral(
             txt = (page.extract_text() or "").lower()
             tem_wm = ("global thierry" in txt or "thierry technology" in txt)
             vazou_pt = idioma_en and ("análise" in txt or "liderança" in txt)
-            if not tem_wm or vazou_pt:
+            falta_aviso = ("aviso preventivo" not in txt and "preventive notice" not in txt and "does not replace" not in txt and "não substitu" not in txt)
+            if not tem_wm or vazou_pt or falta_aviso:
                 largura, altura = float(page.mediabox.width), float(page.mediabox.height)
                 buf = io.BytesIO()
                 c = rl_canvas.Canvas(buf, pagesize=(largura, altura))
-                for pos_y in (altura * 0.77, altura * 0.50, altura * 0.23):
+                if not tem_wm or vazou_pt:
+                    for pos_y in (altura * 0.77, altura * 0.50, altura * 0.23):
+                        c.saveState()
+                        c.translate(largura * 0.5, pos_y)
+                        c.rotate(35)
+                        c.setFillColor(cor_base)
+                        try:
+                            c.setFillAlpha(alpha_titulo)
+                        except Exception:
+                            pass
+                        c.setFont("Helvetica-Bold", 16)
+                        c.drawCentredString(0, 8, "THIERRY TECHNOLOGY CONCEPT GLOBAL")
+                        try:
+                            c.setFillAlpha(alpha_sub)
+                        except Exception:
+                            pass
+                        c.setFont("Helvetica-Bold", 9)
+                        c.drawCentredString(0, -7, subtitulo_wm)
+                        c.restoreState()
+                if falta_aviso:
                     c.saveState()
-                    c.translate(largura * 0.5, pos_y)
-                    c.rotate(35)
-                    c.setFillColor(cor_base)
-                    try:
-                        c.setFillAlpha(alpha_titulo)
-                    except Exception:
-                        pass
-                    c.setFont("Helvetica-Bold", 16)
-                    c.drawCentredString(0, 8, "THIERRY TECHNOLOGY CONCEPT GLOBAL")
-                    try:
-                        c.setFillAlpha(alpha_sub)
-                    except Exception:
-                        pass
-                    c.setFont("Helvetica-Bold", 9)
-                    c.drawCentredString(0, -7, subtitulo_wm)
+                    c.setFont("Helvetica-Oblique", 6.0)
+                    c.setFillColor(rl_colors.HexColor("#475569"))
+                    c.drawString(42.0, 14.0, aviso_txt[:145])
                     c.restoreState()
                 c.save()
                 buf.seek(0)
@@ -576,7 +633,6 @@ def _projecao_por_gap(
     foco_longo: str,
     conduta_estavel: str,
 ) -> tuple[str, str]:
-    """Calcula dinamicamente projeção e conduta de um Bio-Gêmeo com base no gap até a meta."""
     gap = round(meta - score, 1)
     if gap <= 0.0:
         margem_extra = round(abs(gap), 1)
@@ -798,12 +854,14 @@ def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str, lang: st
                 caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos, lang=lang)
             except TypeError:
                 caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos)
-            dados["graficos_tricologia"] = {k: str(v) for k, v in caminhos.items()}
+            if isinstance(dados, dict):
+                dados["graficos_tricologia"] = {k: str(v) for k, v in caminhos.items()}
         except Exception as e:
             print(f"[AVISO GRÁFICOS TRICOLOGIA] {e}")
             traceback.print_exc()
 
-    return dados
+    dados_retorno: dict = dados if isinstance(dados, dict) else {}
+    return dados_retorno
 
 
 def _executar_motor_1(
@@ -1233,19 +1291,23 @@ def compilar_dossies_com_biometria_e_json(
     if contexto_bio:
         telemetria_extra["contexto_biometrico_parametrico"] = contexto_bio
 
-    secoes_json: Optional[Dict[str, str]] = None
+    secoes_json: Optional[Dict[str, Any]] = None
     for mod_name in ("orquestrador_json", "core.orquestrador_json"):
         try:
-            mod_json = __import__(mod_name, fromlist=["gerar_secoes_dossie", "gerar_secoes_dossie_json"])
-            if callable(chamar_llm) and hasattr(mod_json, "gerar_secoes_dossie") and callable(getattr(mod_json, "gerar_secoes_dossie")):
-                fn_secoes = getattr(mod_json, "gerar_secoes_dossie")
+            mod_json: Any = __import__(mod_name, fromlist=["gerar_secoes_dossie", "gerar_secoes_dossie_json"])
+            fn_secoes: Any = getattr(mod_json, "gerar_secoes_dossie", None)
+            if callable(chamar_llm) and callable(fn_secoes):
                 try:
-                    secoes_json = fn_secoes(memoria, chamar_llm=chamar_llm, lang=idioma_limpo)
+                    raw_secoes: Any = fn_secoes(memoria, chamar_llm=chamar_llm, lang=idioma_limpo)
                 except TypeError:
-                    secoes_json = fn_secoes(memoria, chamar_llm=chamar_llm)
+                    raw_secoes = fn_secoes(memoria, chamar_llm=chamar_llm)
+                if isinstance(raw_secoes, dict):
+                    secoes_json = raw_secoes
                 break
-            if hasattr(mod_json, "gerar_secoes_dossie_json") and callable(getattr(mod_json, "gerar_secoes_dossie_json")):
-                res_json, _ = mod_json.gerar_secoes_dossie_json(lang=idioma_limpo)
+            fn_json: Any = getattr(mod_json, "gerar_secoes_dossie_json", None)
+            if callable(fn_json):
+                res_json: Any
+                res_json, _ = fn_json(lang=idioma_limpo)
                 if isinstance(res_json, dict):
                     secoes_json = res_json
                 break

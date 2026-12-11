@@ -1,6 +1,32 @@
 # -*- coding: utf-8 -*-
 """
-Script: gerar_dossie_advogado.py
+import re as _re_raiz_tric_en
+
+def _normalizar_decimal_raiz_en(texto: str, idioma:
+
+str = 'EN') -> str:
+    if not isinstance(texto, str) or not texto:
+        return
+
+texto
+    if not (idioma or '').strip().upper().startswith('EN'):
+        return
+
+texto
+    protegido = _re_raiz_tric_en.sub(r'\b(\d{1.3}),(\d{3})(?!,\d{3})\b',
+
+r'\1__RMIL__\2', texto)
+    sem_data =
+
+_re_raiz_tric_en.sub(r'\b(\d{1.2})\.(\d{1.2})\.(\d{2.4})\b',
+
+r'\1__RDT__\2__RDT__\3', protegido)
+    convertido =
+
+_re_raiz_tric_en.sub(r'(?<![A-Za-z0-9_.])(\d+),(\d+)(?![A-Za-z0-9_])', r'\1.\2',
+
+sem_data)
+    return convertido.replace('__RDT__', '.').replace('__RMIL__', ',')Script: gerar_dossie_advogado.py
 Finalidade: Gera um dossiê técnico-jurídico para apoiar a revisão de um
             advogado em dois formatos simultâneos:
             - PDF em formato A4 em `pdfs_finais/Dossie_Tecnico_Advogado.pdf`
@@ -482,7 +508,7 @@ def auditar_contrato_e_licencas(
             ],
             "nota_internacional": 2.0,
             "justificativa_nota": (
-                "Nota técnica indicativa baixa (2,0/10) porque o motor do contrato não foi "
+                "Nota técnica indicativa baixa (2.0/10) porque o motor do contrato não foi "
                 "encontrado no caminho esperado para conferência completa."
             ),
             "atencao": [
@@ -898,7 +924,7 @@ def imprimir_resumo_terminal(
     logger.info(f"Markdown gerado       : {caminho_md}")
     logger.info(f"Módulos .py           : {len(modulos)} | Total de linhas: {total_linhas}")
     logger.info(f"PDFs inspecionados   : {len(pdfs_encontrados)}")
-    logger.info(f"Nota licenças         : {auditoria_lic['nota_internacional']:.1f} / 10,0 (apoio técnico)")
+    logger.info(f"Nota licenças         : {auditoria_lic['nota_internacional']:.1f} / 10.0 (apoio técnico)")
     logger.info("-" * 72)
     logger.info("17 PRAÇAS / ENCLAVES:")
     for c in cidades_17:

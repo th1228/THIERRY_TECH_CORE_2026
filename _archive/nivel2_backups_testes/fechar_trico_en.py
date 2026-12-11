@@ -1,0 +1,91 @@
+# -*- coding: utf-8 -*-
+import os
+import pathlib
+import py_compile
+import re
+import shutil
+import subprocess
+import sys
+
+os.environ["PYTHONUTF8"] = "1"
+os.environ["PYTHONIOENCODING"] = "utf-8"
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+ALVO = RAIZ / "core" / "tricologia_ultra_avancada.py"
+SNAP = RAIZ / "_snapshot_antes_reparo" / "core" / "tricologia_ultra_avancada.py"
+
+if not ALVO.exists():
+    print("[ERRO] Ficheiro não encontrado:", ALVO)
+    sys.exit(1)
+
+SNAP.parent.mkdir(parents=True, exist_ok=True)
+if not SNAP.exists():
+    shutil.copy2(ALVO, SNAP)
+
+txt = SNAP.read_text(encoding="utf-8", errors="replace")
+
+# 1. Tradução directa de longevidade e variações
+txt = re.sub(r"\blongevidades\b", "longevities", txt, flags=re.IGNORECASE)
+txt = re.sub(r"\blongevidade\b", "longevity", txt, flags=re.IGNORECASE)
+
+# 2. Garante PageBreak importado e adicionado ao story
+if "PageBreak" not in txt and "from reportlab.platypus import" in txt:
+    txt = txt.replace(
+        "from reportlab.platypus import",
+        "from reportlab.platypus import PageBreak,",
+        1,
+    )
+
+if "story.append(PageBreak())" not in txt:
+    # Insere um PageBreak() após o primeiro bloco grande de story.append(...)
+    m_story = list(re.finditer(r"^\s*story\.append\([^\n]+\)\s*$", txt, flags=re.MULTILINE))
+    if len(m_story) >= 6:
+        alvo_pos = m_story[5].end()
+        txt = txt[:alvo_pos] + "\n    story.append(PageBreak())" + txt[alvo_pos:]
+
+# 3. Garante que _ttc_f_limpar_en é efectivamente chamada no fluxo de geração
+GANCHO_CHAMADA = """
+# --- CHAMADA EFECTIVA DO FILTRO EN ---
+try:
+    _ttc_orig_paragraph = Paragraph
+    def _ttc_paragraph_en(text, *args, **kwargs):
+        if isinstance(text, str):
+            text = _ttc_f_limpar_en(text)
+        return _ttc_orig_paragraph(text, *args, **kwargs)
+    Paragraph = _ttc_paragraph_en
+except Exception:
+    pass
+"""
+
+if "_ttc_paragraph_en" not in txt:
+    txt = txt + "\n" + GANCHO_CHAMADA
+
+tmp = RAIZ / "_teste_tricologia_agora.py"
+tmp.write_text(txt, encoding="utf-8")
+
+try:
+    py_compile.compile(str(tmp), doraise=True)
+    ALVO.write_text(txt, encoding="utf-8")
+    print("[OK] core/tricologia_ultra_avancada.py actualizado e compilado.")
+except py_compile.PyCompileError as e:
+    print("[ERRO DE COMPILAÇÃO]:", e)
+    sys.exit(1)
+finally:
+    if tmp.exists():
+        tmp.unlink()
+
+print("\n=== A REGENERAR DOSSIÊS ===")
+subprocess.run([sys.executable, "core/gerador_dossies_master.py"], cwd=str(RAIZ), check=False)
+
+print("\n=== A VALIDAR ===")
+proc = subprocess.run(
+    [sys.executable, "validar_dossies_100.py"],
+    cwd=str(RAIZ),
+    capture_output=True,
+    text=True,
+    encoding="utf-8",
+    errors="replace",
+)
+print(proc.stdout[-3000:] if proc.stdout else "")
+if proc.stderr:
+    print("[STDERR]", proc.stderr[-800:])
