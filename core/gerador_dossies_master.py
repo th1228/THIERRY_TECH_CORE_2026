@@ -64,7 +64,7 @@ except ImportError:
 
 _AVISO_PREVENTIVO_FALLBACK: Dict[str, str] = {
     "PT": (
-        "Aviso preventivo: análise técnica e de governança para fins informativos; "
+        "Aviso preventivo: análise técnica e de governança; "
         "não substitui avaliação clínica, financeira, contábil ou jurídica especializada."
     ),
     "EN": (

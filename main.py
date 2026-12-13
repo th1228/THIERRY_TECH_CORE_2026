@@ -1442,6 +1442,8 @@ def gerador_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierRequ
         ))
 
         if caminho_gerado.exists():
+            _padronizar_pdf_saida_i18n(caminho_gerado, idioma_escolhido)
+            caminho_gerado = _aplicar_i18n_seguro_saida(caminho_gerado, idioma_escolhido)
             return FileResponse(path=str(caminho_gerado), media_type='application/pdf', filename=caminho_gerado.name)
         else:
             raise HTTPException(status_code=404, detail=t("err_pdf_nao_encontrado", idioma_escolhido))
@@ -1609,3 +1611,45 @@ if __name__ == "__main__":
     print(f"   Celular / Tablet   : http://{ip_local}:{TTC_PORT}               ")
     print("=================================================================")
     uvicorn.run("main:app", host=TTC_HOST, port=TTC_PORT, reload=False)
+def _padronizar_pdf_saida_i18n(caminho_pdf, lang_code="PT"):
+    try:
+        if not caminho_pdf:
+            return caminho_pdf
+        pdf_path = Path(caminho_pdf)
+        if not pdf_path.exists() or pdf_path.suffix.lower() != ".pdf":
+            return caminho_pdf
+        lang_norm = str(lang_code or "PT").strip().lower()
+        pdf_lang = "en-US" if lang_norm.startswith("en") else "pt-BR"
+        import importlib.util
+        mod_path = Path("avaliar_e_reparar_i18n.py")
+        if mod_path.exists():
+            spec = importlib.util.spec_from_file_location("avaliar_e_reparar_i18n", str(mod_path))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            for fn_name in ("aplicar_metadados_i18n", "garantir_lang_pdf", "padronizar_pdf_i18n", "reparar_pdf"):
+                fn = getattr(mod, fn_name, None)
+                if callable(fn):
+                    try:
+                        fn(pdf_path, pdf_lang)
+                        break
+                    except TypeError:
+                        try:
+                            fn(pdf_path)
+                            break
+                        except Exception:
+                            pass
+        return caminho_pdf
+    except Exception:
+        return caminho_pdf
+
+def _aplicar_i18n_seguro_saida(caminho_pdf, lang_code="PT"):
+    try:
+        if not caminho_pdf:
+            return caminho_pdf
+        from i18n_pdf_unico import aplicar_i18n_pdf
+        saida = aplicar_i18n_pdf(caminho_pdf, idioma=lang_code)
+        if saida and Path(saida).exists():
+            return Path(saida)
+        return caminho_pdf
+    except Exception:
+        return caminho_pdf

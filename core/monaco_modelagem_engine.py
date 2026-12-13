@@ -576,8 +576,8 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "marca_agua": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         "marca_agua_sub": "• ANALISE DE LIDERANCA FACIAL E ELITE TIER-1 •",
         "rodape_linha1": "Classificado • Salvaguarda Patrimonial, Propriedade Intelectual e Continuidade C2",
-        "rodape_linha2": "THIERRY TECHNOLOGY CONCEPT GLOBAL • COMPUTATIONAL DIVISION",
-        "rodape_seal": "MONACO SEAL • PAGINA {pagina} • SHA-256 SECURED",
+        "rodape_linha2": "Aviso: uso informativo; não substitui avaliação técnica ou legal.",
+        "rodape_seal": "GLOBAL SEAL • PAGINA {pagina} • SHA-256 SECURED",
         "emp_sub": "SOVEREIGN DEFENSE DIVISION",
         "doc_titulo": "DOSSIE DE MODELAGEM COMPUTACIONAL, VALUATION & BLINDAGEM JURIDICA DE PI",
         "meta_titular": "Holder Soberano:",
@@ -647,8 +647,8 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "marca_agua": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         "marca_agua_sub": "• FACIAL LEADERSHIP ANALYSIS & TIER-1 ELITE •",
         "rodape_linha1": "Classified • Asset Safeguard, Intellectual Property, and C2 Continuity",
-        "rodape_linha2": "THIERRY TECHNOLOGY CONCEPT GLOBAL • COMPUTATIONAL DIVISION",
-        "rodape_seal": "MONACO SEAL • PAGE {pagina} • SHA-256 SECURED",
+        "rodape_linha2": "Notice: informational only; does not replace technical or legal review.",
+        "rodape_seal": "GLOBAL SEAL • PAGE {pagina} • SHA-256 SECURED",
         "emp_sub": "SOVEREIGN DEFENSE DIVISION",
         "doc_titulo": "COMPUTATIONAL MODELING, VALUATION & IP LEGAL SHIELDING DOSSIER",
         "meta_titular": "Sovereign Holder:",
@@ -907,16 +907,16 @@ class C2MonacoModelingEngine:
             canvas.saveState()
             canvas.setStrokeColor(colors.HexColor("#B8860B"))
             canvas.setLineWidth(0.75)
-            canvas.line(margem_x, 38, A4[0] - margem_x, 38)
+            canvas.line(margem_x, 46, A4[0] - margem_x, 46)
 
-            canvas.setFont("Helvetica", 7.2)
+            canvas.setFont("Helvetica", 6.0)
             canvas.setFillColor(colors.HexColor('#0A1128'))
-            canvas.drawString(margem_x, 27, _sanitizar_texto_monaco(txt["rodape_linha1"], self.lang))
-            canvas.drawString(margem_x, 17, _sanitizar_texto_monaco(txt["rodape_linha2"], self.lang))
+            canvas.drawString(margem_x, 34, _sanitizar_texto_monaco(txt["rodape_linha1"], self.lang))
+            canvas.drawString(margem_x, 22, _sanitizar_texto_monaco(txt["rodape_linha2"], self.lang))
 
             pagina_atual = canvas._pageNumber
             selo = _sanitizar_texto_monaco(txt["rodape_seal"].format(pagina=pagina_atual), self.lang)
-            canvas.drawRightString(A4[0] - margem_x, 17, selo)
+            canvas.drawRightString(A4[0] - margem_x, 8, selo)
             canvas.restoreState()
 
         if not caminho_salvamento:

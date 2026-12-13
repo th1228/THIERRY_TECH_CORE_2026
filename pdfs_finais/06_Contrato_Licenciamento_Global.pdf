@@ -51,7 +51,7 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 6018
+/Length 6417
 >>
 stream
 q
@@ -59,14 +59,14 @@ q
 q
 1 0 0 1 46 763.8898 cm
 q
-BT 1 0 0 1 0 11 Tm 30.2738 0 Td 12 TL /F2 13 Tf .015686 .415686 .219608 rg (THIERRY TECHNOLOGY CONCEPT GLOBAL \227 GLOBAL CONTRACT &) Tj T* 151.6515 0 Td (SOVEREIGN DOSSIER) Tj T* -181.9253 0 Td ET
+BT 1 0 0 1 0 11 Tm 3.539295 0 Td 12 TL /F2 13 Tf .015686 .415686 .219608 rg (THIERRY TECHNOLOGY CONCEPT GLOBAL \227 CONTRATO GLOBAL & DOSSI\312) Tj T* 210.5415 0 Td (SOBERANO) Tj T* -214.0808 0 Td ET
 Q
 Q
 q
 1 0 0 1 46 748.8898 cm
 q
 .333333 .333333 .333333 rg
-BT 1 0 0 1 0 4.5 Tm /F2 7.5 Tf 12 TL 13.6103 0 Td (LICENSOR: Thierry Technology Concept Global \(TCC Global\) \251 2026 | Holder/Responsible: Genilson Rodrigues \(Brand/Alias: Thierry\)) Tj T* -13.6103 0 Td ET
+BT 1 0 0 1 0 4.5 Tm /F2 7.5 Tf 12 TL 7.355295 0 Td (LICENCIANTE: Thierry Technology Concept Global \(TCC Global\) \251 2026 | Titular/Respons\341vel: Genilson Rodrigues \(Marca/Alias: Thi\352rry\)) Tj T* -7.355295 0 Td ET
 Q
 Q
 q
@@ -76,61 +76,63 @@ q
 1 0 0 1 46 707.8898 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CLAUSE 1 \227 GRANT OF LICENSE \(B2B / LICENSEE SCOPE\)) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 1 \227 CONCESS\303O DE LICEN\307A \(ESCOPO B2B / LICENCIADO\)) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 662.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL .077672 Tw (Subject to timely settlement through the authorized gateway \(Stripe\), Licensor \(Thierry Technology Concept Global, under the responsibility of Genilson) Tj T* 0 Tw 1.236478 Tw (Rodrigues\) grants the B2B Licensee a non-exclusive, non-transferable, temporary, and strictly limited license to install and operate one \(1\) active) Tj T* 0 Tw (instance of the Sovereign Privacy Terminal, without replacing prior and specific end-user consent for data collection.) Tj T* ET
+BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL -0.038995 Tw (Sujeito \340 quita\347\343o regular atrav\351s do gateway autorizado \(Stripe\), o Licenciante \(Thierry Technology Concept Global, sob responsabilidade de Genilson) Tj T* 0 Tw .842136 Tw (Rodrigues\) concede ao Licenciado B2B uma licen\347a n\343o exclusiva, intransfer\355vel, tempor\341ria e estritamente limitada para instalar e operar uma \(1\)) Tj T* 0 Tw (inst\342ncia ativa do Sovereign Privacy Terminal, sem preju\355zo do consentimento pr\351vio e espec\355fico do usu\341rio final na coleta de dados.) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 638.3898 cm
 q
-BT 1 0 0 1 0 3 Tm 12 TL /F2 9 Tf .015686 .415686 .219608 rg (CLAUSE 2 \227 GEOGRAPHIC ANCHORING, MARKET PLACE & GDP RESTRICTION) Tj T* ET
+.015686 .415686 .219608 rg
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 2 \227 ANCORAGEM GEOGR\301FICA, PRA\307A E RESTRI\307\303O DE PIB) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 592.8898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL .528905 Tw (This license is electronically bound to the metropolitan territory, market place, or specific economic zone selected during acquisition, according to the) Tj T* 0 Tw .293847 Tw (market place/GDP \(EUR or USD\) parameters. Operating, mirroring, or running the core engine outside the designated regional perimeter constitutes a) Tj T* 0 Tw (breach of contract and may result in suspension or revocation of the Core Cryptographic Signature, without any automatic punitive fine.) Tj T* ET
+BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL 1.331652 Tw (Esta licen\347a \351 eletronicamente vinculada ao territ\363rio metropolitano, pra\347a ou zona econ\364mica espec\355fica selecionada no processo de aquisi\347\343o,) Tj T* 0 Tw .57053 Tw (conforme os par\342metros de pra\347a/PIB \(EUR ou USD\). Operar, espelhar ou executar o motor principal fora do per\355metro regional designado constitui) Tj T* 0 Tw (infra\347\343o contratual, podendo resultar na suspens\343o ou revoga\347\343o da Assinatura Criptogr\341fica Core, sem aplica\347\343o de multa punitiva autom\341tica.) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 568.8898 cm
 q
-BT 1 0 0 1 0 3 Tm 12 TL /F2 9 Tf .015686 .415686 .219608 rg (CLAUSE 3 \227 INTELLECTUAL PROPERTY & DEEP TECH PROTECTION) Tj T* ET
+.015686 .415686 .219608 rg
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 3 \227 PROPRIEDADE INTELECTUAL E PROTE\307\303O DE DEEP TECH) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 523.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL .820172 Tw (All source code, visual architectures, panel workflows, structured records, and security components are the exclusive intellectual property of Thierry) Tj T* 0 Tw 2.149706 Tw (Technology Concept Global \(held/responsible by Genilson Rodrigues\), protected under international copyright treaties. The Licensee is strictly) Tj T* 0 Tw (prohibited from:) Tj T* ET
+BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL -0.086078 Tw (Todo o c\363digo-fonte, arquiteturas visuais, fluxos de painel, registros estruturados e componentes de seguran\347a s\343o propriedade intelectual exclusiva da) Tj T* 0 Tw .009706 Tw (Thierry Technology Concept Global \(titularidade/responsabilidade de Genilson Rodrigues\), protegidos por tratados internacionais de direitos autorais. \311) Tj T* 0 Tw (estritamente vedado ao Licenciado:) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 502.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (a\) Copying, duplicating, cloning, or distributing the software ecosystem beyond the licensed scope.) Tj T* ET
+BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (a\) Copiar, duplicar, clonar ou distribuir o ecossistema de software al\351m do escopo licenciado.) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 485.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (b\) Performing reverse engineering, decompilation, or attempting to bypass core security controls.) Tj T* ET
+BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (b\) Realizar engenharia reversa, descompila\347\343o ou tentativa de viola\347\343o do bin\341rio principal.) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 468.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (c\) Sublicensing, renting, or leasing terminal nodes without prior written consent from Licensor.) Tj T* ET
+BT 1 0 0 1 16 5 Tm /F1 7.5 Tf 12.5 TL (c\) Sublicenciar, alugar ou arrendar n\363s de terminais sem pr\351via anu\352ncia por escrito do Licenciante.) Tj T* ET
 Q
 Q
 q
@@ -140,20 +142,20 @@ q
 1 0 0 1 46 435.8898 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CLAUSE 4 \227 COMPLIANCE, TAXATION, AND DISPUTE RESOLUTION) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 4 \227 CONFORMIDADE, TRIBUTA\307\303O E RESOLU\307\303O DE DISPUTAS) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 390.3898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL 1.278715 Tw (Applicable regional taxes, Value Added Taxes \(VAT/IVA\), and payment processing fees are handled according to the authorized billing flow. Any) Tj T* 0 Tw 1.182852 Tw (disputes arising under this agreement shall be governed by the rules and forum set forth in Clause 11, subject to mandatory data protection and) Tj T* 0 Tw (applicable law.) Tj T* ET
+BT 1 0 0 1 0 33 Tm /F1 7.5 Tf 13.5 TL .04853 Tw (Tributos regionais, Impostos sobre o Valor Agregado \(VAT/IVA\) e taxas de processamento digital aplic\341veis s\343o tratados conforme o fluxo de cobran\347a) Tj T* 0 Tw .927794 Tw (autorizado. Quaisquer disputas decorrentes deste contrato ser\343o submetidas \340s regras e ao foro definidos na Cl\341usula 11, observadas as normas) Tj T* 0 Tw (imperativas de prote\347\343o de dados e direito aplic\341vel.) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 354.8898 cm
 q
-BT 1 0 0 1 0 19.5 Tm .63503 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PREVAILING LANGUAGE:) Tj /F1 7.5 Tf ( Whenever this agreement or dossier is issued or executed in both Portuguese \(PT\) and English \(EN\), the ) Tj /F2 7.5 Tf (English \(EN\)) Tj /F1 7.5 Tf  T* 0 Tw (version shall prevail in the event of any conflict or discrepancy in interpretation, except where otherwise required by mandatory local law.) Tj T* ET
+BT 1 0 0 1 0 19.5 Tm .064913 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (IDIOMA PREVALECENTE:) Tj /F1 7.5 Tf ( Quando este contrato ou dossi\352 for emitido ou assinado em vers\365es em Portugu\352s \(PT\) e Ingl\352s \(EN\), a vers\343o em ) Tj /F2 7.5 Tf (Ingl\352s) Tj T* 0 Tw (\(EN\)) Tj /F1 7.5 Tf ( prevalecer\341 em caso de diverg\352ncia de interpreta\347\343o, salvo disposi\347\343o expressa em contr\341rio exigida por lei local imperativa.) Tj T* ET
 Q
 Q
 q
@@ -164,7 +166,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -174,7 +176,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -184,7 +186,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -192,8 +194,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 1 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 1 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -215,7 +217,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -310,7 +312,7 @@ endobj
 endobj
 13 0 obj
 <<
-/Length 7547
+/Length 8266
 >>
 stream
 q
@@ -318,7 +320,7 @@ q
 q
 1 0 0 1 46 720.3898 cm
 q
-BT 1 0 0 1 0 60 Tm 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (MASTER CRYPTOGRAPHIC TOKEN:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (73514C31790AFE575C4F06C38D5CD1B2F0A505139B9B9BFF494A76821FD23F83) Tj /F1 7.5 Tf .117647 .117647 .117647 rg  T* /F2 7.5 Tf (APEX GLOBAL CHANCELLERY:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (E2DAF36F41A82A85) Tj /F1 7.5 Tf .117647 .117647 .117647 rg  T* /F2 7.5 Tf (CERTIFICATION TIMESTAMP:) Tj /F1 7.5 Tf ( 11/12/2026 at 23:40:13 UTC | ) Tj /F2 7.5 Tf (CONSOLIDATED VOLUME:) Tj /F1 7.5 Tf ( 43,135 lines) Tj  T* .542388 Tw /F2 7.5 Tf (ACQUIRING ENTITY \(B2B LICENSEE\):) Tj /F1 7.5 Tf ( ) Tj /F2 7.5 Tf ([A PREENCHER \227 NOME / RAZAO SOCIAL DO LICENCIADO]) Tj /F1 7.5 Tf ( | ) Tj /F2 7.5 Tf (JURISDICTION:) Tj /F1 7.5 Tf ( MC \(Monaco\) \(Thierry) Tj T* 0 Tw (Technology Concept Global \(TCC Global\) \227 Holder/Responsible: Genilson Rodrigues \(Brand/Alias: Thierry\)\)) Tj T* ET
+BT 1 0 0 1 0 60 Tm 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (MASTER CRYPTOGRAPHIC TOKEN:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (5E0614EA9B427C6C59A4B80988D932A9732226ED04305B9408EF77B38DFCD822) Tj /F1 7.5 Tf .117647 .117647 .117647 rg  T* /F2 7.5 Tf (CHANCELA APEX GLOBAL:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (E2DAF36F41A82A85) Tj /F1 7.5 Tf .117647 .117647 .117647 rg  T* /F2 7.5 Tf (TIMESTAMP DE CERTIFICA\307\303O:) Tj /F1 7.5 Tf ( 13/12/2026 \340s 16:02:11 UTC | ) Tj /F2 7.5 Tf (VOLUME CONSOLIDADO:) Tj /F1 7.5 Tf ( 43,135 linhas) Tj  T* .002068 Tw /F2 7.5 Tf (ENTIDADE ADQUIRENTE \(LICENCIADA B2B\):) Tj /F1 7.5 Tf ( ) Tj /F2 7.5 Tf (CLIENTE UHNW) Tj /F1 7.5 Tf ( | ) Tj /F2 7.5 Tf (JURISDI\307\303O:) Tj /F1 7.5 Tf ( MC \(M\364naco\) \(Thierry Technology Concept Global \(TCC Global\) \227) Tj T* 0 Tw (Titular/Respons\341vel: Genilson Rodrigues \(Marca/Alias: Thi\352rry\)\)) Tj T* ET
 Q
 Q
 q
@@ -328,85 +330,86 @@ q
 1 0 0 1 46 681.8898 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (STRATEGIC FOUNDATION, SCOPE AND GOVERNANCE) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (FUNDAMENTA\307\303O ESTRAT\311GICA, ESCOPO E GOVERNAN\307A) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 649.8898 cm
+1 0 0 1 46 636.3898 cm
 q
-BT 1 0 0 1 0 19.5 Tm .557537 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (WHEREAS) Tj /F1 7.5 Tf ( the proprietary Thierry Technology Concept Global platform \(held/responsible by Genilson Rodrigues and associated with the brand/alias) Tj T* 0 Tw (Thierry\) operates with a focus on controlled isolation, technical integrity, and governance for institutional and professional operations;) Tj T* ET
+BT 1 0 0 1 0 33 Tm 1.739149 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (CONSIDERANDO) Tj /F1 7.5 Tf ( que a plataforma propriet\341ria Thierry Technology Concept Global \(sob titularidade/responsabilidade de Genilson Rodrigues e) Tj T* 0 Tw .123088 Tw (atua\347\343o associada ao nome/alias Thi\352rry\) opera com foco em isolamento controlado, integridade t\351cnica e governan\347a para opera\347\365es institucionais e) Tj T* 0 Tw (profissionais;) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 614.3898 cm
+1 0 0 1 46 600.8898 cm
 q
-BT 1 0 0 1 0 19.5 Tm .479256 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (WHEREAS) Tj /F1 7.5 Tf ( facial analysis, visagism, trichology, and potential interoperability modules must operate with clear scope boundaries, separation between) Tj T* 0 Tw (B2B licensing and end-user consent, prior consent, and ephemeral discard where applicable;) Tj T* ET
+BT 1 0 0 1 0 19.5 Tm .573711 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (CONSIDERANDO) Tj /F1 7.5 Tf ( que os m\363dulos de an\341lise facial, visagismo, tricologia e eventual interoperabilidade devem operar com transpar\352ncia de escopo,) Tj T* 0 Tw (separa\347\343o entre licen\347a B2B e consentimento do usu\341rio final, consentimento pr\351vio e descarte ef\352mero quando aplic\341vel;) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 590.3898 cm
-q
-BT 1 0 0 1 0 3 Tm 12 TL /F2 9 Tf .015686 .415686 .219608 rg (CLAUSE 5 \227 GLOBAL CAP OF 10 SLOTS, 1 NODE PER SLOT, GRACE PERIOD & 100 KM LOCK) Tj T* ET
-Q
-Q
-q
-1 0 0 1 46 544.8898 cm
-q
-BT 1 0 0 1 0 33 Tm .066004 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PARAGRAPH 5.1 \(GLOBAL CAP OF 10 SLOTS, ANNUAL TERM & 15-DAY GRACE PERIOD\):) Tj /F1 7.5 Tf ( This license is governed by a strict ceiling of ) Tj /F2 7.5 Tf (only 10) Tj T* 0 Tw .28479 Tw (\(ten\) active slots/licenses globally) Tj /F1 7.5 Tf (, with a ) Tj /F2 7.5 Tf (12-month) Tj /F1 7.5 Tf ( term renewable upon compliance verification, and a ) Tj /F2 7.5 Tf (15-day) Tj /F1 7.5 Tf ( grace period past due date with no) Tj T* 0 Tw (automatic late fee.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 46 495.8898 cm
-q
-BT 1 0 0 1 0 33 Tm 1.865578 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PARAGRAPH 5.2 \(PROJECTION CURVE, MARKET PLACE PRICING & ANALYTICAL READINGS\):) Tj /F1 7.5 Tf ( The engine performs ongoing analytical) Tj T* 0 Tw 1.190588 Tw (modeling and 12-month projections. Single-slot pricing follows the market place/GDP adjustment \(EUR or USD\); the 10-slot base sum, innovation) Tj T* 0 Tw (valuation, and weighted consolidated reading are analytical references and do not represent single-license price or closed cash.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 46 446.8898 cm
-q
-BT 1 0 0 1 0 33 Tm .763655 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PARAGRAPH 5.3 \(STRICT GRANT OF 1 NODE PER SLOT AND EQUAL FULL PRICE\):) Tj /F1 7.5 Tf ( Each acquired slot grants ) Tj /F2 7.5 Tf (strictly 01 \(one\) operational) Tj T* 0 Tw .856439 Tw (node) Tj /F1 7.5 Tf ( within the authorized area. Activating the node does not deduct an extra slot from the 10 global slots. Any additional node requires acquiring) Tj T* 0 Tw (another available slot within the 10-slot global cap at the market place/GDP-adjusted unit price, with no volume discount.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 46 357.3898 cm
-q
-BT 1 0 0 1 0 73.5 Tm 1.78911 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PARAGRAPH 5.4 \(MANDATORY 100 KM LOCK AND EXPRESS AUTHORIZATION\):) Tj /F1 7.5 Tf ( Within the ) Tj /F2 7.5 Tf (100 km) Tj /F1 7.5 Tf ( radius bound to the node, only the) Tj T* 0 Tw 1.954338 Tw (designated holder/licensee may operate. Any other operation within that same 100 km radius requires ) Tj /F2 7.5 Tf (prior express authorization from the) Tj T* 0 Tw (holder/licensor) Tj /F1 7.5 Tf (, with no automatic punitive fine.) Tj  T*  T* .100709 Tw (Once activated within the area, the 100 km perimeter is ) Tj /F2 7.5 Tf (sealed under the contract terms) Tj /F1 7.5 Tf (, and opening another competing node there without express) Tj T* 0 Tw (authorization is prohibited \227 ) Tj /F2 7.5 Tf (even if a higher offer is made \(such as BRL 5 million or equivalent\)) Tj /F1 7.5 Tf (.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 46 333.3898 cm
+1 0 0 1 46 576.8898 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CLAUSE 6 \227 TECHNICAL ANNEX A: TECHNOLOGICAL PILLARS AND MODULE AUDIT) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 5 \227 ESCASSEZ MUNDIAL DE 10 VAGAS, 1 N\323 POR VAGA, TOLER\302NCIA E BLOQUEIO DE 100 KM) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 314.8898 cm
+1 0 0 1 46 517.8898 cm
+q
+BT 1 0 0 1 0 46.5 Tm .153922 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PAR\301GRAFO 5.1 \(ESCASSEZ MUNDIAL DE 10 VAGAS, VIG\312NCIA ANUAL & TOLER\302NCIA DE 15 DIAS\):) Tj /F1 7.5 Tf ( O presente licenciamento rege-se pelo) Tj T* 0 Tw .125861 Tw (princ\355pio de que o ecossistema restringe-se a um teto m\341ximo de ) Tj /F2 7.5 Tf (apenas 10 \(dez\) vagas/licen\347as globais) Tj /F1 7.5 Tf (, com vig\352ncia contratual estipulada em ) Tj /F2 7.5 Tf (12) Tj T* 0 Tw -0.072353 Tw (\(doze\) meses) Tj /F1 7.5 Tf ( renov\341veis mediante verifica\347\343o de conformidade, e prazo de toler\342ncia de ) Tj /F2 7.5 Tf (15 \(quinze\) dias) Tj /F1 7.5 Tf ( ap\363s o vencimento, sem cobran\347a de multa) Tj T* 0 Tw (autom\341tica.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 46 468.8898 cm
+q
+BT 1 0 0 1 0 33 Tm 1.437976 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PAR\301GRAFO 5.2 \(CURVA DE PROJE\307\303O, PRE\307O NA PRA\307A E LEITURAS ANAL\315TICAS\):) Tj /F1 7.5 Tf ( O motor realiza an\341lises cont\355nuas e proje\347\365es) Tj T* 0 Tw .291572 Tw (t\351cnicas para o ciclo de 12 meses. O pre\347o de 1 licen\347a/vaga segue o ajuste por pra\347a e PIB \(EUR ou USD\); a soma base das 10 vagas, o valuation) Tj T* 0 Tw (por inova\347\343o e o consolidado ponderado s\343o refer\352ncias anal\355ticas e n\343o se confundem com o pre\347o de uma licen\347a \372nica nem com caixa fechado.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 46 419.8898 cm
+q
+BT 1 0 0 1 0 33 Tm .116405 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PAR\301GRAFO 5.3 \(CONCESS\303O ESTRITA DE 1 N\323 POR VAGA E MESMO VALOR INTEGRAL\):) Tj /F1 7.5 Tf ( Cada vaga adquirida d\341 direito a ) Tj /F2 7.5 Tf (estritamente 01) Tj T* 0 Tw .109191 Tw (\(um\) n\363 operacional) Tj /F1 7.5 Tf ( dentro da \341rea autorizada. Ativar o n\363 n\343o desconta vaga extra das 10 vagas globais. Caso o licenciado deseje um n\363 adicional,) Tj T* 0 Tw (dever\341 adquirir uma nova vaga dispon\355vel dentro do limite global de 10, mantendo o valor unit\341rio ajustado pela pra\347a/PIB, sem desconto por volume.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 46 330.3898 cm
+q
+BT 1 0 0 1 0 73.5 Tm .65678 Tw 13.5 TL /F2 7.5 Tf .117647 .117647 .117647 rg (PAR\301GRAFO 5.4 \(BLOQUEIO OBRIGAT\323RIO DE 100 KM E AUTORIZA\307\303O EXPRESSA\):) Tj /F1 7.5 Tf ( Dentro da \341rea de ) Tj /F2 7.5 Tf (100 km) Tj /F1 7.5 Tf ( vinculada ao n\363, s\363 pode) Tj T* 0 Tw 2.003847 Tw (operar o respectivo licenciado titular. Qualquer outra opera\347\343o dentro desse mesmo raio de 100 km exige ) Tj /F2 7.5 Tf (autoriza\347\343o expressa pr\351via do) Tj T* 0 Tw (titular/licenciante) Tj /F1 7.5 Tf (, sem imposi\347\343o de multa punitiva autom\341tica.) Tj  T*  T* .487924 Tw (Ap\363s a ativa\347\343o do n\363 na \341rea, o per\355metro de 100 km fica ) Tj /F2 7.5 Tf (selado conforme a regra contratual) Tj /F1 7.5 Tf (, sendo vedada a abertura de novo n\363 concorrente) Tj T* 0 Tw (sem autoriza\347\343o expressa \227 ) Tj /F2 7.5 Tf (mesmo que haja oferta de valor superior \(como R$ 5 milh\365es ou equivalente\)) Tj /F1 7.5 Tf (.) Tj T* ET
+Q
+Q
+q
+1 0 0 1 46 306.3898 cm
+q
+.015686 .415686 .219608 rg
+BT 1 0 0 1 0 3 Tm /F2 9 Tf 12 TL (CL\301USULA 6 \227 ANEXO T\311CNICO A: PILARES TECNOL\323GICOS E AUDITORIA DE M\323DULOS) Tj T* ET
+Q
+Q
+q
+1 0 0 1 46 287.8898 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 6 Tm /F2 7.5 Tf 13.5 TL (Key Technological Pillars:) Tj T* ET
+BT 1 0 0 1 0 6 Tm /F2 7.5 Tf 13.5 TL (Pilares Tecnol\363gicos de Destaque:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 293.8898 cm
+1 0 0 1 46 266.8898 cm
 q
-BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (Facial Analysis, Visagism & Trichology:) Tj /F1 7.5 Tf ( Metric evaluation of facial structure, aesthetics, and hair/dermal parameters.) Tj T* ET
+BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (An\341lise Facial, Visagismo e Tricologia:) Tj /F1 7.5 Tf ( Avalia\347\343o m\351trica da estrutura facial, est\351tica e par\342metros capilares/d\351rmicos.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 276.8898 cm
+1 0 0 1 46 249.8898 cm
 q
-BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (Ephemeral Handling & Controlled Purge:) Tj /F1 7.5 Tf ( Immediate discard of raw captures when configured, per retention policy.) Tj T* ET
+BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (Tratamento Ef\352mero e Descarte Controlado:) Tj /F1 7.5 Tf ( Descarte imediato de capturas brutas quando configurado, conforme a pol\355tica de reten\347\343o.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 259.8898 cm
+1 0 0 1 46 232.8898 cm
 q
-BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (Climatic & Environmental Factor:) Tj /F1 7.5 Tf ( Auxiliary environmental parameters for analytical calibration.) Tj T* ET
+BT 1 0 0 1 16 5 Tm 12.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (\177 ) Tj /F4 7.5 Tf (Fator Clim\341tico e Ambiental:) Tj /F1 7.5 Tf ( Par\342metros ambientais auxiliares para calibra\347\343o anal\355tica.) Tj T* ET
 Q
 Q
 q
-1 0 0 1 46 249.3898 cm
+1 0 0 1 46 222.3898 cm
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 648.2551 cm
@@ -416,7 +419,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -426,7 +429,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -436,7 +439,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -444,8 +447,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 2 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 2 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -467,7 +470,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -526,7 +529,7 @@ endobj
 endobj
 17 0 obj
 <<
-/Length 20529
+/Length 20669
 >>
 stream
 q
@@ -534,7 +537,7 @@ q
 q
 1 0 0 1 46 775.8898 cm
 q
-BT 1 0 0 1 0 4 Tm 12 TL /F2 8 Tf .015686 .415686 .219608 rg (COMPONENT INVENTORY \(CORE & SECURITY\)) Tj T* ET
+BT 1 0 0 1 0 4 Tm 12 TL /F2 8 Tf .015686 .415686 .219608 rg (INVENT\301RIO DOS COMPONENTES \(CORE & SECURITY\)) Tj T* ET
 Q
 Q
 q
@@ -616,21 +619,21 @@ q
 1 0 0 1 6 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (Ecosystem Module) Tj T* ET
+BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (M\363dulo do Ecossistema) Tj T* ET
 Q
 Q
 q
 1 0 0 1 176 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (Lines) Tj T* ET
+BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (Linhas) Tj T* ET
 Q
 Q
 q
 1 0 0 1 221 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (SHA-256 Hash) Tj T* ET
+BT 1 0 0 1 0 3.5 Tm /F2 7.5 Tf 11 TL (Hash SHA-256) Tj T* ET
 Q
 Q
 q
@@ -666,7 +669,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -694,7 +697,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -722,7 +725,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -750,7 +753,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -778,7 +781,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -806,7 +809,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -834,7 +837,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -862,7 +865,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -890,7 +893,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -918,7 +921,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -946,7 +949,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -974,7 +977,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1002,7 +1005,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1030,7 +1033,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1058,7 +1061,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1086,7 +1089,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1114,7 +1117,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1142,7 +1145,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1170,7 +1173,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1198,7 +1201,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1226,7 +1229,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1254,7 +1257,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1282,7 +1285,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1310,7 +1313,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1338,7 +1341,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1366,7 +1369,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1394,7 +1397,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1422,7 +1425,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1450,7 +1453,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1478,7 +1481,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1506,7 +1509,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1534,7 +1537,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1562,7 +1565,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1590,7 +1593,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1653,7 +1656,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -1663,7 +1666,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -1673,7 +1676,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -1681,8 +1684,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 3 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 3 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -1704,7 +1707,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -1763,7 +1766,7 @@ endobj
 endobj
 21 0 obj
 <<
-/Length 20844
+/Length 20975
 >>
 stream
 q
@@ -1870,7 +1873,7 @@ q
 1 0 0 1 341 704.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1898,7 +1901,7 @@ q
 1 0 0 1 341 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1926,7 +1929,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1954,7 +1957,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -1982,7 +1985,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2010,7 +2013,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2038,7 +2041,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2066,7 +2069,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2094,7 +2097,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2122,7 +2125,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2150,7 +2153,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2178,7 +2181,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2206,7 +2209,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2234,7 +2237,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2262,7 +2265,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2290,7 +2293,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2318,7 +2321,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 SEC) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 SEC) Tj T* ET
 Q
 Q
 q
@@ -2346,7 +2349,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2374,14 +2377,14 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
 1 0 0 1 6 324.5 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 4 Tm /F1 7 Tf 11 TL ([CORE] analisador_MIBO_inovacao.py) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F1 7 Tf 11 TL ([CORE] analisador_MIBO_inova\347\343o.py) Tj T* ET
 Q
 Q
 q
@@ -2402,7 +2405,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2430,7 +2433,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2458,7 +2461,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2486,7 +2489,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2514,7 +2517,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2542,7 +2545,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2570,7 +2573,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2598,7 +2601,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2626,7 +2629,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2654,7 +2657,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2682,7 +2685,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2710,7 +2713,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2738,7 +2741,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2766,7 +2769,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2794,7 +2797,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2822,7 +2825,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2850,7 +2853,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -2911,7 +2914,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -2921,7 +2924,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -2931,7 +2934,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -2939,8 +2942,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 4 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 4 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -2962,7 +2965,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -3021,7 +3024,7 @@ endobj
 endobj
 25 0 obj
 <<
-/Length 21011
+/Length 21136
 >>
 stream
 q
@@ -3128,7 +3131,7 @@ q
 1 0 0 1 341 704.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3156,7 +3159,7 @@ q
 1 0 0 1 341 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3184,7 +3187,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3212,7 +3215,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3240,7 +3243,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3268,7 +3271,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3296,7 +3299,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3324,7 +3327,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3352,7 +3355,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3380,7 +3383,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3408,7 +3411,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3436,7 +3439,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3464,7 +3467,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3492,7 +3495,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3520,7 +3523,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3548,7 +3551,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3576,7 +3579,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3604,7 +3607,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3632,7 +3635,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3660,7 +3663,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3688,7 +3691,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3716,7 +3719,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3744,7 +3747,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3772,7 +3775,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3800,7 +3803,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3828,7 +3831,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3856,7 +3859,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3884,7 +3887,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3912,7 +3915,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3940,7 +3943,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3968,7 +3971,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -3996,7 +3999,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4024,7 +4027,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4052,7 +4055,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4080,7 +4083,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4108,7 +4111,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4169,7 +4172,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -4179,7 +4182,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -4189,7 +4192,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -4197,8 +4200,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 5 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 5 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -4220,7 +4223,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -4279,7 +4282,7 @@ endobj
 endobj
 29 0 obj
 <<
-/Length 20926
+/Length 21051
 >>
 stream
 q
@@ -4386,7 +4389,7 @@ q
 1 0 0 1 341 704.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4414,7 +4417,7 @@ q
 1 0 0 1 341 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4442,7 +4445,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4470,7 +4473,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4498,7 +4501,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4526,7 +4529,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4554,7 +4557,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4582,7 +4585,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4610,7 +4613,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4638,7 +4641,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4666,7 +4669,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4694,7 +4697,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4722,7 +4725,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4750,7 +4753,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4778,7 +4781,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4806,7 +4809,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4834,7 +4837,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4862,7 +4865,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4890,7 +4893,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4918,7 +4921,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4946,7 +4949,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -4974,7 +4977,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5002,7 +5005,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5030,7 +5033,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5058,7 +5061,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5079,14 +5082,14 @@ q
 1 0 0 1 221 204.5 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 4 Tm /F3 7 Tf 11 TL (7A853D87AE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F3 7 Tf 11 TL (DA1DDC809F) Tj T* ET
 Q
 Q
 q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5114,7 +5117,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5142,7 +5145,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5170,7 +5173,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5198,7 +5201,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5226,7 +5229,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5254,7 +5257,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5282,7 +5285,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5310,7 +5313,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5338,7 +5341,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5366,7 +5369,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5427,7 +5430,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -5437,7 +5440,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -5447,7 +5450,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -5455,8 +5458,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 6 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 6 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -5478,7 +5481,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -5537,7 +5540,7 @@ endobj
 endobj
 33 0 obj
 <<
-/Length 21024
+/Length 21149
 >>
 stream
 q
@@ -5644,7 +5647,7 @@ q
 1 0 0 1 341 704.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5672,7 +5675,7 @@ q
 1 0 0 1 341 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5700,7 +5703,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5728,7 +5731,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5756,7 +5759,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5784,7 +5787,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5812,7 +5815,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5840,7 +5843,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5868,7 +5871,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5896,7 +5899,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5924,7 +5927,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5952,7 +5955,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -5980,7 +5983,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6008,7 +6011,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6036,7 +6039,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6064,7 +6067,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6092,7 +6095,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6120,7 +6123,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6148,7 +6151,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6176,7 +6179,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6204,7 +6207,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6232,7 +6235,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6260,7 +6263,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6288,7 +6291,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6316,7 +6319,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6344,7 +6347,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6372,7 +6375,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6400,7 +6403,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6428,7 +6431,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6456,7 +6459,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6484,7 +6487,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6512,7 +6515,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6540,7 +6543,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6568,7 +6571,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6596,7 +6599,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6624,7 +6627,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6685,7 +6688,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -6695,7 +6698,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -6705,7 +6708,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -6713,8 +6716,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 7 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 7 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -6736,7 +6739,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -6795,7 +6798,7 @@ endobj
 endobj
 37 0 obj
 <<
-/Length 20983
+/Length 21108
 >>
 stream
 q
@@ -6902,7 +6905,7 @@ q
 1 0 0 1 341 704.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6930,7 +6933,7 @@ q
 1 0 0 1 341 684.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6958,7 +6961,7 @@ q
 1 0 0 1 341 664.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -6986,7 +6989,7 @@ q
 1 0 0 1 341 644.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7007,14 +7010,14 @@ q
 1 0 0 1 221 624.5 cm
 q
 .117647 .117647 .117647 rg
-BT 1 0 0 1 0 4 Tm /F3 7 Tf 11 TL (3C6923DF26) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F3 7 Tf 11 TL (4F1DFDBA2B) Tj T* ET
 Q
 Q
 q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7042,7 +7045,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7070,7 +7073,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7098,7 +7101,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7126,7 +7129,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7154,7 +7157,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7182,7 +7185,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7210,7 +7213,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7238,7 +7241,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7266,7 +7269,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7294,7 +7297,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7322,7 +7325,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7350,7 +7353,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7378,7 +7381,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7406,7 +7409,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7434,7 +7437,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7462,7 +7465,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7490,7 +7493,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7518,7 +7521,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7546,7 +7549,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7574,7 +7577,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7602,7 +7605,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7630,7 +7633,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7658,7 +7661,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7686,7 +7689,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7714,7 +7717,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7742,7 +7745,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7770,7 +7773,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7798,7 +7801,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7826,7 +7829,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7854,7 +7857,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7882,7 +7885,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -7943,7 +7946,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -7953,7 +7956,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -7963,7 +7966,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -7971,8 +7974,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 8 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 8 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -7994,7 +7997,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -8053,7 +8056,7 @@ endobj
 endobj
 41 0 obj
 <<
-/Length 18897
+/Length 19014
 >>
 stream
 q
@@ -8152,7 +8155,7 @@ q
 1 0 0 1 341 624.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8180,7 +8183,7 @@ q
 1 0 0 1 341 604.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8208,7 +8211,7 @@ q
 1 0 0 1 341 584.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8236,7 +8239,7 @@ q
 1 0 0 1 341 564.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8264,7 +8267,7 @@ q
 1 0 0 1 341 544.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8292,7 +8295,7 @@ q
 1 0 0 1 341 524.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8320,7 +8323,7 @@ q
 1 0 0 1 341 504.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8348,7 +8351,7 @@ q
 1 0 0 1 341 484.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8376,7 +8379,7 @@ q
 1 0 0 1 341 464.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8404,7 +8407,7 @@ q
 1 0 0 1 341 444.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8432,7 +8435,7 @@ q
 1 0 0 1 341 424.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8460,7 +8463,7 @@ q
 1 0 0 1 341 404.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8488,7 +8491,7 @@ q
 1 0 0 1 341 384.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8516,7 +8519,7 @@ q
 1 0 0 1 341 364.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8544,7 +8547,7 @@ q
 1 0 0 1 341 344.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8572,7 +8575,7 @@ q
 1 0 0 1 341 324.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8600,7 +8603,7 @@ q
 1 0 0 1 341 304.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8628,7 +8631,7 @@ q
 1 0 0 1 341 284.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8656,7 +8659,7 @@ q
 1 0 0 1 341 264.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8684,7 +8687,7 @@ q
 1 0 0 1 341 244.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8712,7 +8715,7 @@ q
 1 0 0 1 341 224.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8740,7 +8743,7 @@ q
 1 0 0 1 341 204.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8768,7 +8771,7 @@ q
 1 0 0 1 341 184.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8796,7 +8799,7 @@ q
 1 0 0 1 341 164.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8824,7 +8827,7 @@ q
 1 0 0 1 341 144.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8852,7 +8855,7 @@ q
 1 0 0 1 341 124.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8880,7 +8883,7 @@ q
 1 0 0 1 341 104.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8908,7 +8911,7 @@ q
 1 0 0 1 341 84.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8936,7 +8939,7 @@ q
 1 0 0 1 341 64.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8964,7 +8967,7 @@ q
 1 0 0 1 341 44.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -8992,7 +8995,7 @@ q
 1 0 0 1 341 24.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -9020,7 +9023,7 @@ q
 1 0 0 1 341 4.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFIED \177 CORE) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 7 Tf 11 TL (VERIFICADO \177 CORE) Tj T* ET
 Q
 Q
 q
@@ -9080,7 +9083,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -9090,7 +9093,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -9100,7 +9103,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -9108,8 +9111,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 436.7681 24 Tm (Page 9 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 433.4381 24 Tm (Folha 9 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -9131,7 +9134,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -9183,10 +9186,10 @@ endobj
 45 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ]
-/Length 3971
+/Length 4106
 >>
 stream
-Gb"/)?$G9t&q-BZ;%J#ZSfB:S6=2!612(KE0G&d_R9f96//lloOGG1KEIRlCl4tLY9ThEmIEM?/J0f>^Fk*Tu[p!:'NZUXf)m>&MVf_IF+N(#>S.&&sBKDeoqX1h:7fB.EOR(VhkB/nG^^X!sCr^TfZg(?8kW$.D`SqnM1Nj/5BtD1B-?\D)-I7(j*Vd+-J6]ZA9p\'?KA1ooJuRZ!V`spo*ehF1Il-d&2"j9YGCjf)Su/,oqE:>@1O^7>l/^KCe$KThe0_;M&'U)1h=W<W/`RG?::=SHVJA88NaE,ZoC"CSs(n=TO$9=]4MBQ*0k86\CnB=dg;\#BmuJi>^1CX:O68[?Vpdqp+kQHs3=*-I>F&n$`F*1@*H%4Y@V.t3]UtHh;JiEZc_?ZD;%]ou-&Pc6C?f`L^;$'^Q'fs45#:/@-;;u7:@LDUPFe29bP<i9di70#(rL;5$UK+4q:lg&B?GcKeM8e@hdO\NM+(GP6$Ht.k2kFrPKr[sZ7h4js)4OL@1WjZf0Q?uD`G<7k^l/$?iGj.UM_/Ff,N,1ho/NB^Gl#8X*-Mam&YNDZs%H^_!>=%Z`,?RoGnC89$gQM`Ic+(8FkG*O#V(<&O?@Cc`1PJGD>FH@A!:gVZSF\T4(J#>eU8C@eu0si^C-nZJGd82c9*6<&@A'PRHboMF(kD'>@fG`q1F3X8I&@=`<>oS$#'bg_@^f]FiqRGOLg/p6LfB\^&e??8:?W/([WQH]14.rL(_VUp)7Tdf+"M%hd"^<i<;8bV41_Z#*Qd3jrH7SPs4sT7?s("[jjJ`EY)J"FZ6WNAuoQ2h;(*%m4fZCq4_ee`g2)Bd!V`7&/L.O.;O#kUdKVXf]LjbA]`*5H&G.%*rYP[\:8*d2;h8^Rnl@/\Jsfa'E[kmE6OM$:96?H0RuGZTSgGBjTOP3u3mq`ZKE4^H'eC6Sl:7`f7mZHK2i],Hjf5MKuTpB\`.O2k5L>cMiQ@E5UDe38DSmGn(8?iQnW'5<frX9V1BA0Km0^G],/)]UD':Ro/qeok-)j\l6\^('Waai$J_,Eiu,4#6!L\Xo:LNn-'L7YPQ-Z#l-N9?2$#L4RR><aKF""p>5X1R<"=nhUne3.3t^,TdYrm@MWs@4XS^B.M4<i#`"Y=CdpusM)5re[D@Q>Ofq2N4]/IU7JXhM4)MIUYd7bsJU=\MR`^;<<MrHfA7N/X6i<J1LfIbDTsRQ_=[M=#hT4.fl6gdST2@N^;3>As\LVJ!gLP"dq4&Ms'SS1TFMF5rD+][8Wg85>T#>J.*:rgU69D_fa8A0g3"un-:f*6*:o8s%dC@8aaaM%\3O81HM"B.X8Ym&95rbnO`.!:RTtG6JBJ81Bq.qE".4NpREWn0Zm=Me"8?G5q(p<RU?3o+TYn@3_fh9I)[?2M&N>gM,'Fa9tLcb;tMs-;_BO,H^JWQY8ApFRS<"]$`USsCfXMcZH.%3NI92*9"E@QF5=Um\N<8b;RXi44TSTFL,,ZQ.@Xt5!qa!F=p7?g9&o1_jO;43Y#MK=U6XD1<lcGWtj]&".eS>5[5.BCq37\O`BB/odM,Mmt03f;nm_eCeAJD>%QEt(Y"+ImnDN91Y+_6;59h:nE,3'G[4K&[m?Gb3i37q"eAgpR]>*d:$F-dhLCo(77!!ke9KkUNblGnDV>G'5hE50q\7J)oCQjme)/Q]_STlR7+s'7bJ;."iT1_b9bB)MOqMkM><i70]L?[X1`UrV1E7WDW.b`+Tl-+Ma0j??1dL3AQh=nR?`i#7@%#F#NH7!#K&1FccY_TigJHojY4j8?sf4NT#Jd>N,h]kf^jQ\f.:%%K0]oBLrnDL&DoMh9jJld-!J<D)BIT.!o/\*N=FTkI*O_,CMO_KZ&03<*!Hs>iO,/Q!hNJP+Ld[QPJIg,$TB=>:qYO>MM:n;io!Cc0mqH+;<s,"$A=P4Fm4hh0\snI6L$QQ#[,>OM07Loj4rbAiW;lp5=d#FVnXA_@&'?'?*UP"g-S5jOugWD+Dk]S1o'66l,<8%e(hII!AeM#Qm\&@;1hY-EU+j.91dVQ()fR0<tj=M`p-@>pJ"#HrCV)_kCKdJ^jD+[g&"hJFq<-fUqg4[Am,4@aR%%Iutkb$AMGiJWi:k-[=i#"1>7CRJO6tC:@Q&;VSHuf@`H(*>K=e:ZX?(;p+Q%;*5h[''__2UUJ$(;8ikH+&Pt%8<L3g`s<F+>&nWX32Z=nK63_3l=!\"R+Ioq\>:m,!%,srd*]DP=rsujTa*?M6C=Ta;,XPU'pE15=])..Op"ED\OL'R5TNIr4E!PuX8k9Eanm@&Cb-B*BYZfdlZd^f$lQ-/"11^iPY:GOE=G:M<nP$/Lm""/%f7dfnXj;jn]:W/Lu1*^!FtPi)W",.QE.7i1cu;%s%<bMkj=K,3e$hm1_i-V#,=hJ^A^X;ql*#Nr=N]rm!"9sHs;9(M)GA/L"_;aAHJ+8e%b5[^k8PD2D++"C5FR#CF*.L[-<@bdeko?&sR.XU^KQREcaD0q.O+&cMV'*]agq<mc8tDE'5+uY!17RM0?B:cFOP<rUAfmi82.3U9cfmTSnmA+?_u(`B&#db%/=L#8\d$-0!(k&nOr:`1lH<m"VC,Y%cW'!Y7j?/Wt,X";OM@bgUt0Uo7(?>ogSDRl/g4>#XNR(o?KJnlUIN*!6A%DNX$QKE8.E)XphJ7C#qsaO\>W"LuOp4(B:.e)lUT,"enIglQlj\V@4jVW%WPnm&RJ;9I%G<J<ttZiDr*$ga0kG*e1g`2Nj%L\d=YNebu5XRh,,ak^+16/k7t^<d!&LR/$$.N]5(QVWn^B+cI@OqHG86LAS&BSbY_-Y'Jq4*K=i7oo^(?eL,ZSeE!*_lOFiQ*1d.>>KT12LWMj:%i5`>HTF5Z\Ks0%epP,BaG'l4W:npTW$>Q]t@r#(7S89_]arR]J\=i;-lFX'o(=hN@L$NWfPPDf.oFYDbE2k1;eYo$6bXg>i9.1%7XVWMB@#Fqg=iO)[8fQCa<d(F8'5XrLThb/89&\maWk8bGU[MJ<OM`\s`(uISjfe2`OpfHB]IqkZeAU[G-uS.)^X<TUfO7c=MQ9riQc'#H/BT>[oEH2I2D/mZ$OSA?J+pG$Au>Q!Ja5"j)Yt.l;)(<`K/Z(MZ41l_^o6WBEUV>OU2b9,X74o45*T<:_G[I3,k@1Y!iC/_S;6BE+)0,-+#@mGn8e?%]W?PZ?NmcjD1*@E)"1i2C$`<UhLi*3/WNp/jZ:ZW9-j?bO3P3=3A'-E(^`<,MA*dQ'1Q+]OG;3"8m:Gca5ITrL,]iI3:TgGB63-)F#lAMF'/#k2P7W])>im?&0!h^G:.fK2T3%&)sA';5.,ApnKD?-,53<jL98fc!atX&!MtCgSD-p_0LI1*#&5^3r<>LgLHAQ?+CJg%hM0BBUHE`9JNr9DDiYR9B*Bbb.q&pJa']"g^On\4'V[jq6?iZ&FhIJn)K[a!E%TB%askh54Sd4\1-;IZ[X%fetu>\JeK+iW\p<k/EZI,H]NW8'#!`%I?E*g;4W8ZAMe#/(<KY9n=kXPsgi5H5VK`OftR1jVH"`4h%`d&pB@o"i:6GLJ:2TS0QWR%=AY"Gq^Wa=WS<X+=PRB?pm6`#Tn')*i6f6i)i`HH/QV<OWK%6:H'&DDB,2/nk$?Bi.HX92O$.*>^tMb0fq"FPO"?@GoAMm_*_"?,SuAX;!PD9eU(ei:TR[XGI6b,j$mXO)_R#]8KK82g%;itKTJs%l0G$@90dtc(f+pQf[uTs`b6ouH6-A`Nig_6arQ_uF&st>O2=*UndVH\oEV!8r<]jm?DN!>;j_TC1s1]'Mfmt3^Z7Q$e?t<JFoM*k[s66_[.+=prS)['n(%FgULp2p]s?4TJ*?\US9*\4RHCNY?5EArRpQraoueQW`ik(7qnXMSI+``+O+Uf)]D=(_p8:^OIIA7=<'A5N9>.55C[om+B6.@gdI)8!G4dTA(.79-a%%(2<IKs].bfZulQ,bYhYe8GAti<~>
+Gb"/)968h.)VsRXo\qLE'UJEXQs%NRgR?!p#jaWO`MP6@6lCOm8N<^IqKoqo!><C_P&]o)ic7:^5JHkP?crZ&nRKZ?P8.S/1Nn%\0Z.G--YD#"c"9<YcJJNmcDX7e0(V1qoDP8A)0hh=L?&+_e*Qq[1jZ=mZXW_?Wu:dD/2g^@EKg(Vg*WrWkmusCDVS%VLB7#!gb_0;(X@Uu0GmU=+Cl#!E#c3G9nF2a9g"@(+:`=anL03jn(I%PS,G_fre@&"PWEk+]d[NRKX7&s_ZtA$Vsa@=8\(]9VTp1!d7hl+f``u8_4H+mEqH[WURrO$omGT\R96_,)@in9gQo*Og&Locme<euIsp/%3h?#3oY,eD:s8Sc*nd"RNIJp$g@HA6`QEr-rIbu.b;NFr.WQ<,b:9X&8Xci.p8V=krG=t/bDf'@V_m@o`5AdDZS=(2T!;\881VF48&FJ1<UA'hMgl;[0KdsA[uNY57C)Xh28gB0M-+9Z7?63)]L]faf6QQ%]UHT"CD?f<D/rO)r\+[LZ]O##NrJq@IP,^!7briA3O]ul1hM?ank@,TOOjlVJu[a?ITC=[D:D%Rhhb6qCi4LSOW]Cr"t@Tfc;^mth);=DFNt4<N/AhBFjISAIN(pS$5oM,?*_(I/El\o,='m,\iOULqeZa`f<8u]giDd>:FIX/qfr*H=_o`!F#;5AI)[5igXm`SLik$8G(GVb/%</nI,ZPno?R>N2#'\kR,;[!X!N_h=g$pIVJ5`tf<NXj_qUsrc]lk_GbRI*1C-k*#a9_O7f$*Ie)tS""+c!d+E6[n:9WF<fpZWm&J.`JpX9.a];DWQJ\ISL6aWn=aQ!4RbNTqZgXR<3o:2#9qA$ae?^34W_;e=<A6p:\N\3+GIAcmUUujbQ&!8[j[d)O&'8h:n"+PBlWMZhpb)HYngNm@;A&p/.]cpe-%N8.@_ZRC@^cafa>7^)<K=3!$mE%*TKKaTHrH?DNW03Tr[WMGgn:(Sso2SAML,\jH0Z&5k+NAUAU<&^&*!KV+Mh>/O#=KK:n9Ssii.(9afO-h%Xs0<d?Y`?a_U2(;\d^>&m-l0WVnq]SOR/r^ej6.IR>n@Iak2d_aX\bA<\2AE:O03;(EA:"j=:GU=JQ,1:&5%/;B\boA;u1@!pVIM;rjDl'lnQ1Y!aV"C<NrUcUmMK]nY#Gd0r,^faLdce<'3Ch,m1uDRj2.)0KKO!!JILG60J]>(m+CW@1D2OaaIrlo415@Ck0K0/O#n<T:fkYfPku$$E7YcZpil;kt`"3<R_B7DT@te!pQ!o+e9OY+7G$C]5DLn,U51<!_)KZ2VP\%^C851Ale7&>06,P!1&s(f?Y5JZq_P_cg>Z]jIa8/$XKFGZKZqZ/o/;n/VhrkD`r=N<F);`UFT9^!JXmp.V:@VmiqY!8?t;Jo.(bJlVpurjgNdT4M1MJBA(M/PfKLcSsAi"HP\]gPW:G[g^"&lDnT..h8Xfi&7Zn.h$J70V=lUpkAjW6kCYYP3'G4lrL!j<(VfrG1,aDViq-B,u**q^F].9$-E2#nhp49LO9KMYX`",QAHp6\s2"s0b,(o#kFl-?&HetKtp.R2%P7Q=Jr4#dk4(-<F'sO\tW(ti[@2Z*O5spIMhckpAru/2Al2WASI^@?kiT(51<.,ApiW\K[iM2<sen=6q&MKYkj66ZD-mp%rJ.W]/q,(9pR,*/Y8qFi/>nO9f#4eIMn7PJo;W["Q^_&9[QD:Tr=&S04OC:QZGl\KqCf>XjUju->A`m?iuPhH"*du3SDj5A8mMPJ^%$@94DM&]Vo/\4rY`Tj8B7N75HSAiFWKt*:89"'#kM(V?Ff>N/O/bOtdTTrciNJNpl&j=`FoB4!<%Y?GTH*"!KNedO79!9I,kBLlN3ONb;r&885#q$$T9.2aEjm'I6$<kGl_2FHolnh-nWWM3>-fnjcFee1mo%+R.i%q/$&EbGsTg'@#BcR_:R&:j/J47+8W>VQWub1u%UQhiP_GAi&(N-lke_$8o[R$WSn-8DXOeVW4Ct&hJM`7Ibbe!Ln!5-QT+JA3mMX"1?M.6^mHD`H=SJCr4"/;OY.H\/]W/_un(aDTe#Af4?Sl[VI#D-XSdNj=jscf!9ql9#["lZ/FmO#pScP>5FhMBZp."6tlbGb(rNSNk9*E7P'o8UHT-3#\@_.VN^PWk(ffI:>&>YT04cZXEG7Es)C#6^1fQo5_]d,(dcBNG.'O,,'52S8]q<$BU6=?_'(&.=Q+nr'tg&#X,qQtZ5+(h&5NI`!'npf+0h.()nKS*5&O5c(?o7*^;_B#Gb&COZ$(q-^1mFA!L\HG+tjL0:jL?#3/&&NM,`nMLbd;b/WhH!Za><d)oNZ'aXOD3eXcbH'_8J&cp8X?4]3Xt/RD9qQ$%mIVD9=Gb:Oa^F=+?;E(&q`bAn/,W6l+B8phtQ?En1WbS1k\GLW.GB?thp\T.6e0qMs%6?9/,6BMe9oK3qtIS=+%>;^Lm%maQfjdY6(MFt9;(VbjIG=4?%ERZ(+d3\nFn%qB?O%'.K3"OY3aBqBRYL[^BG#'o/fn0pGCVJWrFB:6<4jKOH#Nl+"#+Dl,F;N2RG.T["O!eH.b&et1M>G&be7UbT5nE]DeW/1k^5_-qgS$QUItCCTWOdFgOpP:42Ar\X'hufe/$QDhTJC6u'f.':7(6[^dnS;2AF*\`okJV(:J6]^>p8pha<c+t04cZP2`\`]k(Pk$md<+$p/)lAVj&ODP,1Pege&9'2&>s66aoaH7Q)SC`$o2q+/l+e6FJ-!o/bj&;BR1N7Frh5Fb'cL4Ub'Z/4Wd!K[7^o#n+%o>AUWN;<#5d7>.,TQ%1tN%m;%s.\og1\@Rec82]j,qRtjGU/&lJ4GZ,ldPWBX'>4*L*71q6W@USO(Y^T67I_X6rRd%5-g<4j&S7PLWX/!JcX^819+(AYl;I#,UFKfN,QTK\9(eJ0%R-#/iFj7WegG3HOoo^I%@'nO-5K7n]0r'fU&XUW@gB_)\ia)`/%W&feWBWn/Rl5-^<`)g_m`t4k"+l,o4QY!h`%I;H,L_c^9S5k=WG`(d35\\(<!uD8$d/X*sZUAmK^X.WN&3[Z@"RCR1'X16]iRD9[>!S4M>rQl@r*r3bLC(8W48G3lt?!jX_f0%HS7rg1FolVI0)-SV4oKkWc&SP](gq'6ZW494RS2Y+"B3lk2]q0YqAu@r=lc!2q_5UJ?J=JrVLQm0QA;jJtgVg%Vq92&*i2eeAldBLd%-q7<d!Fs(:ZqV,6e5h.>W5Y[SL'uD^FpJ!G]PWRfgICU>=BT?;kr,QJ/.I\8so<QZ&Km6)`mH=mho.S-9[)Dl7dD`[m=%U!?r3])F@1e'(8S""&Y*l(Fn9>:f)C^U<b64p<[J3>qR)WnI[S$VFoGtjLcM4m$1n4\g"2N8A`utQJ$qL8p5+oPDY>k6Q`FYk59k(uJLBru#AjCPAq&!2b5dZ`S6.Sja9Na7;G_7Hm4r]Wl.j2]Q?hYKm&W\XQITbV:"d7/(>%\`j]e-_$a40nhQ2E20Jp,8PZY7>RH]84+Gbi>k`KpY.f8=K7*Tp4gjLiF(1uh#K+);_m,$Wl0m?N^kYGLSd*(P2N#Yh!H/7VK/p2bZk>*gTJMjW<,`+^a6TslAgF.-%RpfsJ"Vm=9>,e$?6ALU*@<-.Vs/q`!$[*Z1N*qPCSI?ITZ8*D7jaK"r9V,[HFe.aIT],CIQ",DsXHfm83hNa;Nd0-3Ta=rB6MF+iRPLW=u6=RGu,8^SZ&Ef6H2d5DCoWH,O9LKL1K]eMBl>O9^B$\q2<%6t`^';#Vd*skQpMq,^9:[Y-ok+FTSOO7Pm:j0s/81jEL#EmfR'0<=g6pbd@3#:J#2$[2&L74+'!!*LAi16>BI:2C)VZZHX_[p8?-q^+cp(i]EZ]S4.:LI<7amH\%>6as^Q,f.s!HIU+Jtg76QdA<6,F!s^A_r:q3rpLS%@1WmG>UDr25i;H5=4;Y5boj.8/6AfMbkR?7gkCaa`[P'8AR>dT,ng]2KZ^X@'02SbeTrY3=tV6T5E.jX]@do2LjoNitZ6b6Pm!ra,WT`RjIWL.T7,WE>kRCCO:5>FY,]lPhndY4Lu^VfP-bj\n'Hof4#M]mh,ZK9jd7]Dhor>puT~>
 endstream
 endobj
 46 0 obj
@@ -9230,7 +9233,7 @@ endobj
 endobj
 48 0 obj
 <<
-/Length 2838
+/Length 2874
 >>
 stream
 q
@@ -9239,13 +9242,13 @@ q
 1 0 0 1 46 775.8898 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 4 Tm /F2 8 Tf 12 TL (DIGITAL INTEGRITY RECORD \227 CONTRACT DOSSIER \(THIERRY TECHNOLOGY CONCEPT GLOBAL\)) Tj T* ET
+BT 1 0 0 1 0 4 Tm /F2 8 Tf 12 TL (REGISTRO DIGITAL DE INTEGRIDADE \227 DOSSI\312 CONTRATUAL \(THIERRY TECHNOLOGY CONCEPT GLOBAL\)) Tj T* ET
 Q
 Q
 q
 1 0 0 1 46 744.8898 cm
 q
-BT 1 0 0 1 0 19.5 Tm 13.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (Technical record generated by the Thierry Technology Concept Global engine.) Tj  T* /F2 7.5 Tf (Signature / Reference:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (E2DAF36F41A82A85) Tj T* ET
+BT 1 0 0 1 0 19.5 Tm 13.5 TL /F1 7.5 Tf .117647 .117647 .117647 rg (Registro t\351cnico gerado pelo motor Thierry Technology Concept Global.) Tj  T* /F2 7.5 Tf (Assinatura / Refer\352ncia:) Tj /F1 7.5 Tf ( ) Tj /F3 7 Tf .015686 .415686 .219608 rg (E2DAF36F41A82A85) Tj T* ET
 Q
 Q
 q
@@ -9259,13 +9262,13 @@ BT /F1 10 Tf 12 TL ET
 q
 1 0 0 1 0 3 cm
 q
-BT 1 0 0 1 0 37 Tm 11 TL /F1 7 Tf .117647 .117647 .117647 rg (___________________________________________________) Tj  T* /F2 7 Tf (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj /F1 7 Tf  T* (Genilson Rodrigues \(Holder / Responsible \227 Brand/Alias: Thierry\)) Tj  T* (Engineering and Compliance Directorate) Tj T* ET
+BT 1 0 0 1 0 37 Tm 11 TL /F1 7 Tf .117647 .117647 .117647 rg (___________________________________________________) Tj  T* /F2 7 Tf (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj /F1 7 Tf  T* (Genilson Rodrigues \(Titular / Respons\341vel \227 Marca/Alias: Thi\352rry\)) Tj  T* (Diretoria de Engenharia e Compliance) Tj T* ET
 Q
 Q
 q
 1 0 0 1 250 14 cm
 q
-BT 1 0 0 1 0 26 Tm 11 TL /F1 7 Tf .117647 .117647 .117647 rg (___________________________________________________) Tj  T* /F2 7 Tf ([A PREENCHER \227 NOME / RAZAO SOCIAL DO LICENCIADO]) Tj /F1 7 Tf  T* (Authorized B2B Licensee / Legal Representative) Tj T* ET
+BT 1 0 0 1 0 26 Tm 11 TL /F1 7 Tf .117647 .117647 .117647 rg (___________________________________________________) Tj  T* /F2 7 Tf (CLIENTE UHNW) Tj /F1 7 Tf  T* (Licenciado Autorizado \(B2B\) / Representante Legal) Tj T* ET
 Q
 Q
 q
@@ -9280,7 +9283,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 420.9449 cm
@@ -9290,7 +9293,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 .819152 .573576 -0.573576 .819152 297.6378 193.6346 cm
@@ -9300,7 +9303,7 @@ BT /F2 16 Tf 19.2 TL ET
 BT 1 0 0 1 -171.12 8 Tm (THIERRY TECHNOLOGY CONCEPT GLOBAL) Tj T* ET
 /gRLs1 gs
 BT /F2 9 Tf 10.8 TL ET
-BT 1 0 0 1 -132.1605 -7 Tm (\177 FACIAL ANALYSIS, TRICHOLOGY & TIER-1 GOVERNANCE \177) Tj T* ET
+BT 1 0 0 1 -142.911 -7 Tm (\177 AN\301LISE DE LIDERAN\307A FACIAL, TRICOLOGIA E ELITE TIER-1 \177) Tj T* ET
 Q
 q
 BT /F1 7.5 Tf 9 TL ET
@@ -9308,8 +9311,8 @@ BT /F1 7.5 Tf 9 TL ET
 .015686 .415686 .219608 RG
 .75 w
 n 40 35 m 555.2756 35 l S
-BT 1 0 0 1 40 24 Tm (APEX TECHNICAL COMPLIANCE \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
-BT 1 0 0 1 432.5981 24 Tm (Page 11 of 11 \177 SHA-256 SECURED) Tj T* ET
+BT 1 0 0 1 40 24 Tm (CONFORMIDADE T\311CNICA APEX \177 THIERRY TECHNOLOGY CONCEPT GLOBAL \177 LGPD / GDPR / APDP) Tj T* ET
+BT 1 0 0 1 429.2681 24 Tm (Folha 11 de 11 \177 SHA-256 SECURED) Tj T* ET
 Q
  
 
@@ -9331,7 +9334,7 @@ ET
 0.278431 0.333333 0.411765 rg
 BT
 1 0 0 1 42 14 Tm
-(Preventive notice\072 technical and governance analysis for informational purposes\073 does not replace specialized clinical\054 financial\054 accounting\054 or) Tj
+(Aviso preventivo\072 an\341lise t\351cnica e de governan\347a\073 n\343o substitui avalia\347\343o cl\355nica\054 financeira\054 cont\341bil ou jur\355dica especializada\056) Tj
 T*
 ET
 Q
@@ -9365,51 +9368,51 @@ xref
 0000000184 00000 n 
 0000000233 00000 n 
 0000000572 00000 n 
-0000006642 00000 n 
-0000006749 00000 n 
-0000006856 00000 n 
-0000006968 00000 n 
-0000007083 00000 n 
-0000007189 00000 n 
-0000007305 00000 n 
-0000007648 00000 n 
-0000015248 00000 n 
-0000015356 00000 n 
-0000015472 00000 n 
-0000015815 00000 n 
-0000036398 00000 n 
-0000036506 00000 n 
-0000036622 00000 n 
-0000036965 00000 n 
-0000057863 00000 n 
-0000057971 00000 n 
-0000058087 00000 n 
-0000058430 00000 n 
-0000079495 00000 n 
-0000079603 00000 n 
-0000079719 00000 n 
-0000080062 00000 n 
-0000101042 00000 n 
-0000101150 00000 n 
-0000101266 00000 n 
-0000101609 00000 n 
-0000122687 00000 n 
-0000122795 00000 n 
-0000122911 00000 n 
-0000123254 00000 n 
-0000144291 00000 n 
-0000144399 00000 n 
-0000144515 00000 n 
-0000144858 00000 n 
-0000163809 00000 n 
-0000163917 00000 n 
-0000164033 00000 n 
-0000164297 00000 n 
-0000168361 00000 n 
-0000168425 00000 n 
-0000168768 00000 n 
-0000171659 00000 n 
-0000171767 00000 n 
+0000007041 00000 n 
+0000007148 00000 n 
+0000007255 00000 n 
+0000007367 00000 n 
+0000007482 00000 n 
+0000007588 00000 n 
+0000007704 00000 n 
+0000008047 00000 n 
+0000016366 00000 n 
+0000016474 00000 n 
+0000016590 00000 n 
+0000016933 00000 n 
+0000037656 00000 n 
+0000037764 00000 n 
+0000037880 00000 n 
+0000038223 00000 n 
+0000059252 00000 n 
+0000059360 00000 n 
+0000059476 00000 n 
+0000059819 00000 n 
+0000081009 00000 n 
+0000081117 00000 n 
+0000081233 00000 n 
+0000081576 00000 n 
+0000102681 00000 n 
+0000102789 00000 n 
+0000102905 00000 n 
+0000103248 00000 n 
+0000124451 00000 n 
+0000124559 00000 n 
+0000124675 00000 n 
+0000125018 00000 n 
+0000146180 00000 n 
+0000146288 00000 n 
+0000146404 00000 n 
+0000146747 00000 n 
+0000165815 00000 n 
+0000165923 00000 n 
+0000166039 00000 n 
+0000166303 00000 n 
+0000170502 00000 n 
+0000170566 00000 n 
+0000170909 00000 n 
+0000173836 00000 n 
+0000173944 00000 n 
 trailer
 <<
 /Size 51
@@ -9417,5 +9420,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-171883
+174060
 %%EOF
