@@ -1,0 +1,179 @@
+{
+  "gerado_em": "2026-12-11T22:08:08",
+  "modo": "simulacao",
+  "total_itens": 17,
+  "total_com_alerta": 9,
+  "itens": [
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_ajuste_final",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_ajuste_final",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em aplicar_ajuste_final_trinca.py ('_copia_teste_ajuste_final'), gestor_docs.py ('_copia_teste_ajuste_final'), organizar_qurentena.py ('_copia_teste_ajuste_final'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\aplicar_ajuste_final_trinca.py ('_copia_teste_ajuste_final') (+1 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_definitivo",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_definitivo",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em gestor_docs.py ('_copia_teste_definitivo'), organizar_qurentena.py ('_copia_teste_definitivo'), reparar_tudo_definitivo.py ('_copia_teste_definitivo'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\gestor_docs.py ('_copia_teste_definitivo')."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_fechar",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_fechar",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em fechar_dossies_100.py ('_copia_teste_fechar'), gestor_docs.py ('_copia_teste_fechar'), organizar_qurentena.py ('_copia_teste_fechar'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\fechar_dossies_100.py ('_copia_teste_fechar') (+1 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_limpo",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_limpo",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em gestor_docs.py ('_copia_teste_limpo'), organizar_qurentena.py ('_copia_teste_limpo'), restaurar_e_reparar_limpo.py ('_copia_teste_limpo'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\gestor_docs.py ('_copia_teste_limpo')."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_reparo",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_reparo",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em gestor_docs.py ('_copia_teste_reparo'), organizar_qurentena.py ('_copia_teste_reparo'), super_reparador_dossies.py ('_copia_teste_reparo'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\gestor_docs.py ('_copia_teste_reparo') (+1 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_tricologia",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_tricologia",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em buscar_origem.py ('_copia_teste_tricologia'), focar_tricologia.py ('_copia_teste_tricologia'), gestor_docs.py ('_copia_teste_tricologia'), organizar_qurentena.py ('_copia_teste_tricologia') (+2 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_copia_teste_trinca",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\_copia_teste_trinca",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em corrigir_trinca_dossies.py ('_copia_teste_trinca'), gestor_docs.py ('_copia_teste_trinca'), organizar_qurentena.py ('_copia_teste_trinca'), _backup_pre_correcao\\reparo_tricologia_raiz\\20261209_235112\\corrigir_trinca_dossies.py ('_copia_teste_trinca') (+1 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\abertura_index.html.bak_intangible",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\abertura_index.html.bak_intangible",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\abertura_index.html.bak_sem_telemedicina",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\abertura_index.html.bak_sem_telemedicina",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\corrigir_e_embutir_tricologia.py.bak_trico_ultra",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\corrigir_e_embutir_tricologia.py.bak_trico_ultra",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\dividir_tricologia.py.bak_trico_ultra",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\dividir_tricologia.py.bak_trico_ultra",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\gerar_graficos_tricologia.py.bak_trico_ultra",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\gerar_graficos_tricologia.py.bak_trico_ultra",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\index.html.bak_intangible",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\index.html.bak_intangible",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\inspecionar_dic_tricologia.py.bak_trico_ultra",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\inspecionar_dic_tricologia.py.bak_trico_ultra",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\main.py.bak_topo",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\main.py.bak_topo",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "OK_SEM_ALERTA",
+      "alertas": [],
+      "movido": false
+    },
+    {
+      "tipo": "arquivo",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\tempCodeRunnerFile.py",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\tempCodeRunnerFile.py",
+      "motivo": "backup_ou_temporario_editor",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em engenheiro_senio_arvore_fechamento.py ('tempCodeRunnerFile'), organizar_qurentena.py ('tempCodeRunnerFile.py'), core\\compliance_global.py ('tempCodeRunnerFile'), core\\mapa_de_correcao.py ('tempCodeRunnerFile.py') (+3 refs)."
+      ],
+      "movido": false
+    },
+    {
+      "tipo": "pasta",
+      "origem": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\testes_temp",
+      "destino": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\_quarentena_20261211\\testes_temp",
+      "motivo": "pasta_copia_ou_teste",
+      "status": "ALERTA_REFERENCIA_CODIGO",
+      "alertas": [
+        "REFERENCIA_EM_CODIGO: citado em mapear_projeto_avalista.py ('testes_temp'), organizar_qurentena.py ('testes_temp'), core\\evolution_scout.py ('testes_temp'), core\\mibo_deep_valuation_engine.py ('testes_temp') (+1 refs)."
+      ],
+      "movido": false
+    }
+  ]
+}

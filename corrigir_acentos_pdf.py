@@ -1,4 +1,4 @@
-﻿import re
+import re
 import unicodedata
 from pathlib import Path
 alvo = Path("core/tricologia_ultra_avancada.py")
@@ -22,4 +22,4 @@ for k, v in simbolos.items():
 # Normaliza NFC para evitar caracteres combinantes escondidos
 texto = unicodedata.normalize("NFC", texto)
 alvo.write_text(texto, encoding="utf-8")
-print("Arquivo atualizado com sucesso. Backup:", backup.name)
+print("Arquivo atualizado com sucesso. Backup:", backup.name)

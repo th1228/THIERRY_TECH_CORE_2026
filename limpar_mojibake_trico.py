@@ -1,4 +1,4 @@
-﻿import ast
+import ast
 from pathlib import Path
 import re
 import unicodedata
@@ -62,4 +62,4 @@ if alvo_fn in texto and novo_fn not in texto:
     texto = texto.replace(alvo_fn, novo_fn, 1)
 ast.parse(texto, filename=str(alvo))
 alvo.write_text(texto, encoding="utf-8")
-print("OK! Arquivo limpo, sintaxe validada e backup salvo em:", backup.name)
+print("OK! Arquivo limpo, sintaxe validada e backup salvo em:", backup.name)

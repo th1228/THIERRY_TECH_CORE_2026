@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 alvo = Path("core/tricologia_ultra_avancada.py")
 backup = alvo.with_suffix(".py.bak_mojibake")
 bruto = alvo.read_text(encoding="utf-8", errors="replace")
@@ -34,4 +34,4 @@ for errado, certo in substituicoes:
     corrigido = corrigido.replace(errado, certo)
 alteradas = sum(1 for a, b in zip(bruto.splitlines(), corrigido.splitlines()) if a != b)
 alvo.write_text(corrigido, encoding="utf-8")
-print(f"Backup criado: {backup.name} | Linhas alteradas: {alteradas}")
+print(f"Backup criado: {backup.name} | Linhas alteradas: {alteradas}")

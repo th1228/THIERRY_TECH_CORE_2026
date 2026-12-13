@@ -1,4 +1,4 @@
-﻿import ast
+import ast
 from pathlib import Path
 import re
 import unicodedata
@@ -34,4 +34,4 @@ for padrao, destino in substituicoes_regex:
 texto = re.sub(r"[\u0300-\u036f]", "", texto)
 ast.parse(texto, filename=str(alvo))
 alvo.write_text(texto, encoding="utf-8")
-print("OK! Ultimos ajustes aplicados e sintaxe validada. Backup:", backup.name)
+print("OK! Ultimos ajustes aplicados e sintaxe validada. Backup:", backup.name)

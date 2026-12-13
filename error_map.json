@@ -1,12 +1,12 @@
 {
-  "generated_at_utc": "2026-12-11T09:45:21.072899+00:00",
-  "total_py_found_before_filter": 474,
-  "scanned_py_files": 471,
+  "generated_at_utc": "2026-12-12T00:57:16.445462+00:00",
+  "total_py_found_before_filter": 480,
+  "scanned_py_files": 477,
   "ignored_legacy_count": 2,
   "ignored_duplicates_count": 1,
-  "ok_files_count": 453,
+  "ok_files_count": 477,
   "fixed_files_count": 0,
-  "syntax_errors_count": 18,
+  "syntax_errors_count": 0,
   "bare_excepts_count": 4,
   "critical_risks_count": 2,
   "ok_files": [
@@ -16,30 +16,44 @@
     "apicar_memoria_mock.py",
     "aplicar_ajuste_final_trinca.py",
     "aplicar_cache_gerar_pdf.py",
+    "aplicar_correcao_tricologia.py",
     "aplicar_melhoria_e_simular.py",
     "arrumar_sovereign_en.py",
     "arrumar_tricologia.py",
+    "auditar_dossies.py",
     "auditar_monaco.py",
     "auditar_padrao_organizacao.py",
+    "auditar_pdfs_bilinguis.py",
     "auditar_pdfs_condicao.py",
+    "auditar_visual.py",
     "auditor_i18n_pdf.py",
     "auditor_tricologia_i18n_pdf.py",
+    "auditoria_fechamento.py",
     "blindagem_global.py",
+    "buscar_origem.py",
     "c2_master_audit_global.py",
     "certificacao_soberana.py",
     "conectar_webhook_main.py",
     "config_pagamentos.py",
+    "contexto_biometrico.py",
+    "corrigir_acentos_pdf.py",
     "corrigir_e_embutir_tricologia.py",
     "corrigir_trinca_dossies.py",
+    "corrigir_tudo_trico.py",
     "detectar_pdfs_plano.py",
     "diag_trico.py",
     "diagnostico_fontes_pdfs.py",
     "dividir_tricologia.py",
+    "engenheiro_senio_arvore_fechamento.py",
     "estilo_silicio-exato.py",
     "extrair_raio_x_sistema.py",
+    "fechar_carta_modelagem_trico.py",
     "fechar_dossies_100.py",
+    "fechar_idioma_espaco_trico.py",
     "fechar_modal_video.py",
     "fechar_p2p_roi.py",
+    "fechar_p2p_tricologia.py",
+    "fechar_trico_en.py",
     "focar_tricologia.py",
     "gerador_pdf.py",
     "gerar_dossie_advogado.py",
@@ -47,14 +61,21 @@
     "gerar_graficos_tricologia.py",
     "gerar_resumo_auditoria_json.py",
     "gerarar_consolidar_advogado.py",
+    "gestor_docs.py",
     "guardiao_organizador.py",
     "ingestao_motor.py",
+    "inpecionar_p1_trico.py",
     "inspecao_erro_en.py",
     "inspecional_limpeza_html.py",
     "inspecionar_dic_tricologia.py",
     "investigar_zerados.py",
     "joia_tecnologica.py",
+    "limpar.py",
     "limpar_console_log_html.py",
+    "limpar_escapes_tricologia.py",
+    "limpar_mojibake_trico.py",
+    "limpar_topo_main.py",
+    "limpar_ultimos_trico.py",
     "limpeza_seguro_hnw.py",
     "listar_nivel3_pendente.py",
     "listar_stubs.py",
@@ -67,6 +88,7 @@
     "organizador_c2_patches.py",
     "organizador_classe_aa.py",
     "organizador_mestre.py",
+    "organizador_tricologia.py",
     "organizar_matriz.py",
     "orquestrador_json.py",
     "padrao_pdf.py",
@@ -77,6 +99,7 @@
     "reparador_pdf-iso.py",
     "reparador_pdf_iso.py",
     "reparar_c2_solver_en.py",
+    "reparar_layout_trico.py",
     "reparar_main_seguro.py",
     "reparar_painel_visual.py",
     "reparar_tudo_definitivo.py",
@@ -92,6 +115,7 @@
     "ver_video_roteamento.py",
     "verificacao_final_programa.py",
     "verificar_latencia_pdf.py",
+    "verificar_tudo.py",
     "ajustes_auditoria/ajustar_4_fallbacks.py",
     "ajustes_auditoria/aplicar_global_mercado.py",
     "ajustes_auditoria/aplicar_i18n_cards.py",
@@ -465,80 +489,7 @@
     "tools/verificar_status_final.py"
   ],
   "fixed_files": [],
-  "syntax_errors": [
-    {
-      "file": "adicionar_botao_voltar_modal.py",
-      "detail": "linha 38, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "auditar_dossies.py",
-      "detail": "linha 36, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "auditar_pdfs_bilinguis.py",
-      "detail": "linha 38, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "auditar_visual.py",
-      "detail": "linha 40, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "auditoria_fechamento.py",
-      "detail": "linha 50, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "contexto_biometrico.py",
-      "detail": "linha 34, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "corrigir_tudo_trico.py",
-      "detail": "linha 44, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "engenheiro_senio_arvore_fechamento.py",
-      "detail": "linha 44, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "fechar_carta_modelagem_trico.py",
-      "detail": "linha 40, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "fechar_idioma_espaco_trico.py",
-      "detail": "linha 46, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "fechar_p2p_tricologia.py",
-      "detail": "linha 44, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "fechar_trico_en.py",
-      "detail": "linha 44, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "gestor_docs.py",
-      "detail": "linha 36, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "inpecionar_p1_trico.py",
-      "detail": "linha 34, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "limpar_escapes_tricologia.py",
-      "detail": "linha 34, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "organizador_tricologia.py",
-      "detail": "linha 28, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "reparar_layout_trico.py",
-      "detail": "linha 44, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    },
-    {
-      "file": "verificar_tudo.py",
-      "detail": "linha 40, col 4: unexpected indent | protegido = _re_raiz_tric_en.sub(r'\\b(\\d{1.3}),(\\d{3})(?!,\\d{3})\\b',"
-    }
-  ],
+  "syntax_errors": [],
   "bare_excepts": [
     {
       "file": "core/auto_reparador.py",
@@ -564,7 +515,7 @@
   "critical_risks": [
     {
       "file": "engenheiro_senio_arvore_fechamento.py",
-      "line": 1186,
+      "line": 581,
       "detail": "Subprocess com shell=True",
       "snippet": "subprocess.run(cmd, shell=True, cwd=str(raiz))"
     },

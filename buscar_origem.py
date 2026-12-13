@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 ign = {
     ".git", "__pycache__", ".venv", "venv", "dist", "build",
     ".backup_correcao_erros", "_archive", "_snapshot_antes_reparo",
@@ -17,4 +17,4 @@ for p in sorted(Path(".").rglob("*.py")):
     txt = p.read_text(encoding="utf-8", errors="replace")
     for i, l in enumerate(txt.splitlines(), 1):
         if any(t in l for t in toks) or any(a in l.lower() for a in alvos):
-            print(f"{p}:{i}: {l.strip()[:120]}")
+            print(f"{p}:{i}: {l.strip()[:120]}")
