@@ -207,7 +207,7 @@ q
 1 0 0 1 158 25.5 cm
 q
 .058824 .090196 .164706 rg
-BT 1 0 0 1 0 3.5 Tm /F3 7 Tf 10.5 TL (4494D898D4CC9F9E81FA9C5551C221DE...) Tj T* ET
+BT 1 0 0 1 0 3.5 Tm /F3 7 Tf 10.5 TL (9066EC6FDD65730D2C8BEB0CAC106FF5...) Tj T* ET
 Q
 Q
 q
@@ -221,7 +221,7 @@ q
 1 0 0 1 158 5 cm
 q
 .058824 .090196 .164706 rg
-BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (14/12/2026 \340s 01:52:03 UTC) Tj T* ET
+BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (14/12/2026 \340s 03:05:10 UTC) Tj T* ET
 Q
 Q
 q
@@ -830,7 +830,7 @@ endobj
 endobj
 19 0 obj
 <<
-/Length 9619
+/Length 10012
 >>
 stream
 q
@@ -890,14 +890,14 @@ q
 1 0 0 1 48 764.0551 cm
 Q
 q
-1 0 0 1 42.1378 612.5551 cm
+1 0 0 1 42.1378 552.5551 cm
 q
 1 1 1 rg
-n 0 151.5 511 -151.5 re f*
+n 0 211.5 511 -211.5 re f*
 0 0 0 rg
 BT /F1 10 Tf 12 TL ET
 q
-1 0 0 1 2 104 cm
+1 0 0 1 2 164 cm
 q
 .972549 .980392 .988235 rg
 n 0 44.5 251 -44.5 re f*
@@ -946,7 +946,7 @@ Q
 Q
 Q
 q
-1 0 0 1 257.5 104 cm
+1 0 0 1 257.5 164 cm
 q
 .972549 .980392 .988235 rg
 n 0 44.5 251 -44.5 re f*
@@ -998,25 +998,25 @@ q
 1 0 0 1 2 53.5 cm
 q
 .972549 .980392 .988235 rg
-n 0 44.5 251 -44.5 re f*
+n 0 104.5 251 -104.5 re f*
 0 0 0 rg
 BT /F1 10 Tf 12 TL ET
 q
-1 0 0 1 4 31.75 cm
+1 0 0 1 4 91.75 cm
 q
 .721569 .607843 .368627 rg
 BT 1 0 0 1 0 2 Tm /F2 7.5 Tf 9.5 TL (Dia \301pice Regenerativo) Tj T* ET
 Q
 Q
-BT 1 0 0 1 152 32.5 Tm  T* ET
+BT 1 0 0 1 152 92.5 Tm  T* ET
 q
 1 0 0 1 4 14.5 cm
 q
 .039216 .066667 .156863 rg
-BT 1 0 0 1 0 2.5 Tm /F2 9.5 Tf 12 TL (17/12/2026) Tj T* ET
+BT 1 0 0 1 0 62.5 Tm /F2 9.5 Tf 12 TL (Janela Ouro estimada em) Tj T* (17/12/2026 \(inflama\347\343o baixa,) Tj T* (estresse 31%\) \227 manter o) Tj T* (ritmo atual; sujeita a mudan\347a) Tj T* (com acompanhamento se a) Tj T* (inflama\347\343o subir) Tj T* ET
 Q
 Q
-BT 1 0 0 1 152 16.5 Tm  T* ET
+BT 1 0 0 1 152 46.5 Tm  T* ET
 q
 1 0 0 1 4 2 cm
 q
@@ -1036,15 +1036,15 @@ q
 1 j
 .796078 .835294 .882353 RG
 .7 w
-n 0 44.5 m 251 44.5 l S
+n 0 104.5 m 251 104.5 l S
 n 0 0 m 251 0 l S
-n 0 0 m 0 44.5 l S
-n 251 0 m 251 44.5 l S
+n 0 0 m 0 104.5 l S
+n 251 0 m 251 104.5 l S
 Q
 Q
 Q
 q
-1 0 0 1 257.5 53.5 cm
+1 0 0 1 257.5 83.5 cm
 q
 .972549 .980392 .988235 rg
 n 0 44.5 251 -44.5 re f*
@@ -1195,109 +1195,109 @@ q
 1 j
 .796078 .835294 .882353 RG
 .7 w
-n 0 151.5 m 511 151.5 l S
+n 0 211.5 m 511 211.5 l S
 n 0 0 m 511 0 l S
-n 0 0 m 0 151.5 l S
-n 511 0 m 511 151.5 l S
+n 0 0 m 0 211.5 l S
+n 511 0 m 511 211.5 l S
 .45 w
-n 0 151.5 m 511 151.5 l S
+n 0 211.5 m 511 211.5 l S
 n 0 0 m 511 0 l S
-n 0 0 m 0 151.5 l S
-n 511 0 m 511 151.5 l S
-n 0 101 m 511 101 l S
+n 0 0 m 0 211.5 l S
+n 511 0 m 511 211.5 l S
+n 0 161 m 511 161 l S
 n 0 50.5 m 511 50.5 l S
-n 255 0 m 255 151.5 l S
+n 255 0 m 255 211.5 l S
 Q
 Q
 Q
 q
-1 0 0 1 48 607.5551 cm
+1 0 0 1 48 547.5551 cm
 Q
 q
-1 0 0 1 42.1378 447.5551 cm
+1 0 0 1 42.1378 377.0551 cm
 q
 .972549 .980392 .988235 rg
-n 0 160 511 -160 re f*
+n 0 170.5 511 -170.5 re f*
 0 0 0 rg
 BT /F1 10 Tf 12 TL ET
 q
-1 0 0 1 8 145 cm
+1 0 0 1 8 155.5 cm
 q
 BT 1 0 0 1 0 2.5 Tm 10 TL /F2 7.5 Tf .278431 .333333 .411765 rg ([BLOCO I] HIST\323RICO CL\315NICO DETALHADO & PARECER CL\315NICO/PACIENTE) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 125.75 cm
+1 0 0 1 8 136.25 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Holder do Protocolo:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 148 125.5 cm
+1 0 0 1 148 136 cm
 q
 .058824 .090196 .164706 rg
 BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (CLIENTE UHNW) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 107.25 cm
+1 0 0 1 8 117.75 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Perfil Neurol\363gico:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 148 107 cm
+1 0 0 1 148 117.5 cm
 q
 .058824 .090196 .164706 rg
 BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (Est\341vel / Alta Performance) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 88.75 cm
+1 0 0 1 8 99.25 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Data da Coleta/Procedimento:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 148 88.5 cm
+1 0 0 1 148 99 cm
 q
 .058824 .090196 .164706 rg
 BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (14/12/2026 \(Monitoramento Clim\341tico Ativo\)) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 70.25 cm
+1 0 0 1 8 80.75 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Hist\363rico de Tratamentos:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 148 70 cm
+1 0 0 1 148 80.5 cm
 q
 .058824 .090196 .164706 rg
 BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (Avalia\347\343o Biom\351trica Inicial) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 51.75 cm
+1 0 0 1 8 62.25 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Aptid\343o a Procedimentos:) Tj T* ET
 Q
 Q
 q
-1 0 0 1 148 51.5 cm
+1 0 0 1 148 62 cm
 q
 .058824 .090196 .164706 rg
 BT 1 0 0 1 0 3 Tm /F1 7.5 Tf 10.5 TL (APTO para Bioestimulador de Col\341geno / Cirurgia \(IEP 92,4, Oximetria 98,2%\).) Tj T* ET
 Q
 Q
 q
-1 0 0 1 8 33.25 cm
+1 0 0 1 8 38.5 cm
 q
 .278431 .333333 .411765 rg
 BT 1 0 0 1 0 2.5 Tm /F2 7.5 Tf 10 TL (Recomenda\347\343o de Retorno:) Tj T* ET
@@ -1306,7 +1306,7 @@ Q
 q
 1 0 0 1 148 33 cm
 q
-BT 1 0 0 1 0 3 Tm 10.5 TL /F2 7.5 Tf .058824 .090196 .164706 rg (17/12/2026) Tj /F1 7.5 Tf ( \(Dia \301pice Regenerativo\)) Tj T* ET
+BT 1 0 0 1 0 13.5 Tm 10.5 TL /F2 7.5 Tf .058824 .090196 .164706 rg (Janela Ouro estimada em 17/12/2026 \(inflama\347\343o baixa, estresse 31%\) \227 manter o ritmo atual;) Tj T* (sujeita a mudan\347a com acompanhamento se a inflama\347\343o subir) Tj /F1 7.5 Tf ( \(Dia \301pice Regenerativo\)) Tj T* ET
 Q
 Q
 q
@@ -1328,12 +1328,12 @@ q
 1 j
 .796078 .835294 .882353 RG
 .7 w
-n 0 160 m 511 160 l S
+n 0 170.5 m 511 170.5 l S
 n 0 0 m 511 0 l S
-n 0 0 m 0 160 l S
-n 511 0 m 511 160 l S
+n 0 0 m 0 170.5 l S
+n 511 0 m 511 170.5 l S
 1 w
-n 0 140 m 511 140 l S
+n 0 150.5 m 511 150.5 l S
 Q
 Q
 Q
@@ -1693,7 +1693,7 @@ Q
 q
 1 0 0 1 48 496.3898 cm
 q
-BT 1 0 0 1 0 3 Tm 11 TL /F2 8 Tf .058824 .090196 .164706 rg (Timestamp Global:) Tj /F1 8 Tf ( 14/12/2026 \340s 01:52:03 UTC) Tj T* ET
+BT 1 0 0 1 0 3 Tm 11 TL /F2 8 Tf .058824 .090196 .164706 rg (Timestamp Global:) Tj /F1 8 Tf ( 14/12/2026 \340s 03:05:10 UTC) Tj T* ET
 Q
 Q
  
@@ -2788,20 +2788,20 @@ xref
 0000063394 00000 n 
 0000063510 00000 n 
 0000063842 00000 n 
-0000073514 00000 n 
-0000073622 00000 n 
-0000073738 00000 n 
-0000074070 00000 n 
-0000080777 00000 n 
-0000080885 00000 n 
-0000081001 00000 n 
-0000081397 00000 n 
-0000097932 00000 n 
-0000118839 00000 n 
-0000118947 00000 n 
-0000119063 00000 n 
-0000119327 00000 n 
-0000121097 00000 n 
+0000073908 00000 n 
+0000074016 00000 n 
+0000074132 00000 n 
+0000074464 00000 n 
+0000081171 00000 n 
+0000081279 00000 n 
+0000081395 00000 n 
+0000081791 00000 n 
+0000098326 00000 n 
+0000119233 00000 n 
+0000119341 00000 n 
+0000119457 00000 n 
+0000119721 00000 n 
+0000121491 00000 n 
 trailer
 <<
 /Size 34
@@ -2809,5 +2809,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-121150
+121544
 %%EOF

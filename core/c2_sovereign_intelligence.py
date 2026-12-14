@@ -1,3 +1,4 @@
+import re
 # -*- coding: utf-8 -*-
 import datetime, hashlib, json, os, re, time, unicodedata
 from pathlib import Path
@@ -773,7 +774,172 @@ class C2SovereignIntelligenceEngine:
         ultimo_atd = atendimentos_json[-1] if isinstance(atendimentos_json, list) and atendimentos_json else {}
         crono = ultimo_atd.get("cronoestetica_e_gemeo_digital", {}) if isinstance(ultimo_atd, dict) else {}
         meteo = ultimo_atd.get("engine_meteo_climatica_16_dias", {}).get("alerta_uv_radiacao", {}) if isinstance(ultimo_atd, dict) else {}
-        dia_apice_val = crono.get("dia_apice_regeneracao", (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=3)).strftime("%d/%m/%Y"))
+        raw_apice = None
+        for _k in ("dia_apice_regeneracao", "pico_regeneracao_dia", "janela_decisao_dia"):
+            if isinstance(crono, dict) and crono.get(_k) not in (None, ""):
+                raw_apice = crono.get(_k)
+                break
+            if isinstance(ultimo_atd, dict) and ultimo_atd.get(_k) not in (None, ""):
+                raw_apice = ultimo_atd.get(_k)
+                break
+        def _ler_numero_sinal(fontes, chaves, padrao=None):
+            for _src in fontes:
+                if isinstance(_src, dict):
+                    for _ch in chaves:
+                        if _ch in _src and _src[_ch] not in (None, ""):
+                            _v = _src[_ch]
+                            if isinstance(_v, (int, float)):
+                                return float(_v)
+                            _m = re.search(r"([+-]?\d+(?:[\.,]\d+)?)", str(_v))
+                            if _m:
+                                return float(_m.group(1).replace(",", "."))
+                elif _src is not None:
+                    for _ch in chaves:
+                        _v = getattr(_src, _ch, None)
+                        if _v not in (None, ""):
+                            if isinstance(_v, (int, float)):
+                                return float(_v)
+                            _m = re.search(r"([+-]?\d+(?:[\.,]\d+)?)", str(_v))
+                            if _m:
+                                return float(_m.group(1).replace(",", "."))
+            return padrao
+        def _ler_texto_sinal(fontes, chaves):
+            for _src in fontes:
+                if isinstance(_src, dict):
+                    for _ch in chaves:
+                        if _ch in _src and _src[_ch] not in (None, ""):
+                            return str(_src[_ch]).strip()
+                elif _src is not None:
+                    for _ch in chaves:
+                        _v = getattr(_src, _ch, None)
+                        if _v not in (None, ""):
+                            pass
+        def _ler_numero_sinal(fontes, chaves, padrao=None):
+            for _src in fontes:
+                if isinstance(_src, dict):
+                    for _ch in chaves:
+                        if _ch in _src and _src[_ch] not in (None, ""):
+                            _v = _src[_ch]
+                            if isinstance(_v, (int, float)):
+                                return float(_v)
+                            _m = re.search(r"([+-]?\d+(?:[\.,]\d+)?)", str(_v))
+                            if _m:
+                                return float(_m.group(1).replace(",", "."))
+                elif _src is not None:
+                    for _ch in chaves:
+                        _v = getattr(_src, _ch, None)
+                        if _v not in (None, ""):
+                            if isinstance(_v, (int, float)):
+                                return float(_v)
+                            _m = re.search(r"([+-]?\d+(?:[\.,]\d+)?)", str(_v))
+                            if _m:
+                                return float(_m.group(1).replace(",", "."))
+            return padrao
+        def _ler_texto_sinal(fontes, chaves):
+            for _src in fontes:
+                if isinstance(_src, dict):
+                    for _ch in chaves:
+                        if _ch in _src and _src[_ch] not in (None, ""):
+                            return str(_src[_ch]).strip()
+                elif _src is not None:
+                    for _ch in chaves:
+                        _v = getattr(_src, _ch, None)
+                        if _v not in (None, ""):
+                            return str(_v).strip()
+            return ""
+        def _obter_data_base_dt(ult_atd):
+            _cand = ""
+            if isinstance(ult_atd, dict):
+                for _k in ("data", "data_coleta", "data_avaliacao", "timestamp"):
+                    if ult_atd.get(_k):
+                        _cand = str(ult_atd.get(_k)).strip()
+                        break
+            if _cand:
+                for _fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y", "%Y/%m/%d"):
+                    try:
+                        return datetime.datetime.strptime(_cand[:10], _fmt).date()
+                    except ValueError:
+                        pass
+                try:
+                    return datetime.datetime.fromisoformat(_cand.replace("Z", "+00:00")).date()
+                except Exception:
+                    pass
+            return datetime.datetime.now(datetime.timezone.utc).date()
+        _preds_raw = getattr(self, "dados_preditivos_cliente", {})
+        _preds = _preds_raw if isinstance(_preds_raw, dict) else {}
+        _fontes_sinais = [crono, ultimo_atd if isinstance(ultimo_atd, dict) else {}, meteo if isinstance(meteo, dict) else {}, _preds, self]
+        for _rel in ("motor_biometrico_dados.json", "memoria_historica.json"):
+            _arq = Path(_rel)
+            if _arq.exists():
+                try:
+                    _raw_j = json.loads(_arq.read_text(encoding="utf-8"))
+                    if isinstance(_raw_j, dict):
+                        if isinstance(_raw_j.get("registros"), list) and _raw_j["registros"]:
+                            _ult_r = _raw_j["registros"][-1]
+                            if isinstance(_ult_r, dict):
+                                _fontes_sinais.append(_ult_r)
+                        _fontes_sinais.append(_raw_j)
+                    elif isinstance(_raw_j, list) and _raw_j and isinstance(_raw_j[-1], dict):
+                        _fontes_sinais.append(_raw_j[-1])
+                except Exception:
+                    pass
+        _val_inflam = _ler_numero_sinal(_fontes_sinais, ("inflamacao_rate", "nivel_inflamacao", "inflamacao", "inflamacao_pct", "indice_inflamacao"))
+        _txt_inflam = _ler_texto_sinal(_fontes_sinais, ("status_inflamacao", "alerta_inflamacao", "estado_inflamacao", "inflamacao_status")).lower()
+        _inflam_critica = (_val_inflam is not None and _val_inflam >= 80.0) or any(_tag in _txt_inflam for _tag in ("muito alta", "critica", "crítica", "severa", "alerta"))
+        _val_fadiga = _ler_numero_sinal(_fontes_sinais, ("nivel_fadiga", "fadiga", "fadiga_pct", "sensor_fadiga", "indice_fadiga"))
+        _val_clima = _ler_numero_sinal(_fontes_sinais, ("fator_clima", "risco_climatico", "indice_clima", "uv_indice", "uv"))
+        if _val_clima is None and isinstance(meteo, dict):
+            _risco_txt = str(meteo.get("risco", "")).lower()
+            if any(_w in _risco_txt for _w in ("alto", "severo", "extremo", "high")):
+                _val_clima = 75.0
+            elif any(_w in _risco_txt for _w in ("moderado", "medio", "médio", "moderate")):
+                _val_clima = 45.0
+            elif _risco_txt:
+                _val_clima = 20.0
+        _val_limbico = _ler_numero_sinal(_fontes_sinais, ("carga_limbica", "olhar_limbico", "limbico", "indice_limbico", "sistema_limbico"))
+        if _val_limbico is None:
+            _txt_limb = _ler_texto_sinal(_fontes_sinais, ("status_limbico", "olhar_limbico", "analise_ocular_limbica")).lower()
+            if any(_w in _txt_limb for _w in ("sobrecarga", "reativo", "alerta", "elevado")):
+                _val_limbico = 75.0
+            elif any(_w in _txt_limb for _w in ("equilibrado", "balanced", "coerente", "estavel", "estável")):
+                _val_limbico = 25.0
+        _val_parassimp = _ler_numero_sinal(_fontes_sinais, ("tonus_parassimpatico", "parassimpatico", "parassimpatico_pct", "indice_parassimpatico"))
+        if _val_parassimp is None:
+            _txt_para = _ler_texto_sinal(_fontes_sinais, ("tonus_parassimpatico", "status_parassimpatico", "sistema_parassimpatico")).lower()
+            if any(_w in _txt_para for _w in ("ativo", "coerente", "active", "coherent", "alto")):
+                _val_parassimp = 80.0
+            elif any(_w in _txt_para for _w in ("baixo", "deprimido", "reduzido", "low")):
+                _val_parassimp = 30.0
+        _val_circad = _ler_numero_sinal(_fontes_sinais, ("alinhamento_circadiano", "ciclo_circadiano", "circadiano", "indice_circadiano"))
+        if _val_circad is None:
+            _txt_circ = _ler_texto_sinal(_fontes_sinais, ("cronobiologia_circadiana", "status_circadiano", "circadiano_decisao")).lower()
+            if any(_w in _txt_circ for _w in ("alinhado", "sincronizado", "otimo", "ótimo", "coerente")):
+                _val_circad = 80.0
+            elif any(_w in _txt_circ for _w in ("desalinhado", "atrasado", "alterado", "desregulado")):
+                _val_circad = 30.0
+        _sinais_presentes = [v for v in (_val_fadiga, _val_inflam, _val_clima, _val_limbico, _val_parassimp, _val_circad) if v is not None]
+        if not _sinais_presentes:
+            dia_apice_val = "Sem base biométrica — realizar captura hoje para projetar Janela Ouro"
+        else:
+            _c_fad = max(0.0, min(100.0, _val_fadiga if _val_fadiga is not None else 40.0))
+            _c_inf = max(0.0, min(100.0, _val_inflam if _val_inflam is not None else 35.0))
+            _c_cli = max(0.0, min(100.0, _val_clima if _val_clima is not None else 35.0))
+            _c_lim = max(0.0, min(100.0, _val_limbico if _val_limbico is not None else 40.0))
+            _para_raw = max(0.0, min(100.0, _val_parassimp if _val_parassimp is not None else 60.0))
+            _circ_raw = max(0.0, min(100.0, _val_circad if _val_circad is not None else 60.0))
+            _c_para = 100.0 - _para_raw
+            _c_circ = 100.0 - _circ_raw
+            _estresse_score = int(round((0.25 * _c_fad) + (0.20 * _c_inf) + (0.15 * _c_cli) + (0.20 * _c_lim) + (0.10 * _c_para) + (0.10 * _c_circ)))
+            _carga_total = (0.25 * _c_fad) + (0.25 * _c_inf) + (0.15 * _c_cli) + (0.15 * _c_lim) + (0.10 * _c_para) + (0.10 * _c_circ)
+            _dias_finais = max(1, min(14, int(round(1.0 + (_carga_total / 100.0) * 6.0))))
+            _dt_base = _obter_data_base_dt(ultimo_atd)
+            _dt_alvo = _dt_base + datetime.timedelta(days=_dias_finais)
+            _status_inf = "inflamação alta" if _c_inf >= 70.0 else ("inflamação moderada" if _c_inf >= 40.0 else "inflamação baixa")
+            _acao_orient = "reforçar recuperação e reduzir carga" if (_carga_total >= 45.0 or _estresse_score >= 45) else "manter o ritmo atual"
+            if _inflam_critica:
+                dia_apice_val = f"ALERTA: inflamação muito alta (estresse {_estresse_score}%) — adiar Janela Ouro e reavaliar com acompanhamento"
+            else:
+                dia_apice_val = f"Janela Ouro estimada em {_dt_alvo.strftime('%d/%m/%Y')} ({_status_inf}, estresse {_estresse_score}%) — {_acao_orient}; sujeita a mudança com acompanhamento se a inflamação subir"
         alerta_uv_val = meteo.get("risco", t("Active Climate Monitoring" if en else "Monitoramento Climático Ativo"))
         data_coleta_val = ultimo_atd.get("data") if isinstance(ultimo_atd, dict) and ultimo_atd.get("data") else datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y")
 
