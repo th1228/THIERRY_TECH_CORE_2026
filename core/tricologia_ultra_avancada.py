@@ -306,7 +306,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "titulo": "Dossie Tecnico de Tricologia Avancada, Telemetria Hair e Matriz de Longevity",
 
-        "subtitulo": "Relatorio Estruturado para Auditoria Tecnica, Conformidade e Governanca",
+        "subtitulo": "Report Estruturado para Auditoria Tecnica, Conformidade e Governanca",
 
         "issuance": "Issuance",
 
@@ -328,7 +328,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
             "Consolidacao tecnica de parametros opticos, density folicular, projection longitudinal, "
 
-            "governanca criptografica SHA-256, matriz nutraceutica e analise de custo de inacao (COA) "
+            "governanca criptografica SHA-256, matriz nutraceutica e analysis de custo de inacao (COA) "
 
             "para suporte decisorio auditavel."
 
@@ -342,7 +342,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "parametros_base": "Parametros Base",
 
-        "sec_01": "01 // TABELA EVOLUTIVA DO CLIENTE: PROJECAO FOLICULAR E COA",
+        "sec_01": "01 // TABELA EVOLUTIVA DO CLIENTE: PROJECTION FOLICULAR E COA",
 
         "col_horizonte": "Horizonte",
 
@@ -448,7 +448,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "estresse_txt": "Multiplicador aplicado ao cenario base",
 
-        "sec_07": "07 // AVALIACAO BIOMETRICA E RISCO DE INTERVENCAO",
+        "sec_07": "07 // EVALUATION BIOMETRICA E RISCO DE INTERVENCAO",
 
         "sec_08": "08 // EQUILIBRIO HIDRICO, ACIDEZ CELULAR E BIOCRONOLOGIA",
 
@@ -528,7 +528,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "g_nutra": "Figura 3 - Matriz Nutraceutica e Suporte Folicular",
 
-        "rodape_esq": "TTC Global - Relatorio Auditavel de Tricologia e Longevity",
+        "rodape_esq": "TTC Global - Report Auditavel de Tricologia e Longevity",
 
         "pagina_lbl": "Pagina",
 
@@ -536,7 +536,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "marca_titulo": "THIERRY TECHNOLOGY CONCEPT GLOBAL",
 
-        "marca_subtitulo": "- ANALISE DE LIDERANCA FACIAL E ELITE TIER-1 -",
+        "marca_subtitulo": "- ANALYSIS DE LIDERANCA FACIAL E ELITE TIER-1 -",
 
     },
 
@@ -1388,6 +1388,43 @@ def _elementos_graficos_tricologia_pdf(
 
 
 
+
+    _circ_cand = caminhos.get("circadiano_decisao") or (Path("pdfs_finais") / "tricologia" / "trico_circadiano_decisao.png")
+    _circ_path = Path(str(_circ_cand))
+    if _circ_path.is_file():
+        _leg_circ = _sanitizar_trico(
+            txt.get("g_circadiano", "Ciclo Circadiano & Decisao Tricologica" if idioma != "EN" else "Circadian Cycle & Trichology Decision"),
+            idioma,
+        )
+        _img_circ = RLImage(str(_circ_path), width=largura_util, height=largura_util * 0.37)
+        _img_circ.hAlign = "CENTER"
+        elementos.append(Spacer(1, 3.0 * mm))
+        elementos.append(Paragraph(_leg_circ, estilo_leg))
+        elementos.append(_img_circ)
+        elementos.append(Spacer(1, 2.5 * mm))
+        _pico_reg = dados.get("pico_regeneracao") or dados.get("dia_pico") or "Dia +7"
+        _janela_dec = dados.get("janela_decisao") or dados.get("melhor_dia_decisao") or "Dia +5"
+        _vel_voz = dados.get("velocidade_voz") or dados.get("vel_voz_pal_min") or "118 pal/min"
+        _fala_med = dados.get("fala_medico") or "-19 em"
+        _foco_lat = dados.get("foco_lateralidade") or "Lado Direito"
+        if idioma == "EN":
+            _res_circ = (
+                f"<b>Summary:</b> Regeneration peak at <b>{_pico_reg}</b> | "
+                f"Decision window: <b>{_janela_dec}</b> | "
+                f"Voice pace: <b>{_vel_voz}</b> | "
+                f"Physician speech: <b>{_fala_med}</b> | "
+                f"Focus: <b>{_foco_lat}</b>."
+            )
+        else:
+            _res_circ = (
+                f"<b>Resumo:</b> Pico de regeneracao em <b>{_pico_reg}</b> | "
+                f"Janela de decisao: <b>{_janela_dec}</b> | "
+                f"Velocidade de voz: <b>{_vel_voz}</b> | "
+                f"Fala do medico: <b>{_fala_med}</b> | "
+                f"Foco: <b>{_foco_lat}</b>."
+            )
+        elementos.append(Paragraph(_sanitizar_trico(_res_circ, idioma), estilo_leg))
+        elementos.append(Spacer(1, 5.5 * mm))
     return elementos
 
 
@@ -1596,7 +1633,7 @@ class SovereignSecureCanvas(canvas.Canvas):
 
 class C2UltraAdvancedTrichologyEngine:
 
-    """Motor consolidado de analise hair, projection longitudinal e geracao de PDF auditavel."""
+    """Motor consolidado de analysis hair, projection longitudinal e geracao de PDF auditavel."""
 
 
 
@@ -2946,3 +2983,295 @@ if __name__ == "__main__":
 
     print(f"Gerador executado! Salvo em: {saida}")
 
+# === TTC_INTEGRACAO_LIMBICO_VOZ_DIA_X_INICIO ===
+def ttc_consolidar_limbico_voz_dia_x(
+    memoria_instancia=None,
+    dados_biometricos=None,
+    idioma: str = "PT",
+) -> dict:
+    """
+    Consolida estado limbico, tonus parassimpatico/vagal, tom de voz
+    e Dia X / decisao estrategica para o motor de tricologia, com fallback seguro.
+    """
+    lang_up = (idioma or "PT").strip().upper()
+    is_en = lang_up.startswith("EN")
+    status_limbico = "MONITORED / BALANCED" if is_en else "MONITORADO / EQUILIBRADO"
+    tonus_parassimpatico = "COHERENT / PARASYMPATHETIC ACTIVE" if is_en else "COERENTE / PARASSIMPATICO ATIVO"
+    tom_voz = "NEUTRAL / UNRECORDED" if is_en else "NEUTRO / SEM LEITURA ATIVA"
+    dia_x = "NEXT OPTIMAL WINDOW (48-72H)" if is_en else "PROXIMA JANELA OTIMA (48-72H)"
+    decisao_estrategica = (
+        "Progressive follicular stabilization with stress-modulated protocol."
+        if is_en
+        else "Estabilizacao folicular progressiva com protocolo ajustado ao estresse."
+    )
+    def _ler_mem(chave):
+        if memoria_instancia is None:
+            return None
+        for metodo in ("obter_dados", "ler_dados", "get"):
+            fn = getattr(memoria_instancia, metodo, None)
+            if callable(fn):
+                try:
+                    val = fn(chave)
+                    if val is not None:
+                        return val
+                except Exception:
+                    pass
+        if isinstance(memoria_instancia, dict):
+            return memoria_instancia.get(chave)
+        return None
+    analise_olhar = _ler_mem("ANALISE_OCULAR_LIMBICA")
+    if isinstance(analise_olhar, dict):
+        status_limbico = (
+            analise_olhar.get("status_limbico")
+            or analise_olhar.get("estado_limbico")
+            or status_limbico
+        )
+        tonus_parassimpatico = (
+            analise_olhar.get("tonus_parassimpatico")
+            or analise_olhar.get("tonus_vagal")
+            or tonus_parassimpatico
+        )
+    motor_bio = _ler_mem("motor_biometrico_atual")
+    if isinstance(motor_bio, dict):
+        status_limbico = motor_bio.get("status_limbico") or status_limbico
+        tonus_parassimpatico = (
+            motor_bio.get("tonus_parassimpatico")
+            or motor_bio.get("tonus_vagal")
+            or tonus_parassimpatico
+        )
+        tom_voz = motor_bio.get("tom_voz") or motor_bio.get("TOM_VOZ") or tom_voz
+        dia_x = (
+            motor_bio.get("dia_x")
+            or motor_bio.get("melhor_dia")
+            or motor_bio.get("data_neurogenese")
+            or dia_x
+        )
+        decisao_estrategica = (
+            motor_bio.get("decisao_estrategica")
+            or motor_bio.get("DECISAO_ESTRATEGICA")
+            or decisao_estrategica
+        )
+    evento_voz = _ler_mem("voz_motor_ultimo_evento")
+    if isinstance(evento_voz, dict):
+        if evento_voz.get("desativado") or evento_voz.get("status") == "desativado":
+            tom_voz = "VOICE ENGINE STANDBY (OPERATOR)" if is_en else "MOTOR DE VOZ EM ESPERA (OPERADOR)"
+        else:
+            tom_voz = evento_voz.get("tom_voz") or evento_voz.get("tom") or tom_voz
+    if isinstance(dados_biometricos, dict):
+        status_limbico = dados_biometricos.get("status_limbico") or status_limbico
+        tonus_parassimpatico = (
+            dados_biometricos.get("tonus_parassimpatico")
+            or dados_biometricos.get("tonus_vagal")
+            or tonus_parassimpatico
+        )
+        tom_voz = dados_biometricos.get("tom_voz") or dados_biometricos.get("TOM_VOZ") or tom_voz
+        dia_x = (
+            dados_biometricos.get("dia_x")
+            or dados_biometricos.get("melhor_dia")
+            or dados_biometricos.get("data_neurogenese")
+            or dia_x
+        )
+        decisao_estrategica = (
+            dados_biometricos.get("decisao_estrategica")
+            or dados_biometricos.get("DECISAO_ESTRATEGICA")
+            or decisao_estrategica
+        )
+    return {
+        "status_limbico": status_limbico,
+        "tonus_parassimpatico": tonus_parassimpatico,
+        "tom_voz": tom_voz,
+        "dia_x": dia_x,
+        "decisao_estrategica": decisao_estrategica,
+    }
+# === TTC_INTEGRACAO_LIMBICO_VOZ_DIA_X_FIM ===
+
+def _ttc_buscar_imagens_graficos_c2(raiz_projeto: Path, cliente_nome: str = ""):
+    """Localiza imagens de gráficos em pdfs_finais/_graficos_c2 priorizando o cliente."""
+    extensoes = {".png", ".jpg", ".jpeg", ".webp", ".svg"}
+    candidatos = []
+
+    pastas_base_c2 = [
+        raiz_projeto / "pdfs_finais" / "_graficos_c2",
+        raiz_projeto / "pdfs_finais" / "graficos_c2",
+        raiz_projeto / "pdfs_finais" / "tricologia",
+        raiz_projeto / "_graficos_c2",
+        raiz_projeto / "graficos_c2",
+    ]
+
+    cliente_limpo = "".join(
+        ch if (ch.isalnum() or ch in ("_", "-")) else "_"
+        for ch in str(cliente_nome or "").strip()
+    ).strip("_").lower()
+
+    for base_c2 in pastas_base_c2:
+        if not (base_c2.exists() and base_c2.is_dir()):
+            continue
+
+        if cliente_limpo:
+            for sub in sorted(base_c2.iterdir()):
+                if sub.is_dir() and cliente_limpo in sub.name.lower():
+                    for arq in sorted(sub.rglob("*")):
+                        if arq.is_file() and arq.suffix.lower() in extensoes:
+                            candidatos.append(arq)
+
+        for arq in sorted(base_c2.rglob("*")):
+            if arq.is_file() and arq.suffix.lower() in extensoes:
+                candidatos.append(arq)
+
+    if not candidatos:
+        for arq in sorted(raiz_projeto.rglob("*")):
+            if "_backups_snapshot" in arq.parts or "_backup_pre_c" in arq.parts or ".venv" in arq.parts or "venv" in arq.parts:
+                continue
+            if arq.is_file() and arq.suffix.lower() in extensoes:
+                nome_low = arq.name.lower()
+                caminho_low = str(arq.parent).lower()
+                if "_graficos_c2" in caminho_low or "graficos_c2" in caminho_low or "c2" in nome_low:
+                    candidatos.append(arq)
+
+    vistos = set()
+    unicos = []
+    for p in candidatos:
+        rp = str(p.resolve())
+        if rp not in vistos:
+            vistos.add(rp)
+            unicos.append(p.resolve())
+    return unicos[:8]
+
+
+def _ttc_resolver_caminho_circadiano_pdf(engine_obj=None, pasta_saida=None):
+    """Resolve o caminho de trico_circadiano_decisao.png, gerando se necessário."""
+    raiz = Path(".").resolve()
+    if raiz.name.lower() == "core":
+        raiz = raiz.parent
+
+    destino = Path(pasta_saida) if pasta_saida else (raiz / "pdfs_finais" / "tricologia")
+    if not destino.is_absolute():
+        destino = (raiz / destino).resolve()
+
+    img_alvo = destino / "trico_circadiano_decisao.png"
+    if not img_alvo.exists():
+        for alt in (
+            raiz / "pdfs_finais" / "tricologia" / "trico_circadiano_decisao.png",
+            raiz / "pdfs_finais" / "_graficos_c2" / "trico_circadiano_decisao.png",
+        ):
+            if alt.exists():
+                return str(alt.resolve())
+
+    if not img_alvo.exists():
+        try:
+            from gerar_graficos_tricologia import gerar_pacote_tricologia
+
+            lang_atual = getattr(engine_obj, "lang", getattr(engine_obj, "_trico_lang", "PT"))
+            tel = getattr(engine_obj, "telemetria", None)
+            leitura = tel if isinstance(tel, dict) else None
+            res = gerar_pacote_tricologia(destino, lang=lang_atual, leitura_clinica=leitura)
+            cand = res.get("circadiano_decisao")
+            if cand and Path(cand).exists():
+                return str(Path(cand).resolve())
+        except Exception:
+            pass
+
+    return str(img_alvo) if img_alvo.exists() else ""
+
+
+def _ttc_montar_bloco_graficos_c2(engine_obj=None, lang="PT"):
+    """Monta bloco com caminhos e resumo dos gráficos C2 e circadiano."""
+    is_en = str(lang or getattr(engine_obj, "lang", "PT")).strip().upper().startswith("EN")
+    raiz = Path(".").resolve()
+    if raiz.name.lower() == "core":
+        raiz = raiz.parent
+
+    cliente_nome = ""
+    if engine_obj is not None:
+        cliente_nome = (
+            getattr(engine_obj, "nome_cliente", "")
+            or getattr(engine_obj, "cliente", "")
+            or ""
+        )
+        mem = getattr(engine_obj, "memoria", None)
+        if not cliente_nome and isinstance(mem, dict):
+            cliente_nome = str(mem.get("nome_cliente") or mem.get("holder") or mem.get("operador_ativo") or "")
+
+    imagens = _ttc_buscar_imagens_graficos_c2(raiz, cliente_nome=cliente_nome)
+    img_circ = _ttc_resolver_caminho_circadiano_pdf(engine_obj)
+    if img_circ:
+        p_circ = Path(img_circ).resolve()
+        if p_circ not in imagens:
+            imagens = [p_circ] + imagens
+
+    itens = [
+        {
+            "arquivo": img.name,
+            "caminho": str(img),
+            "tipo": img.suffix.lower().lstrip("."),
+            "legenda": (
+                f"C2 Chart - {img.stem.replace('_', ' ').title()}"
+                if is_en
+                else f"Gráfico C2 - {img.stem.replace('_', ' ').title()}"
+            ),
+        }
+        for img in imagens[:8]
+    ]
+    titulo = "C2 TELEMETRY & CIRCADIAN CHARTS" if is_en else "GRÁFICOS C2 - TELEMETRIA E RITMO"
+    return {
+        "titulo": titulo,
+        "pasta_base": str((raiz / "pdfs_finais" / "_graficos_c2").resolve()),
+        "circadiano_decisao": img_circ,
+        "total": len(itens),
+        "imagens": itens,
+    }
+
+
+def _ttc_folha_circadiano_html(engine_obj=None, lang="PT", pasta_saida=None):
+    """Retorna HTML de uma folha dedicada ao gráfico circadiano e janela de decisão."""
+    is_en = str(lang or getattr(engine_obj, "lang", "PT")).strip().upper().startswith("EN")
+    img_path = _ttc_resolver_caminho_circadiano_pdf(engine_obj, pasta_saida=pasta_saida)
+    if not img_path or not Path(img_path).exists():
+        return ""
+    uri = Path(img_path).resolve().as_uri()
+    titulo = (
+        "CIRCADIAN REGENERATION, AUTONOMIC & DECISION WINDOW"
+        if is_en
+        else "CICLO CIRCADIANO, SISTEMA AUTÔNOMO E JANELA DE DECISÃO"
+    )
+    legenda = (
+        "Peak regeneration day, voice rate, limbic/parasympathetic balance, estimated doctor speaking minutes & priority side."
+        if is_en
+        else "Dia de regeneração ápice, velocidade de voz, sistema límbico/parassimpático, minutos de fala do médico e lado prioritário."
+    )
+    return (
+        '<div style="page-break-before: always; break-before: page; padding: 12px 0;">'
+        f'<h3 style="margin: 0 0 6px 0; font-size: 13px; color: #0F172A;">{titulo}</h3>'
+        f'<p style="margin: 0 0 10px 0; font-size: 10px; color: #475569;">{legenda}</p>'
+        f'<img src="{uri}" style="width: 100%; max-height: 220mm; object-fit: contain; border: 1px solid #E2E8F0;" />'
+        "</div>"
+    )
+
+
+def _ttc_folha_circadiano_reportlab(story, largura_util, engine_obj=None, lang="PT", pasta_saida=None):
+    """Adiciona uma nova página no ReportLab com o gráfico circadiano e de decisão."""
+    if not isinstance(story, list):
+        return story
+    img_path = _ttc_resolver_caminho_circadiano_pdf(engine_obj, pasta_saida=pasta_saida)
+    if not img_path or not Path(img_path).exists():
+        return story
+    try:
+        from reportlab.lib.styles import getSampleStyleSheet
+        from reportlab.platypus import Image as RLImage, PageBreak, Paragraph, Spacer
+
+        is_en = str(lang or getattr(engine_obj, "lang", "PT")).strip().upper().startswith("EN")
+        estilos = getSampleStyleSheet()
+        titulo = (
+            "CIRCADIAN REGENERATION, AUTONOMIC & DECISION WINDOW"
+            if is_en
+            else "CICLO CIRCADIANO, SISTEMA AUTÔNOMO E JANELA DE DECISÃO"
+        )
+        story.append(PageBreak())
+        story.append(Paragraph(f"<b>{titulo}</b>", estilos["Heading3"]))
+        story.append(Spacer(1, 6))
+        img = RLImage(str(img_path))
+        img._restrictSize(float(largura_util), float(largura_util) * 0.56)
+        story.append(img)
+    except Exception:
+        pass
+    return story

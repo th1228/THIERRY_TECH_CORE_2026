@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Módulo Mestre: gerador_dossies_master.py
+Modulo Mestre: gerador_dossies_master.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 6.9.10 - DINÂMICO, SOBERANO, ROTEADO POR DOMÍNIO E BILÍNGUE (PT / EN)
+Versao: 6.9.10 - DINAMICO, SOBERANO, ROTEADO POR DOMINIO E BILINGUE (PT / EN)
 """
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -24,6 +24,21 @@ ROOT_DIR = os.path.abspath(os.path.join(CURRENT_DIR, ".."))
 for _caminho in (ROOT_DIR, CURRENT_DIR):
     if _caminho and os.path.isdir(_caminho) and _caminho not in sys.path:
         sys.path.insert(0, _caminho)
+
+def _ttc_importar_pacote_tricologia():
+    try:
+        from gerar_graficos_tricologia import gerar_pacote_tricologia as _fn
+        return _fn
+    except Exception:
+        try:
+            from gerar_graficos_tricologia import gerar_pacote_tricologia as _fn
+            return _fn
+        except Exception:
+            return None
+
+
+gerar_pacote_tricologia = _ttc_importar_pacote_tricologia()
+
 
 try:
     from memoria_comum import instancia_memoria as memoria
@@ -145,10 +160,10 @@ except ImportError:
         MOTORES_STATUS["Motor 6"] = f"Indisponível ({e})"
 
 PALAVRAS_TRICOLOGIA = (
-    "tricologia", "capilar", "cabelo", "fios", "densidade capilar",
+    "tricologia", "hair", "cabelo", "strands", "density hair",
     "área t", "area t", "couro cabeludo", "folículo", "foliculo",
     "alopecia", "eflúvio", "efluvio", "micropigmentação",
-    "micropigmentacao", "selamento de fios", "queda capilar",
+    "micropigmentacao", "sealing de strands", "queda hair",
 )
 
 PALAVRAS_FINANCEIRO = (
@@ -569,7 +584,7 @@ def _anexar_evolucao_longitudinal(contexto: Dict[str, Any], titular: str, empres
             execucoes = dados_evo["execucoes"]
             ultimo = execucoes[-1] if isinstance(execucoes, list) else {}
             contexto["evolucao_longitudinal"] = {
-                "titular": titular,
+                "holder": titular,
                 "empresa": empresa,
                 "total_execucoes": dados_evo.get("total_execucoes", len(execucoes)),
                 "historico_ciclos": execucoes,
@@ -608,7 +623,7 @@ def _num_sistema(dados: Dict[str, Any], chaves: List[str], padrao: Optional[floa
 
 
 def _normalizar_icr_base(dados: Dict[str, Any]) -> float:
-    val_num = _num_sistema(dados, ["icr", "icr_score", "indice_icr", "score_icr", "longevidade", "indice_longevidade"])
+    val_num = _num_sistema(dados, ["icr", "icr_score", "indice_icr", "score_icr", "longevity", "indice_longevidade"])
     if val_num is not None:
         return round(max(0.0, min(100.0, val_num * 100.0 if 0.0 <= val_num <= 1.0 else val_num)), 1)
 
@@ -667,7 +682,7 @@ def _enriquecer_pacote_motor_3_100x(pacote: Dict[str, Any], lang: str = "PT") ->
 
     densidade = _num_sistema(dados, ["densidade_fios_estimada", "densidade_atual", "densidade_capilar"], 128.0) or 128.0
     miniaturizacao = _num_sistema(dados, ["miniaturizacao_pct", "miniaturizacao"], 18.5) or 18.5
-    hidratacao = _num_sistema(dados, ["hidratacao", "hidratacao_pct", "agua_estimada"], 74.0) or 74.0
+    hidratacao = _num_sistema(dados, ["hydration", "hidratacao_pct", "agua_estimada"], 74.0) or 74.0
     refracao = _num_sistema(dados, ["refracao", "indice_refracao", "refletancia_pele"], 82.0) or 82.0
     ancoragem = _num_sistema(dados, ["ancoragem", "ancoragem_folicular"], 79.0) or 79.0
     estresse = _num_sistema(dados, ["fator_estresse_biologico", "estresse_biologico"], 1.18) or 1.18
@@ -694,7 +709,7 @@ def _enriquecer_pacote_motor_3_100x(pacote: Dict[str, Any], lang: str = "PT") ->
     biodisp_score = round(max(20.0, min(98.0, icr * 0.65 + hidratacao * 0.35)), 1)
 
     especificacoes_bg = [
-        ("BG-01", "Densidade Folicular Ativa", "Anágena/Telógena",
+        ("BG-01", "Density Folicular Ativa", "Anágena/Telógena",
          round(max(20.0, min(98.0, (densidade / 160.0) * 82.0 + (icr * 0.18) - (miniaturizacao * 0.45))), 1),
          80.0, f"Densidade {densidade:.1f} fios/cm² e miniaturização {miniaturizacao:.1f}%.",
          "M+3", "M+6", "peptídeos biomiméticos", "controle de miniaturização e retenção anágena",
@@ -851,7 +866,7 @@ def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str, lang: st
         try:
             from gerar_graficos_tricologia import gerar_pacote_tricologia  # type: ignore
             try:
-                caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos, lang=lang)
+                caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos, lang=lang)  # retorna radar, curva, nutraceutica e circadiano_decisao
             except TypeError:
                 caminhos = gerar_pacote_tricologia(pasta_saida=pasta_graficos)
             if isinstance(dados, dict):
@@ -861,6 +876,22 @@ def _preparar_pacote_motor_3(pacote: Dict[str, Any], pasta_finais: str, lang: st
             traceback.print_exc()
 
     dados_retorno: dict = dados if isinstance(dados, dict) else {}
+    try:
+        gt = dados_retorno.get("graficos_tricologia")
+        if not isinstance(gt, dict):
+            gt = {}
+            dados_retorno["graficos_tricologia"] = gt
+        if not gt.get("circadiano_decisao"):
+            img_circ = ttc_anexar_circadiano_ao_pdf(
+                None,
+                pasta_saida=str(pasta_graficos),
+                lang=lang,
+                leitura_clinica=dados_retorno,
+            )
+            if img_circ and Path(str(img_circ)).is_file():
+                gt["circadiano_decisao"] = str(img_circ)
+    except Exception as _exc_circ:
+        print(f"[AVISO CIRCADIANO] {_exc_circ}")
     return dados_retorno
 
 
@@ -910,7 +941,7 @@ def _executar_motor_2(
         print(f"[2/6] Compilando Super Retorno Financeiro [{idioma_limpo}]...")
         dados_m2 = dict(pacote or {})
         dados_m2.setdefault("holder", nome_titular_efetivo)
-        dados_m2.setdefault("titular", nome_titular_efetivo)
+        dados_m2.setdefault("holder", nome_titular_efetivo)
         dados_m2.setdefault("market_segment", market_segment)
         dados_m2.setdefault("horizon_years", horizon_years)
         dados_m2.setdefault("lang", idioma_limpo)
@@ -1117,7 +1148,7 @@ def compilar_dossies_master(
         str(ceo_name or "")
         or str(session_data.get("nome_cliente") or "")
         or str(session_data.get("nome") or "")
-        or str(session_data.get("titular") or _ler_memoria_segura(chave="titular", destino="motor_1") or "")
+        or str(session_data.get("holder") or _ler_memoria_segura(chave="holder", destino="motor_1") or "")
         or "CLIENTE UHNW"
     )
     _anexar_evolucao_longitudinal(session_data, titular=nome_titular_efetivo, empresa=company_name)
@@ -1128,7 +1159,7 @@ def compilar_dossies_master(
 
     assinatura = _calcular_assinatura_cache({
         "lang": idioma_limpo,
-        "titular": nome_titular_efetivo,
+        "holder": nome_titular_efetivo,
         "company_name": company_name,
         "market_segment": market_segment,
         "horizon_years": horizon_years,
@@ -1179,7 +1210,7 @@ def compilar_dossies_master(
     try:
         if hasattr(memoria, "salvar_dados"):
             memoria.salvar_dados("ultimo_dossie_gerado", {
-                "titular": nome_titular_efetivo,
+                "holder": nome_titular_efetivo,
                 "idioma": idioma_limpo,
                 "emitido_em": timestamp_autentico,
                 "arquivos": resultados_geracao,
@@ -1337,3 +1368,95 @@ def compilar_dossies_com_biometria_e_json(
 
 if __name__ == "__main__":
     compilar_dossies_master(lang="PT", force_rebuild=True)
+
+# === TTC_CONEXAO_GERADOR_MASTER_GRAFICOS ===
+def _ttc_garantir_graficos_master(pasta_saida=None, lang='PT', leitura=None):
+    try:
+        from gerar_graficos_tricologia import gerar_pacote_tricologia
+        destino = pasta_saida or 'pdfs_finais/tricologia'
+        return gerar_pacote_tricologia(destino, lang=lang, leitura_clinica=leitura)
+    except Exception:
+        return {}
+# === TTC_CONEXAO_GERADOR_MASTER_GRAFICOS_FIM ===
+# === TTC_ANEXO_CIRCADIANO_DOSSIE_MASTER ===
+def ttc_anexar_circadiano_ao_pdf(
+    destino_story_ou_html=None,
+    pasta_saida="pdfs_finais/tricologia",
+    lang="PT",
+    leitura_clinica=None,
+    largura_util=460,
+):
+    """
+    Gera trico_circadiano_decisao.png (incluindo tom de voz, velocidade,
+    sistema límbico, parassimpático, dias de ápice/decisão, fala do médico
+    e lado prioritário) e anexa em uma lista ReportLab (story) ou string HTML.
+    """
+    try:
+        raiz_proj = Path(__file__).resolve().parent
+        if raiz_proj.name.lower() == "core":
+            raiz_proj = raiz_proj.parent
+
+        pasta = Path(pasta_saida)
+        if not pasta.is_absolute():
+            pasta = (raiz_proj / pasta).resolve()
+        pasta.mkdir(parents=True, exist_ok=True)
+
+        img_path = pasta / "trico_circadiano_decisao.png"
+        fn_gerar = globals().get("gerar_pacote_tricologia") or _ttc_importar_pacote_tricologia()
+        if callable(fn_gerar):
+            res = fn_gerar(pasta, lang=lang, leitura_clinica=leitura_clinica)
+            if isinstance(res, dict) and res.get("circadiano_decisao"):
+                cand = Path(res["circadiano_decisao"])
+                if cand.exists():
+                    img_path = cand
+
+        if not img_path.exists():
+            return destino_story_ou_html
+
+        is_en = str(lang or "PT").strip().upper().startswith("EN")
+        titulo = (
+            "CIRCADIAN REGENERATION, AUTONOMIC & DECISION WINDOW"
+            if is_en
+            else "CICLO CIRCADIANO, SISTEMA AUTÔNOMO E JANELA DE DECISÃO"
+        )
+
+        if isinstance(destino_story_ou_html, list):
+            try:
+                from reportlab.lib.styles import getSampleStyleSheet
+                from reportlab.lib.utils import ImageReader
+                from reportlab.platypus import Image as RLImage, PageBreak, Paragraph, Spacer
+
+                estilos = getSampleStyleSheet()
+                destino_story_ou_html.append(PageBreak())
+                destino_story_ou_html.append(Paragraph(f"<b>{titulo}</b>", estilos["Heading3"]))
+                destino_story_ou_html.append(Spacer(1, 6))
+
+                img_reader = ImageReader(str(img_path))
+                img_w, img_h = img_reader.getSize()
+                max_w = float(largura_util)
+                max_h = max_w * 0.62
+                escala = min(max_w / max(img_w, 1), max_h / max(img_h, 1), 1.0)
+                larg_final = max(img_w * escala, 1.0)
+                alt_final = max(img_h * escala, 1.0)
+
+                img_rl = RLImage(str(img_path), width=larg_final, height=alt_final)
+                destino_story_ou_html.append(img_rl)
+            except Exception as exc_rl:
+                print(f"[AVISO] Falha ao anexar circadiano no ReportLab: {exc_rl}")
+            return destino_story_ou_html
+
+        if isinstance(destino_story_ou_html, str):
+            uri = img_path.resolve().as_uri()
+            folha_html = (
+                '<div style="page-break-before: always; break-before: page; padding: 12px 0;">'
+                f'<h3 style="margin: 0 0 6px 0; font-size: 13px; color: #0F172A;">{titulo}</h3>'
+                f'<img src="{uri}" style="width: 100%; max-height: 220mm; object-fit: contain; border: 1px solid #E2E8F0;" />'
+                "</div>"
+            )
+            return destino_story_ou_html + folha_html
+
+        return str(img_path)
+    except Exception as exc:
+        print(f"[AVISO] Falha geral em ttc_anexar_circadiano_ao_pdf: {exc}")
+        return destino_story_ou_html
+# === TTC_ANEXO_CIRCADIANO_DOSSIE_MASTER_FIM ===
