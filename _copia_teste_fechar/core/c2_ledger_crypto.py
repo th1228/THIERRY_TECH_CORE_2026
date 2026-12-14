@@ -36,7 +36,7 @@ def _ttc_limpar_texto(txt, lang="EN"):
 [C2 LEDGER CRYPTO & DYNAMIC AUDIT SEAL]
 Thierry Technology Concept Global • Monaco / Brasil
 Objetivo: Validar e cruzar dinamicamente o estado do ledger com o ecossistema
-de seguranca existente na raiz, garantindo imutabilidade 100% off-grid.
+de security existente na raiz, garantindo imutabilidade 100% off-grid.
 """
 
 import os
@@ -89,7 +89,7 @@ def verify_and_seal_ledger():
         print(f" {GREEN}[ OK ]{RESET} Hash calculado com sucesso.")
         print(f"       Assinatura: {BOLD}{current_hash}{RESET}")
 
-        print(f"{CYAN}[3/3] A consolidar o selo de auditoria independente...{RESET}")
+        print(f"{CYAN}[3/3] A consolidar o selo de audit independente...{RESET}")
         seal_payload = {
             "timestamp": datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             "active_sha256": current_hash,

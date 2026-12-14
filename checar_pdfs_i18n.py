@@ -1,4 +1,4 @@
-﻿import re
+import re
 from pathlib import Path
 PASTA_PDFS = Path("pdfs_finais")
 PALAVRAS_PT = {

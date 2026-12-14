@@ -1624,6 +1624,8 @@ def _padronizar_pdf_saida_i18n(caminho_pdf, lang_code="PT"):
         mod_path = Path("avaliar_e_reparar_i18n.py")
         if mod_path.exists():
             spec = importlib.util.spec_from_file_location("avaliar_e_reparar_i18n", str(mod_path))
+            if spec is None or spec.loader is None:
+                return caminho_pdf
             mod = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(mod)
             for fn_name in ("aplicar_metadados_i18n", "garantir_lang_pdf", "padronizar_pdf_i18n", "reparar_pdf"):

@@ -79,7 +79,7 @@ def validate_network_perimeter():
     print()
 
 def analyze_system_resilience():
-    print(f"{CYAN}[3/4] A mapear mitigacoes arquiteturais contra restricoes de auditoria...{RESET}")
+    print(f"{CYAN}[3/4] A mapear mitigacoes arquiteturais contra restricoes de audit...{RESET}")
     
     objections = [
         {

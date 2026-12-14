@@ -87,10 +87,10 @@ _TEXTOS_GRAFICO = {
         "p5_val": "SLA {sla:.2f}%",
         "p5_desc": "Governança 24/7 e criptografia pós-quântica (PQC)",
         "parecer": (
-            "<b>Parecer Analítico Consolidado ({nome}):</b> Os vetores em "
-            "<font color='#15803D'><b>verde</b></font> (anchoring geométrica, ROI de blindagem e SLA) "
-            "compensam os fatores de pressão em <font color='#B91C1C'><b>vermelho</b></font> "
-            "(queda/deformação, depreciação de imagem e estresse patrimonial) no segmento de "
+            "<b>Parecer Analitico Consolidado ({nome}):</b> Os vetores em "
+            "<font color='#15803D'><b>verde</b></font> (anchoring geometrica, ROI de blindagem e SLA) "
+            "compensam os fatores de pressao em <font color='#B91C1C'><b>vermelho</b></font> "
+            "(queda/deformacao, depreciacao de imagem e estresse patrimonial) no segmento de "
             "<i>{segmento}</i> (Hash: <b>{hash_curto}</b>)."
         ),
     },

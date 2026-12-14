@@ -1,0 +1,36 @@
+{
+  "criado_em": "2026-12-13T18:45:40.283511",
+  "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
+  "itens": [
+    {
+      "relativo": "core/processador_inteligente.py",
+      "status": "salvo",
+      "sha256": "3fb953204e7e218d75b5cb0d991fee3fe2e6dc2775b13acf359fd726ddddd843",
+      "tamanho": 5714
+    },
+    {
+      "relativo": "core/motor_prognostico.py",
+      "status": "salvo",
+      "sha256": "01316e771adcef4ac6d392e1a671b66fdd7b27ca74536a9d5626448d9b444bcc",
+      "tamanho": 6766
+    },
+    {
+      "relativo": "core/motor_olhar_store.py",
+      "status": "salvo",
+      "sha256": "7b9766b1e58f7caf7a22802e6f606d9b8d08f0e897e63e6c8c76ca1296ac2e3b",
+      "tamanho": 8054
+    },
+    {
+      "relativo": "core/voz_motor.py",
+      "status": "salvo",
+      "sha256": "239c29aee529742a68461afc4eaae9f804b5027961eb48ef0f0b3600166cf0d6",
+      "tamanho": 3350
+    },
+    {
+      "relativo": "core/tricologia_ultra_avancada.py",
+      "status": "salvo",
+      "sha256": "7e76f0bdcc3dd3f45fc9f6f4a3f01d2e76bd124e0352d1f7baea08cfad8a2959",
+      "tamanho": 69265
+    }
+  ]
+}

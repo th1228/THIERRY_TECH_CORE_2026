@@ -53,7 +53,7 @@ MIBO SOVEREIGN ENGINE - C2 PREDICTIVE RISK SOLVER
 -----------------------------------------------------
 Este motor analisa o codigo-fonte Python do projeto para calcular
 o Indice de Risco Estrutural e Preditivo, gerando dados avancados
-para a Etapa 1 do nosso ecossistema de inovacao global.
+para a Etapa 1 do nosso ecossistema de innovation global.
 """
 
 import os

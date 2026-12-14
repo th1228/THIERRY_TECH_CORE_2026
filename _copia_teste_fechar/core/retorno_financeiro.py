@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
+import unicodedata
 
 # _TTC_HOOK_SANITIZADOR_V2
 import re as _ttc_re
@@ -51,29 +52,29 @@ from reportlab.lib import colors
 
 _TEXTOS_GRAFICO = {
     "PT": {
-        "cat_cde": "CDE / Sustentacao (+)",
+        "cat_cde": "CDE / Sustentação (+)",
         "cat_roi": "ROI Blindagem (+)",
-        "cat_sla": "SLA / Seguranca (+)",
-        "cat_queda": "Queda / Deformacao (-)",
+        "cat_sla": "SLA / Segurança (+)",
+        "cat_queda": "Queda / Deformação (-)",
         "cat_decay": "Asset Decay (-)",
         "cat_estresse": "Estresse Risco (-)",
-        "titulo_fig": "Matriz Especifica de Eixos: Protecao & ROI (Verde) vs. Erosao & Risco (Vermelho)",
-        "eixo_y": "Indice / Impacto",
-        "topo_titulo": "ANALYSIS GRAFICA E MATRIZ CONSOLIDADA — {nome}",
-        "topo_sub": "Segmento: <b>{segmento}</b> • Perfil por Eixo: Blindagem e Retorno (Verde) vs. Risco e Depreciacao (Vermelho)",
+        "titulo_fig": "Matriz Específica de Eixos: Proteção & ROI (Verde) vs. Erosão & Risco (Vermelho)",
+        "eixo_y": "Índice / Impacto",
+        "topo_titulo": "ANÁLISE GRÁFICA E MATRIZ CONSOLIDADA — {nome}",
+        "topo_sub": "Segmento: <b>{segmento}</b> • Perfil por Eixo: Blindagem e Retorno (Verde) vs. Risco e Depreciação (Vermelho)",
         "legenda": (
-            "<b>Leitura do grafico:</b> valores em <font color='#15803D'><b>verde</b></font> "
-            "representam sustentacao, retorno de blindagem (ROI) e retencao/SLA; valores em "
-            "<font color='#B91C1C'><b>vermelho</b></font> representam deformacao/queda, "
-            "depreciacao do capital de imagem e exposicao ao estresse."
+            "<b>Leitura do gráfico:</b> valores em <font color='#15803D'><b>verde</b></font> "
+            "representam sustentação, retorno de blindagem (ROI) e retenção/SLA; valores em "
+            "<font color='#B91C1C'><b>vermelho</b></font> representam deformação/queda, "
+            "depreciação do capital de imagem e exposição ao estresse."
         ),
         "th_pilar": "PILAR DA AUDITORIA",
-        "th_metrica": "METRICA ATUAL",
+        "th_metrica": "MÉTRICA ATUAL",
         "th_impacto": "IMPACTO FINANCEIRO / RISCO",
-        "p1_nome": "Deformacao Geometrica e Vetor de Queda",
-        "p1_val": "CDE {cde:.1f}% | Deficit {deficit:.1f}%",
-        "p1_desc": "Pressao gravitacional e integridade elastica",
-        "p2_nome": "Depreciacao e Valuation do Capital de Imagem",
+        "p1_nome": "Deformação Geométrica e Vetor de Queda",
+        "p1_val": "CDE {cde:.1f}% | Déficit {deficit:.1f}%",
+        "p1_desc": "Pressão gravitacional e integridade elástica",
+        "p2_nome": "Depreciação e Valuation do Capital de Imagem",
         "p2_val": "Taxa {decay:.2f}% a.a.",
         "p2_imp": "Capital: {capital_fmt} | Risco 15a: {perda_15a_fmt}",
         "p3_nome": "Engenharia de Valuation e Retorno de Blindagem",
@@ -82,9 +83,9 @@ _TEXTOS_GRAFICO = {
         "p4_nome": "Sensibilidade e Teste de Estresse Patrimonial",
         "p4_val": "Estresse {estresse_pct:.1f}%",
         "p4_desc": "Volatilidade sob estresse circadiano e cortisol",
-        "p5_nome": "Anchoring de Seguranca e Garantias (SLAs)",
+        "p5_nome": "Anchoring de Segurança e Garantias (SLAs)",
         "p5_val": "SLA {sla:.2f}%",
-        "p5_desc": "Governanca 24/7 e criptografia pos-quantica (PQC)",
+        "p5_desc": "Governança 24/7 e criptografia pós-quântica (PQC)",
         "parecer": (
             "<b>Parecer Analitico Consolidado ({nome}):</b> Os vetores em "
             "<font color='#15803D'><b>verde</b></font> (anchoring geometrica, ROI de blindagem e SLA) "
@@ -169,7 +170,7 @@ def _calcular_metricas_pilares(identificador, indice_potencial, fator_conversao,
     nome = str(identificador or dados.get("holder") or "CLIENTE UHNW").strip().upper()
     segmento = str(
         dados.get("market_segment")
-        or ("Technology & Innovation" if idioma == "EN" else "Tecnologia e Inovacao")
+        or ("Technology & Innovation" if idioma == "EN" else "Tecnologia e Inovação")
     ).strip()
     audit_hash = str(dados.get("audit_hash") or "SOVEREIGN-C2-VERIFIED").strip()
 
@@ -303,7 +304,7 @@ def gerar_grafico_retorno_financeiro(
         },
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#F8FAFC",
-        margin=dict(l=38, r=18, t=38, b=48),
+        margin=dict(l=38, r=18, t=38, b=54),
         yaxis=dict(
             title=dict(text=txt["eixo_y"], font=dict(size=8.5, color="#334155")),
             range=[-115, 120],
@@ -313,7 +314,8 @@ def gerar_grafico_retorno_financeiro(
             tickfont=dict(size=8.5, color="#334155"),
         ),
         xaxis=dict(
-            tickfont=dict(size=8.5, color="#0F172A"),
+            tickfont=dict(size=9.5, color="#0F172A"),
+            ticklabelstandoff=6,
             automargin=True,
         ),
         showlegend=False,

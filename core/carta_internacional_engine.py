@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Módulo: carta_internacional_engine.py
+Modulo: carta_internacional_engine.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
-Versão: 7.0.2 - GLOBAL INTERNATIONAL EDITORIAL PLATINUM (A4 ISO Harmonized)
-Descrição: Emissor da Carta Diplomática e de Encaminhamento Internacional UHNW.
+Versao: 7.0.2 - GLOBAL INTERNATIONAL EDITORIAL PLATINUM (A4 ISO Harmonized)
+Descricao: Emissor da Carta Diplomatica e de Encaminhamento Internacional UHNW.
 """
 
 from __future__ import annotations
@@ -102,13 +102,13 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "emp_sub": "THIERRY TECHNOLOGY CONCEPT GLOBAL • DIPLOMATIC AFFAIRS",
         "doc_titulo": "Global International Diplomatic & Medical Referral Letter",
         "doc_subtitulo": "Protocolo Privado de Encaminhamento Internacional, Integridade Documental e Governança UHNW",
-        "meta_titular": "Titular Credenciado",
+        "meta_titular": "Holder Credenciado",
         "meta_chancela": "Chancela Operacional",
         "meta_emissao": "Emissão",
         "meta_jurisdicao": "Portabilidade & Governança",
         "jurisdicao_val": (
-            "Operação autônoma em qualquer jurisdição internacional, com portabilidade soberana e execução clínica "
-            "complementar sob demanda por especialistas designados pelo titular."
+            "Operacao autonoma em qualquer jurisdicao internacional, com portabilidade soberana e execucao clinica "
+            "complementar sob demanda por especialistas designados pelo holder."
         ),
         "sys_over_titulo": "00 // Visão Geral do Sistema e Arquitetura Corporativa",
         "sys_over_texto": (
@@ -147,13 +147,13 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "t_uv_status": "Seguro / Monitorado",
         "sec3_titulo": "03 // Garantias Diplomáticas, Conformidade e Hash SHA-256",
         "sec3_corpo": (
-            "<b>Instruções:</b> Atendimento prioritário, sigilo técnico, zero exposição indevida de dados sensíveis e execução sob demanda via "
-            "especialistas designados pelo titular, observando princípios de privacidade, integridade e auditoria compatíveis com padrões ISO.<br/>"
+            "<b>Instrucoes:</b> Atendimento prioritario, sigilo tecnico, zero exposicao indevida de dados sensiveis e execucao sob demanda via "
+            "especialistas designados pelo holder, observando principios de privacidade, integridade e auditoria compativeis com padroes ISO.<br/>"
             "<b>Hash SHA-256:</b> {hash_sha}"
         ),
         "sec4_titulo": "04 // Chancela do Conselho Thierry Technology Concept Global",
         "sec4_corpo": (
-            "Aprovado, verificado e chancelado pelo Conselho da Thierry Technology Concept Global para uso diplomático, "
+            "Aprovado, verificado e chancelado pelo Conselho da Thierry Technology Concept Global para uso diplomatico, "
             "institucional e executivo internacional. <b>[Status Locked @ 100% Green]</b>"
         ),
         "anexo_titulo": "05 // Anexo de Inteligência Diplomática e Diretrizes Executivas",
@@ -243,7 +243,7 @@ def _limpar_texto_carta(texto: str) -> str:
     if not texto:
         return ""
     limpo = re.sub(
-        r"[^.\n\r;]*\b(?:herpes|simplex)\b[^.\n\r;]*\.?",
+        r"[^.\n\r;]*\b(?:cutaneous irritation|simplex)\b[^.\n\r;]*\.?",
         "",
         texto,
         flags=re.IGNORECASE,

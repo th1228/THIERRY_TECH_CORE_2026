@@ -1,52 +1,4 @@
 # -*- coding: utf-8 -*-
-
-# _TTC_HOOK_SANITIZADOR_V2
-import re as _ttc_re
-
-def _ttc_limpar_texto(txt, lang="EN"):
-    if not isinstance(txt, str):
-        return txt
-    subs_bloq = [
-        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
-        (r"simplex\s*virale?", "viral sensitivity"),
-        (r"cutaneous irritation", "cutaneous irritation"),
-    ]
-    for pat, rep in subs_bloq:
-        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-    if str(lang).upper().startswith("EN"):
-        subs_en = [
-            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
-            (r"\bselamento\b", "sealing"),
-            (r"\brecomendacao\b", "recommendation"),
-            (r"\bdiagnostico\b", "assessment"),
-            (r"\bhidratacao\b", "hydration"),
-            (r"\bprojecao\b", "projection"),
-            (r"\blongevidade\b", "longevity"),
-            (r"\bdensidade\b", "density"),
-            (r"\bcapilar\b", "hair"),
-            (r"\bfios\b", "strands"),
-            (r"\bcouro cabeludo\b", "scalp tissue"),
-            (r"\bqueda hair\b", "hair shedding"),
-        ]
-        for pat, rep in subs_en:
-            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
-    return txt
-
-"""
-===========================================================================
-THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
-===========================================================================
-NOTICE: This software source code and its mathematical algorithms are the
-intellectual property of Thierry Technology Concept Global.
-
-Unauthorized
-distribution, reverse engineering, or usage without a signed NDA/License
-agreement is strictly prohibited under international copyright frameworks.
-===========================================================================
-"""
-
 """
 Orquestrador Multi-IA com Sanitizacao, Resiliencia, JSON Estruturado e Fallback Soberano
 Thierry Technology Concept Global - Execucao Soberana
@@ -207,6 +159,54 @@ def _resolver_gerador_master():
 executar_geracao_master = _resolver_gerador_master()
 
 
+def _casar_caixa(trecho: str, alvo: str) -> str:
+    if trecho.isupper():
+        return alvo.upper()
+    if trecho and trecho[0].isupper():
+        return alvo[0].upper() + alvo[1:]
+    return alvo
+
+
+def _ttc_limpar_texto(txt: Any, lang: str = "EN") -> Any:
+    """Limpa termos bloqueados, normaliza idioma EN e adiciona respiro entre sentencas."""
+    if not isinstance(txt, str) or not txt:
+        return txt
+
+    idioma = str(lang or "EN").upper()
+    subs_bloq = [
+        (r"herpes[\s\-_]*simplex[\s\-_]*viral(?:e|es|is)?", "cutaneous sensitivity"),
+        (r"simplex[\s\-_]*viral(?:e|es|is)?", "viral sensitivity"),
+        (r"herpes[\s\-_]*simplex", "cutaneous sensitivity"),
+        (r"\bherpes\b", "cutaneous irritation"),
+        (r"\bsimplex\b", "sensitivity"),
+    ]
+    for pat, rep in subs_bloq:
+        txt = re.sub(pat, lambda m, _r=rep: _casar_caixa(m.group(0), _r), txt, flags=re.IGNORECASE)
+
+    if idioma.startswith("EN"):
+        subs_en = [
+            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
+            (r"\bretorno financeiro super\b", "Executive ROI & Capital Valuation"),
+            (r"\bqueda[\s\-_]+capilar\b", "hair shedding"),
+            (r"\bcouro[\s\-_]+cabeludo\b", "scalp tissue"),
+            (r"\bselamento\b", "sealing"),
+            (r"\brecomenda[çc][ãa]o\b", "recommendation"),
+            (r"\bdiagn[óo]stico\b", "assessment"),
+            (r"\bhidrata[çc][ãa]o\b", "hydration"),
+            (r"\bproje[çc][ãa]o\b", "projection"),
+            (r"\blongevidade\b", "longevity"),
+            (r"\bdensidade\b", "density"),
+            (r"\bcapilar\b", "hair"),
+            (r"\bfios\b", "strands"),
+        ]
+        for pat, rep in subs_en:
+            txt = re.sub(pat, lambda m, _r=rep: _casar_caixa(m.group(0), _r), txt, flags=re.IGNORECASE)
+
+    # Evita quebrar siglas curtas como "U.S." ou "E.U.A."
+    txt = re.sub(r"(?<!\b[A-Za-z])([.!?])\s+([A-ZÀ-Ÿ])", r"\1\n\n\2", txt)
+    return txt
+
+
 # --- SANITIZACAO ---
 def _sanitizar_texto_base(texto: str, max_chars: Optional[int] = None) -> str:
     """Remove caracteres de controle perigosos/invalidos e normaliza UTF-8."""
@@ -238,9 +238,10 @@ def _sanitizar_payload(dados: Any, max_chars: int = 5000) -> str:
     return _sanitizar_texto_base(bruto, max_chars=max_chars)
 
 
-def _sanitizar_saida(texto: str) -> str:
+def _sanitizar_saida(texto: str, lang: str = "PT") -> str:
     """Sanitiza o texto gerado antes de salvar na memoria e enviar ao PDF."""
     limpo = _sanitizar_texto_base(texto, max_chars=None)
+    limpo = _ttc_limpar_texto(limpo, lang=lang)
     limpo = re.sub(r"\n{4,}", "\n\n\n", limpo)
     return limpo
 
@@ -319,7 +320,6 @@ def _extrair_json_4_chaves(
         return base_fallback
 
     limpo = texto_bruto.strip()
-    # Remove cercas de codigo ```json ... ```
     limpo = re.sub(r"^```(?:json)?\s*", "", limpo, flags=re.IGNORECASE)
     limpo = re.sub(r"\s*```$", "", limpo)
 
@@ -339,13 +339,12 @@ def _extrair_json_4_chaves(
                         texto_val = json.dumps(valor, ensure_ascii=False)
                     else:
                         texto_val = str(valor or "").strip()
-                    resultado[chave] = _sanitizar_saida(texto_val) or base_fallback[chave]
+                    resultado[chave] = _sanitizar_saida(texto_val, lang=idioma_limpo) or base_fallback[chave]
                 return resultado
         except Exception:
             continue
 
-    # Caso venha texto corrido sem JSON valido, aproveita o conteudo sanitizado e completa faltantes
-    texto_limpo = _sanitizar_saida(limpo)
+    texto_limpo = _sanitizar_saida(limpo, lang=idioma_limpo)
     return {
         "diagnostico_estrutural": texto_limpo or base_fallback["diagnostico_estrutural"],
         "analise_dermica_hsv": base_fallback["analise_dermica_hsv"],
@@ -373,7 +372,7 @@ def _formatar_dossie_legivel(secoes: Dict[str, str], idioma_limpo: str) -> str:
 
     blocos = []
     for chave in CHAVES_JSON_DOSSIE:
-        conteudo = _sanitizar_saida(secoes.get(chave, ""))
+        conteudo = _sanitizar_saida(secoes.get(chave, ""), lang=idioma_limpo)
         blocos.append(f"### {titulos[chave]}\n{conteudo}")
     return "\n\n".join(blocos)
 
@@ -409,7 +408,7 @@ def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -
                 )
                 texto_cru = getattr(response, "text", None)
                 if texto_cru is not None and str(texto_cru).strip():
-                    return _sanitizar_saida(str(texto_cru))
+                    return _sanitizar_saida(str(texto_cru), lang=idioma_limpo)
                 raise ValueError("Resposta vazia retornada pelo modelo Gemini.")
             except Exception as e:
                 print(f"[AVISO DE REDE] Falha em {modelo_atual}: {e}")
@@ -466,7 +465,7 @@ def _tentar_provedor_openai_compativel(
             if escolhas:
                 mensagem = (escolhas[0].get("message") or {}).get("content") or ""
                 if mensagem.strip():
-                    return _sanitizar_saida(mensagem)
+                    return _sanitizar_saida(mensagem, lang=idioma_limpo)
         return None
     except urllib.error.HTTPError as e_http:
         print(f"[AVISO PROVEDOR {cfg['nome']}] HTTP {e_http.code}: {e_http.reason}")
@@ -521,17 +520,9 @@ def gerar_secoes_dossie_json(
 Papel: Redator tecnico do Thierry Technology Concept Global.
 
 Regras fundamentais:
-1.
-
-Python ja calculou os numeros e parametros; redija com clareza, elegancia e fidelidade estrita aos valores fornecidos.
-
-2.
-
-Nao invente metricas, exames, patologias, condicoes clinicas ou procedimentos que nao estejam explicitos nos dados.
-
-3.
-
-Preserve exatamente os numeros, proporcoes, pontos, medidas (mm, mL, graus, %) e horizontes ({rotulo_horizontes}) presentes nos dados.
+1. Python ja calculou os numeros e parametros; redija com clareza, elegancia e fidelidade estrita aos valores fornecidos.
+2. Nao invente metricas, exames, patologias, condicoes clinicas ou procedimentos que nao estejam explicitos nos dados, e nunca utilize termos clinicos restritos como "herpes", "simplex viral" ou "simplex virale".
+3. Preserve exatamente os numeros, proporcoes, pontos, medidas (mm, mL, graus, %) e horizontes ({rotulo_horizontes}) presentes nos dados, usando paragrafos curtos e bem espacados.
 
 DADOS CONSOLIDADOS (SANITIZADOS):
 {resumo_sanitizado}
@@ -606,7 +597,7 @@ def disparar_compilacao_pdf(
     if idioma_limpo not in ("PT", "EN"):
         idioma_limpo = "PT"
 
-    conteudo_limpo = _sanitizar_saida(conteudo_llm)
+    conteudo_limpo = _sanitizar_saida(conteudo_llm, lang=idioma_limpo)
     horizontes_lista = list(horizontes) if horizontes else list(HORIZONTES_PROJECTION)
     print(f"\n[INFO] Injetando a inteligencia sanitizada no Gerador de PDF Master [LANG: {idioma_limpo}]...")
 

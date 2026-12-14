@@ -364,10 +364,10 @@ def _formatar_dossie_legivel(secoes: Dict[str, str], idioma_limpo: str) -> str:
         }
     else:
         titulos = {
-            "diagnostico_estrutural": "1. DIAGNOSTICO ESTRUTURAL",
-            "analise_dermica_hsv": "2. ANALISE DERMICA E HSV",
-            "projecao_temporal": "3. PROJECAO TEMPORAL",
-            "recomendacao_tecnica": "4. RECOMENDACAO TECNICA",
+            "diagnostico_estrutural": "1. ASSESSMENT ESTRUTURAL",
+            "analise_dermica_hsv": "2. ANALYSIS DERMICA E HSV",
+            "projecao_temporal": "3. PROJECTION TEMPORAL",
+            "recomendacao_tecnica": "4. RECOMMENDATION TECNICA",
         }
 
     blocos = []

@@ -120,4 +120,4 @@ if __name__ == "__main__":
     if permissao_concedida:
         print("\n[STATUS] Sistema liberado para operacao.")
     else:
-        print("\n[STATUS] Sistema travado por violacao de seguranca.")
+        print("\n[STATUS] Sistema travado por violacao de security.")

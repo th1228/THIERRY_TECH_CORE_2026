@@ -491,7 +491,7 @@ def print_final_opinion(
       else STYLE.gold(str(len(incomplete)))
   )
   print(
-      f"- Jurisdições auditadas: {STYLE.cyan(str(total_pracas))} | Pendências"
+      f"- Jurisdicoes auditadas: {STYLE.cyan(str(total_pracas))} | Pendencias"
       f" restantes: {pend_txt}"
   )
   print(

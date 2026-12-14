@@ -50,7 +50,7 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 16830
+/Length 16829
 >>
 stream
 q
@@ -101,7 +101,7 @@ Q
 q
 1 0 0 1 61.14 740.9898 cm
 q
-BT 1 0 0 1 0 12.4 Tm 9.8 TL /F2 7.2 Tf .117647 .160784 .231373 rg (TITULAR DO ATIVO:) Tj /F1 7.2 Tf ( ) Tj /F2 7.2 Tf .023529 .372549 .27451 rg (CLIENTE UHNW) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \177 ) Tj /F2 7.2 Tf (Idade:) Tj /F1 7.2 Tf ( 45 \177 ) Tj /F2 7.2 Tf (DATA DE EMISS\303O:) Tj /F1 7.2 Tf ( 13/12/2026 13:02 \177 ) Tj /F2 7.2 Tf (AUDITOR L\315DER:) Tj /F1 7.2 Tf ( Thierry Technology Concept) Tj T* (Global) Tj T* ET
+BT 1 0 0 1 0 12.4 Tm 9.8 TL /F2 7.2 Tf .117647 .160784 .231373 rg (HOLDER DO ATIVO:) Tj /F1 7.2 Tf ( ) Tj /F2 7.2 Tf .023529 .372549 .27451 rg (CLIENTE UHNW) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \177 ) Tj /F2 7.2 Tf (Idade:) Tj /F1 7.2 Tf ( 45 \177 ) Tj /F2 7.2 Tf (DATA DE EMISS\303O:) Tj /F1 7.2 Tf ( 13/12/2026 22:20 \177 ) Tj /F2 7.2 Tf (AUDITOR L\315DER:) Tj /F1 7.2 Tf ( Thierry Technology Concept) Tj T* (Global) Tj T* ET
 Q
 Q
 q
@@ -1395,7 +1395,7 @@ endobj
 endobj
 16 0 obj
 <<
-/Length 6625
+/Length 6604
 >>
 stream
 q
@@ -1635,7 +1635,7 @@ BT /F1 10 Tf 12 TL ET
 q
 1 0 0 1 7 6 cm
 q
-BT 1 0 0 1 0 23.4 Tm 10.2 TL /F2 7.2 Tf .117647 .160784 .231373 rg (Parecer Anal\355tico Consolidado \(CLIENTE UHNW\):) Tj /F1 7.2 Tf ( Os vetores em ) Tj /F2 7.2 Tf .082353 .501961 .239216 rg (verde) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \(anchoring geom\351trica, ROI de blindagem e SLA\) compensam os) Tj T* (fatores de press\343o em ) Tj /F2 7.2 Tf .72549 .109804 .109804 rg (vermelho) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \(queda/deforma\347\343o, deprecia\347\343o de imagem e estresse patrimonial\) no segmento de ) Tj /F3 7.2 Tf (Visagismo &s; Tech) Tj /F1 7.2 Tf ( \(Hash:) Tj T* /F2 7.2 Tf (de53aab433d415ffda) Tj /F1 7.2 Tf (\).) Tj T* ET
+BT 1 0 0 1 0 23.4 Tm 10.2 TL /F2 7.2 Tf .117647 .160784 .231373 rg (Parecer Analitico Consolidado \(CLIENTE UHNW\):) Tj /F1 7.2 Tf ( Os vetores em ) Tj /F2 7.2 Tf .082353 .501961 .239216 rg (verde) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \(anchoring geometrica, ROI de blindagem e SLA\) compensam os) Tj T* (fatores de pressao em ) Tj /F2 7.2 Tf .72549 .109804 .109804 rg (vermelho) Tj /F1 7.2 Tf .117647 .160784 .231373 rg ( \(queda/deformacao, depreciacao de imagem e estresse patrimonial\) no segmento de ) Tj /F3 7.2 Tf (Visagismo &s; Tech) Tj /F1 7.2 Tf ( \(Hash:) Tj T* /F2 7.2 Tf (de53aab433d415ffda) Tj /F1 7.2 Tf (\).) Tj T* ET
 Q
 Q
 q
@@ -1736,21 +1736,21 @@ xref
 0000000127 00000 n 
 0000000176 00000 n 
 0000000504 00000 n 
-0000017387 00000 n 
-0000017494 00000 n 
-0000017601 00000 n 
-0000017713 00000 n 
-0000017828 00000 n 
-0000017944 00000 n 
-0000018276 00000 n 
-0000026692 00000 n 
-0000026800 00000 n 
-0000026916 00000 n 
-0000027312 00000 n 
-0000033990 00000 n 
-0000103594 00000 n 
-0000104284 00000 n 
-0000104392 00000 n 
+0000017386 00000 n 
+0000017493 00000 n 
+0000017600 00000 n 
+0000017712 00000 n 
+0000017827 00000 n 
+0000017943 00000 n 
+0000018275 00000 n 
+0000026691 00000 n 
+0000026799 00000 n 
+0000026915 00000 n 
+0000027311 00000 n 
+0000033968 00000 n 
+0000103572 00000 n 
+0000104262 00000 n 
+0000104370 00000 n 
 trailer
 <<
 /Size 21
@@ -1758,5 +1758,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-104508
+104486
 %%EOF

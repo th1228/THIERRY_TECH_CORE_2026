@@ -140,7 +140,7 @@ def main() -> None:
   print(f"Data/Hora (UTC): {datetime.now(timezone.utc).isoformat()}")
   print(f"Jurisdições mapeadas: {paises_info['total']}")
   print(
-      "Ocorrências de termos/rotas no código ativo:"
+      "Ocorrencias de termos/rotas no codigo ativo:"
       f" {len(findings)}"
   )
   print(f"Rotas alvo já presentes: {len(present_routes)}")

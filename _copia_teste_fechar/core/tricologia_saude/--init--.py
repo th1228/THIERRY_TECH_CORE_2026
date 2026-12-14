@@ -7,8 +7,8 @@ def _ttc_limpar_texto(txt, lang="EN"):
     if not isinstance(txt, str):
         return txt
     subs_bloq = [
-        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
-        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
         (r"cutaneous irritation", "cutaneous irritation"),
     ]
     for pat, rep in subs_bloq:

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Módulo de projeção longitudinal (5, 10 e 15 anos) e expansão executiva de bio-gêmeos
-para dossiês de Tricologia Avançada (TTC Global).
+Modulo de projection longitudinal (5, 10 e 15 anos) e expansao executiva de bio-gemeos
+para dossies de Tricologia Avancada (TTC Global).
 Trabalha exclusivamente com dados reais da telemetria/motor, sem perfis simulados.
 """
 
@@ -202,8 +202,8 @@ def montar_secoes_expansao_100x(
     estilos_par: Optional[Dict[str, ParagraphStyle]] = None,
 ) -> List[Flowable]:
     """
-    Constrói as seções complementares de projeção longitudinal (5/10/15 anos),
-    detalhamento dos bio-gêmeos reais presentes na telemetria e fechamento executivo/escopo.
+    Constroi as secoes complementares de projection longitudinal (5/10/15 anos),
+    detalhamento dos bio-gemeos reais presentes na telemetria e fechamento executivo/escopo.
     """
     dados = telemetria if isinstance(telemetria, dict) else {}
     lang = "EN" if str(getattr(engine, "lang", dados.get("lang", "PT"))).upper() == "EN" else "PT"
@@ -250,7 +250,7 @@ def montar_secoes_expansao_100x(
     estresse = _extrair_numero(getattr(engine, "fator_estresse_biologico", None), 0.0) or _extrair_numero(
         dados.get("fator_estresse_biologico"), 1.18
     )
-    longevidade_base = _extrair_numero(dados.get("longevidade"), 68.0)
+    longevidade_base = _extrair_numero(dados.get("longevity"), 68.0)
     proj = obter_projecoes_5_10_15_telemetria(dados, longevidade_base, estresse)
     coa_val = _extrair_numero(dados.get("coa_eur"), 0.0)
 

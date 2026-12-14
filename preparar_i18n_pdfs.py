@@ -1,4 +1,4 @@
-﻿import re
+import re
 import shutil
 from pathlib import Path
 PASTA_ORIGEM = Path("pdfs_finais")

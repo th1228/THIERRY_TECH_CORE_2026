@@ -49,7 +49,7 @@ _RAW_SUBS_EN: Tuple[Tuple[str, str], ...] = (
     (r"\bdensidade\b", "density"),
     (r"\bcouro cabeludo\b", "scalp tissue"),
     (r"\bqueda\s+hair\b", "hair shedding"),
-    (r"\bqueda\s+capilar\b", "hair shedding"),
+    (r"\bqueda\s+hair\b", "hair shedding"),
     (r"\bcapilar\b", "hair"),
     (r"\bfios\b", "strands"),
     (r"\btitular\b", "holder"),

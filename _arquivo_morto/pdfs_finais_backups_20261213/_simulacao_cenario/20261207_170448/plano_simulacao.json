@@ -1,0 +1,41 @@
+{
+  "gerado_em": "2026-12-07 17:04:49",
+  "pasta_finais": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais",
+  "copia_base": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\_simulacao_cenario\\20261207_170448\\copia_base",
+  "total_arquivos_com_pendencia": 3,
+  "itens": [
+    {
+      "lang": "PT",
+      "chave": "cenario_04_carta_PT",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\cenario_04_carta_PT.pdf",
+      "score_atual": 97.5,
+      "acoes": [
+        "Pag. 1: calibrar termo demasiado/inflado 'absoluta' para tom tecnico sobrio | trecho: ...ular, assegurando discrição absoluta, rastreabilidade forense, c...",
+        "Pag. 2: calibrar termo demasiado/inflado 'absoluto' para tom tecnico sobrio | trecho: ...dimento prioritário, sigilo absoluto, zero exposição de dados se..."
+      ]
+    },
+    {
+      "lang": "EN",
+      "chave": "cenario_05_modelagem_EN",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\cenario_05_modelagem_EN.pdf",
+      "score_atual": 83.8,
+      "acoes": [
+        "Pag. 1 [EN]: traduzir termos PT -> capilar, couro cabeludo, densidade, financeiro, fios, hidratação, longevidade, projeção, retorno, selamento | trecho: ...Protocol Projection (10y): Projeção de 10 anos com retorno fina...",
+        "Pag. 1 [EN]: Acentos no modo EN ['á', 'ã', 'ç', 'ó'] (15x) | trecho: ...Segment: Tecnologia e Inovação. Strategic modeling horiz....",
+        "Pag. 1 [EN]: Palavras em PT no modo EN [com, sem, sob] | trecho: ...Simetria facial preservada com estabilidade estrutural. De...."
+      ]
+    },
+    {
+      "lang": "PT",
+      "chave": "cenario_06_contrato_PT",
+      "arquivo": "c:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\cenario_06_contrato_PT.pdf",
+      "score_atual": 95.0,
+      "acoes": [
+        "Pag. 2: calibrar termo demasiado/inflado 'absoluto' para tom tecnico sobrio | trecho: ...tema de isolamento soberano absoluto, direcionado estritamente a...",
+        "Pag. 2: calibrar termo demasiado/inflado 'definitivo' para tom tecnico sobrio | trecho: ...me. PARÁGRAFO 5.4 (BLOQUEIO DEFINITIVO DE 100 KM E AUTORIZAÇÃO EXP...",
+        "Pag. 10: calibrar termo demasiado/inflado 'absoluta' para tom tecnico sobrio | trecho: ...s buffers de RAM.  Vedação Absoluta de Engenharia Reversa: É ex...",
+        "Pag. 10: calibrar termo demasiado/inflado 'definitivo' para tom tecnico sobrio | trecho: ...imetral de 100 km, bloqueio definitivo pós-ativação, autorização e..."
+      ]
+    }
+  ]
+}

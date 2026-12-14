@@ -602,7 +602,7 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "bloco1_titulo": "01 // MODELAGEM MATRICIAL E GEOMETRIA ESPACIAL 3D",
         "b1_m1_nome": "Tensor de Tensegridade Cutanea",
         "b1_m1_desc": "Mapeamento vetorial de alta density (<font color='#065F46'><b>{pontos}</b></font>) pontos fiduciais.<br/><b>Status:</b> <font color='#065F46'>{status}</font>",
-        "b1_m2_nome": "Analise de Desvio da Proporcao Aurea",
+        "b1_m2_nome": "Analysis de Desvio da Proporcao Aurea",
         "b1_m2_desc": "Computacao de desvio estrutural em relacao ao phi de referencia (Desvio: <font color='#065F46'><b>{desvio}%</b></font>).<br/><b>Vulnerabilidade:</b> {vuln}",
         "b1_m3_nome": "Calibracao Termica e Microvascular",
         "b1_m3_desc": "Otimizacao periferica cruzando oximetria (<font color='#065F46'><b>{oxi}</b></font>) e ritmo respiratorio (<font color='#065F46'><b>{diaf}</b></font>).",

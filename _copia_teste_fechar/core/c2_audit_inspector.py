@@ -115,7 +115,7 @@ class C2AuditInspector:
         
         report = []
         report.append("=" * 72)
-        report.append("   [AUDITORIA C2] PARECER DE PUREZA SEMANTICA & INTEGRIDADE DO CORE")
+        report.append("   [AUDIT C2] PARECER DE PUREZA SEMANTICA & INTEGRIDADE DO CORE")
         report.append("   Padrao Corporativo: Thierry Technology Concept Global (Monaco)")
         report.append("=" * 72)
         report.append(f" Motor Localizado        : {self.engine_path.name}")

@@ -1,40 +1,5 @@
 # -*- coding: utf-8 -*-
-
-# _TTC_HOOK_SANITIZADOR_V2
-import re as _ttc_re
-
-def _ttc_limpar_texto(txt, lang="EN"):
-    if not isinstance(txt, str):
-        return txt
-    subs_bloq = [
-        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
-        (r"simplex\s*virale?", "viral sensitivity"),
-        (r"cutaneous irritation", "cutaneous irritation"),
-    ]
-    for pat, rep in subs_bloq:
-        txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-    if str(lang).upper().startswith("EN"):
-        subs_en = [
-            (r"\bsuper financial return\b", "Executive ROI & Capital Valuation"),
-            (r"\bselamento\b", "sealing"),
-            (r"\brecomendacao\b", "recommendation"),
-            (r"\bdiagnostico\b", "assessment"),
-            (r"\bhidratacao\b", "hydration"),
-            (r"\bprojecao\b", "projection"),
-            (r"\blongevidade\b", "longevity"),
-            (r"\bdensidade\b", "density"),
-            (r"\bcapilar\b", "hair"),
-            (r"\bfios\b", "strands"),
-            (r"\bcouro cabeludo\b", "scalp tissue"),
-            (r"\bqueda hair\b", "hair shedding"),
-        ]
-        for pat, rep in subs_en:
-            txt = _ttc_re.sub(pat, rep, txt, flags=_ttc_re.IGNORECASE)
-    txt = _ttc_re.sub(r"\.\s+([A-Z])", r".\n\n\1", txt)
-    return txt
-
-'===========================================================================\nTHIERRY\n\nTECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED\nMIBO SOVEREIGN INTELLIGENCE\n\nFRAMEWORK - PROPRIETARY TECH\n\nDIRECTIVE\n===========================================================================\n\nModulo: memoria_tricologia_helper.py\nSistema: Thierry Technology Concept Global -\n\nTrichology & Longevity Engine\nDescricao: Helper centralizado para gravar e\n\nconsolidar dados de todos os\n           modulos do pilar Tricologia & Saude na\n\nmemoria_comum, garantindo\n           que o motor de PDF\n\n(tricologia_ultra_avancada.py) puxe\n\ntudo.\n==========================================================================='
-
+'===========================================================================. THIERRY\n\nTECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED.\n\nMIBO SOVEREIGN INTELLIGENCE\n\nFRAMEWORK - PROPRIETARY TECH DIRECTIVE.\n\n===========================================================================.\n\nModulo:\n\nmemoria_tricologia_helper.py. Sistema: Thierry Technology Concept Global -\n\nTrichology & Longevity Engine.\n\nDescricao: Helper centralizado para gravar e\n\nconsolidar dados de todos os. modulos do pilar Tricologia & Saude na memoria_comum,\n\ngarantindo.\n\nque o motor de PDF (tricologia_ultra_avancada.py) puxe tudo.\n\n===========================================================================.'
 import datetime
 from typing import Any, Dict, List, Optional
 from .memoria_tricologia_helper import registrar_na_memoria_comum
@@ -91,7 +56,7 @@ def registrar_na_memoria_comum(
     cliente: str = "Paciente / Cliente",
     memoria_instancia: Optional[Any] = None,
 ) -> Dict[str, Any]:
-    "Grava o resultado de um modulo de tricologia na memoria_comum:\n      - Salva na\n\nchave da secao (ex.: 'tricologia_fibra')\n      - Salva na chave por cliente (ex.:\n\n'tricologia_fibra_Nome do Cliente')\n      - Atualiza o dossie consolidado\n\n('tricologia_dossie_consolidado')\n      - Atualiza o indice de secoes\n\n('tricologia_indice_secoes')"
+    "Grava o resultado de um modulo de tricologia na memoria_comum: - Salva na chave da\n\nsecao (ex.: 'tricologia_fibra').\n\n- Salva na chave por cliente (ex.:\n\n'tricologia_fibra_Nome do Cliente'). - Atualiza o dossie consolidado\n\n('tricologia_dossie_consolidado').\n\n- Atualiza o indice de secoes\n\n('tricologia_indice_secoes')."
     mem = obter_memoria_comum(memoria_instancia)
     secao_limpa = (secao or "modulo").strip().lower().replace(" ", "_")
     cliente_limpo = (str(cliente).strip() if cliente else "") or "Paciente / Cliente"
@@ -212,8 +177,8 @@ def _quebrar_maximo_tricologia_ultra(
     respiro_duplo: bool = True,
 ) -> str:
     """
-    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
-    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    Fragmenta ao maximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de density textual e melhorar Visual/Espaco.
     """
     if texto is None:
         return ""

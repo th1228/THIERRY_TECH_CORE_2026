@@ -49,7 +49,7 @@ endobj
 endobj
 5 0 obj
 <<
-/Length 9754
+/Length 9728
 >>
 stream
 q
@@ -142,7 +142,7 @@ q
 1 0 0 1 8 65 cm
 q
 .278431 .333333 .411765 rg
-BT 1 0 0 1 0 2.3 Tm /F2 7.2 Tf 9.5 TL (TITULAR CREDENCIADO) Tj T* ET
+BT 1 0 0 1 0 2.3 Tm /F2 7.2 Tf 9.5 TL (HOLDER CREDENCIADO) Tj T* ET
 Q
 Q
 q
@@ -177,7 +177,7 @@ q
 1 0 0 1 338.463 52.5 cm
 q
 .058824 .090196 .164706 rg
-BT 1 0 0 1 0 3.1 Tm /F2 8.4 Tf 11.5 TL (13/12/2026 \340s 13:02:11 UTC) Tj T* ET
+BT 1 0 0 1 0 3.1 Tm /F2 8.4 Tf 11.5 TL (13/12/2026 \340s 22:20:14 UTC) Tj T* ET
 Q
 Q
 q
@@ -190,7 +190,7 @@ q
 1 0 0 1 8 6 cm
 q
 .117647 .160784 .231373 rg
-BT 1 0 0 1 0 15.7 Tm /F1 8.3 Tf 12 TL (Opera\347\343o aut\364noma em qualquer jurisdi\347\343o internacional, com portabilidade soberana e execu\347\343o cl\355nica complementar sob) Tj T* (demanda por especialistas designados pelo titular.) Tj T* ET
+BT 1 0 0 1 0 15.7 Tm /F1 8.3 Tf 12 TL (Operacao autonoma em qualquer jurisdicao internacional, com portabilidade soberana e execucao clinica complementar sob) Tj T* (demanda por especialistas designados pelo holder.) Tj T* ET
 Q
 Q
 q
@@ -508,7 +508,7 @@ endobj
 endobj
 11 0 obj
 <<
-/Length 3325
+/Length 3285
 >>
 stream
 q
@@ -580,7 +580,7 @@ Q
 q
 1 0 0 1 57.02362 704.2315 cm
 q
-BT 1 0 0 1 0 46 Tm 13.8 TL /F2 9.2 Tf .117647 .160784 .231373 rg (Instru\347\365es:) Tj /F1 9.2 Tf ( Atendimento priorit\341rio, sigilo t\351cnico, zero exposi\347\343o indevida de dados sens\355veis e execu\347\343o sob) Tj T* (demanda via especialistas designados pelo titular, observando princ\355pios de privacidade, integridade e auditoria) Tj T* (compat\355veis com padr\365es ISO.) Tj  T* /F2 9.2 Tf (Hash SHA-256:) Tj /F1 9.2 Tf ( 920995CFC5ABEA965FE7973C9CD7233BC44AFD88C58E64C7A07CD748EE04AAF7) Tj T* ET
+BT 1 0 0 1 0 46 Tm 13.8 TL /F2 9.2 Tf .117647 .160784 .231373 rg (Instrucoes:) Tj /F1 9.2 Tf ( Atendimento prioritario, sigilo tecnico, zero exposicao indevida de dados sensiveis e execucao sob) Tj T* (demanda via especialistas designados pelo holder, observando principios de privacidade, integridade e auditoria) Tj T* (compativeis com padroes ISO.) Tj  T* /F2 9.2 Tf (Hash SHA-256:) Tj /F1 9.2 Tf ( 305897B19A999D1CA943F6F9EF00503FCEE250F063DAA3A04D7BBBF3E4AFFB7C) Tj T* ET
 Q
 Q
 q
@@ -605,7 +605,7 @@ Q
 q
 1 0 0 1 57.02362 636.4409 cm
 q
-BT 1 0 0 1 0 18.4 Tm 13.8 TL /F1 9.2 Tf .117647 .160784 .231373 rg (Aprovado, verificado e chancelado pelo Conselho da Thierry Technology Concept Global para uso diplom\341tico,) Tj T* (institucional e executivo internacional. ) Tj /F2 9.2 Tf ([Status Locked @ 100% Green]) Tj T* ET
+BT 1 0 0 1 0 18.4 Tm 13.8 TL /F1 9.2 Tf .117647 .160784 .231373 rg (Aprovado, verificado e chancelado pelo Conselho da Thierry Technology Concept Global para uso diplomatico,) Tj T* (institucional e executivo internacional. ) Tj /F2 9.2 Tf ([Status Locked @ 100% Green]) Tj T* ET
 Q
 Q
 q
@@ -665,14 +665,14 @@ xref
 0000000120 00000 n 
 0000000169 00000 n 
 0000000486 00000 n 
-0000010292 00000 n 
-0000010399 00000 n 
-0000010506 00000 n 
-0000010618 00000 n 
-0000010733 00000 n 
-0000011054 00000 n 
-0000014432 00000 n 
-0000014540 00000 n 
+0000010266 00000 n 
+0000010373 00000 n 
+0000010480 00000 n 
+0000010592 00000 n 
+0000010707 00000 n 
+0000011028 00000 n 
+0000014366 00000 n 
+0000014474 00000 n 
 trailer
 <<
 /Size 14
@@ -680,5 +680,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-14656
+14590
 %%EOF

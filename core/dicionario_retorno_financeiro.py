@@ -50,7 +50,7 @@ TEXTOS_ROI: Dict[str, Dict[str, str]] = {
         "doc_titulo": "SUPER RETORNO FINANCEIRO • DOSSIÊ DE AUDITORIA EXECUTIVA MAXIMA",
         "doc_subtitulo": "SOVEREIGN WEALTH & NON-LINEAR BIOMETRIC ASSET PRESERVATION • MONACO TIER-1 COMPLIANCE",
         "meta_emissao": "DATA DE EMISSÃO:",
-        "meta_titular": "TITULAR DO ATIVO:",
+        "meta_titular": "HOLDER DO ATIVO:",
         "meta_idade": "Idade:",
         "meta_auditor": "AUDITOR LÍDER:",
         "block_auth": "SYSTEM BLOCK AUTH:",

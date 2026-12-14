@@ -131,7 +131,7 @@ def ler_dossie_tricologia_memoria(
     resultado: Dict[str, Any] = dict(consolidado) if isinstance(consolidado, dict) else {}
 
     secoes_conhecidas = [
-        "diagnostico",
+        "assessment",
         "reconstrucao",
         "plasma_fadiga",
         "cronograma",
@@ -177,8 +177,8 @@ def _quebrar_maximo_tricologia_ultra(
     respiro_duplo: bool = True,
 ) -> str:
     """
-    Fragmenta ao máximo textos densos de tricologia em blocos curtos com respiro
-    visual para eliminar alertas de densidade textual e melhorar Visual/Espaco.
+    Fragmenta ao maximo textos densos de tricologia em blocos curtos com respiro
+    visual para eliminar alertas de density textual e melhorar Visual/Espaco.
     """
     if texto is None:
         return ""

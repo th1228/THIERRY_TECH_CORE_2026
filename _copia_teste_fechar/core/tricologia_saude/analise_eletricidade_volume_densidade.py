@@ -7,8 +7,8 @@ def _ttc_limpar_texto(txt, lang="EN"):
     if not isinstance(txt, str):
         return txt
     subs_bloq = [
-        (r"cutaneous irritation\s*simplex\s*virale?", "cutaneous sensitivity"),
-        (r"simplex\s*virale?", "viral sensitivity"),
+        (r"cutaneous irritation\s*sensitivity\s*virale?", "cutaneous sensitivity"),
+        (r"sensitivity\s*virale?", "viral sensitivity"),
         (r"cutaneous irritation", "cutaneous irritation"),
     ]
     for pat, rep in subs_bloq:
@@ -62,7 +62,7 @@ class RelatorioEletricidadeVolumeDensidade:
         return {
             "cliente": self.cliente,
             "eletricidade_fio": self.eletricidade_fio,
-            "densidade_capilar": self.densidade_capilar,
+            "follicular density": self.densidade_capilar,
             "volume_aparente": self.volume_aparente,
             "estado_eletrico": self.estado_eletrico,
             "correlacao_densidade_volume": self.correlacao_densidade_volume,
@@ -111,7 +111,7 @@ class AnaliseEletricidadeVolumeDensidade:
             evaluation.indice_densidade_folicular
             if evaluation is not None
             else _limitar_percentual(
-                payload.get("densidade_folicular", payload.get("densidade_capilar")),
+                payload.get("densidade_folicular", payload.get("follicular density")),
                 80.0,
             )
         )

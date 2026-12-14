@@ -2,7 +2,7 @@
 """
 THIERRY TECHNOLOGY CONCEPT GLOBAL - MASTER SOVEREIGN AUDIT & VALUATION ENGINE
 Varre config_pagamentos.py (raiz), legal/licenca.py, pasta security (raiz)
-e busca automaticamente um dicionário existente de PIB/enclaves dentro da pasta 'config/'.
+e busca automaticamente um dicionario existente de PIB/enclaves dentro da pasta 'config/'.
 """
 
 import ast
@@ -218,7 +218,7 @@ def _inspecionar_literais_ast(caminho_py: Path) -> dict[str, dict[str, float]]:
 
 def carregar_dicionario_da_pasta_config(pasta_config: Path = PASTA_CONFIG) -> tuple[dict[str, dict[str, float]], str]:
     """
-    Localiza e carrega um dicionário existente de enclaves/PIB/valuation dentro de `config/`.
+    Localiza e carrega um dicionario existente de enclaves/PIB/valuation dentro de `config/`.
     """
     candidatos_pasta = [pasta_config, Path.cwd() / "config", BASE_DIR.parent / "config"]
     pasta_alvo = next((p for p in candidatos_pasta if p.exists() and p.is_dir()), None)

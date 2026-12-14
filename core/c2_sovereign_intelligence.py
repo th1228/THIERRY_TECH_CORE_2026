@@ -38,15 +38,15 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("Marcos Evolutivos e Comportamento Biométrico Registrado:", "Evolutionary Milestones and Recorded Biometric Behavior:"),
     ("Snapshots de Evolução Registrados no Cofre Local:", "Evolution Snapshots Stored in Local Vault:"),
     ("Projeção baseada na mitigação de WACC através do IEP de", "Projection based on WACC mitigation through IEP of"),
-    ("Avaliação Biométrica e Protocolo Global C2", "Biometric Assessment and C2 Global Protocol"),
-    ("Histórico Clínico Detalhado & Parecer Clínico/Paciente", "Detailed Clinical History & Clinical/Patient Opinion"),
+    ("Evaluation Biometrica e Protocolo Global C2", "Biometric Assessment and C2 Global Protocol"),
+    ("Historico Clinico Detalhado & Parecer Clinico/Paciente", "Detailed Clinical History & Clinical/Patient Opinion"),
     ("Telemetria Clínica Interna & Assessment Avançado", "Internal Clinical Telemetry & Advanced Assessment"),
     ("Vetores de Assessment Forense & Tricologia", "Forensic Assessment & Trichology Vectors"),
     ("Análise de Sensibilidade (3 Cenários)", "Sensitivity Analysis (3 Scenarios)"),
     ("Cronograma de Implantação e Retorno (Payback)", "Deployment & Payback Schedule"),
-    ("Governança e Precaução Atuarial:", "Governance and Actuarial Precaution:"),
+    ("Governanca e Precaucao Atuarial:", "Governance and Actuarial Precaution:"),
     ("Parecer Atuarial & Evolutivo", "Actuarial & Evolutionary Assessment"),
-    ("Avaliação Biométrica Inicial", "Initial Biometric Assessment"),
+    ("Evaluation Biometrica Inicial", "Initial Biometric Assessment"),
     ("Planos de Ação de Alta Performance", "High-Performance Action Plans"),
     ("PLANOS DE AÇÃO", "ACTION PLANS"),
     ("Consolidado Plurianual", "Pluriannual Consolidated"),
@@ -59,7 +59,7 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("Diretriz Tática Profissional:", "Professional Tactical Directive:"),
     ("Estabilidade Microvascular:", "Microvascular Stability:"),
     ("Coerência Biogênica & Laudo:", "Biogenic Coherence & Report:"),
-    ("Módulo Psíquico & Frequência:", "Psychic & Frequency Module:"),
+    ("Modulo Psiquico & Frequencia:", "Psychic & Frequency Module:"),
     ("Timestamp de Issuance Global:", "Global Issuance Timestamp:"),
     ("Timestamp de Emissão Global:", "Global Issuance Timestamp:"),
     ("Hidratação Intercelular", "Intercellular Hydration"),
@@ -77,7 +77,7 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("Resiliência Cutânea", "Cutaneous Resilience"),
     ("Integridade do Manto", "Barrier Integrity"),
     ("Escudo Epidérmico", "Epidermal Shield"),
-    ("Avaliação Estética", "Aesthetic Assessment"),
+    ("Evaluation Estetica", "Aesthetic Assessment"),
     ("Perfil Neurológico:", "Neurological Profile:"),
     ("Frequência de Deus", "Harmonic Resonance"),
     ("AUM Global UHNW:", "UHNW Global AUM:"),
@@ -94,17 +94,17 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("FINANCEIRO", "FINANCIAL"), ("Financeiro", "Financial"), ("financeiro", "financial"),
     ("Durabilidade", "Durability"), ("Regeneração", "Regeneration"), ("Estabilidade", "Stability"),
     ("Recuperação", "Recovery"), ("Atendimento", "Session"), ("Conservador", "Conservative"),
-    ("Densidade", "Density"), ("Margem Líq.", "Net Margin"), ("Execução #", "Run #"),
+    ("Density", "Density"), ("Margem Líq.", "Net Margin"), ("Execução #", "Run #"),
     ("Horizonte", "Horizon"), ("Idade Bio.", "Bio Age"), ("Ganho Líq.", "Net Gain"),
     ("Zona Verde", "Green Zone"), ("Parecer C2", "C2 Opinion"), ("Classificado", "Classified"),
-    ("Agressivo", "Aggressive"), ("fios/cm2", "strands/cm2"), ("Licenças", "Licenses"),
+    ("Agressivo", "Aggressive"), ("strands/cm2", "strands/cm2"), ("Licenças", "Licenses"),
     ("Integr.", "Integr."), ("Milhões", "Million"), ("Adesão", "Adherence"),
     ("PÁGINA", "PAGE"), ("Ativo", "Active"), ("Perf.", "Perf."),
-    ("Titular", "Holder"), ("assinatura", "signature"), ("emissão", "issuance"),
+    ("Holder", "Holder"), ("assinatura", "signature"), ("emissão", "issuance"),
     ("módulo", "module"), ("projeção", "projection"), ("riscos", "risks"),
     ("hidratação", "hydration"), ("recomendação", "recommendation"), ("retorno", "return"),
-    ("anexo", "annex"), ("capilar", "capillary"), ("diagnóstico", "diagnosis"),
-    ("Anos", "Years"), ("anos", "years"), ("fios", "strands"), ("Fios", "Strands"),
+    ("anexo", "annex"), ("hair", "capillary"), ("diagnóstico", "diagnosis"),
+    ("Anos", "Years"), ("anos", "years"), ("strands", "strands"), ("Strands", "Strands"),
     ("Base", "Base"), ("Ano", "Year"), ("ano", "year"),
 ]
 
@@ -232,7 +232,7 @@ class _SecCoreFallback:
 
 class C2SovereignIntelligenceEngine:
     def __init__(
-        self, ceo_name: str = "Titular Soberano", company_name: str = "Thierry Technology Concept Global",
+        self, ceo_name: str = "Holder Soberano", company_name: str = "Thierry Technology Concept Global",
         lang: str = "PT", segment: str = "UHNW / Sovereign Bio-Finance", market_segment: Optional[str] = None,
         horizon: int = 15, aum: float = 25.0, pontos_base: int = 128, ameaca: float = 0.18,
         iep: float = 92.4, oximetria: float = 98.2, frequencia_sonica: float = 528.0,
@@ -240,7 +240,7 @@ class C2SovereignIntelligenceEngine:
         evolucao_longitudinal: Optional[Dict[str, Any]] = None, dados_preditivos_cliente: Optional[Dict[str, Any]] = None,
         sec_core: Optional[Any] = None, cor_marca_dagua: str = "#046A38", **kwargs: Any,
     ) -> None:
-        self.lider = str(ceo_name).strip() or "Titular Soberano"
+        self.lider = str(ceo_name).strip() or "Holder Soberano"
         self.entidade = str(company_name).strip() or "Thierry Technology Concept Global"
         self.lang = (str(lang).strip().upper() if lang else "PT") or "PT"
         self.segment = str(market_segment or segment)
@@ -390,9 +390,9 @@ class C2SovereignIntelligenceEngine:
                 f"{self.frequencia_sonica:.0f} Hz for {self.lider} ({self.entidade})."
             )
         return self._txt(
-            f"Análise Consolidada C2: A mitigação do WACC e a preservação de valuation nos horizontes de {anos_txt} anos "
-            f"são sustentadas pelo IEP de {self.iep:.1f}/100, oximetria de {self.oximetria:.1f}% e frequência sônica ativa de "
-            f"{self.frequencia_sonica:.0f} Hz para {self.lider} ({self.entidade})."
+            f"Analysis Consolidada C2: A mitigacao do WACC e a preservacao de valuation nos horizontes de {anos_txt} anos "
+            f"sao sustentadas pelo IEP de {self.iep:.1f}/100, oximetria de {self.oximetria:.1f}% e frequencia sonica ativa de "
+            f"{self.frequencia_sonica:.0f} Hz para {self.lider} ({self.entidade})."""""""
         )
 
     def _gerar_diagnostico_tricologia_superficie(self) -> str:
@@ -416,7 +416,7 @@ class C2SovereignIntelligenceEngine:
         estilo_cel: ParagraphStyle, estilo_tabela: Optional[TableStyle] = None,
     ) -> Table:
         t = self._txt
-        unid_fios, unid_anos = t("fios/cm2"), t("anos")
+        unid_fios, unid_anos = t("strands/cm2"), t("anos")
         estilo_est = ParagraphStyle("HistEstSoberano", fontSize=6.8, leading=8.5, textColor=COR_ESMERALDA, fontName="Helvetica-Bold")
         dados = [[
             Paragraph(t("Cycle" if self.lang == "EN" else "Ciclo"), estilo_hdr),
@@ -531,7 +531,7 @@ class C2SovereignIntelligenceEngine:
         anos_ciclo = self._obter_anos_horizonte()
         subtitulo_tabela = t(f"Consolidado Plurianual ({anos_ciclo[0]}, {anos_ciclo[1]} e {anos_ciclo[2]} Anos)")
         subtitulo_marcos = t("Short and Medium-Term Milestones (3M, 6M, 1Y and 3Y)" if en else "Marcos de Curto e Médio Prazo (3M, 6M, 1A e 3A)")
-        unid_fios, unid_anos = t("fios/cm2"), t("anos")
+        unid_fios, unid_anos = t("strands/cm2"), t("anos")
 
         texto_explicativo = t(
             f"<b>Governance and Actuarial Precaution:</b> Protocol continuity converts biometric parameters "
@@ -877,7 +877,7 @@ class C2SovereignIntelligenceEngine:
 
 
 def gerar_dossie_auditoria(dados_paciente: Dict[str, Any]) -> str:
-    nome_lider = str(dados_paciente.get("nome") or dados_paciente.get("cliente") or dados_paciente.get("ceo_name") or "Titular Soberano").strip()
+    nome_lider = str(dados_paciente.get("nome") or dados_paciente.get("cliente") or dados_paciente.get("ceo_name") or "Holder Soberano").strip()
     empresa = str(dados_paciente.get("empresa") or dados_paciente.get("company_name") or "Thierry Technology Concept Global").strip()
     lang = str(dados_paciente.get("idioma") or dados_paciente.get("lang") or "PT").strip().upper() or "PT"
     horizonte_raw = dados_paciente.get("horizonte") or dados_paciente.get("horizon") or dados_paciente.get("horizon_years") or 15
@@ -946,7 +946,7 @@ class SovereignC2DefenseEngine(C2SovereignIntelligenceEngine):
         fator_ameaca_mercado: Optional[float] = None, **kwargs: Any,
     ) -> None:
         super().__init__(
-            ceo_name=codinome_lider or kwargs.pop("ceo_name", "Titular Soberano"),
+            ceo_name=codinome_lider or kwargs.pop("ceo_name", "Holder Soberano"),
             company_name=entidade_soberana or kwargs.pop("company_name", "Thierry Technology Concept Global"),
             segment=setor_atuacao or kwargs.pop("segment", "UHNW / Sovereign Bio-Finance"),
             aum=float(aum_bilhoes_eur if aum_bilhoes_eur is not None else kwargs.pop("aum", 25.0)),

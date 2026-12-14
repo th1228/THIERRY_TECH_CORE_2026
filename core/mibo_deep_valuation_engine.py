@@ -3,7 +3,7 @@
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
 MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - meebo_deep_valuation_engine.py
-ESCOPO: INOVAÇÃO, AUDITORIA TÉCNICA, PIB POR PRAÇA & PRECIFICAÇÃO
+ESCOPO: INOVACAO, AUDITORIA TECNICA, PIB POR PRACA & PRECIFICACAO
 ===========================================================================
 """
 
@@ -200,7 +200,7 @@ def _localizar_raiz_projeto(inicio: Path) -> Path:
 def carregar_parametros_comerciais(raiz: Path | None = None) -> dict:
     """
     Busca valores e regras de licenciamento em config_pagamentos.py e legal/licenca.py,
-    mantendo uma base estável e unificada caso algum módulo ou chave não exista.
+    mantendo uma base estavel e unificada caso algum modulo ou chave nao exista.
     """
     base = _localizar_raiz_projeto(raiz or Path(__file__).resolve().parent)
     if str(base) not in sys.path:
@@ -296,8 +296,8 @@ def carregar_parametros_comerciais(raiz: Path | None = None) -> dict:
 
 def calcular_tabela_17_pracas(params: dict) -> list[dict]:
     """
-    Gera a tabela explícita das 17 praças com fator de PIB e valor na moeda da praça (EUR ou USD),
-    mantendo os valores de referência e moedas atualizados de PRACAS_PIB_REFERENCIA.
+    Gera a tabela explicita das 17 pracas com fator de PIB e valor na moeda da praca (EUR ou USD),
+    mantendo os valores de referencia e moedas atualizados de PRACAS_PIB_REFERENCIA.
     """
     base_pib = max(1.0, float(params["pib_base_referencia_usd"]))
     taxa_eur_usd = max(0.0001, float(params["taxa_eur_usd"]))
@@ -573,16 +573,16 @@ def executar_meebo_deep_valuation(salvar_laudo: bool = True) -> dict:
         f"{params['nos_por_vaga']} nó{RESET} {CINZA}(ativar o nó NÃO desconta vaga extra){RESET}"
     )
     print(
-        f"  • Regra p/ Nova Licença:  {BRANCO}Cada nova licença mantém o valor unitário ajustado pela praça/PIB "
+        f"  • Regra p/ Nova Licenca:  {BRANCO}Cada nova licenca mantem o valor unitario ajustado pela praca/PIB "
         f"(EUR ou USD){RESET}"
     )
     print(
-        f"  • Nota Cambial:           {CINZA}Valores convertidos em EUR/BRL são indicativos de referência "
+        f"  • Nota Cambial:           {CINZA}Valores convertidos em EUR/BRL sao indicativos de referencia "
         f"(taxa ref. EUR/USD={params['taxa_eur_usd']} | BRL/USD={params['taxa_brl_usd']}){RESET}"
     )
     print(f"\n  {CIANO}{NEGRITO}Leituras separadas (não confundir preço de 1 licença, soma das 10 vagas e métrica ponderada):{RESET}")
     print(
-        f"    1) 1 Licença/Vaga (Praça):  Ajustada por praça/PIB na tabela acima (EUR/USD)  "
+        f"    1) 1 Licenca/Vaga (Praca):  Ajustada por praca/PIB na tabela acima (EUR/USD)  "
         f"{CINZA}[Base Ref.: US$ {params['valor_unitario_usd']:,.2f} | € {params['valor_unitario_eur']:,.2f} | "
         f"R$ {params['valor_unitario_brl']:,.2f}]{RESET}"
     )

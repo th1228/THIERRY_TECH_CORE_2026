@@ -5,14 +5,16 @@ Gera:
 - trico_radar.png
 - trico_curva.png
 - trico_nutraceutica.png
+- trico_circadiano_decisao.png
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 import unicodedata
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Any, Dict, List, Optional, Tuple, Union
 
 import matplotlib
 
@@ -36,16 +38,105 @@ DPI = 260
 
 
 def _norm_lang(lang: Optional[str]) -> str:
+    """Normaliza o idioma para 'EN' ou 'PT'."""
     return "EN" if str(lang or "PT").strip().upper().startswith("EN") else "PT"
 
 
 def _sem_acento(texto: str) -> str:
+    """Remove acentos mantendo caracteres base."""
     nfkd = unicodedata.normalize("NFKD", texto)
     return "".join(ch for ch in nfkd if not unicodedata.combining(ch))
 
 
 def _fmt_txt(texto: str, lang: str) -> str:
+    """Formata o texto respeitando o idioma selecionado."""
     return _sem_acento(texto) if _norm_lang(lang) == "EN" else texto
+
+
+def _truncar_curto(texto: Any, limite: int = 28) -> str:
+    """Limita o tamanho de rótulos para não sobrepor elementos no gráfico."""
+    s = " ".join(str(texto or "").split()).strip()
+    if not s:
+        return "-"
+    if len(s) <= limite:
+        return s
+    return s[: max(1, limite - 1)].rstrip() + "…"
+
+
+def _num_seguro(valor: Any, padrao: float) -> float:
+    """Converte números, strings com vírgula ou percentuais com segurança."""
+    if isinstance(valor, (int, float)) and not isinstance(valor, bool):
+        num = float(valor)
+        return num if np.isfinite(num) else padrao
+    if isinstance(valor, str):
+        limpo = valor.strip().replace("%", "").replace(",", ".")
+        partes: List[str] = []
+        ponto_usado = False
+        for ch in limpo:
+            if ch.isdigit():
+                partes.append(ch)
+            elif ch == "." and not ponto_usado:
+                partes.append(ch)
+                ponto_usado = True
+            elif partes:
+                break
+        if partes:
+            try:
+                num = float("".join(partes))
+                return num if np.isfinite(num) else padrao
+            except ValueError:
+                return padrao
+    return padrao
+
+
+def _carregar_leitura_automatica(pasta_saida: Path) -> Dict[str, Any]:
+    """Carrega dados de leitura salvos em JSON ou memória global quando não passados explicitamente."""
+    acumulado: Dict[str, Any] = {}
+    raizes: List[Path] = [Path(".").resolve(), pasta_saida.resolve(), pasta_saida.resolve().parent]
+    for base in list(raizes):
+        if base.name.lower() == "core":
+            raizes.append(base.parent)
+            break
+
+    nomes_arquivos = [
+        "leitura_clinica.json",
+        "dados_fadiga.json",
+        "telemetria_tricologia.json",
+        "resumo_leitura.json",
+    ]
+    vistos = set()
+    for base in raizes:
+        for nome in nomes_arquivos:
+            cand = (base / nome).resolve()
+            if str(cand) in vistos or not cand.exists() or not cand.is_file():
+                continue
+            vistos.add(str(cand))
+            try:
+                raw = json.loads(cand.read_text(encoding="utf-8"))
+                if isinstance(raw, dict):
+                    acumulado.update(raw)
+            except Exception:
+                continue
+
+    try:
+        from core.memoria_comum import memoria_global  # type: ignore
+
+        mem = getattr(memoria_global, "dados", None)
+        if isinstance(mem, dict):
+            for chave in (
+                "dados_fadiga",
+                "motor_biometrico_atual",
+                "telemetria_tricologia",
+                "leitura_clinica",
+            ):
+                sub = mem.get(chave)
+                if isinstance(sub, dict):
+                    for k, v in sub.items():
+                        acumulado.setdefault(k, v)
+    except Exception:
+        pass
+
+    return acumulado
 
 
 def _suavizar_curva_fechada(
@@ -53,6 +144,7 @@ def _suavizar_curva_fechada(
     valores: np.ndarray,
     pontos_por_segmento: int = 40,
 ) -> Tuple[np.ndarray, np.ndarray]:
+    """Aplica interpolação Catmull-Rom fechada para gráficos radiais."""
     n = len(valores)
     if n < 3:
         return np.append(angulos, angulos[0]), np.append(valores, valores[0])
@@ -94,6 +186,7 @@ def _suavizar_curva_aberta(
     y: np.ndarray,
     pontos: int = 160,
 ) -> Tuple[np.ndarray, np.ndarray]:
+    """Suaviza série temporal aberta combinando interpolação linear e ajuste polinomial."""
     if len(x) < 2:
         return x.astype(float), y.astype(float)
     x_dense = np.linspace(float(x[0]), float(x[-1]), pontos)
@@ -108,6 +201,7 @@ def _suavizar_curva_aberta(
 
 
 def _gerar_radar(caminho: Path, radar: Dict[str, float], lang: str = "PT") -> None:
+    """Gera o gráfico radar multidimensional capilar."""
     plt.rcParams["font.family"] = "DejaVu Sans"
     idioma = _norm_lang(lang)
 
@@ -150,7 +244,7 @@ def _gerar_radar(caminho: Path, radar: Dict[str, float], lang: str = "PT") -> No
 
     itens = list(radar.items()) if radar else padrao_itens
     labels = [_fmt_txt(mapa.get(k, k), idioma) for k, _ in itens]
-    vals = np.array([max(0.0, min(100.0, float(v))) for _, v in itens], dtype=float)
+    vals = np.array([max(0.0, min(100.0, _num_seguro(v, 75.0))) for _, v in itens], dtype=float)
 
     n = len(labels)
     angulos = np.linspace(0, 2 * np.pi, n, endpoint=False)
@@ -243,7 +337,7 @@ def _gerar_curva(caminho: Path, horizontes: List[str], curva: List[float], lang:
         lbl_y = "Densidade / Índice (u.a.)"
 
     labels = horizontes if horizontes else ["M0", "M3", "M6", "M9"]
-    vals = [float(v) for v in curva] if curva else [112.0, 115.5, 119.5, 124.0]
+    vals = [_num_seguro(v, 115.0) for v in curva] if curva else [112.0, 115.5, 119.5, 124.0]
     n = min(len(labels), len(vals)) or 1
     labels = [_fmt_txt(str(lb), idioma) for lb in labels[:n]]
     base = np.array(vals[:n], dtype=float)
@@ -279,7 +373,6 @@ def _gerar_curva(caminho: Path, horizontes: List[str], curva: List[float], lang:
     ax.grid(axis="y", color=LINE_GRID, linewidth=0.65, linestyle="-")
     ax.set_axisbelow(True)
 
-    # Linhas sólidas limpas, sem preenchimento entre curvas
     ax.plot(x_s, ativo_s, color=ACCENT_TEAL, linewidth=2.1, label=_fmt_txt(lbl_ativo, idioma))
     ax.plot(x_s, base_s, color=ACCENT_GOLD, linewidth=1.5, linestyle="-", label=_fmt_txt(lbl_base, idioma))
 
@@ -367,7 +460,7 @@ def _gerar_nutraceutica(
     dados = nutraceutica if isinstance(nutraceutica, dict) and nutraceutica else padrao_dados
 
     nomes = [_fmt_txt(str(k), idioma) for k in list(dados.keys())[::-1]]
-    vals = [max(0.0, min(100.0, float(v))) for v in list(dados.values())[::-1]]
+    vals = [max(0.0, min(100.0, _num_seguro(v, 80.0))) for v in list(dados.values())[::-1]]
     y = np.arange(len(nomes), dtype=float)
 
     fig, ax = plt.subplots(figsize=(FIG_W, FIG_H), dpi=DPI)
@@ -426,6 +519,298 @@ def _gerar_nutraceutica(
     plt.close(fig)
 
 
+def _gerar_circadiano_decisao(
+    caminho: Path,
+    leitura: Optional[Dict[str, Any]] = None,
+    lang: str = "PT",
+) -> None:
+    """
+    Gera gráfico editorial combinando:
+    - Ciclo circadiano até o dia de regeneração ápice e melhor dia para decisão
+    - Índices de sistema límbico, sistema parassimpático e velocidade de voz
+    - Minutos aproximados de fala do médico e lado prioritário
+    """
+    plt.rcParams["font.family"] = "DejaVu Sans"
+    idioma = _norm_lang(lang)
+    d = leitura if isinstance(leitura, dict) else {}
+
+    dia_apice = int(
+        max(
+            1,
+            min(
+                30,
+                _num_seguro(
+                    d.get("dia_regeneracao_apice")
+                    or d.get("dia_apice")
+                    or d.get("regeneracao_apice_dia"),
+                    7.0,
+                ),
+            ),
+        )
+    )
+    dia_decisao = int(
+        max(
+            1,
+            min(
+                30,
+                _num_seguro(
+                    d.get("dia_melhor_decisao")
+                    or d.get("melhor_dia_decisao")
+                    or d.get("dia_decisao")
+                    or d.get("dia_x"),
+                    5.0,
+                ),
+            ),
+        )
+    )
+    score_limbico = float(
+        max(
+            0.0,
+            min(
+                100.0,
+                _num_seguro(
+                    d.get("score_limbico") or d.get("indice_limbico") or d.get("equilibrio_limbico"),
+                    76.0,
+                ),
+            ),
+        )
+    )
+    score_parassimp = float(
+        max(
+            0.0,
+            min(
+                100.0,
+                _num_seguro(
+                    d.get("score_parassimpatico")
+                    or d.get("indice_parassimpatico")
+                    or d.get("tonus_parassimpatico"),
+                    81.0,
+                ),
+            ),
+        )
+    )
+    vel_voz_wpm = float(
+        max(
+            40.0,
+            min(
+                260.0,
+                _num_seguro(
+                    d.get("velocidade_voz_wpm")
+                    or d.get("velocidade_voz")
+                    or d.get("cadencia_voz"),
+                    138.0,
+                ),
+            ),
+        )
+    )
+    score_voz = float(max(0.0, min(100.0, (vel_voz_wpm / 180.0) * 100.0)))
+    minutos_medico = float(
+        max(
+            1.0,
+            min(
+                120.0,
+                _num_seguro(
+                    d.get("minutos_fala_medico")
+                    or d.get("minutos_medico")
+                    or d.get("tempo_fala_medico"),
+                    15.0,
+                ),
+            ),
+        )
+    )
+    lado_raw = (
+        d.get("lado_prioritario")
+        or d.get("lado_decisao")
+        or d.get("lado_recomendado")
+        or d.get("lado")
+    )
+    score_lado = float(max(0.0, min(100.0, _num_seguro(d.get("score_lado") or d.get("indice_lado"), 84.0))))
+
+    if idioma == "EN":
+        lado_final = str(lado_raw or "Right Side").strip()
+        titulo = "CIRCADIAN REGENERATION, AUTONOMIC & DECISION WINDOW"
+        subtitulo = "Apex regeneration, voice rate, limbic/parasympathetic balance & clinical briefing • A4 Format"
+        lbl_ciclo = "Circadian Regeneration Curve (%)"
+        lbl_y_esq = "Index / Regeneration (%)"
+        lbl_apice = f"Peak Day: D+{dia_apice}"
+        lbl_decisao = f"Decision Window: D+{dia_decisao}"
+        eixos_nomes = [
+            f"Side: {_truncar_curto(lado_final, 18)}",
+            f"Doctor Talk (~{minutos_medico:.0f} min)",
+            f"Voice Rate ({vel_voz_wpm:.0f} wpm)",
+            _truncar_curto(d.get("status_parassimpatico") or "Parasympathetic", 24),
+            _truncar_curto(d.get("status_limbico") or "Limbic System", 24),
+        ][::-1]
+        eixos_vals = [
+            score_lado,
+            min(100.0, (minutos_medico / 30.0) * 100.0),
+            score_voz,
+            score_parassimp,
+            score_limbico,
+        ][::-1]
+        eixos_rotulos = [
+            _truncar_curto(lado_final, 14),
+            f"~{minutos_medico:.0f} min",
+            f"{vel_voz_wpm:.0f} wpm",
+            f"{score_parassimp:.0f}%",
+            f"{score_limbico:.0f}%",
+        ][::-1]
+        txt_resumo = (
+            f"Apex Regeneration: Day +{dia_apice}  |  Best Decision Day: Day +{dia_decisao}  |  "
+            f"Doctor Talk: ~{minutos_medico:.0f} min  |  Priority Side: {lado_final}"
+        )
+    else:
+        lado_final = str(lado_raw or "Direito").strip()
+        titulo = "CICLO CIRCADIANO, SISTEMA AUTÔNOMO E JANELA DE DECISÃO"
+        subtitulo = "Regeneração ápice, velocidade de voz, límbico/parassimpático, tempo médico e lado • Formato A4"
+        lbl_ciclo = "Curva de Regeneração Circadiana (%)"
+        lbl_y_esq = "Índice / Regeneração (%)"
+        lbl_apice = f"Ápice: Dia +{dia_apice}"
+        lbl_decisao = f"Decisão: Dia +{dia_decisao}"
+        eixos_nomes = [
+            f"Lado: {_truncar_curto(lado_final, 18)}",
+            f"Fala Médico (~{minutos_medico:.0f} min)",
+            f"Vel. Voz ({vel_voz_wpm:.0f} pal/min)",
+            _truncar_curto(d.get("status_parassimpatico") or "Sist. Parassimpático", 24),
+            _truncar_curto(d.get("status_limbico") or "Sistema Límbico", 24),
+        ][::-1]
+        eixos_vals = [
+            score_lado,
+            min(100.0, (minutos_medico / 30.0) * 100.0),
+            score_voz,
+            score_parassimp,
+            score_limbico,
+        ][::-1]
+        eixos_rotulos = [
+            _truncar_curto(lado_final, 14),
+            f"~{minutos_medico:.0f} min",
+            f"{vel_voz_wpm:.0f} pal/min",
+            f"{score_parassimp:.0f}%",
+            f"{score_limbico:.0f}%",
+        ][::-1]
+        txt_resumo = (
+            f"Regeneração Ápice: Dia +{dia_apice}  |  Melhor Dia p/ Decisão: Dia +{dia_decisao}  |  "
+            f"Fala do Médico: ~{minutos_medico:.0f} min  |  Lado: {lado_final}"
+        )
+
+    horizonte_max = max(14, dia_apice + 3, dia_decisao + 3)
+    dias = np.arange(1, horizonte_max + 1, dtype=float)
+    base_onda = 54.0 + 38.0 * np.exp(-0.5 * ((dias - float(dia_apice)) / 2.6) ** 2)
+    modulacao_circadiana = 4.5 * np.sin((2.0 * np.pi * dias) / 3.0)
+    curva_rec = np.clip(base_onda + modulacao_circadiana, 20.0, 99.0)
+
+    fig, (ax_esq, ax_dir) = plt.subplots(
+        1,
+        2,
+        figsize=(FIG_W, FIG_H),
+        dpi=DPI,
+        gridspec_kw={"width_ratios": [1.15, 1.0]},
+    )
+    fig.patch.set_facecolor(BG_FIG)
+    ax_esq.set_facecolor(BG_FIG)
+    ax_dir.set_facecolor(BG_AX)
+
+    fig.suptitle(
+        _fmt_txt(titulo, idioma),
+        x=0.05,
+        y=0.955,
+        ha="left",
+        fontsize=10.5,
+        fontweight="bold",
+        color=INK_PRIMARY,
+    )
+    fig.text(
+        0.05,
+        0.905,
+        _fmt_txt(subtitulo, idioma),
+        fontsize=7.4,
+        color=INK_SECONDARY,
+    )
+
+    ax_esq.grid(axis="y", color=LINE_GRID, linewidth=0.65)
+    ax_esq.set_axisbelow(True)
+    ax_esq.plot(dias, curva_rec, color=ACCENT_TEAL, linewidth=2.0, label=_fmt_txt(lbl_ciclo, idioma))
+
+    idx_apice = int(np.argmin(np.abs(dias - float(dia_apice))))
+    idx_dec = int(np.argmin(np.abs(dias - float(dia_decisao))))
+
+    ax_esq.scatter([dias[idx_apice]], [curva_rec[idx_apice]], color=ACCENT_TEAL, s=36, zorder=5)
+    ax_esq.annotate(
+        _fmt_txt(lbl_apice, idioma),
+        (dias[idx_apice], curva_rec[idx_apice]),
+        xytext=(0, 8),
+        textcoords="offset points",
+        ha="center",
+        fontsize=7.0,
+        fontweight="bold",
+        color=ACCENT_TEAL,
+    )
+
+    ax_esq.scatter([dias[idx_dec]], [curva_rec[idx_dec]], color=ACCENT_GOLD, s=36, zorder=5)
+    ax_esq.annotate(
+        _fmt_txt(lbl_decisao, idioma),
+        (dias[idx_dec], curva_rec[idx_dec]),
+        xytext=(0, -14),
+        textcoords="offset points",
+        ha="center",
+        fontsize=7.0,
+        fontweight="bold",
+        color=ACCENT_GOLD,
+    )
+
+    ax_esq.set_ylim(15, 108)
+    ax_esq.set_ylabel(_fmt_txt(lbl_y_esq, idioma), fontsize=7.5, fontweight="bold", color=INK_SECONDARY)
+    ax_esq.tick_params(axis="both", labelsize=7.0, colors=INK_MUTED)
+    ax_esq.spines["top"].set_visible(False)
+    ax_esq.spines["right"].set_visible(False)
+    ax_esq.spines["left"].set_color("#CBD5E1")
+    ax_esq.spines["bottom"].set_color("#CBD5E1")
+    ax_esq.legend(loc="lower right", frameon=True, facecolor=BG_FIG, edgecolor="#E2E8F0", fontsize=6.8)
+
+    y_pos = np.arange(len(eixos_nomes), dtype=float)
+    vals_clip = np.clip(np.array(eixos_vals, dtype=float), 0.0, 100.0)
+    ax_dir.barh(y_pos, np.full_like(y_pos, 100.0), height=0.42, color=TRACK_GRAY, edgecolor="none")
+    cores_dir = [ACCENT_GOLD if i % 2 == 0 else ACCENT_TEAL for i in range(len(y_pos))]
+    ax_dir.barh(y_pos, vals_clip, height=0.42, color=cores_dir, edgecolor="none", alpha=0.92)
+
+    for idx, rot in enumerate(eixos_rotulos):
+        ax_dir.text(
+            min(float(vals_clip[idx]) + 2.0, 102.0),
+            y_pos[idx],
+            _fmt_txt(rot, idioma),
+            va="center",
+            ha="left",
+            fontsize=6.9,
+            fontweight="bold",
+            color=INK_PRIMARY,
+        )
+
+    ax_dir.set_yticks(y_pos)
+    ax_dir.set_yticklabels([_fmt_txt(n, idioma) for n in eixos_nomes], fontsize=7.2, fontweight="bold", color=INK_PRIMARY)
+    ax_dir.set_xlim(0, 132)
+    ax_dir.set_xticks([0, 50, 100])
+    ax_dir.set_xticklabels(["0", "50", "100"], fontsize=6.9, color=INK_MUTED)
+    ax_dir.grid(axis="x", color=LINE_GRID, linewidth=0.65, linestyle="--")
+    ax_dir.set_axisbelow(True)
+    ax_dir.spines["top"].set_visible(False)
+    ax_dir.spines["right"].set_visible(False)
+    ax_dir.spines["left"].set_color("#CBD5E1")
+    ax_dir.spines["bottom"].set_color("#CBD5E1")
+
+    fig.text(
+        0.05,
+        0.03,
+        _fmt_txt(txt_resumo, idioma),
+        fontsize=7.2,
+        fontweight="bold",
+        color=INK_PRIMARY,
+    )
+
+    fig.subplots_adjust(left=0.09, right=0.97, top=0.82, bottom=0.14, wspace=0.55)
+    fig.savefig(caminho, dpi=DPI, facecolor=BG_FIG)
+    plt.close(fig)
+
+
 def gerar_pacote_tricologia(
     pasta_saida: Union[str, Path],
     radar: Optional[Dict[str, float]] = None,
@@ -433,32 +818,56 @@ def gerar_pacote_tricologia(
     curva: Optional[List[float]] = None,
     nutraceutica: Optional[Dict[str, float]] = None,
     lang: str = "PT",
+    leitura_clinica: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, str]:
+    """Gera os quatro gráficos editoriais de tricologia e retorna os caminhos gerados."""
     idioma = _norm_lang(lang)
     destino = Path(pasta_saida)
     destino.mkdir(parents=True, exist_ok=True)
 
+    dados_leitura = _carregar_leitura_automatica(destino)
+    if isinstance(leitura_clinica, dict) and leitura_clinica:
+        dados_leitura.update(leitura_clinica)
+
     p_radar = destino / "trico_radar.png"
     p_curva = destino / "trico_curva.png"
     p_nutra = destino / "trico_nutraceutica.png"
+    p_circ = destino / "trico_circadiano_decisao.png"
 
     _gerar_radar(p_radar, radar or {}, lang=idioma)
     _gerar_curva(p_curva, horizontes or [], curva or [], lang=idioma)
     _gerar_nutraceutica(p_nutra, nutraceutica, lang=idioma)
+    _gerar_circadiano_decisao(p_circ, leitura=dados_leitura, lang=idioma)
 
     return {
         "radar": str(p_radar),
         "curva": str(p_curva),
         "nutraceutica": str(p_nutra),
+        "circadiano_decisao": str(p_circ),
     }
 
 
 def main() -> None:
+    """Ponto de execução CLI para gerar o pacote de gráficos de tricologia."""
     parser = argparse.ArgumentParser(description="Gera os gráficos de Tricologia (TTC Global).")
     parser.add_argument("--saida", default="pdfs_finais/tricologia", help="Pasta de saída.")
     parser.add_argument("--lang", default="PT", help="Idioma (PT ou EN).")
+    parser.add_argument("--leitura-json", default="", help="JSON ou caminho de arquivo com dados da leitura.")
     args = parser.parse_args()
-    res = gerar_pacote_tricologia(Path(args.saida), lang=args.lang)
+
+    leitura_obj: Optional[Dict[str, Any]] = None
+    if args.leitura_json:
+        raw_arg = args.leitura_json.strip()
+        cand_path = Path(raw_arg)
+        try:
+            if cand_path.exists() and cand_path.is_file():
+                leitura_obj = json.loads(cand_path.read_text(encoding="utf-8"))
+            else:
+                leitura_obj = json.loads(raw_arg)
+        except Exception:
+            leitura_obj = None
+
+    res = gerar_pacote_tricologia(Path(args.saida), lang=args.lang, leitura_clinica=leitura_obj)
     for chave, caminho in res.items():
         print(f"{chave}: {caminho}")
 

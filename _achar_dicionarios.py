@@ -1,4 +1,4 @@
-﻿import glob
+import glob
 keys = ["aviso preventivo", "rodape_linha2", "pqc secured"]
 for path in sorted(glob.glob("**/*.py", recursive=True)):
     try:

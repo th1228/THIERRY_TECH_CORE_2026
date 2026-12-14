@@ -49,7 +49,7 @@ def print_header():
 
 steps = [
     ("1. Script de Demonstracao Matematica (c2_math_showcase.py)", "Pendente"),
-    ("2. Script de Auditoria Critica / Red Team (c2_red_team_simulator.py)", "Pendente"),
+    ("2. Script de Audit Critica / Red Team (c2_red_team_simulator.py)", "Pendente"),
     ("3. Desacoplamento Criptografico e Assinatura de Logs", "Pendente"),
     ("4. Otimizacao Assincrona e Filas Locais (Asyncio + SQLite WAL)", "Pendente"),
     ("5. Glossario Tecnico e Formalizacao (glossario_tecnico.md)", "Pendente"),

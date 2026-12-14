@@ -74,7 +74,7 @@ def simular_due_diligence_global():
         pontos_criticos += 1
 
     # 2. Auditoria de Documentacao M&A e Governanca
-    print(PLATINA + "\n[*] Simulando Auditoria de Governanca e Dossies Executivos..." + RESET)
+    print(PLATINA + "\n[*] Simulando Audit de Governance e Dossies Executivos..." + RESET)
     time.sleep(0.6)
     
     audit_dir = root / "audit"
@@ -82,7 +82,7 @@ def simular_due_diligence_global():
     docs_faltantes = [doc for doc in docs_requeridos if not (audit_dir / doc).exists()]
     
     if not docs_faltantes:
-        print(f"    -> {VERDE_STATUS}[PASSOU]{RESET} 100% da documentacao executiva exigida por bancas internacionais esta presente.")
+        print(f"    -> {VERDE_STATUS}[PASSOU]{RESET} 100% da documentacao executive exigida por bancas internacionais esta presente.")
         testes_realizados += 1
     else:
         print(f"    -> {VERMELHO_ERRO}[FALHA]{RESET} Documentos ausentes para o padrao internacional: {docs_faltantes}")
@@ -112,7 +112,7 @@ def simular_due_diligence_global():
     
     if pontos_criticos == 0:
         print(PLATINA + "LAUDO DA BANCA INTERNACIONAL: " + VERDE_STATUS + "APROVADO COM EXCELENCIA (TIER-1 M&A READY)" + RESET)
-        print(CIANO_CHAVE + "O projeto atende aos mais rigorosos criterios globais de governanca, seguranca e valuation." + RESET)
+        print(CIANO_CHAVE + "O projeto atende aos mais rigorosos criterios globais de governance, security e valuation." + RESET)
     else:
         print(PLATINA + "LAUDO DA BANCA INTERNACIONAL: " + DOURADO + f"APROVADO COM RESSALVAS ({pontos_criticos} pontos de ajuste)" + RESET)
         
