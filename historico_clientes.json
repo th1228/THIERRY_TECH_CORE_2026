@@ -224,6 +224,175 @@
           "indice_eficiencia_preditiva_iep": 75.0,
           "durabilidade_prevista_meses": 6.0
         }
+      },
+      {
+        "id_atendimento": "ATD-20261214-144404",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-144651",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-144908",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-145057",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-145131",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-150154",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-150429",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-150956",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-151547",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-151931",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-152548",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-153108",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
+      },
+      {
+        "id_atendimento": "ATD-20261214-153453",
+        "data": "14/12/2026",
+        "procedimento": "Avaliação Biométrica e Protocolo Global C2",
+        "metricas_de_entrada": {
+          "oximetria_tecidual": "95.0%",
+          "nivel_inflamacao_inicial": "Moderado"
+        },
+        "modulo_preditivo_autonomo": {
+          "indice_eficiencia_preditiva_iep": 75.0,
+          "durabilidade_prevista_meses": 6.0
+        }
       }
     ]
   }

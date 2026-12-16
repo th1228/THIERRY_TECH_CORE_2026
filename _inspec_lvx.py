@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 linhas = Path("core/tricologia_ultra_avancada.py").read_text(encoding="utf-8", errors="replace").splitlines()
 for idx, ln in enumerate(linhas, start=1):
     if "def ttc_consolidar_limbico_voz_dia_x" in ln:

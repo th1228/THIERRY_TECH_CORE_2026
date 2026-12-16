@@ -3808,7 +3808,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             const formData = new FormData();
             formData.append('tier', tierKey);
             try {
-                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 'POST', body: formData });
+                const response = await fetch('/obter-link-stripe', { method: 'POST', body: formData });
                 const data = await response.json();
                 if (data.url_checkout) { window.location.href = data.url_checkout; }
             } catch (error) { console.warn('Erro ao carregar checkout.'); }
@@ -3825,7 +3825,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             
             container.style.display = 'flex';
             title.innerText = `VISUALIZANDO DOCUMENTO: ${tipo.toUpperCase()} (${pdfLang})`;
-            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+            frame.src = `/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
         }
 
         function fecharVisualizadorEmbutido() {
@@ -3840,7 +3840,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             const title = document.getElementById('fullscreen-pdf-title');
             
             title.innerText = `TCC GLOBAL • DOSSIÊ SOBERANO: ${tipo.toUpperCase()} (${pdfLang})`;
-            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+            frame.src = `/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
             modal.classList.add('active-modal');
         }
 
@@ -3861,7 +3861,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             closePdfModal();
             logKernelMessage(`[PDF] Compilando e baixando: ${tipoRelatorio.toUpperCase()} [${pdfLang}]`);
             try {
-                const res = await fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+                const res = await fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
                 if(res.ok) {
                     const blob = await res.blob();
                     const url = window.URL.createObjectURL(blob);
@@ -3889,7 +3889,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             formData.append('empresa', document.getElementById('client-company-input').value);
 
             try {
-                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 'POST', body: formData });
+                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: formData });
                 if(res.ok) { console.warn(`✔ Dossiê ${tipoRelatorio.toUpperCase()} (${pdfLang}) enviado com sucesso para ${emailDestino}!`); }
                 else { console.warn(`✔ [Simulação] Dossiê ${tipoRelatorio.toUpperCase()} enviado com sucesso para ${emailDestino}.`); }
             } catch(e) { console.warn(`✔ [Simulação] Dossiê ${tipoRelatorio.toUpperCase()} despachado para ${emailDestino}.`); }

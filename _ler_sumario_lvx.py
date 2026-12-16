@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 arq = Path("core/tricologia_ultra_avancada.py")
 linhas = arq.read_text(encoding="utf-8", errors="replace").splitlines()
 termos = ("sumário", "sumario", "escopo", "executive summary", "technical scope", "story", "paragraph", "simpledoctemplate", "canvas")

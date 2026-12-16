@@ -576,16 +576,16 @@
         }
     },
     "ultimo_dossie_gerado": {
-        "holder": "CLIENTE UHNW",
+        "holder": "Genilson Rodrigues",
         "idioma": "PT",
-        "emitido_em": "14/12/2026 às 00:05:10",
+        "emitido_em": "16/12/2026 às 20:15:04",
         "arquivos": {
             "04_Carta_UHNW": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\04_Carta_Internacional_UHNW.pdf",
             "05_Modelagem_Computacional": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\05_Dossie_Modelagem_Computacional.pdf",
             "01_Sovereign_Intelligence": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\01_Dossie_Sovereign_Intelligence.pdf",
             "06_Contrato_Licenciamento_Global": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\06_Contrato_Licenciamento_Global.pdf",
-            "03_Tricologia_Avancada": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\03_Dossie_Tricologia_Avancada.pdf",
-            "02_Super_Retorno_Financeiro": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\02_Super_Retorno_Financeiro.pdf"
+            "02_Super_Retorno_Financeiro": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\02_Super_Retorno_Financeiro.pdf",
+            "03_Tricologia_Avancada": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\pdfs_finais\\03_Dossie_Tricologia_Avancada.pdf"
         }
     },
     "ultima_leitura_painel": {
@@ -776,5 +776,12 @@
         "analise_dermica_hsv": "Leitura cromatica, refletancia de superficie e parametros ambientais registrados a partir da telemetria apurada com integridade preservada.",
         "projecao_temporal": "Evolucao longitudinal estruturada para 5, 10, 15 anos com base nos modelos deterministicos e nos dados calculados.",
         "recomendacao_tecnica": "Diretrizes tecnicas de acompanhamento e revisao periodica alinhadas aos parametros apurados para 5, 10, 15 anos."
-    }
+    },
+    "status_inputsanitizer": "OK_INTEGRADO_0",
+    "status_noncecache": "OK_INTEGRADO_1",
+    "status_sessionmanager": "OK_INTEGRADO_2",
+    "status_cryptoengine": "OK_INTEGRADO_3",
+    "status_dbmanager": "OK_INTEGRADO_4",
+    "status_memoriacomum": "OK_INTEGRADO_5",
+    "status_logseguro": "OK_INTEGRADO_6"
 }

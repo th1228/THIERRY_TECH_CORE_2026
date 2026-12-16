@@ -39,8 +39,8 @@ ROOT_DIR = (
 )
 CORE_DIR = ROOT_DIR / "core"
 
-for _p in (str(BASE_DIR), str(ROOT_DIR)):
-    if _p and _p not in sys.path:
+for _p in (str(BASE_DIR), str(ROOT_DIR), str(CORE_DIR)):
+    if _p and Path(_p).is_dir() and _p not in sys.path:
         sys.path.insert(0, _p)
 
 PASTAS_IGNORADAS: Set[str] = {
@@ -120,6 +120,18 @@ CATEGORIAS: List[Tuple[str, str]] = [
     ("C7", "Prontidao Final"),
 ]
 
+RE_VIRGULA_DEC = re.compile(r"\b\d+,\d+\b")
+RE_REPLACE_PT = re.compile(r"replace\(\s*['\"]\.['\"]\s*,\s*['\"],['\"]\s*\)")
+RE_FORMAT_NUM = re.compile(r":\.\d+f|\bround\s*\(")
+RE_FRENTES_COMPILADAS: List[Tuple[str, str, List[re.Pattern[str]]]] = [
+    (chave, titulo, [re.compile(pat, flags=re.IGNORECASE) for pat in padroes])
+    for chave, titulo, padroes in FRENTES_CIRURGICAS
+]
+
+# Cache em memória da execução atual (não altera regras nem resultados)
+_CACHE_ARQUIVOS_TXT: Dict[Path, Tuple[bool, str]] = {}
+_CACHE_DIAGNOSTICO_MOTOR: Dict[Tuple[str, str], Tuple[List[str], List[str]]] = {}
+
 
 def _ativar_cores() -> bool:
     if os.name == "nt":
@@ -184,26 +196,68 @@ def resolver_pasta_pdfs_finais(pasta_custom: Optional[str] = None) -> Path:
     return (ROOT_DIR / "pdfs_finais").resolve()
 
 
-def _ler_arquivo_seguro(rel_path: str) -> Tuple[bool, str]:
-    caminho = ROOT_DIR / rel_path
-    if not caminho.is_file():
-        return False, ""
+def _listar_pdfs_ativos(pasta_pdfs: Path) -> List[Path]:
+    if not pasta_pdfs.is_dir():
+        return []
+    ativos: List[Path] = []
+    for raiz, dirs, files in os.walk(pasta_pdfs):
+        dirs[:] = [
+            d for d in dirs
+            if d.lower() not in PASTAS_IGNORADAS
+            and not d.lower().startswith(("_snapshot", "_cofre_recuperacao", "_simulacao_cenario", "_backup"))
+        ]
+        for nome in files:
+            if not nome.lower().endswith(".pdf"):
+                continue
+            if nome.lower().startswith(("~$", "tempcoderunnerfile")):
+                continue
+            p = Path(raiz) / nome
+            if not deve_ignorar_caminho(p, pasta_pdfs):
+                ativos.append(p)
+    return ativos
+
+
+def _ler_path_com_cache(caminho: Path) -> Tuple[bool, str]:
+    resolvido = caminho.resolve()
+    if resolvido in _CACHE_ARQUIVOS_TXT:
+        return _CACHE_ARQUIVOS_TXT[resolvido]
+    if not resolvido.is_file():
+        res = (False, "")
+        _CACHE_ARQUIVOS_TXT[resolvido] = res
+        return res
     try:
-        return True, caminho.read_text(encoding="utf-8", errors="ignore")
+        conteudo = resolvido.read_text(encoding="utf-8", errors="ignore")
+        res = (True, conteudo)
     except Exception:
-        return False, ""
+        res = (False, "")
+    _CACHE_ARQUIVOS_TXT[resolvido] = res
+    return res
+
+
+def _ler_arquivo_seguro(rel_path: str) -> Tuple[bool, str]:
+    return _ler_path_com_cache(ROOT_DIR / rel_path)
 
 
 def _listar_arquivos_py_projeto() -> List[Path]:
+    vistos: Set[Path] = set()
     arquivos: List[Path] = []
     for base in (CORE_DIR, ROOT_DIR):
         if not base.is_dir():
             continue
-        for p in base.rglob("*.py"):
-            if not p.is_file() or deve_ignorar_caminho(p, base):
-                continue
-            if p.resolve() not in arquivos:
-                arquivos.append(p.resolve())
+        for raiz, dirs, files in os.walk(base):
+            dirs[:] = [
+                d for d in dirs
+                if d.lower() not in PASTAS_IGNORADAS
+                and not d.lower().startswith(("_snapshot", "_cofre_recuperacao", "_simulacao_cenario", "_backup"))
+            ]
+            for nome in files:
+                if not nome.lower().endswith(".py"):
+                    continue
+                p = (Path(raiz) / nome).resolve()
+                if p in vistos or deve_ignorar_caminho(p, base):
+                    continue
+                vistos.add(p)
+                arquivos.append(p)
     return sorted(arquivos)
 
 
@@ -235,43 +289,50 @@ def _sugerir_como_fazer(linha_txt: str, tem_virgula_num: bool, tem_replace_virgu
     )
 
 
-def mapear_onde_e_como_mexer(max_itens_por_frente: int = 12) -> Dict[str, List[Dict[str, Any]]]:
+def mapear_onde_e_como_mexer(max_itens_por_frente: int = 8) -> Dict[str, List[Dict[str, Any]]]:
     """Localiza exatamente arquivo:linha e como ajustar para TRICOLOGIA, MONOCROMOS e MODELAGEM."""
     print(f"\n{BOLD}{CYAN}" + "=" * 78)
     print(" I18N — MAPEAMENTO EXATO: ONDE MEXER E COMO FAZER")
     print(" Frentes: TRICOLOGIA (03) | MONOCROMOS | MODELAGEM (05)")
     print("=" * 78 + f"{RESET}")
 
+    t0 = time.perf_counter()
     arquivos_py = _listar_arquivos_py_projeto()
     mapa: Dict[str, List[Dict[str, Any]]] = {chave: [] for chave, _, _ in FRENTES_CIRURGICAS}
 
     for arq in arquivos_py:
-        try:
-            linhas = arq.read_text(encoding="utf-8", errors="ignore").splitlines()
-        except Exception:
+        ok, codigo = _ler_path_com_cache(arq)
+        if not ok:
             continue
+        linhas = codigo.splitlines()
 
         rel_str = str(arq.relative_to(ROOT_DIR)) if arq.is_relative_to(ROOT_DIR) else str(arq)
+        rel_lower = rel_str.lower()
+        eh_arq_tricologia = "tricolog" in rel_lower
+        eh_arq_modelagem = any(k in rel_lower for k in ("modelag", "spline", "mesh"))
 
         for idx, linha in enumerate(linhas, 1):
-            janela_ini = max(0, idx - 4)
-            janela_fim = min(len(linhas), idx + 3)
-            contexto_local = " ".join(linhas[janela_ini:janela_fim]).lower()
+            tem_virgula_num = bool(RE_VIRGULA_DEC.search(linha))
+            tem_replace_virgula = bool(RE_REPLACE_PT.search(linha))
+            tem_format_num = bool(RE_FORMAT_NUM.search(linha))
+            if not (tem_virgula_num or tem_replace_virgula or tem_format_num):
+                continue
 
-            tem_virgula_num = bool(re.search(r"\b\d+,\d+\b", linha))
-            tem_replace_virgula = bool(re.search(r"replace\(\s*['\"]\.['\"]\s*,\s*['\"],['\"]\s*\)", linha))
-            tem_format_num = bool(re.search(r":\.\d+f|\bround\s*\(", linha))
+            contexto_local: Optional[str] = None
+            for chave, titulo, patterns in RE_FRENTES_COMPILADAS:
+                bate_frente = False
+                if chave == "TRICOLOGIA" and eh_arq_tricologia:
+                    bate_frente = True
+                elif chave == "MODELAGEM" and eh_arq_modelagem:
+                    bate_frente = True
+                else:
+                    if contexto_local is None:
+                        janela_ini = max(0, idx - 4)
+                        janela_fim = min(len(linhas), idx + 3)
+                        contexto_local = " ".join(linhas[janela_ini:janela_fim])
+                    bate_frente = any(pat.search(contexto_local) for pat in patterns)
 
-            for chave, titulo, padroes in FRENTES_CIRURGICAS:
-                bate_frente = any(re.search(pat, contexto_local, flags=re.IGNORECASE) for pat in padroes)
-                if not bate_frente and chave == "TRICOLOGIA" and "tricolog" in rel_str.lower():
-                    bate_frente = tem_virgula_num or tem_replace_virgula or tem_format_num
-                if not bate_frente and chave == "MODELAGEM" and (
-                    "modelag" in rel_str.lower() or "spline" in rel_str.lower() or "mesh" in rel_str.lower()
-                ):
-                    bate_frente = tem_virgula_num or tem_replace_virgula or tem_format_num
-
-                if bate_frente and (tem_virgula_num or tem_replace_virgula or tem_format_num):
+                if bate_frente:
                     como_fazer = _sugerir_como_fazer(linha, tem_virgula_num, tem_replace_virgula)
                     mapa[chave].append({
                         "arquivo": rel_str,
@@ -296,6 +357,7 @@ def mapear_onde_e_como_mexer(max_itens_por_frente: int = 12) -> Dict[str, List[D
         if len(achados) > max_itens_por_frente:
             print(f"  ... (+{len(achados) - max_itens_por_frente} ocorrencia(s) adicional(is) em {chave})")
 
+    print(f"\n  [Tempo de varredura]: {time.perf_counter() - t0:.2f}s ({len(arquivos_py)} arquivos .py)")
     return mapa
 
 
@@ -358,9 +420,9 @@ def corrigir_tricologia_cirurgica(
     ocorrencias_virgula_dec = []
     ocorrencias_replace_pt = []
     for idx, ln in enumerate(linhas_orig, 1):
-        if re.search(r"\b\d+,\d+\b", ln):
+        if RE_VIRGULA_DEC.search(ln):
             ocorrencias_virgula_dec.append((idx, ln.strip()[:120]))
-        if re.search(r"replace\(\s*['\"]\.['\"]\s*,\s*['\"],['\"]\s*\)", ln):
+        if RE_REPLACE_PT.search(ln):
             ocorrencias_replace_pt.append((idx, ln.strip()[:120]))
 
     tem_aviso_c4 = bool(
@@ -416,7 +478,7 @@ def corrigir_tricologia_cirurgica(
     for i, ln in enumerate(linhas_mod):
         contexto_amplo = "".join(linhas_mod[max(0, i - 6):min(len(linhas_mod), i + 4)]).lower()
         eh_contexto_en = any(k in contexto_amplo for k in ("_en", "idioma == 'en'", 'idioma == "en"', 'lang == "en"', "lang == 'en'", "english"))
-        if eh_contexto_en and re.search(r"\b\d+,\d+\b", ln):
+        if eh_contexto_en and RE_VIRGULA_DEC.search(ln):
             nova_ln = _normalizar_decimal_seguro_en(ln)
             if nova_ln != ln:
                 linhas_mod[i] = nova_ln
@@ -441,6 +503,7 @@ def corrigir_tricologia_cirurgica(
 
     if codigo_novo != codigo_orig:
         alvo.write_text(codigo_novo, encoding="utf-8")
+        _CACHE_ARQUIVOS_TXT.pop(alvo.resolve(), None)
         print(verde(f"  [APLICADO] Arquivo atualizado: {alvo.name}"))
         for alt in alteracoes:
             print(verde(f"    - {alt}"))
@@ -456,6 +519,48 @@ def corrigir_tricologia_cirurgica(
     }
 
 
+def _analisar_motor_com_cache(rel: str, codigo: str, eh_doc_internacional: bool) -> Tuple[List[str], List[str]]:
+    chave = (rel, "INTL" if eh_doc_internacional else "STD")
+    if chave in _CACHE_DIAGNOSTICO_MOTOR:
+        return _CACHE_DIAGNOSTICO_MOTOR[chave]
+
+    baixo = codigo.lower()
+    motivos: List[str] = []
+    ajustes: List[str] = []
+
+    if re.search(r":\.\d+f|\bround\s*\(|\{.*:\.", codigo):
+        motivos.append("Formata numeros/floats no codigo (risco de ponto vs. virgula no C3).")
+        ajustes.append(
+            f"Em {rel}: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
+        )
+
+    if "$" in codigo and ("R$" not in codigo or "US$" not in codigo):
+        motivos.append("Usa '$' sem prefixo explicito R$/US$ em todos os pontos (risco no C5).")
+        ajustes.append(
+            f"Em {rel}: garantir prefixo monetario explicito ('R$' em PT e 'US$' ou '$' padronizado em EN)."
+        )
+
+    if not re.search(r"aviso|preventiv|disclaimer|decision.?support|risco", baixo):
+        motivos.append("Nao foi identificado aviso preventivo / decision-support claro no codigo (risco no C4).")
+        ajustes.append(
+            f"Em {rel}: inserir bloco/rodape de aviso preventivo e decisao-suporte no texto gerado."
+        )
+
+    if eh_doc_internacional:
+        if re.search(r"\b(diagnostico|projecao|recomendacao|retorno|financeiro|licenca|clausula)\b", baixo):
+            motivos.append("Ha termos em PT no codigo de dossie internacional/EN.")
+            ajustes.append(
+                f"Em {rel}: aplicar traducao/dicionario EN antes da montagem final do texto."
+            )
+
+    if not motivos:
+        motivos.append("Estrutura do motor presente sem bloqueio estatico evidente.")
+        ajustes.append(f"Em {rel}: conferir saida real apos a compilacao.")
+
+    _CACHE_DIAGNOSTICO_MOTOR[chave] = (motivos, ajustes)
+    return motivos, ajustes
+
+
 def simular_motores_antes_de_gerar() -> List[Dict[str, Any]]:
     """Simula o estado dos motores em core/ e aponta o que precisa ajustar antes de compilar."""
     print(f"\n{BOLD}{CYAN}" + "=" * 78)
@@ -463,6 +568,7 @@ def simular_motores_antes_de_gerar() -> List[Dict[str, Any]]:
     print(f" Raiz do projeto: {ROOT_DIR}")
     print("=" * 78 + f"{RESET}")
 
+    t0 = time.perf_counter()
     plano_motores: List[Dict[str, Any]] = []
 
     for nome_dossie, candidatos in MOTORES_POR_DOSSIE:
@@ -483,41 +589,10 @@ def simular_motores_antes_de_gerar() -> List[Dict[str, Any]]:
             })
             continue
 
+        eh_doc_internacional = "internacional" in nome_dossie.lower() or "contrato" in nome_dossie.lower()
         ajustes_dossie: List[str] = []
         for rel, codigo in arquivos_ok:
-            baixo = codigo.lower()
-            motivos: List[str] = []
-            ajustes: List[str] = []
-
-            if re.search(r":\.\d+f|\bround\s*\(|\{.*:\.", codigo):
-                motivos.append("Formata numeros/floats no codigo (risco de ponto vs. virgula no C3).")
-                ajustes.append(
-                    f"Em {rel}: padronizar formatacao numerica por idioma (virgula em PT, ponto em EN, preservando datas e versoes)."
-                )
-
-            if "$" in codigo and ("R$" not in codigo or "US$" not in codigo):
-                motivos.append("Usa '$' sem prefixo explicito R$/US$ em todos os pontos (risco no C5).")
-                ajustes.append(
-                    f"Em {rel}: garantir prefixo monetario explicito ('R$' em PT e 'US$' ou '$' padronizado em EN)."
-                )
-
-            if not re.search(r"aviso|preventiv|disclaimer|decision.?support|risco", baixo):
-                motivos.append("Nao foi identificado aviso preventivo / decision-support claro no codigo (risco no C4).")
-                ajustes.append(
-                    f"Em {rel}: inserir bloco/rodape de aviso preventivo e decisao-suporte no texto gerado."
-                )
-
-            if "internacional" in nome_dossie.lower() or "contrato" in nome_dossie.lower():
-                if re.search(r"\b(diagnostico|projecao|recomendacao|retorno|financeiro|licenca|clausula)\b", baixo):
-                    motivos.append("Ha termos em PT no codigo de dossie internacional/EN.")
-                    ajustes.append(
-                        f"Em {rel}: aplicar traducao/dicionario EN antes da montagem final do texto."
-                    )
-
-            if not motivos:
-                motivos.append("Estrutura do motor presente sem bloqueio estatico evidente.")
-                ajustes.append(f"Em {rel}: conferir saida real apos a compilacao.")
-
+            motivos, ajustes = _analisar_motor_com_cache(rel, codigo, eh_doc_internacional)
             print(f"  - Motor: {rel}")
             for m in motivos:
                 print(f"    * Diagnostico : {m}")
@@ -531,16 +606,12 @@ def simular_motores_antes_de_gerar() -> List[Dict[str, Any]]:
             "ajustes_recomendados": list(dict.fromkeys(ajustes_dossie)),
         })
 
+    print(f"\n  [Tempo de simulacao]: {time.perf_counter() - t0:.2f}s")
     return plano_motores
 
 
 def fazer_backup(pasta_pdfs: Path, stamp: str) -> Optional[Path]:
-    if not pasta_pdfs.is_dir():
-        return None
-    pdfs = [
-        p for p in pasta_pdfs.rglob("*.pdf")
-        if p.is_file() and p.suffix.lower() == ".pdf" and not deve_ignorar_caminho(p, pasta_pdfs)
-    ]
+    pdfs = _listar_pdfs_ativos(pasta_pdfs)
     if not pdfs:
         return None
     destino = pasta_pdfs / "_backup_pre_correcao" / stamp
@@ -581,9 +652,7 @@ def voltar_atras_rollback(pasta_pdfs: Path, backup_dir: Optional[Path] = None) -
         destino.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(orig, destino)
 
-    for atual in list(pasta_pdfs.rglob("*.pdf")):
-        if not atual.is_file() or deve_ignorar_caminho(atual, pasta_pdfs):
-            continue
+    for atual in _listar_pdfs_ativos(pasta_pdfs):
         rel_atual = atual.relative_to(pasta_pdfs)
         if rel_atual not in arquivos_backup_rel:
             try:
@@ -677,21 +746,17 @@ def compilar_pdfs_novos(idiomas: Tuple[str, ...] = ("PT", "EN")) -> Tuple[float,
 
 def _coletar_pdfs_da_rodada(pasta_pdfs: Path, inicio_geracao: float) -> List[Path]:
     """Retorna exclusivamente os PDFs gerados/atualizados nesta execucao."""
-    if not pasta_pdfs.is_dir():
-        return []
     corte = inicio_geracao - TOLERANCIA_MTIME_SEGUNDOS
-    novos: List[Path] = []
-    for p in pasta_pdfs.rglob("*.pdf"):
-        if not p.is_file() or p.suffix.lower() != ".pdf":
-            continue
-        if deve_ignorar_caminho(p, pasta_pdfs):
-            continue
+    novos: List[Tuple[float, Path]] = []
+    for p in _listar_pdfs_ativos(pasta_pdfs):
         try:
-            if p.stat().st_mtime >= corte:
-                novos.append(p)
+            mt = p.stat().st_mtime
+            if mt >= corte:
+                novos.append((mt, p))
         except OSError:
             continue
-    return sorted(novos, key=lambda p: (p.stat().st_mtime, p.name.lower()), reverse=True)
+    novos.sort(key=lambda item: (item[0], item[1].name.lower()), reverse=True)
+    return [p for _, p in novos]
 
 
 def extrair_texto_limpo(caminho: Path) -> Tuple[str, str, int]:
@@ -706,7 +771,11 @@ def extrair_texto_limpo(caminho: Path) -> Tuple[str, str, int]:
     except Exception:
         pass
 
-    raw = caminho.read_bytes()
+    try:
+        raw = caminho.read_bytes()
+    except Exception:
+        return "", "erro-leitura", 0
+
     pedacos = re.findall(rb"\(([^()]{3,240})\)", raw)
     filtrados: List[str] = []
     for pedaco in pedacos:
@@ -728,8 +797,9 @@ def extrair_texto_limpo(caminho: Path) -> Tuple[str, str, int]:
 def detectar_idioma(texto: str, nome_arquivo: str = "") -> str:
     if nome_arquivo.upper().endswith("_EN.PDF"):
         return "EN"
-    en_hits = sum(1 for w in [" the ", " and ", " risk", " audit", " notice", " compliance"] if w in texto.lower())
-    pt_hits = sum(1 for w in [" de ", " para ", " aviso", " auditoria", " risco", " conformidade"] if w in texto.lower())
+    baixo = texto.lower()
+    en_hits = sum(1 for w in (" the ", " and ", " risk", " audit", " notice", " compliance") if w in baixo)
+    pt_hits = sum(1 for w in (" de ", " para ", " aviso", " auditoria", " risco", " conformidade") if w in baixo)
     return "EN" if en_hits > pt_hits else "PT"
 
 
@@ -753,22 +823,29 @@ def _tem_decimal_incompativel(texto: str, idioma: str) -> bool:
 
 
 def auditar_pdf_gerado(caminho: Path, agora: float) -> Dict[str, Any]:
-    stat = caminho.stat()
+    try:
+        stat = caminho.stat()
+        tamanho = stat.st_size
+        mtime = stat.st_mtime
+    except OSError:
+        tamanho = 0
+        mtime = 0.0
+
     texto, metodo, num_paginas = extrair_texto_limpo(caminho)
     idioma = detectar_idioma(texto, caminho.name)
     notas: Dict[str, int] = {code: 100 for code, _ in CATEGORIAS}
     concluso: List[str] = []
     faltando: List[str] = []
 
-    idade = max(0.0, agora - stat.st_mtime)
-    if idade <= JANELA_SEGUNDOS:
+    idade = max(0.0, agora - mtime)
+    if mtime > 0 and idade <= JANELA_SEGUNDOS:
         concluso.append(f"Gerado ha {int(idade)}s (janela de {JANELA_MINUTOS} min)")
     else:
         notas["C1"] = 1
         faltando.append(f"Fora da janela de {JANELA_MINUTOS} min ({int(idade)}s)")
 
-    if stat.st_size >= 1024 and (num_paginas >= 1 or len(texto) >= 40):
-        concluso.append(f"Arquivo integro ({stat.st_size} bytes, {num_paginas} pag.) via {metodo}")
+    if tamanho >= 1024 and (num_paginas >= 1 or len(texto) >= 40):
+        concluso.append(f"Arquivo integro ({tamanho} bytes, {num_paginas} pag.) via {metodo}")
     else:
         notas["C2"] = 1
         faltando.append("Arquivo pequeno demais, sem paginas ou sem texto legivel")
@@ -829,8 +906,14 @@ def executar_i18n(
     corrigir_tricologia: bool = False,
     arquivo_tricologia: Optional[str] = None,
 ) -> None:
+    _CACHE_ARQUIVOS_TXT.clear()
+    _CACHE_DIAGNOSTICO_MOTOR.clear()
+
+    t_inicio_total = time.perf_counter()
+    inicio_wall = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     pasta_pdfs = resolver_pasta_pdfs_finais(pasta_custom)
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    print(f"{CYAN}[I18N — INICIO]{RESET} {inicio_wall} | Stamp: {stamp}")
 
     if forcar_rollback:
         voltar_atras_rollback(pasta_pdfs)
@@ -850,13 +933,16 @@ def executar_i18n(
     print(f"\n{CYAN}[I18N — SIMULACAO SALVA]{RESET} {sim_dir / 'simulacao_motores.json'}")
 
     if so_simular:
+        fim_wall = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        print(f"{CYAN}[I18N — FIM]{RESET} {fim_wall} | Tempo total: {time.perf_counter() - t_inicio_total:.2f}s")
         return
 
     backup_dir: Optional[Path] = None
     if fazer_bkp and pasta_pdfs.exists():
+        t_bkp = time.perf_counter()
         backup_dir = fazer_backup(pasta_pdfs, stamp)
         if backup_dir:
-            print(f"{CYAN}[I18N — BACKUP]{RESET} PDFs anteriores salvos em: {backup_dir}")
+            print(f"{CYAN}[I18N — BACKUP]{RESET} PDFs anteriores salvos em: {backup_dir} ({time.perf_counter() - t_bkp:.2f}s)")
 
     if not auto_ok and not _solicitar_ok():
         print(amarelo("\n[I18N — CANCELADO] Nenhum PDF novo foi gerado. PDFs atuais intactos."))
@@ -881,6 +967,7 @@ def executar_i18n(
         print(vermelho("[VERMELHO] Nenhum PDF novo foi detectado nesta geracao (PDFs antigos nao foram lidos)."))
         return
 
+    t_aud = time.perf_counter()
     resultados: List[Dict[str, Any]] = []
     for idx, pdf in enumerate(pdfs_gerados, 1):
         res = auditar_pdf_gerado(pdf, agora)
@@ -915,7 +1002,9 @@ def executar_i18n(
 
     media_total = round(sum(r["prontidao"] for r in resultados) / len(resultados), 1)
     aprovados_qtd = sum(1 for r in resultados if not r["faltando"])
+    fim_wall = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"\n{BOLD}TOTAL DA RODADA: {aprovados_qtd}/{len(resultados)} PDF(s) 100% aprovados | Media de prontidao: {media_total}/100{RESET}")
+    print(f"{CYAN}[I18N — FIM]{RESET} {fim_wall} | Tempo total: {time.perf_counter() - t_inicio_total:.2f}s (auditoria: {time.perf_counter() - t_aud:.2f}s)")
 
     if not auto_ok and backup_dir:
         if not _perguntar_manter_ou_voltar_atras():

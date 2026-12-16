@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 linhas = Path("core/tricologia_ultra_avancada.py").read_text(encoding="utf-8", errors="replace").splitlines()
 print("--- INICIO DO STORY (LINHAS 2520-2620) ---")
 for i in range(2520, min(len(linhas) + 1, 2621)):

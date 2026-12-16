@@ -1,0 +1,1485 @@
+﻿
+ajustes_auditoria\ajustar_4_fallbacks.py:7:        Path("core/biogemio_orquestrador.py"),
+ajustes_auditoria\aplicar_i18n_cards.py:400:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+ajustes_auditoria\aplicar_i18n_cards.py:410:    const stream = await navigator.mediaDevices.getUserMedia({
+ajustes_auditoria\atualizar_tricologia_ultra.py:24:NOVO_CODIGO = '# -*- coding: 
+utf-8\n\n-*-\n"""\n===========================================================================\nT\n\nHIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS 
+RESERVED\nMIBO SOVEREIGN\n\nINTELLIGENCE FRAMEWORK - PROPRIETARY 
+TECH\n\nDIRECTIVE\n===========================================================================\n\nNOTICE: This software source code and its mathematical 
+algorithms are\n\nthe\nintellectual property of Thierry Technology Concept Global.\n\nUnauthorized\ndistribution, reverse engineering, or usage without a 
+signed\n\nNDA/License\nagreement is strictly prohibited under international 
+copyright\n\nframeworks.\n=========================================================================\n\n==\n"""\n\n"""\nMódulo Unificado: 
+tricologia_ultra_avancada.py\nSistema: Thierry\n\nTechnology Concept Global - Trichology & Longevity Engine\nVersão: 19.1.0 -\n\nDETERMINISTIC TELEMETRY 
+& REPORT EDITION\nDescrição: Motor unificado de telemetria\n\ncapilar determinística, projeção de risco,\n           estimativa de custo de 
+inação\n\n(COA) e geração de dossiê PDF em PT/EN.\n"""\n\nimport os\nimport sys\nimport\n\ndatetime\nimport hashlib\nimport re\nfrom typing import Any, 
+Dict, List, Optional,\n\nTuple\nimport numpy as np\n\nfrom reportlab.platypus import SimpleDocTemplate,\n\nParagraph, Spacer, PageBreak, Table, 
+TableStyle\nfrom reportlab.platypus.flowables\n\nimport Flowable\nfrom reportlab.lib.pagesizes import A4\nfrom reportlab.lib import\n\ncolors\nfrom 
+reportlab.lib.styles import ParagraphStyle\nfrom reportlab.pdfgen import\n\ncanvas\n\n\nROOT_DIR = 
+os.path.abspath(os.path.join(os.path.dirname(__file__),\n\n".."))\nif ROOT_DIR not in sys.path:\n    sys.path.insert(0, ROOT_DIR)\n\n\n# --- PONTE\n\nDE 
+MEMÓRIA AUTOMÁTICA (THIERRY TECH) ---\nMEMORIA_TRICO_DISPONIVEL = True\ntry:\n\nfrom memoria_comum import instancia_memoria as memoria\nexcept 
+ImportError:\n    try:\n\nfrom core.memoria_comum import instancia_memoria as memoria\n    except ImportError:\n\nMEMORIA_TRICO_DISPONIVEL = False\n\n    
+    class MemoriaMock:\n\nmodo_fallback = True\n\n            def salvar_dados(self, chave, valor):\n\nprint(f"[AVISO TRICOLOGIA MEMÓRIA FALLBACK] 
+Persistência indisponível ao salvar\n\n\'{chave}\'.")\n\n            def registrar(self, chave, valor):\n\nprint(f"[AVISO TRICOLOGIA MEMÓRIA FALLBACK] 
+Persistência indisponível ao registrar\n\n\'{chave}\'.")\n\n            def ler_dados(self, chave):\n                return None\n\nmemoria = 
+MemoriaMock()\n#\n\n---------------------------------------------------\n\n\nTEXTOS_TRICOLOGIA = {\n\n"PT": {\n        "marca_agua": "MONACO PRIVATE 
+BANKING • TRICHOLOGY APEX",\n\n"rodape_class": "Classificado • Documento de Salvaguarda Folicular, Acidez Celular e\n\nConversão UHNW",\n        
+"rodape_seal": "MONACO SEAL • PÁGINA {pagina} • SHA-256\n\nSECURED",\n        "emp_top": "TRICHOLOGY & FINANCIAL LONGEVITY DIVISION",\n\n"titulo_topo": 
+"ULTRA-ADVANCED TRICHOLOGY REPORT & STOCHASTIC COLLAPSE MATRIX\n\n({segment})",\n        "meta_emissao": "Emissão:",\n        
+"meta_titular":\n\n"Titular:",\n        "meta_horizonte": "Horizonte:",\n        "meta_operador":\n\n"Operador:",\n        "anos_label": "Anos",\n        
+"sumario_titulo": "00 // SUMÁRIO\n\nEXECUTIVO APEX: DIAGNÓSTICO E PROJEÇÃO DE VALUATION",\n        "sumario_texto": (\n\n"O presente dossiê consolida a 
+varredura optoeletrônica, termografia de alta\n\nprecisão e modelagem de risco folicular na <b>{company}</b>. "\n            "Através\n\nde algoritmos 
+determinísticos baseados na Lei de Snell e no fator de estresse\n\nsistêmico para o setor de <b>{segment}</b> (Fator Cortisol: {cortisol}), "\n\n"o 
+sistema projeta a \'Linha do Tempo do Medo\', o Custo de Inação (COA) e a\n\nneutralização absoluta da corrosão biológica."\n        ),\n        
+"sec1_titulo": "01\n\n// LINHA DO TEMPO DO MEDO: PROJEÇÃO DE COLAPSO FOLICULAR E ALOCAÇÃO",\n\n"h_mes": "Horizonte",\n        "h_densidade": "Densidade 
+Projetada",\n\n"h_status_colapso": "Status Biológico do Tecido",\n        "h_investimento":\n\n"Investimento (€) - NAD+/VEGF",\n        "sec2_titulo": 
+"02 // ESPECTROMETRIA,\n\nTERMOGRAFIA ÓPTICA & CONDUTAS DISRUPTIVAS",\n        "h_indicador": "Indicador /\n\nMódulo",\n        "h_valor": "Valor / 
+Parâmetro",\n        "h_diretriz": "Diretriz\n\nClínica & Análise Estrutural",\n        "opt_refracao": "Índice de Refração (n)",\n\n"desc_refracao": 
+"Desvio angular real da luz na fibra capilar (Lei de Snell).",\n\n"opt_miniaturizacao": "Taxa de Miniaturização",\n        
+"desc_miniaturizacao":\n\n"Nível acumulado projetado para o horizonte de {horizon} anos.",\n\n"opt_termografia": "Termografia Perifolicular",\n        
+"opt_detox": "Fator Detox &\n\nPoluição",\n        "opt_cronobio": "Cronobiologia Circadiana",\n\n"val_sincronizado": "Sincronizado Apex",\n        
+"opt_clima": "Fator Climático\n\nRegional",\n        "umid_label": "Umid",\n        "sec3_titulo": "03 // GOVERNANÇA\n\nTÉCNICA E CADEIA DE CUSTÓDIA 
+SHA-256",\n        "ass_sha": "Assinatura de Integridade\n\nSHA-256:",\n        "dir_soberana": "Diretriz Soberana:",\n        
+"auditoria_nota":\n\n"Auditoria Biomédica (Monaco Standards & European Compliance): Indicadores ajustados\n\nao fator de estresse macroeconômico 
+({cortisol}) para o horizonte de {horizon}\n\nanos.",\n        "sec4_trico_titulo": "04 // MATRIZ NUTRACÊUTICA HIPER-PERSONALIZADA\n\nDINÂMICA",\n        
+"t4_tr_l1_nome": "Fator de Crescimento VEGF Celular",\n\n"t4_tr_l1_st": "Urgente",\n        "t4_tr_l1_desc": "Estímulo direto à\n\nneovascularização 
+profunda periférica para reverter a miniaturização.",\n\n"t4_tr_l2_nome": "Precursores de NAD+",\n        "t4_tr_l2_desc": "Restauração da\n\nenergia 
+mitocondrial do bulbo e bloqueio ativo do envelhecimento celular.",\n\n"t4_tr_l3_nome": "Bloqueador Enzimático 5-Alfa-Redutase",\n        
+"t4_tr_l3_st":\n\n"Sincronizado",\n        "t4_tr_l3_desc": "Proteção sistêmica e tópica contra a\n\ndegradação induzida por DHT sob estresse 
+oxidativo.",\n        "sec5_trico_titulo":\n\n"05 // ENGENHARIA DE PRECIFICAÇÃO E ALOCAÇÃO DO ECOSSISTEMA APEX",\n\n"t5_tr_l1_nome": "Módulo I: 
+Estabilização e Detox Urbano",\n        "t5_tr_l1_desc":\n\n"Remoção de metais pesados e readequação do microambiente folicular 
+imediato.",\n\n"t5_tr_l2_nome": "Módulo II: Blindagem Ativa Platinum (Recomendado)",\n\n"t5_tr_l2_desc": "Protocolo completo de terapia celular 
+regenerativa + engenharia\n\ncircadiana.",\n        "t5_tr_l3_nome": "Módulo III: Governança Perpétua Suíça",\n\n"t5_tr_l3_desc": "Monitoramento 
+preditivo 24/7 com inteligência artificial e\n\nrecalibração.",\n        "sec6_trico_titulo": "06 // DEPRECIAÇÃO REPUTACIONAL E COA\n\n(CUSTO DE INAÇÃO 
+EM TEMPO REAL)",\n        "t6_l1_nome": "Erosão Volátil de Imagem\n\n(24M)",\n        "t6_l1_desc": "Prejuízo intangível projetado sobre o valor 
+de\n\nmercado do executivo.",\n        "t6_l2_nome": "Custo de Inação Mensal (COA)",\n\n"t6_l2_desc": "O custo financeiro real de adiar a decisão de 
+blindagem por 30\n\ndias.",\n        "t6_l3_nome": "Taxa de Retorno de Ativo (ROI)",\n\n"t6_l3_desc": "Retorno líquido sobre o capital aplicado em 
+relação à perda\n\nmitigada.",\n        "sec7_trico_titulo": "07 // A FALÁCIA DO IMPLANTE E A DISTORÇÃO\n\nFACIAL",\n        "t7_tr_l1_nome": 
+"Inviabilidade Biológica do Transplante",\n\n"t7_tr_l1_st": "Inviável Biologicamente",\n        "t7_tr_l1_desc": "Redistribuição\n\ncirúrgica sobre derme 
+fibrótica sem ancoragem nativa ou suporte vascular.",\n\n"t7_tr_l2_nome": "Índice de Distorção de Feição",\n        "t7_tr_l2_st": "Distorção\n\nFeição 
+-24%",\n        "t7_tr_l2_desc": "Distorção geométrica e envelhecimento visual\n\npermanente (-24% harmonia visagista).",\n        "t7_tr_l3_nome": 
+"Custo Oculto de\n\nDowntime",\n        "t7_tr_l3_st": "Downtime Crítico",\n        "t7_tr_l3_desc":\n\n"Exposição pública e prejuízo reputacional 
+durante o período de cicatrização\n\nvisível.",\n        "sec8_trico_titulo": "08 // ACIDEZ CELULAR E MOTOR DE BIOGÊMEOS\n\n(LINHA DO TEMPO)",\n        
+"t8_tr_l1_nome": "Colapso por Desidratação Crônica",\n\n"t8_tr_l1_st": "Desidratação Severa",\n        "t8_tr_l1_desc": "Erosão contínua da\n\numidade 
+interna e destruição absoluta da elasticidade da fibra.",\n\n"t8_tr_l2_nome": "Estabilização Hidráulica Platinum",\n        "t8_tr_l2_st":\n\n"Platinum 
+Ativa",\n        "t8_tr_l2_desc": "Contraponto imediato com protocolo de\n\nalta retenção hídrica e blindagem molecular.",\n        
+"t8_tr_l3_nome":\n\n"Congelamento de Simulação de Risco",\n        "t8_tr_l3_st": "Risco Congelado C2",\n\n"t8_tr_l3_desc": "Travamento do terminal C2 na 
+progressão da necrose perifolicular\n\nácida.",\n        "sec9_trico_titulo": "09 // GATEWAY DE CONFORMIDADE FINANCEIRA E\n\nSALVAGUARDA",\n        
+"t9_tr_l1_nome": "Gateway de Aporte Executivo",\n\n"t9_tr_l1_st": "Gateway Seguro",\n        "t9_tr_l1_desc": "Canal criptografado de\n\nalta 
+conformidade para liquidação imediata do protocolo.",\n        "t9_tr_l2_nome":\n\n"Aporte de Salvaguarda Biológica",\n        "t9_tr_l2_desc": 
+"Investimento\n\napresentado como decisão matemática irrelevante frente ao patrimônio protegido.",\n\n"t9_tr_l3_nome": "Validação SHA-256",\n        
+"t9_tr_l3_st": "SHA-256",\n\n"t9_tr_l3_desc": "Segurança máxima e imutabilidade no registro do contrato de\n\nblindagem.",\n        "sec10_trico_titulo": 
+"10 // O XEQUE-MATE PSICOLÓGICO:\n\nINTERROMPER CORROSÃO (CTA)",\n        "t10_tr_l1_nome": "Botão de Interromper\n\nCorrosão",\n        "t10_tr_l1_st": 
+"INTERROMPER CORROSÃO",\n        "t10_tr_l1_desc":\n\n"Comando direto que elimina a sensação de custo e ativa a urgência implacável de\n\ndefesa.",\n     
+   "t10_tr_l2_nome": "Eliminação de Ineficiência Financeira",\n\n"t10_tr_l2_st": "Zero Ineficiência",\n        "t10_tr_l2_desc": "O cliente 
+percebe\n\nque se sente financeiramente estúpido se não autorizar a transação.",\n\n"t10_tr_l3_nome": "Homologação e Autorização Imediata",\n        
+"t10_tr_l3_st":\n\n"Homologado",\n        "t10_tr_l3_desc": "Assinatura instantânea do protocolo\n\nexecutivo na mesa do decisor sem hesitação.",\n       
+ "anexo_titulo": "[ SEÇÃO II:\n\nANEXO DE INTELIGÊNCIA DINÂMICA & PROTOCOLO NMN / PEPTÍDEOS ]",\n\n"laudo_col_param": "PARÂMETRO / SEÇÃO CLÍNICA",\n      
+  "laudo_col_parecer":\n\n"DIAGNÓSTICO E PARECER TÉCNICO UHNW",\n        "laudo_status_homologado": "STATUS:\n\nHOMOLOGADO // APEX UHNW",\n        
+"laudo_diag_clinico": "DIAGNÓSTICO CLÍNICO",\n\n"laudo_parecer_tec": "PARECER TÉCNICO",\n    },\n    "EN": {\n        "marca_agua":\n\n"MONACO PRIVATE 
+BANKING • TRICHOLOGY APEX",\n        "rodape_class": "Classified •\n\nFollicular Safeguard, Cellular Acidity & UHNW Conversion 
+Document",\n\n"rodape_seal": "MONACO SEAL • PAGE {pagina} • SHA-256 SECURED",\n        "emp_top":\n\n"TRICHOLOGY & LONGEVITY DIVISION",\n        
+"titulo_topo": "ULTRA-ADVANCED TRICHOLOGY\n\nREPORT & STOCHASTIC COLLAPSE MATRIX ({segment})",\n        "meta_emissao":\n\n"Issuance:",\n        
+"meta_titular": "Principal:",\n        "meta_horizonte":\n\n"Horizon:",\n        "meta_operador": "Operator:",\n        "anos_label": 
+"Years",\n\n"sumario_titulo": "00 // APEX EXECUTIVE SUMMARY: DIAGNOSTIC & VALUATION\n\nPROJECTION",\n        "sumario_texto": (\n            "This 
+dossier consolidates\n\noptoelectronic scanning, high-precision thermography, and follicular risk modeling\n\nat <b>{company}</b>. "\n            
+"Through deterministic algorithms based on\n\nSnell\'s Law and systemic stress for the <b>{segment}</b> sector (Cortisol Factor:\n\n{cortisol}), "\n      
+      "the system projects the \'Timeline of Fear\', Cost of\n\nInaction (COA), and absolute biological neutralization."\n        ),\n\n"sec1_titulo": 
+"01 // TIMELINE OF FEAR: FOLLICULAR COLLAPSE PROJECTION &\n\nALLOCATION",\n        "h_mes": "Horizon",\n        "h_densidade": "Projected\n\nDensity",\n  
+      "h_status_colapso": "Biological Tissue Status",\n\n"h_investimento": "Euros (€) - NAD+/VEGF Protocol",\n        "sec2_titulo": "02 
+//\n\nSPECTROMETRY, OPTICAL THERMOGRAPHY & DISRUPTIVE CONDUCTS",\n        "h_indicador":\n\n"Indicator / Module",\n        "h_valor": "Value / 
+Parameter",\n        "h_diretriz":\n\n"Clinical Guideline & Structural Analysis",\n        "opt_refracao": "Refractive\n\nIndex (n)",\n        
+"desc_refracao": "Real angular deviation of light in the hair\n\nfiber (Snell\'s Law).",\n        "opt_miniaturizacao": "Miniaturization 
+Rate",\n\n"desc_miniaturizacao": "Accumulated level projected for the {horizon}-year\n\nhorizon.",\n        "opt_termografia": "Perifollicular 
+Thermography",\n\n"opt_detox": "Detox Factor & Pollution",\n        "opt_cronobio": "Circadian\n\nChronobiology",\n        "val_sincronizado": "Apex 
+Synchronized",\n\n"opt_clima": "Regional Climatic Factor",\n        "umid_label": "Humid",\n\n"sec3_titulo": "03 // TECHNICAL GOVERNANCE AND SHA-256 
+CUSTODY CHAIN",\n\n"ass_sha": "Integrity Signature SHA-256:",\n        "dir_soberana": "Sovereign\n\nGuideline:",\n        "auditoria_nota": "Biomedical 
+Audit (Monaco Standards &\n\nEuropean Compliance): Indicators adjusted to the macroeconomic stress factor\n\n({cortisol}) for the {horizon}-year 
+horizon.",\n        "sec4_trico_titulo": "04 //\n\nDYNAMIC HYPER-PERSONALIZED NUTRACEUTICAL MATRIX",\n        "t4_tr_l1_nome": "Cellular\n\nVEGF Growth 
+Factor",\n        "t4_tr_l1_st": "Urgent",\n        "t4_tr_l1_desc":\n\n"Direct stimulus to deep peripheral neovascularization to 
+reverse\n\nminiaturization.",\n        "t4_tr_l2_nome": "NAD+ Precursors",\n\n"t4_tr_l2_desc": "Restoration of bulb mitochondrial energy and active 
+blocking of\n\ncellular aging.",\n        "t4_tr_l3_nome": "5-Alpha-Redutase Enzymatic Blocker",\n\n"t4_tr_l3_st": "Synchronized",\n        
+"t4_tr_l3_desc": "Systemic and topical\n\nprotection against DHT-induced degradation under oxidative stress.",\n\n"sec5_trico_titulo": "05 // PRICING 
+ENGINEERING & APEX ECOSYSTEM ALLOCATION",\n\n"t5_tr_l1_nome": "Module I: Stabilization & Urban Detox",\n        "t5_tr_l1_desc":\n\n"Heavy metal removal 
+and immediate follicular microenvironment readjustment.",\n\n"t5_tr_l2_nome": "Module II: Active Platinum Shielding (Recommended)",\n\n"t5_tr_l2_desc": 
+"Complete protocol of regenerative cell therapy + personalized\n\ncircadian engineering.",\n        "t5_tr_l3_nome": "Module III: Swiss 
+Perpetual\n\nGovernance",\n        "t5_tr_l3_desc": "24/7 predictive AI monitoring with\n\nsemi-annual recalibration.",\n        "sec6_trico_titulo": "06 
+// REPUTATIONAL\n\nDEPRECIATION & COA (COST OF INACTION IN REAL TIME)",\n        "t6_l1_nome": "Volatile\n\nImage Erosion (24M)",\n        "t6_l1_desc": 
+"Projected intangible loss on executive\n\nmarket valuation.",\n        "t6_l2_nome": "Monthly Cost of Inaction (COA)",\n\n"t6_l2_desc": "Real financial 
+cost of postponing the shielding decision by 30\n\ndays.",\n        "t6_l3_nome": "Asset Return Rate (ROI)",\n        "t6_l3_desc": "Net\n\nreturn on 
+deployed capital relative to mitigated loss.",\n\n"sec7_trico_titulo": "07 // THE TRANSPLANT FALLACY & FACIAL DISTORTION\n\nMATHEMATICS",\n        
+"t7_tr_l1_nome": "Transplant Biological Infeasibility",\n\n"t7_tr_l1_st": "Biologically Infeasible",\n        "t7_tr_l1_desc": 
+"Surgical\n\nredistribution over fibrotic dermis without native anchorage or vascular support.",\n\n"t7_tr_l2_nome": "Feature Distortion Index",\n        
+"t7_tr_l2_st": "Feature\n\nDistortion -24%",\n        "t7_tr_l2_desc": "Geometric distortion and permanent\n\nvisual aging (-24% visagist harmony).",\n   
+     "t7_tr_l3_nome": "Hidden Downtime\n\nCost",\n        "t7_tr_l3_st": "Critical Downtime",\n        "t7_tr_l3_desc": "Public\n\nexposure and 
+reputational damage during the visible healing period.",\n\n"sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI ENGINE 
+(TIMELINE)",\n\n"t8_tr_l1_nome": "Chronic Dehydration Collapse",\n        "t8_tr_l1_st": "Severe\n\nDehydration",\n        "t8_tr_l1_desc": "Continuous 
+internal moisture erosion and\n\nabsolute destruction of fiber elasticity.",\n        "t8_tr_l2_nome": "Platinum\n\nHydraulic Stabilization",\n        
+"t8_tr_l2_st": "Platinum Active",\n\n"t8_tr_l2_desc": "Immediate counterpoint with high water retention and molecular\n\nshielding protocol.",\n        
+"t8_tr_l3_nome": "Risk Simulation Freezing",\n\n"t8_tr_l3_st": "Risk Frozen C2",\n        "t8_tr_l3_desc": "C2 terminal lock on the\n\nprogression of 
+acidic perifollicular necrosis.",\n        "sec9_trico_titulo": "09 //\n\nFINANCIAL COMPLIANCE GATEWAY & BIOLOGICAL SAFEGUARD",\n        
+"t9_tr_l1_nome":\n\n"Executive Contribution Gateway",\n        "t9_tr_l1_st": "Secure Gateway",\n\n"t9_tr_l1_desc": "Encrypted high-compliance channel 
+for immediate protocol\n\nsettlement.",\n        "t9_tr_l2_nome": "Biological Safeguard Contribution",\n\n"t9_tr_l2_desc": "Investment presented as 
+irrelevant math compared to protected\n\nequity value.",\n        "t9_tr_l3_nome": "SHA-256 Validation",\n\n"t9_tr_l3_st": "SHA-256",\n        
+"t9_tr_l3_desc": "Maximum security and\n\nimmutability in shielding contract registration.",\n        "sec10_trico_titulo": "10\n\n// THE PSYCHOLOGICAL 
+CHECKMATE: STOP CORROSION (CTA)",\n        "t10_tr_l1_nome":\n\n"Stop Corrosion Button",\n        "t10_tr_l1_st": "STOP CORROSION",\n\n"t10_tr_l1_desc": 
+"Direct command eliminating cost perception and activating\n\nrelentless defense urgency.",\n        "t10_tr_l2_nome": "Financial 
+Inefficiency\n\nElimination",\n        "t10_tr_l2_st": "Zero Inefficiency",\n        "t10_tr_l2_desc":\n\n"Client realizes they feel financially 
+inefficient if they do not authorize\n\nimmediately.",\n        "t10_tr_l3_nome": "Immediate Homologation & Authorization",\n\n"t10_tr_l3_st": 
+"Homologated",\n        "t10_tr_l3_desc": "Instantaneous signature of\n\nthe executive protocol on the decision-maker\'s desk.",\n        "anexo_titulo": 
+"[\n\nSECTION II: DYNAMIC INTELLIGENCE ANNEX & NMN / PEPTIDES PROTOCOL ]",\n\n"laudo_col_param": "PARAMETER / CLINICAL SECTION",\n        
+"laudo_col_parecer":\n\n"UHNW DIAGNOSIS AND TECHNICAL OPINION",\n        "laudo_status_homologado": "STATUS:\n\nHOMOLOGATED // APEX UHNW",\n        
+"laudo_diag_clinico": "CLINICAL DIAGNOSIS",\n\n"laudo_parecer_tec": "TECHNICAL OPINION",\n    },\n}\n\n\nclass\n\nSovereignSecureCanvas(canvas.Canvas):\n 
+   """Canvas de Alta Segurança Atuarial com\n\nMarca d\'Água Executiva Sutil e Rodapé SHA-256."""\n\n    def __init__(self, *args,\n\n**kwargs):\n        
+super(SovereignSecureCanvas, self).__init__(*args, **kwargs)\n\nself._saved_page_states = []\n\n    def 
+showPage(self):\n\nself._saved_page_states.append(dict(self.__dict__))\n        self._startPage()\n\ndef save(self):\n        for state in 
+self._saved_page_states:\n\nself.__dict__.update(state)\n            self.draw_security_infrastructure()\n\nsuper(SovereignSecureCanvas, 
+self).showPage()\n        super(SovereignSecureCanvas,\n\nself).save()\n\n    def draw_security_infrastructure(self):\n        lang_atual 
+=\n\ngetattr(self, "_trico_lang", "PT")\n        txt = TEXTOS_TRICOLOGIA.get(lang_atual,\n\nTEXTOS_TRICOLOGIA["PT"])\n\n        
+self.saveState()\n\nself.setFont("Helvetica-Bold", 36)\n\nself.setFillColor(colors.HexColor("#B8860B"), alpha=0.03)\n\nself.translate(A4[0] / 2.0, A4[1] 
+/ 2.0)\n        self.rotate(35)\n\nself.drawCentredString(0, 0, txt["marca_agua"])\n        self.restoreState()\n\nself.saveState()\n        
+self.setStrokeColor(colors.HexColor("#B8860B"))\n\nself.setLineWidth(0.75)\n\n        self.line(30, 40, A4[0] - 30, 40)\n\nself.setFont("Helvetica", 
+6.5)\n\nself.setFillColor(colors.HexColor("#0A1128"))\n        pagina_atual =\n\nself._pageNumber\n\n        self.drawString(30, 26, 
+txt["rodape_class"])\n\nself.drawRightString(A4[0] - 30, 26,\n\ntxt["rodape_seal"].format(pagina=pagina_atual))\n        
+self.restoreState()\n\n\nclass\n\nC2UltraAdvancedTrichologyEngine:\n    """\n    Motor Unificado de Telemetria Capilar,\n\nProjeção de Risco, Estimativa 
+de COA e Dossiê PDF.\n    """\n\n    def __init__(\n\nself,\n        ceo_name: Optional[str] = None,\n        company_name: str = "Thierry\n\nTechnology 
+Concept Global",\n        market_segment: str = "Tecnologia, Inovação e\n\nLongevidade Global",\n        horizon_years: int = 10,\n        operador: str 
+=\n\n"Thierry",\n        frame_capturado_rgb=None,\n        densidade_fios_estimada: float\n\n= 130.0,\n        miniaturizacao_pct: float = 22.5,\n       
+ umidade_ar_pct: float =\n\n85.0,\n        temp_externa_c: float = 32.0,\n        net_worth_eur: float =\n\n2500000.0,\n        fator_estresse_biologico: 
+Optional[float] = None,\n\ntelemetria: Optional[Dict[str, Any]] = None,\n        lang: str = "PT",\n\n*args,\n        **kwargs,\n    ) -> None:\n        
+self.telemetria_externa = telemetria\n\nor {}\n\n        self.ceo = (\n            ceo_name\n            
+or\n\nself.telemetria_externa.get("nome_cliente")\n            or\n\nself.telemetria_externa.get("nome")\n            or "Cliente UHNW"\n        
+)\n\nself.company = company_name\n        self.segment = market_segment\n\nself.horizon = max(1, int(horizon_years))\n        self.operador = 
+operador\n\nself.densidade_fios = float(densidade_fios_estimada)\n        self.miniaturizacao =\n\nmax(0.0, float(miniaturizacao_pct))\n        
+self.umidade_ar = max(0.0, min(100.0,\n\nfloat(umidade_ar_pct)))\n        self.temp_externa = float(temp_externa_c)\n\nself.net_worth = max(0.0, 
+float(net_worth_eur))\n        self.custo_setup = 15000.0\n\nself.lang = lang.upper() if lang and isinstance(lang, str) else "PT"\n        
+if\n\nself.lang not in TEXTOS_TRICOLOGIA:\n            self.lang = "PT"\n\nself.emissao = datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y 
+às\n\n%H:%M:%S UTC")\n\n        dados_fadiga_memoria = memoria.ler_dados("dados_fadiga") or\n\n{}\n        if fator_estresse_biologico is not None:\n     
+       self.estresse =\n\nmin(1.0, max(0.0, float(fator_estresse_biologico)))\n        else:\n\nscore_sensor = (\n                
+dados_fadiga_memoria.get("score_fadiga", 72.0)\n\nif isinstance(dados_fadiga_memoria, dict)\n                else 72.0\n            )\n\nself.estresse = 
+min(1.0, max(0.0, float(score_sensor) / 100.0))\n\n        if\n\nframe_capturado_rgb is not None:\n            (\n\nself.temp_perifolicular,\n            
+    self.saturacao_poluicao,\n\nself.pico_cortisol_dinamico,\n            ) =\n\nself._analisar_biometria_optica(frame_capturado_rgb)\n        
+else:\n\nself.temp_perifolicular = round(31.5 + (self.temp_externa * 0.08) + (self.estresse *\n\n0.5), 1)\n            if self.umidade_ar > 80 or 
+self.estresse >= 0.72:\n\nself.saturacao_poluicao = "Crítica (Urbana)"\n            elif self.umidade_ar >= 55\n\nor self.estresse >= 0.45:\n             
+   self.saturacao_poluicao = "Moderada\n\n(Saturação sebácea)"\n            else:\n                self.saturacao_poluicao =\n\n"Baixa (Microambiente 
+controlado)"\n            self.pico_cortisol_dinamico =\n\n"Noite"\n\n        if any(kw in market_segment.lower() for kw in ["tecnologia",\n\n"varejo", 
+"alimentos", "inovação", "financeiro"]):\n            base_setor = 1.38\n\nelse:\n            base_setor = 1.00\n\n        # Ajusta o fator de 
+estresse/cortisol\n\ntambém ao estresse informado e à miniaturização\n        ajuste_estresse = 0.85 +\n\n(self.estresse * 0.35) + min(0.25, 
+self.miniaturizacao / 120.0)\n\nself.fator_cortisol = round(base_setor * (ajuste_estresse / 1.10), 2)\n\nraw_analise = (\n            
+self.telemetria_externa.get("analise_gemini_trico", "")\n\nor self.telemetria_externa.get("parecer_tricologia", "")\n        )\n        if 
+not\n\nraw_analise and hasattr(memoria, "ler_dados"):\n            raw_analise = (\n\nmemoria.ler_dados("analise_gemini_trico")\n                
+or\n\nmemoria.ler_dados("parecer_tricologia")\n                or\n\nmemoria.ler_dados("analise_gemini")\n                or ""\n            
+)\n\ntexto_analise = str(raw_analise).strip()\n        if\n\ntexto_analise.startswith("```"):\n            linhas_analise 
+=\n\ntexto_analise.split("\\n")\n            if len(linhas_analise) > 2:\n\ntexto_analise = "\\n".join(\n                    linhas_analise[1:-1] 
+if\n\nlinhas_analise[-1].strip() == "```" else linhas_analise[1:]\n                )\n\nself.analise_llm = texto_analise.strip()\n\n    def 
+formatar_moeda_eur(self, valor:\n\nfloat) -> str:\n        return f"€ {valor:,.2f}".replace(",", "X").replace(".",\n\n",").replace("X", ".")\n\n    def 
+_analisar_biometria_optica(self, frame) ->\n\nTuple[float, str, str]:\n        try:\n            img_float = np.asarray(frame,\n\ndtype=np.float32)\n     
+       canal_r = float(np.mean(img_float[:, :, 2]))\n\ncanal_g = float(np.mean(img_float[:, :, 1]))\n\n            temp_calculada = 33.0 +\n\n(canal_r / 
+(canal_g + 1e-5)) * 1.5\n            temp_calculada =\n\nround(min(max(temp_calculada, 32.5), 36.5), 1)\n\n            luminancia = 
+float(\n\nnp.mean(0.299 * img_float[:, :, 2] + 0.587 * img_float[:, :, 1] + 0.114 *\n\nimg_float[:, :, 0])\n            )\n            if luminancia < 
+90:\n\npoluicao = "Crítica (Urbana com sujidade particulada)"\n            elif luminancia <\n\n120:\n                poluicao = "Moderada (Saturação 
+sebácea)"\n            else:\n\npoluicao = "Baixa (Microambiente limpo)"\n        except Exception:\n\ntemp_calculada = 34.2\n            poluicao = 
+"Moderada (Fallback ativado)"\n\nhora_atual = datetime.datetime.now(datetime.timezone.utc).hour\n        if self.lang\n\n== "EN":\n            if 5 <= 
+hora_atual < 12:\n                cortisol_horario =\n\n"Morning (High permeability & VEGF absorption)"\n            elif 12 <= hora_atual <\n\n18:\n     
+           cortisol_horario = "Afternoon (Metabolic stabilization phase)"\n\nelse:\n                cortisol_horario = "Night (Mitochondrial peak & 
+critical DHT\n\nwindow)"\n        else:\n            if 5 <= hora_atual < 12:\n\ncortisol_horario = "Manhã (Janela de alta permeabilidade e VEGF)"\n      
+      elif\n\n12 <= hora_atual < 18:\n                cortisol_horario = "Tarde (Estabilização\n\nmetabólica folicular)"\n            else:\n             
+   cortisol_horario = "Noite\n\n(Pico mitocondrial e janela crítica DHT)"\n\n        return temp_calculada, poluicao,\n\ncortisol_horario\n\n    def 
+calcular_telemetria_capilar(self) -> Dict[str, Any]:\n\nfluxo_sanguineo_base = 12.0\n        resistencia_vascular_base = 10.01\n\nindice_refracao_base = 
+1.54\n\n        fator_termico = 1.0 + max(-0.08, min(0.12,\n\n(self.temp_perifolicular - 34.2) * 0.04))\n        fluxo_calculado 
+=\n\n(fluxo_sanguineo_base / (max(0.5, self.fator_cortisol) ** 0.5)) * fator_termico\n\nresistencia_calculada = resistencia_vascular_base * 
+self.fator_cortisol * (1.0 +\n\n(self.miniaturizacao / 250.0))\n        desvio_optico_snell = indice_refracao_base *\n\n(1.0 + (0.012 * 
+self.fator_cortisol))\n\n        taxa_miniaturizacao =\n\nself.miniaturizacao * (self.horizon / 10.0) * (self.fator_cortisol / 1.25)\n\nif 
+taxa_miniaturizacao > 45.0:\n            taxa_miniaturizacao = 45.0\n\n        if\n\nself.lang == "EN":\n            if self.temp_perifolicular < 
+34.5:\n\nalerta_termico = f"Thermal Alert ({self.temp_perifolicular}°C): Perifollicular\n\nvasoconstriction. Use 830nm LED."\n            else:\n         
+       alerta_termico =\n\nf"Stable Thermal ({self.temp_perifolicular}°C): Microcirculation optimized."\n\nif any(k in self.saturacao_poluicao for k in 
+["Crítica", "Moderada", "Critical",\n\n"Moderate"]):\n                fator_detox = f"Saturation\n\n[{self.saturacao_poluicao}]: Oxidative stress. 
+Fractional Plasma sweep required."\n\nelse:\n                fator_detox = f"Optical Saturation:\n\n{self.saturacao_poluicao}."\n\n            if "Noite" 
+in self.pico_cortisol_dinamico\n\nor "Night" in self.pico_cortisol_dinamico:\n                cronograma_horario =\n\nf"Chronobiology 
+[{self.pico_cortisol_dinamico}]: Apply DHT blocker at 10:30 PM."\n\nelse:\n                cronograma_horario = 
+f"Chronobiology\n\n[{self.pico_cortisol_dinamico}]: Active daytime sync."\n\n            if\n\nself.umidade_ar > 80:\n                alerta_clima = 
+f"Climatic (Humidity:\n\n{self.umidade_ar}%): High humidity, risk of dysbiosis."\n            elif\n\nself.umidade_ar < 45:\n                alerta_clima 
+= f"Climatic (Humidity:\n\n{self.umidade_ar}%): Low humidity, hydration occlusion advised."\n            else:\n\nalerta_clima = f"Climatic (Humidity: 
+{self.umidade_ar}%): Balanced ambient\n\nhumidity."\n\n            if self.fator_cortisol > 1.2 or taxa_miniaturizacao >=\n\n25.0:\n                
+status_clinico = "PROGRESSIVE PERIPHERAL BULBAR ISCHEMIA"\n\nvulnerabilidade_texto = (\n                    f"Follicular atrophy risk 
+in\n\n{self.segment} ({round(taxa_miniaturizacao, 1)}%). "\n\nf"Resistance: {round(resistencia_calculada, 2)} dyn·s/cm⁵."\n                
+)\n\ndiretriz_tatica = f"Protocol activation for {self.ceo} recommended to support\n\nhemoperfusion."\n            else:\n                status_clinico 
+= "VASCULAR\n\nPRESERVATION MAINTENANCE"\n                vulnerabilidade_texto = "Exogenous stress\n\nwithin controlled parameters."\n                
+diretriz_tatica = "Standard\n\npreventive spectrophotometry maintenance."\n        else:\n            if\n\nself.temp_perifolicular < 34.5:\n             
+   alerta_termico = f"Alerta Térmico\n\n({self.temp_perifolicular}°C): Vasoconstrição. Obrigatório LED 830nm."\n\nelse:\n                alerta_termico = 
+f"Perfil Estável\n\n({self.temp_perifolicular}°C): Microcirculação otimizada."\n\n            if "Crítica"\n\nin self.saturacao_poluicao or "Moderada" in 
+self.saturacao_poluicao:\n\nfator_detox = f"Saturação [{self.saturacao_poluicao}]: Estresse oxidativo. Requer\n\nPlasma Fracionado."\n            else:\n 
+               fator_detox = f"Saturação\n\nÓptica: {self.saturacao_poluicao}."\n\n            if "Noite" in\n\nself.pico_cortisol_dinamico:\n            
+    cronograma_horario = f"Cronobiologia\n\n[{self.pico_cortisol_dinamico}]: Aplicar bloqueador de DHT às 22:30."\n\nelse:\n                
+cronograma_horario = f"Cronobiologia\n\n[{self.pico_cortisol_dinamico}]: Sincronização diurna."\n\n            if\n\nself.umidade_ar > 80:\n              
+  alerta_clima = f"Clima (Umidade:\n\n{self.umidade_ar}%): Risco de disbiose. Antisséptico obrigatório."\n            elif\n\nself.umidade_ar < 45:\n     
+           alerta_clima = f"Clima (Umidade:\n\n{self.umidade_ar}%): Ambiente seco. Oclusão hídrica recomendada."\n            else:\n\nalerta_clima = 
+f"Clima (Umidade: {self.umidade_ar}%): Umidade em faixa moderada."\n\nif self.fator_cortisol > 1.2 or taxa_miniaturizacao >= 25.0:\n\nstatus_clinico = 
+"ISQUEMIA BULBAR PERIFÉRICA EM PROGRESSÃO"\n\nvulnerabilidade_texto = (\n                    f"Atrofia folicular no setor de\n\n{self.segment} 
+(miniaturização {round(taxa_miniaturizacao, 1)}%). "\n\nf"Resistência: {round(resistencia_calculada, 2)} dyn·s/cm⁵."\n                
+)\n\ndiretriz_tatica = f"Ativação de protocolo para estabilizar hemoperfusão de\n\n{self.ceo}."\n            else:\n                status_clinico = 
+"PRESERVAÇÃO\n\nVASCULAR EM MANUTENÇÃO"\n                vulnerabilidade_texto = "Estresse exógeno\n\ndentro da normalidade."\n                
+diretriz_tatica = "Manutenção preventiva\n\npadrão de oxigenação."\n\n        return {\n            "fluxo_q":\n\nround(fluxo_calculado, 2),\n            
+"resistencia_r": round(resistencia_calculada,\n\n2),\n            "indice_n": round(desvio_optico_snell, 3),\n\n"taxa_miniaturizacao": 
+round(taxa_miniaturizacao, 2),\n            "status_clinico":\n\nstatus_clinico,\n            "vulnerabilidade_texto": 
+vulnerabilidade_texto,\n\n"diretriz_tatica": diretriz_tatica,\n            "alerta_termico": alerta_termico,\n\n"fator_detox": fator_detox,\n            
+"cronograma_horario": cronograma_horario,\n\n"alerta_clima": alerta_clima,\n        }\n\n    def _calcular_linha_tempo_medo(self) ->\n\nList[Dict[str, 
+Any]]:\n        setup_base_eur = 12500.0\n        fator_severidade =\n\nself.fator_cortisol * (max(1.0, self.miniaturizacao) / 20.0)\n\n        timeline 
+= []\n\nmeses = [6, 12, 18, 24]\n        densidade_atual = self.densidade_fios\n\n        for m\n\nin meses:\n            perda_acumulada = (m / 12.0) * 
+4.2 * fator_severidade\n\ndensidade_projetada = max(35.0, densidade_atual - perda_acumulada)\n\ncusto_protocolo_eur = setup_base_eur * (1.0 + (m / 24.0) 
+* 0.4) *\n\nself.fator_cortisol\n\n            if m >= 18:\n                status_colapso =\n\n"Colapso Acelerado (Urgência)" if self.lang == "PT" else 
+"Accelerated Collapse\n\n(Urgency)"\n            else:\n                status_colapso = "Degradação Contínua"\n\nif self.lang == "PT" else "Continuous 
+Degradation"\n\n            valor_formatado =\n\nf"€ {custo_protocolo_eur:,.2f}".replace(",", "X").replace(".", ",").replace("X",\n\n".")\n            
+rotulo_mes = f"Mês +{m}" if self.lang == "PT" else f"Month +{m}"\n\ntimeline.append(\n                {\n                    "mes": 
+rotulo_mes,\n\n"densidade": f"{round(densidade_projetada, 1)} f/cm²",\n                    "status":\n\nstatus_colapso,\n                    
+"investimento": valor_formatado,\n\n}\n            )\n        return timeline\n\n    def gerar_pdf_tricologia_avancada(\n\nself,\n        
+caminho_salvamento: str = "tricologia_ultra_avancada_dossier.pdf",\n\nlang: Optional[str] = None,\n    ) -> str:\n        if lang:\n            self.lang 
+=\n\nlang.upper()\n            if self.lang not in TEXTOS_TRICOLOGIA:\n\nself.lang = "PT"\n\n        txt = TEXTOS_TRICOLOGIA[self.lang]\n        
+self.emissao =\n\ndatetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y às %H:%M:%S UTC")\n\ndados = self.calcular_telemetria_capilar()\n       
+ timeline_medo =\n\nself._calcular_linha_tempo_medo()\n\n        string_base_hash = 
+(\n\nf"TRICOLOGIA-10TABLES-{self.ceo}-{self.company}-{dados[\'fluxo_q\']}-"\n\nf"{dados[\'taxa_miniaturizacao\']}-{self.emissao}-{self.lang}"\n        
+)\n\nhash_sha256 = hashlib.sha256(string_base_hash.encode("utf-8")).hexdigest().upper()\n\nos.makedirs(os.path.dirname(caminho_salvamento) 
+if\n\nos.path.dirname(caminho_salvamento) else ".", exist_ok=True)\n\n        doc =\n\nSimpleDocTemplate(\n            caminho_salvamento,\n            
+pagesize=A4,\n\nleftMargin=30,\n            rightMargin=30,\n            topMargin=30,\n\nbottomMargin=45,\n        )\n\n        MONACO_NAVY = 
+colors.HexColor("#0A1128")\n\nSOVEREIGN_GOLD = colors.HexColor("#B8860B")\n        EXCELENCIA_VERDE =\n\ncolors.HexColor("#00875A")\n        
+ALERTA_VERMELHO = colors.HexColor("#C0392B")\n\nDARK_TEXT = colors.HexColor("#1E293B")\n        WHITE_BG =\n\ncolors.HexColor("#FFFFFF")\n        
+CARD_BORDER = colors.HexColor("#CBD5E1")\n\nTABLE_HEADER_BG = colors.HexColor("#F8FAFC")\n\n        estilo_empresa_topo =\n\nParagraphStyle(\n            
+"EmpTop", fontSize=6.5, fontName="Helvetica-Bold",\n\ntextColor=SOVEREIGN_GOLD, alignment=1, spaceAfter=1\n        )\n\nestilo_titulo_topo = 
+ParagraphStyle(\n            "TitleTop",\n\nfontSize=10.5,\n            fontName="Helvetica-Bold",\n\ntextColor=MONACO_NAVY,\n            leading=12.0,\n 
+           alignment=1,\n\nspaceAfter=1,\n        )\n        estilo_meta_topo = ParagraphStyle(\n\n"MetaTop", fontSize=5.5, fontName="Helvetica", 
+textColor=colors.HexColor("#334155"),\n\nalignment=1, spaceAfter=2\n        )\n\n        estilo_sumario_titulo =\n\nParagraphStyle(\n            
+"SumSec", fontSize=6.5, fontName="Helvetica-Bold",\n\ntextColor=MONACO_NAVY, spaceBefore=1, spaceAfter=1\n        )\n\nestilo_sumario_texto = 
+ParagraphStyle(\n            "SumText", fontSize=5.0,\n\nfontName="Helvetica", textColor=DARK_TEXT, leading=11.5, spaceAfter=2, alignment=4\n\n)\n\n      
+  estilo_secao = ParagraphStyle(\n            "SecTrico", fontSize=6.0,\n\nfontName="Helvetica-Bold", textColor=MONACO_NAVY, spaceBefore=1.5, 
+spaceAfter=0.5\n\n)\n        estilo_corpo = ParagraphStyle(\n            "CorpoTrico", fontSize=4.5,\n\nfontName="Helvetica", textColor=DARK_TEXT, 
+leading=5.5, spaceAfter=0.5, alignment=4\n\n)\n        estilo_celula = ParagraphStyle(\n            "CelTrico", 
+fontSize=4.5,\n\nfontName="Helvetica-Bold", textColor=MONACO_NAVY, leading=5.5\n        )\n\nestilo_celula_header = ParagraphStyle(\n            
+"CelHeadTrico", fontSize=4.5,\n\nfontName="Helvetica-Bold", textColor=SOVEREIGN_GOLD, leading=5.5, alignment=1\n\n)\n        estilo_tabela_bold = 
+ParagraphStyle(\n            "TabBold", fontSize=4.5,\n\nfontName="Helvetica-Bold", textColor=MONACO_NAVY, leading=5.5\n        )\n\nestilo_tabela = 
+ParagraphStyle("TabReg", fontSize=4.5, fontName="Helvetica",\n\ntextColor=DARK_TEXT, leading=5.5)\n        estilo_metrica_verde = 
+ParagraphStyle(\n\n"CelVerde", fontSize=4.5, fontName="Helvetica-Bold", textColor=EXCELENCIA_VERDE,\n\nleading=5.5\n        )\n        
+estilo_metrica_vermelha = ParagraphStyle(\n\n"CelRed", fontSize=4.5, fontName="Helvetica-Bold", textColor=ALERTA_VERMELHO,\n\nleading=5.5\n        )\n    
+    estilo_auditoria = ParagraphStyle(\n\n"NotaAuditoriaTrico",\n            fontSize=3.8,\n\nfontName="Helvetica-Oblique",\n            
+textColor=colors.HexColor("#64748B"),\n\nleading=5.0,\n            alignment=1,\n            spaceBefore=1.5,\n        )\n\nceo_nome = self.ceo.upper() 
+if self.ceo else "CLIENTE UHNW"\n        operador_nome =\n\nself.operador.upper() if self.operador else "THIERRY"\n\n        story: List[Flowable]\n\n= 
+[]\n\n        if self.estresse > 0.70:\n            ativo_urgente = (\n\n"NAD+ Precursors (Ultra-Concentrated Swiss Injectable NMN Tier-1)"\n\nif 
+self.lang == "EN"\n                else "Precursores de NAD+ (NMN Suíço Injetável\n\nUltra Concentrado Tier-1)"\n            )\n            status_fator 
+= "CRITICAL\n\nCOLLAPSE" if self.lang == "EN" else "COLAPSO CRÍTICO"\n\nfator_multiplicador_preco = 1.65\n        else:\n            ativo_urgente = 
+(\n\n"NAD+ Precursors (Oral Cellular NMN Maintenance)"\n                if self.lang ==\n\n"EN"\n                else "Precursores de NAD+ (NMN Celular 
+Oral de Manutenção)"\n\n)\n            status_fator = "Active Erosion" if self.lang == "EN" else "Erosão\n\nAtiva"\n            fator_multiplicador_preco 
+= 1.0\n\n        preco_trico_standard =\n\nself.custo_setup * 0.55\n        preco_trico_platinum = self.custo_setup *\n\nfator_multiplicador_preco\n      
+  preco_trico_sovereign = self.custo_setup * 3.2 *\n\nfator_multiplicador_preco\n\n        perda_reputacional_24m = self.net_worth * 0.035 *\n\n(1.0 + 
+self.estresse)\n        custo_de_inatividade_mensal = perda_reputacional_24m /\n\n24.0\n        roi_preservacao_imagem = (\n            
+((perda_reputacional_24m -\n\npreco_trico_platinum) / preco_trico_platinum) * 100.0\n            if\n\npreco_trico_platinum > 0\n            else 0.0\n   
+     )\n\nstory.append(Paragraph(f"{self.company.upper()} • 
+{txt[\'emp_top\']}",\n\nestilo_empresa_topo))\n\nstory.append(Paragraph(txt["titulo_topo"].format(segment=self.segment),\n\nestilo_titulo_topo))\n        
+story.append(\n            Paragraph(\n\nf"<b>{txt[\'meta_emissao\']}</b> {self.emissao} | <b>{txt[\'meta_titular\']}</b>\n\n{ceo_nome} | "\n             
+   f"<b>{txt[\'meta_horizonte\']}</b> {self.horizon}\n\n{txt[\'anos_label\']} | <b>{txt[\'meta_operador\']}</b> {operador_nome}",\n\nestilo_meta_topo,\n  
+          )\n        )\n\nstory.append(Paragraph(txt["sumario_titulo"], estilo_sumario_titulo))\n\nstory.append(\n            
+Paragraph(\n\ntxt["sumario_texto"].format(company=self.company, segment=self.segment,\n\ncortisol=self.fator_cortisol),\n                
+estilo_sumario_texto,\n            )\n\n)\n        story.append(Spacer(1, 1))\n\n        elementos_bloco_pagina1: List[Any] =\n\n[]\n\n        
+elementos_bloco_pagina1.append(Paragraph(txt["sec1_titulo"],\n\nestilo_secao))\n        tabela_medo_data = [\n            [\n\nParagraph(txt["h_mes"], 
+estilo_celula_header),\n\nParagraph(txt["h_densidade"], estilo_celula_header),\n\nParagraph(txt["h_status_colapso"], 
+estilo_celula_header),\n\nParagraph(txt["h_investimento"], estilo_celula_header),\n            ]\n        ]\n\nfor item in timeline_medo:\n            
+is_colapso = ("Colapso" in item["status"]) or\n\n("Collapse" in item["status"])\n            tabela_medo_data.append(\n\n[\n                    
+Paragraph(f"<b>{item[\'mes\']}</b>", estilo_celula),\n\nParagraph(item["densidade"], estilo_metrica_vermelha if is_colapso else\n\nestilo_celula),\n      
+              Paragraph(item["status"], estilo_corpo),\n\nParagraph(f"<b><font 
+color=\'#00875A\'>{item[\'investimento\']}</font></b>",\n\nestilo_metrica_verde),\n                ]\n            )\n        tab_medo 
+=\n\nTable(tabela_medo_data, colWidths=[45, 75, 235, 145])\n        tab_medo.setStyle(\n\nTableStyle(\n                [\n                    
+("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, WHITE_BG]),\n               
+     ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1), 0.3,\n\nCARD_BORDER),\n                    
+("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n           
+         ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_medo)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec2_titulo"], estilo_secao))\n\ndados_optica = [\n            [\n                
+Paragraph(txt["h_indicador"],\n\nestilo_celula_header),\n                Paragraph(txt["h_valor"],\n\nestilo_celula_header),\n                
+Paragraph(txt["h_diretriz"],\n\nestilo_celula_header),\n            ],\n            [\n\nParagraph(txt["opt_refracao"], 
+estilo_celula),\n\nParagraph(f"{dados[\'indice_n\']} η", estilo_metrica_verde),\n\nParagraph(txt["desc_refracao"], estilo_corpo),\n            ],\n       
+     [\n\nParagraph(txt["opt_miniaturizacao"], estilo_celula),\n\nParagraph(f"{dados[\'taxa_miniaturizacao\']}%", 
+estilo_metrica_verde),\n\nParagraph(txt["desc_miniaturizacao"].format(horizon=self.horizon), estilo_corpo),\n\n],\n            [\n                
+Paragraph(txt["opt_termografia"], estilo_celula),\n\nParagraph(f"{self.temp_perifolicular}°C", estilo_celula),\n\nParagraph(dados["alerta_termico"], 
+estilo_corpo),\n            ],\n            [\n\nParagraph(txt["opt_detox"], estilo_celula),\n\nParagraph(self.saturacao_poluicao[:15] + "...", 
+estilo_celula),\n\nParagraph(dados["fator_detox"], estilo_corpo),\n            ],\n            [\n\nParagraph(txt["opt_cronobio"], 
+estilo_celula),\n\nParagraph(txt["val_sincronizado"], estilo_metrica_verde),\n\nParagraph(dados["cronograma_horario"], estilo_corpo),\n            ],\n   
+         [\n\nParagraph(txt["opt_clima"], estilo_celula),\n\nParagraph(f"{txt[\'umid_label\']}: {self.umidade_ar}%", 
+estilo_celula),\n\nParagraph(dados["alerta_clima"], estilo_corpo),\n            ],\n        ]\n\ntab_optica = Table(dados_optica, colWidths=[100, 65, 
+335])\n\ntab_optica.setStyle(\n            TableStyle(\n                [\n\n("BACKGROUND", (0, 0), (-1, -1), WHITE_BG),\n                    
+("ROWBACKGROUNDS",\n\n(0, 0), (-1, -1), [TABLE_HEADER_BG, WHITE_BG]),\n                    ("BOX", (0, 0),\n\n(-1, -1), 0.5, CARD_BORDER),\n              
+      ("INNERGRID", (0, 0), (-1, -1),\n\n0.3, CARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, 
+-1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), 
+(-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_optica)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec3_titulo"], estilo_secao))\n\nelementos_bloco_total_texto = f"""\n        
+<b>{txt[\'ass_sha\']}</b> <font\n\nname=\'Courier\' size=4.0 color=\'#00875A\'>{hash_sha256}</font><br/>\n\n<b>{txt[\'dir_soberana\']}</b> 
+<font\n\ncolor=\'#00875A\'>{dados[\'diretriz_tatica\']}</font>\n        
+"""\n\nelementos_bloco_pagina1.append(Paragraph(elementos_bloco_total_texto,\n\nestilo_corpo))\n        elementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec4_trico_titulo"], estilo_secao))\n\nt4_data = [\n            [\n                
+Paragraph(txt["t4_tr_l1_nome"],\n\nestilo_tabela_bold),\n                Paragraph(txt["t4_tr_l1_st"],\n\nestilo_metrica_verde),\n                
+Paragraph(txt["t4_tr_l1_desc"],\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t4_tr_l2_nome"], estilo_tabela_bold),\n               
+ Paragraph(\n\nstatus_fator, estilo_metrica_verde if self.estresse <= 0.70 else\n\nestilo_metrica_vermelha\n                ),\n                
+Paragraph(ativo_urgente,\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t4_tr_l3_nome"], 
+estilo_tabela_bold),\n\nParagraph(txt["t4_tr_l3_st"], estilo_tabela),\n\nParagraph(txt["t4_tr_l3_desc"], estilo_tabela),\n            ],\n        
+]\n\ntab_nutra = Table(t4_data, colWidths=[120, 85, 295])\n        tab_nutra.setStyle(\n\nTableStyle(\n                [\n                    
+("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, WHITE_BG]),\n               
+     ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1), 0.3,\n\nCARD_BORDER),\n                    
+("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n           
+         ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_nutra)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec5_trico_titulo"], estilo_secao))\n\nt5_data = [\n            [\n                
+Paragraph(txt["t5_tr_l1_nome"],\n\nestilo_tabela_bold),\n\nParagraph(self.formatar_moeda_eur(preco_trico_standard), 
+estilo_tabela),\n\nParagraph(txt["t5_tr_l1_desc"], estilo_tabela),\n            ],\n            [\n\nParagraph(txt["t5_tr_l2_nome"], 
+estilo_tabela_bold),\n\nParagraph(self.formatar_moeda_eur(preco_trico_platinum), estilo_metrica_verde),\n\nParagraph(txt["t5_tr_l2_desc"], 
+estilo_tabela),\n            ],\n            [\n\nParagraph(txt["t5_tr_l3_nome"], 
+estilo_tabela_bold),\n\nParagraph(self.formatar_moeda_eur(preco_trico_sovereign), estilo_tabela),\n\nParagraph(txt["t5_tr_l3_desc"], estilo_tabela),\n    
+        ],\n        ]\n\ntab_preco = Table(t5_data, colWidths=[120, 75, 305])\n        tab_preco.setStyle(\n\nTableStyle(\n                [\n            
+        ("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, WHITE_BG]),\n       
+             ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1), 0.3,\n\nCARD_BORDER),\n                 
+   ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n        
+            ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_preco)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec6_trico_titulo"], estilo_secao))\n\nsufixo_mensal = "/m"\n        t6_data = [\n            
+[\n\nParagraph(txt["t6_l1_nome"], estilo_tabela_bold),\n\nParagraph(self.formatar_moeda_eur(perda_reputacional_24m), 
+estilo_tabela),\n\nParagraph(txt["t6_l1_desc"], estilo_tabela),\n            ],\n            [\n\nParagraph(txt["t6_l2_nome"], estilo_tabela_bold),\n     
+           Paragraph(\n\nf"<font color=\'#910000\'>{self.formatar_moeda_eur(custo_de_inatividade_mensal)}\n\n{sufixo_mensal}</font>",\n                   
+ estilo_tabela_bold,\n                ),\n\nParagraph(txt["t6_l2_desc"], estilo_tabela),\n            ],\n            [\n\nParagraph(txt["t6_l3_nome"], 
+estilo_tabela_bold),\n\nParagraph(f"{roi_preservacao_imagem:.1f}% ROI", estilo_metrica_verde),\n\nParagraph(txt["t6_l3_desc"], estilo_tabela),\n          
+  ],\n        ]\n\ntab_coadata = Table(t6_data, colWidths=[120, 90, 290])\n\ntab_coadata.setStyle(\n            TableStyle(\n                
+[\n\n("BACKGROUND", (0, 0), (-1, -1), WHITE_BG),\n                    ("ROWBACKGROUNDS",\n\n(0, 0), (-1, -1), [TABLE_HEADER_BG, WHITE_BG]),\n             
+       ("BOX", (0, 0),\n\n(-1, -1), 0.5, CARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1),\n\n0.3, CARD_BORDER),\n                    
+("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n           
+         ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_coadata)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec7_trico_titulo"], estilo_secao))\n\nt7_data = [\n            [\n                
+Paragraph(txt["t7_tr_l1_nome"],\n\nestilo_tabela_bold),\n                Paragraph(txt["t7_tr_l1_st"],\n\nestilo_metrica_vermelha),\n                
+Paragraph(txt["t7_tr_l1_desc"],\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t7_tr_l2_nome"], 
+estilo_tabela_bold),\n\nParagraph(txt["t7_tr_l2_st"], estilo_metrica_vermelha),\n\nParagraph(txt["t7_tr_l2_desc"], estilo_tabela),\n            ],\n      
+      [\n\nParagraph(txt["t7_tr_l3_nome"], estilo_tabela_bold),\n\nParagraph(txt["t7_tr_l3_st"], estilo_tabela),\n\nParagraph(txt["t7_tr_l3_desc"], 
+estilo_tabela),\n            ],\n        ]\n\ntab_sla = Table(t7_data, colWidths=[120, 80, 300])\n        tab_sla.setStyle(\n\nTableStyle(\n              
+  [\n                    ("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, 
+WHITE_BG]),\n                    ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1), 
+0.3,\n\nCARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    
+("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n         
+       ]\n            )\n        )\n\nelementos_bloco_pagina1.append(tab_sla)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec8_trico_titulo"], estilo_secao))\n\nt8_data = [\n            [\n                
+Paragraph(txt["t8_tr_l1_nome"],\n\nestilo_tabela_bold),\n                Paragraph(txt["t8_tr_l1_st"],\n\nestilo_metrica_vermelha),\n                
+Paragraph(txt["t8_tr_l1_desc"],\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t8_tr_l2_nome"], 
+estilo_tabela_bold),\n\nParagraph(txt["t8_tr_l2_st"], estilo_metrica_verde),\n\nParagraph(txt["t8_tr_l2_desc"], estilo_tabela),\n            ],\n         
+   [\n\nParagraph(txt["t8_tr_l3_nome"], estilo_tabela_bold),\n\nParagraph(txt["t8_tr_l3_st"], estilo_metrica_verde),\n\nParagraph(txt["t8_tr_l3_desc"], 
+estilo_tabela),\n            ],\n        ]\n\ntab_cta = Table(t8_data, colWidths=[120, 90, 290])\n        tab_cta.setStyle(\n\nTableStyle(\n              
+  [\n                    ("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, 
+WHITE_BG]),\n                    ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n                    ("INNERGRID", (0, 0), (-1, -1), 
+0.3,\n\nCARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 1),\n                    
+("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n         
+       ]\n            )\n        )\n\nelementos_bloco_pagina1.append(tab_cta)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec9_trico_titulo"], estilo_secao))\n\nt9_data = [\n            [\n                
+Paragraph(txt["t9_tr_l1_nome"],\n\nestilo_tabela_bold),\n                Paragraph(txt["t9_tr_l1_st"],\n\nestilo_metrica_verde),\n                
+Paragraph(txt["t9_tr_l1_desc"],\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t9_tr_l2_nome"], 
+estilo_tabela_bold),\n\nParagraph(self.formatar_moeda_eur(preco_trico_platinum), estilo_metrica_verde),\n\nParagraph(txt["t9_tr_l2_desc"], 
+estilo_tabela),\n            ],\n            [\n\nParagraph(txt["t9_tr_l3_nome"], estilo_tabela_bold),\n\nParagraph(txt["t9_tr_l3_st"], 
+estilo_tabela),\n\nParagraph(txt["t9_tr_l3_desc"], estilo_tabela),\n            ],\n        ]\n\ntab_swiss = Table(t9_data, colWidths=[120, 85, 295])\n   
+     tab_swiss.setStyle(\n\nTableStyle(\n                [\n                    ("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                    
+("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, WHITE_BG]),\n                    ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n              
+      ("INNERGRID", (0, 0), (-1, -1), 0.3,\n\nCARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), (-1, 
+-1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 0), 
+(-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_swiss)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(Paragraph(txt["sec10_trico_titulo"], estilo_secao))\n\nt10_data = [\n            [\n                
+Paragraph(txt["t10_tr_l1_nome"],\n\nestilo_tabela_bold),\n                Paragraph(txt["t10_tr_l1_st"],\n\nestilo_metrica_verde),\n                
+Paragraph(txt["t10_tr_l1_desc"],\n\nestilo_tabela),\n            ],\n            [\n\nParagraph(txt["t10_tr_l2_nome"], 
+estilo_tabela_bold),\n\nParagraph(txt["t10_tr_l2_st"], estilo_metrica_verde),\n\nParagraph(txt["t10_tr_l2_desc"], estilo_tabela),\n            ],\n       
+     [\n\nParagraph(txt["t10_tr_l3_nome"], estilo_tabela_bold),\n\nParagraph(txt["t10_tr_l3_st"], 
+estilo_metrica_verde),\n\nParagraph(txt["t10_tr_l3_desc"], estilo_tabela),\n            ],\n        ]\n\ntab_genom = Table(t10_data, colWidths=[120, 85, 
+295])\n        tab_genom.setStyle(\n\nTableStyle(\n                [\n                    ("BACKGROUND", (0, 0), (-1, -1),\n\nWHITE_BG),\n                
+    ("ROWBACKGROUNDS", (0, 0), (-1, -1),\n\n[TABLE_HEADER_BG, WHITE_BG]),\n                    ("BOX", (0, 0), (-1, -1), 0.5,\n\nCARD_BORDER),\n          
+          ("INNERGRID", (0, 0), (-1, -1), 0.3,\n\nCARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 1),\n\n("BOTTOMPADDING", (0, 0), 
+(-1, -1), 1),\n                    ("LEFTPADDING", (0, 0),\n\n(-1, -1), 2),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 2),\n\n("VALIGN", (0, 
+0), (-1, -1), "MIDDLE"),\n                ]\n            )\n        
+)\n\nelementos_bloco_pagina1.append(tab_genom)\n\nelementos_bloco_pagina1.append(Spacer(1, 
+1))\n\nelementos_bloco_pagina1.append(\n\nParagraph(txt["auditoria_nota"].format(cortisol=self.fator_cortisol,\n\nhorizon=self.horizon), 
+estilo_auditoria)\n        )\n\n        bloco_mestre_pagina1 =\n\nTable([[elementos_bloco_pagina1]], colWidths=[530])\n\nbloco_mestre_pagina1.setStyle(\n 
+           TableStyle(\n                [\n\n("BACKGROUND", (0, 0), (-1, -1), WHITE_BG),\n                    ("BOX", (0, 0), (-1,\n\n-1), 1.0, 
+CARD_BORDER),\n                    ("TOPPADDING", (0, 0), (-1, -1), 3),\n\n("BOTTOMPADDING", (0, 0), (-1, -1), 3),\n                    ("LEFTPADDING", 
+(0, 0),\n\n(-1, -1), 3),\n                    ("RIGHTPADDING", (0, 0), (-1, -1), 3),\n\n]\n            )\n        )\n        
+story.append(bloco_mestre_pagina1)\n\n        if\n\nself.analise_llm:\n            story.append(PageBreak())\n\nestilo_laudo_titulo = ParagraphStyle(\n   
+             "LaudoSec", fontSize=7.5,\n\nfontName="Helvetica-Bold", textColor=MONACO_NAVY, spaceBefore=4, spaceAfter=2\n\n)\n            
+estilo_laudo_corpo = ParagraphStyle(\n                "LaudoCorpo",\n\nfontSize=6.0, fontName="Helvetica", textColor=DARK_TEXT, leading=11.5, 
+spaceAfter=2,\n\nalignment=4\n            )\n            estilo_laudo_header = ParagraphStyle(\n\n"LaudoHead", fontSize=5.5, fontName="Helvetica-Bold", 
+textColor=SOVEREIGN_GOLD,\n\nleading=11.5, alignment=1\n            )\n            estilo_laudo_celula =\n\nParagraphStyle(\n                "LaudoCel", 
+fontSize=5.5, fontName="Helvetica",\n\ntextColor=DARK_TEXT, leading=11.5\n            )\n            estilo_laudo_verde =\n\nParagraphStyle(\n            
+    "LaudoVerde", fontSize=5.5,\n\nfontName="Helvetica-Bold", textColor=EXCELENCIA_VERDE, leading=11.5\n            )\n\nelementos_bloco_pagina2: 
+List[Any] = [\n\nParagraph(f"<b>{txt[\'anexo_titulo\']}</b>", estilo_laudo_titulo),\n\nSpacer(1, 9.0),\n            ]\n\n            linhas_raw = 
+[l.strip() for l in\n\nself.analise_llm.split("\\n") if l.strip()]\n\n            tabela_dados_laudo = [\n\n[\n                    
+Paragraph(f"<b>{txt[\'laudo_col_param\']}</b>",\n\nestilo_laudo_header),\n\nParagraph(f"<b>{txt[\'laudo_col_parecer\']}</b>", 
+estilo_laudo_header),\n\n]\n            ]\n\n            for linha in linhas_raw[:26]:\n                if\n\nlinha.startswith("---") or 
+linha.startswith("===") or linha.startswith("+"):\n\ncontinue\n\n                if linha.startswith("#") or (linha.startswith("**") and\n\n":" not in 
+linha[:15]):\n                    titulo_limpo = re.sub(r"^#+\\s*", "",\n\nlinha).replace("**", "")\n                    
+tabela_dados_laudo.append(\n\n[\n                            
+Paragraph(f"<b>{titulo_limpo.upper()}</b>",\n\nestilo_laudo_verde),\n\nParagraph(f"<b>{txt[\'laudo_status_homologado\']}</b>", 
+estilo_laudo_verde),\n\n]\n                    )\n                elif "•" in linha or "|" in linha or ":" in\n\nlinha:\n                    partes = 
+linha.replace("•", "").split(":", 1)\n\nif len(partes) == 2:\n                        chave = partes[0].strip().replace("*",\n\n"")\n                     
+   valor = partes[1].strip().replace("*", "")\n\ntabela_dados_laudo.append(\n                            [\n\nParagraph(f"<b>{chave}</b>", 
+estilo_laudo_celula),\n\nParagraph(valor, estilo_laudo_corpo),\n                            ]\n\n)\n                    else:\n                        
+tabela_dados_laudo.append(\n\n[\n                                Paragraph(f"<b>{txt[\'laudo_diag_clinico\']}</b>",\n\nestilo_laudo_celula),\n            
+                    Paragraph(linha.replace("*",\n\n""), estilo_laudo_corpo),\n                            ]\n                        )\n\nelse:\n        
+            tabela_dados_laudo.append(\n                        [\n\nParagraph(f"<b>{txt[\'laudo_parecer_tec\']}</b>", 
+estilo_laudo_celula),\n\nParagraph(linha.replace("*", ""), estilo_laudo_corpo),\n                        ]\n\n)\n\n            tab_laudo_clinico = 
+Table(tabela_dados_laudo, colWidths=[170, 344])\n\ntab_laudo_clinico.setStyle(\n                TableStyle(\n                    [\n\n("BACKGROUND", (0, 
+0), (-1, -1), WHITE_BG),\n\n("ROWBACKGROUNDS", (0, 0), (-1, -1), [TABLE_HEADER_BG, WHITE_BG]),\n\n("BOX", (0, 0), (-1, -1), 0.5, CARD_BORDER),\n          
+              ("INNERGRID",\n\n(0, 0), (-1, -1), 0.3, CARD_BORDER),\n                        ("TOPPADDING", (0, 0),\n\n(-1, -1), 2.5),\n                  
+      ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),\n\n("LEFTPADDING", (0, 0), (-1, -1), 4),\n                        ("RIGHTPADDING", (0,\n\n0), (-1, -1), 
+4),\n                        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),\n\n]\n                )\n            
+)\n\nelementos_bloco_pagina2.append(tab_laudo_clinico)\n\n            bloco_mestre_pagina2\n\n= Table([[elementos_bloco_pagina2]], 
+colWidths=[530])\n\nbloco_mestre_pagina2.setStyle(\n                TableStyle(\n                    [\n\n("BACKGROUND", (0, 0), (-1, -1), WHITE_BG),\n   
+                     ("BOX", (0, 0),\n\n(-1, -1), 1.0, CARD_BORDER),\n                        ("TOPPADDING", (0, 0), (-1,\n\n-1), 8),\n                   
+     ("BOTTOMPADDING", (0, 0), (-1, -1), 8),\n\n("LEFTPADDING", (0, 0), (-1, -1), 8),\n                        ("RIGHTPADDING", (0,\n\n0), (-1, -1), 
+8),\n                    ]\n                )\n            )\n\nstory.append(bloco_mestre_pagina2)\n\n        idioma_canvas = self.lang\n\n        
+class\n\n_CanvasIdioma(SovereignSecureCanvas):\n            def __init__(self, *c_args,\n\n**c_kwargs):\n                super().__init__(*c_args, 
+**c_kwargs)\n\nself._trico_lang = idioma_canvas\n\n        doc.build(story,\n\ncanvasmaker=_CanvasIdioma)\n        print(f"[TRICOLOGIA ENGINE] PDF gerado 
+com\n\nsucesso em: {caminho_salvamento} [SHA-256: {hash_sha256}]")\n        return\n\ncaminho_salvamento\n\n    def gerar_dossie(\n        self,\n        
+caminho_salvamento:\n\nstr = "tricologia_ultra_avancada_dossier.pdf",\n        lang: Optional[str] = None,\n\n*args,\n        **kwargs,\n    ) -> str:\n  
+      return\n\nself.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento,\n\nlang=lang)\n\n    def gerar_pdf(\n        self,\n        
+caminho_salvamento: str =\n\n"tricologia_ultra_avancada_dossier.pdf",\n        lang: Optional[str] = None,\n\n*args,\n        **kwargs,\n    ) -> str:\n  
+      return\n\nself.gerar_pdf_tricologia_avancada(caminho_salvamento=caminho_salvamento,\n\nlang=lang)\n\n\nif __name__ == "__main__":\n    pasta_finais 
+= os.path.join(ROOT_DIR,\n\n"pdfs_finais")\n    os.makedirs(pasta_finais, exist_ok=True)\n    caminho_teste 
+=\n\nos.path.join(pasta_finais,\n\n"02_Dossie_Tricologia_PrivateBanking_CheckmateComplete.pdf")\n\n    engine =\n\nC2UltraAdvancedTrichologyEngine(\n     
+   ceo_name="José Carlos Executive",\n\nmarket_segment="Tecnologia",\n        net_worth_eur=4500000.0,\n        lang="PT",\n\n)\n    arquivo_gerado = 
+engine.gerar_pdf_tricologia_avancada(caminho_teste)\n\nprint(f"Gerador executado! Salvo em: {arquivo_gerado}")'
+ajustes_auditoria\auditor_global_mercado.py:610:    def _inspecionar_biogemeos(self, arquivos_projeto: List[str]) -> Tuple[int, List[str], List[str], 
+int]:
+ajustes_auditoria\auditor_global_mercado.py:615:        padrao_gemeos = re.compile(r"biog[eê]me\w*|biogem\w*|g[eê]meo\w*\s*bi\w*|digital[\s_-]*twin", 
+re.IGNORECASE)
+ajustes_auditoria\auditor_global_mercado.py:1179:        s_gem, mot_gem, plan_gem, qtd_gem = self._inspecionar_biogemeos(arquivos_projeto)
+ajustes_auditoria\auditor_soberano_v3.py:66:                "A plataforma integra o Motor BioGêmeos (BIOGEM_CORE) com o motor biométrico e o painel HTML, 
+"
+ajustes_auditoria\auditor_verdade_mercado.py:76:    "Biogêmeos & Modelagem": re.compile(r"(biogemeo|biogêmeo|digital_twin|twin|modelagem)", re.I),
+ajustes_auditoria\corrigir_import_visagismo_roi.py:8:    from core.c2_sovereign_intelligence import BiogemEngine
+ajustes_auditoria\corrigir_import_visagismo_roi.py:10:    from c2_sovereign_intelligence import BiogemEngine"""
+ajustes_auditoria\corrigir_import_visagismo_roi.py:18:    linha_antiga = "from c2_sovereign_intelligence import BiogemEngine"
+ajustes_auditoria\corrigir_import_visagismo_roi.py:20:    if linha_antiga not in conteudo and "from core.c2_sovereign_intelligence import BiogemEngine" 
+not in conteudo:
+ajustes_auditoria\corrigir_import_visagismo_roi.py:23:    if "from core.c2_sovereign_intelligence import BiogemEngine" not in conteudo:
+ajustes_auditoria\corrigir_roi_programatico.py:9:    from core.c2_sovereign_intelligence import BiogemEngine
+ajustes_auditoria\corrigir_roi_programatico.py:12:        from c2_sovereign_intelligence import BiogemEngine
+ajustes_auditoria\corrigir_roi_programatico.py:14:        class BiogemEngine:
+ajustes_auditoria\corrigir_roi_programatico.py:157:    if "from c2_sovereign_intelligence import BiogemEngine" in texto and "class BiogemEngine:" not in 
+texto:
+ajustes_auditoria\corrigir_roi_programatico.py:158:        texto = texto.replace("from c2_sovereign_intelligence import BiogemEngine", 
+BLOCO_IMPORT_LIMPO.rstrip(), 1)
+audit\architecture_auditor.py:49:            "biogemios": False,
+audit\architecture_auditor.py:64:                if "biogem" in rel_lower:
+audit\architecture_auditor.py:65:                    modulos_encontrados["biogemios"] = True
+auditorias_anteriores\auditar_fluxo_pdfs.py:60:print("    │    Dispara o fetch()   │       │    Intercepta a Rota   │       │    FileResponse(PDF)   │")
+auditorias_anteriores\auditar_logica.py:92:        print("  Acesse no navegador: http://localhost:8000")
+backups_limpeza_html\20261203_214058\index.html:870:    "fototipo": "Phototype",
+backups_limpeza_html\20261203_214058\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+backups_limpeza_html\20261203_214058\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+backups_limpeza_html\20261203_214058\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+backups_limpeza_html\20261203_214058\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+backups_limpeza_html\20261203_214058\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+backups_limpeza_html\20261203_214058\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+backups_limpeza_html\20261203_214058\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+backups_limpeza_html\20261203_214058\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+backups_limpeza_html\20261203_214058\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+backups_limpeza_html\20261203_214058\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+backups_limpeza_html\20261203_214058\index.html:3235:                    name: "01. FOTOTIPO",
+backups_limpeza_html\20261203_214058\index.html:3307:                    name: "01. FOTOTIPO",
+backups_limpeza_html\20261203_214058\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+backups_limpeza_html\20261203_214058\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+backups_limpeza_html\20261203_214058\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+backups_limpeza_html\20261203_214058\index.html:3735:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+backups_limpeza_html\20261203_214058\index.html:3736:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 
+'user' }, audio: false })
+backups_limpeza_html\20261203_214058\index.html:3806:                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 
+'POST', body: formData });
+backups_limpeza_html\20261203_214058\index.html:3823:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_limpeza_html\20261203_214058\index.html:3838:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_limpeza_html\20261203_214058\index.html:3859:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+backups_limpeza_html\20261203_214058\index.html:3887:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 
+'POST', body: formData });
+backups_limpeza_html\20261203_214058\index.html:4115:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+backups_main_pdf\main_20261213_101839.py:175:        return "127.0.0.1"
+backups_main_pdf\main_20261213_101839.py:181:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+backups_main_pdf\main_20261213_101839.py:182:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+backups_main_pdf\main_20261213_101839.py:190:        f"http://localhost:{TTC_PORT}",
+backups_main_pdf\main_20261213_101839.py:191:        f"http://127.0.0.1:{TTC_PORT}",
+backups_main_pdf\main_20261213_101839.py:194:        "http://localhost",
+backups_main_pdf\main_20261213_101839.py:195:        "http://127.0.0.1",
+backups_main_pdf\main_20261213_101839.py:629:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+backups_main_pdf\main_20261213_101839.py:726:    
+allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+backups_main_pdf\main_20261213_101839.py:746:class BiogemeoOrquestradorMaster:
+backups_main_pdf\main_20261213_101839.py:758:            "tabela_biogemeos": [],
+backups_main_pdf\main_20261213_101839.py:798:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+backups_main_pdf\main_20261213_101839.py:800:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+backups_main_pdf\main_20261213_101839.py:823:orquestrador = BiogemeoOrquestradorMaster()# 
+=====================================================================
+backups_main_pdf\main_20261213_101839.py:836:class BiogemProcessRequest(BaseModel):
+backups_main_pdf\main_20261213_101839.py:858:    biogem: Optional[str] = "Manutenção 24.2%"
+backups_main_pdf\main_20261213_101839.py:965:@app.get("/painel", response_class=HTMLResponse)
+backups_main_pdf\main_20261213_101839.py:1019:@app.post("/api/gateway/biogemeos")
+backups_main_pdf\main_20261213_101839.py:1020:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+backups_main_pdf\main_20261213_101839.py:1037:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", 
+"STATUS:OK")
+backups_main_pdf\main_20261213_101839.py:1041:            "gateway": "biogemeos",
+backups_main_pdf\main_20261213_101839.py:1285:    tipo: str = Query("biogem_core"),
+backups_main_pdf\main_20261213_101839.py:1463:            "biogem_core",
+backups_main_pdf\main_20261213_101839.py:1608:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+backups_main_pdf\main_20261213_102147.py:175:        return "127.0.0.1"
+backups_main_pdf\main_20261213_102147.py:181:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+backups_main_pdf\main_20261213_102147.py:182:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+backups_main_pdf\main_20261213_102147.py:190:        f"http://localhost:{TTC_PORT}",
+backups_main_pdf\main_20261213_102147.py:191:        f"http://127.0.0.1:{TTC_PORT}",
+backups_main_pdf\main_20261213_102147.py:194:        "http://localhost",
+backups_main_pdf\main_20261213_102147.py:195:        "http://127.0.0.1",
+backups_main_pdf\main_20261213_102147.py:629:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+backups_main_pdf\main_20261213_102147.py:726:    
+allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+backups_main_pdf\main_20261213_102147.py:746:class BiogemeoOrquestradorMaster:
+backups_main_pdf\main_20261213_102147.py:758:            "tabela_biogemeos": [],
+backups_main_pdf\main_20261213_102147.py:798:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+backups_main_pdf\main_20261213_102147.py:800:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+backups_main_pdf\main_20261213_102147.py:823:orquestrador = BiogemeoOrquestradorMaster()# 
+=====================================================================
+backups_main_pdf\main_20261213_102147.py:836:class BiogemProcessRequest(BaseModel):
+backups_main_pdf\main_20261213_102147.py:858:    biogem: Optional[str] = "Manutenção 24.2%"
+backups_main_pdf\main_20261213_102147.py:965:@app.get("/painel", response_class=HTMLResponse)
+backups_main_pdf\main_20261213_102147.py:1019:@app.post("/api/gateway/biogemeos")
+backups_main_pdf\main_20261213_102147.py:1020:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+backups_main_pdf\main_20261213_102147.py:1037:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", 
+"STATUS:OK")
+backups_main_pdf\main_20261213_102147.py:1041:            "gateway": "biogemeos",
+backups_main_pdf\main_20261213_102147.py:1285:    tipo: str = Query("biogem_core"),
+backups_main_pdf\main_20261213_102147.py:1463:            "biogem_core",
+backups_main_pdf\main_20261213_102147.py:1608:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+backups_main_pdf\main_20261213_103543.py:175:        return "127.0.0.1"
+backups_main_pdf\main_20261213_103543.py:181:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+backups_main_pdf\main_20261213_103543.py:182:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+backups_main_pdf\main_20261213_103543.py:190:        f"http://localhost:{TTC_PORT}",
+backups_main_pdf\main_20261213_103543.py:191:        f"http://127.0.0.1:{TTC_PORT}",
+backups_main_pdf\main_20261213_103543.py:194:        "http://localhost",
+backups_main_pdf\main_20261213_103543.py:195:        "http://127.0.0.1",
+backups_main_pdf\main_20261213_103543.py:629:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+backups_main_pdf\main_20261213_103543.py:726:    
+allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+backups_main_pdf\main_20261213_103543.py:746:class BiogemeoOrquestradorMaster:
+backups_main_pdf\main_20261213_103543.py:758:            "tabela_biogemeos": [],
+backups_main_pdf\main_20261213_103543.py:798:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+backups_main_pdf\main_20261213_103543.py:800:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+backups_main_pdf\main_20261213_103543.py:823:orquestrador = BiogemeoOrquestradorMaster()# 
+=====================================================================
+backups_main_pdf\main_20261213_103543.py:836:class BiogemProcessRequest(BaseModel):
+backups_main_pdf\main_20261213_103543.py:858:    biogem: Optional[str] = "Manutenção 24.2%"
+backups_main_pdf\main_20261213_103543.py:965:@app.get("/painel", response_class=HTMLResponse)
+backups_main_pdf\main_20261213_103543.py:1019:@app.post("/api/gateway/biogemeos")
+backups_main_pdf\main_20261213_103543.py:1020:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+backups_main_pdf\main_20261213_103543.py:1037:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", 
+"STATUS:OK")
+backups_main_pdf\main_20261213_103543.py:1041:            "gateway": "biogemeos",
+backups_main_pdf\main_20261213_103543.py:1285:    tipo: str = Query("biogem_core"),
+backups_main_pdf\main_20261213_103543.py:1464:            "biogem_core",
+backups_main_pdf\main_20261213_103543.py:1609:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+backups_modal_voltar\20261203_214655\index.html:870:    "fototipo": "Phototype",
+backups_modal_voltar\20261203_214655\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+backups_modal_voltar\20261203_214655\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+backups_modal_voltar\20261203_214655\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+backups_modal_voltar\20261203_214655\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+backups_modal_voltar\20261203_214655\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+backups_modal_voltar\20261203_214655\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+backups_modal_voltar\20261203_214655\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+backups_modal_voltar\20261203_214655\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+backups_modal_voltar\20261203_214655\index.html:3112:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+backups_modal_voltar\20261203_214655\index.html:3227:        let documentoAtualAtivo = 'biogem_core';
+backups_modal_voltar\20261203_214655\index.html:3233:                    name: "01. FOTOTIPO",
+backups_modal_voltar\20261203_214655\index.html:3305:                    name: "01. FOTOTIPO",
+backups_modal_voltar\20261203_214655\index.html:3397:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+backups_modal_voltar\20261203_214655\index.html:3411:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+backups_modal_voltar\20261203_214655\index.html:3474:                "btn-back-biogem": "← Back to Digital Biogems",
+backups_modal_voltar\20261203_214655\index.html:3733:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+backups_modal_voltar\20261203_214655\index.html:3734:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 
+'user' }, audio: false })
+backups_modal_voltar\20261203_214655\index.html:3804:                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 
+'POST', body: formData });
+backups_modal_voltar\20261203_214655\index.html:3821:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_modal_voltar\20261203_214655\index.html:3836:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_modal_voltar\20261203_214655\index.html:3857:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+backups_modal_voltar\20261203_214655\index.html:3885:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 
+'POST', body: formData });
+backups_modal_voltar\20261203_214655\index.html:4113:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+backups_video_local\20261203_212929\index.html:870:    "fototipo": "Phototype",
+backups_video_local\20261203_212929\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+backups_video_local\20261203_212929\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+backups_video_local\20261203_212929\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+backups_video_local\20261203_212929\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+backups_video_local\20261203_212929\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+backups_video_local\20261203_212929\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+backups_video_local\20261203_212929\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+backups_video_local\20261203_212929\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+backups_video_local\20261203_212929\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+backups_video_local\20261203_212929\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+backups_video_local\20261203_212929\index.html:3235:                    name: "01. FOTOTIPO",
+backups_video_local\20261203_212929\index.html:3307:                    name: "01. FOTOTIPO",
+backups_video_local\20261203_212929\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+backups_video_local\20261203_212929\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+backups_video_local\20261203_212929\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+backups_video_local\20261203_212929\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+backups_video_local\20261203_212929\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 
+'user' }, audio: false })
+backups_video_local\20261203_212929\index.html:3811:                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 
+'POST', body: formData });
+backups_video_local\20261203_212929\index.html:3828:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_video_local\20261203_212929\index.html:3843:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_video_local\20261203_212929\index.html:3864:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+backups_video_local\20261203_212929\index.html:3892:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 
+'POST', body: formData });
+backups_video_local\20261203_212929\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+backups_video_local\20261203_212929\main.py:159:        return "127.0.0.1"
+backups_video_local\20261203_212929\main.py:165:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+backups_video_local\20261203_212929\main.py:166:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+backups_video_local\20261203_212929\main.py:174:        f"http://localhost:{TTC_PORT}",
+backups_video_local\20261203_212929\main.py:175:        f"http://127.0.0.1:{TTC_PORT}",
+backups_video_local\20261203_212929\main.py:178:        "http://localhost",
+backups_video_local\20261203_212929\main.py:179:        "http://127.0.0.1",
+backups_video_local\20261203_212929\main.py:613:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+backups_video_local\20261203_212929\main.py:710:    
+allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+backups_video_local\20261203_212929\main.py:730:class BiogemeoOrquestradorMaster:
+backups_video_local\20261203_212929\main.py:742:            "tabela_biogemeos": [],
+backups_video_local\20261203_212929\main.py:782:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+backups_video_local\20261203_212929\main.py:784:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+backups_video_local\20261203_212929\main.py:807:orquestrador = BiogemeoOrquestradorMaster()# 
+=====================================================================
+backups_video_local\20261203_212929\main.py:820:class BiogemProcessRequest(BaseModel):
+backups_video_local\20261203_212929\main.py:842:    biogem: Optional[str] = "Manutenção 24.2%"
+backups_video_local\20261203_212929\main.py:949:@app.get("/painel", response_class=HTMLResponse)
+backups_video_local\20261203_212929\main.py:1003:@app.post("/api/gateway/biogemeos")
+backups_video_local\20261203_212929\main.py:1004:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+backups_video_local\20261203_212929\main.py:1021:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", 
+"STATUS:OK")
+backups_video_local\20261203_212929\main.py:1025:            "gateway": "biogemeos",
+backups_video_local\20261203_212929\main.py:1255:    tipo: str = Query("biogem_core"),
+backups_video_local\20261203_212929\main.py:1433:            "biogem_core",
+backups_video_local\20261203_212929\main.py:1560:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+backups_video_local\20261203_213220\index.html:870:    "fototipo": "Phototype",
+backups_video_local\20261203_213220\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+backups_video_local\20261203_213220\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+backups_video_local\20261203_213220\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+backups_video_local\20261203_213220\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+backups_video_local\20261203_213220\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+backups_video_local\20261203_213220\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+backups_video_local\20261203_213220\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+backups_video_local\20261203_213220\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+backups_video_local\20261203_213220\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+backups_video_local\20261203_213220\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+backups_video_local\20261203_213220\index.html:3235:                    name: "01. FOTOTIPO",
+backups_video_local\20261203_213220\index.html:3307:                    name: "01. FOTOTIPO",
+backups_video_local\20261203_213220\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+backups_video_local\20261203_213220\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+backups_video_local\20261203_213220\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+backups_video_local\20261203_213220\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+backups_video_local\20261203_213220\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 
+'user' }, audio: false })
+backups_video_local\20261203_213220\index.html:3811:                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 
+'POST', body: formData });
+backups_video_local\20261203_213220\index.html:3828:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_video_local\20261203_213220\index.html:3843:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+backups_video_local\20261203_213220\index.html:3864:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+backups_video_local\20261203_213220\index.html:3892:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 
+'POST', body: formData });
+backups_video_local\20261203_213220\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+core\analisador_MIBO_inovação.py:74:                mibo_inovacoes.append("Grade Imperial de Biogemeos 3D (Estereofotogrametria de Alta Precisao)")
+core\analisador_MIBO_inovação.py:109:    print(f"    o Mibo automatiza a evaluation de biogemeos digitais e atinge um patamar de altissimo")
+core\analise_colorimetria.py:77:# Tabela Mundial de Colorimetria (Baseada em circulo cromatico e fototipos)
+core\analise_colorimetria.py:100:    3. Cruza com os Fototipos Mundiais e salva na Memoria Comum 🧠.
+core\api_server.py:168:  uvicorn.run(app, host="127.0.0.1", port=8000)
+core\app.py:156:    app.run(host='127.0.0.1', port=5000, debug=True)
+core\biogemio_orquestrador.py:38:Modulo Master Central com Roteamento por Gateways (Biogemeos, Clinica e Salao/Tricologia),
+core\biogemio_orquestrador.py:122:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW # type: ignore
+core\biogemio_orquestrador.py:394:class BiogemeoOrquestradorMaster:
+core\biogemio_orquestrador.py:404:            "tabela_biogemeos": [],
+core\biogemio_orquestrador.py:438:orquestrador = BiogemeoOrquestradorMaster()
+core\biogemio_orquestrador.py:450:class BiogemProcessRequest(BaseModel):
+core\biogemio_orquestrador.py:470:    biogem: Optional[str] = "Manutencao 24.2%"
+core\biogemio_orquestrador.py:477:    tabela_biogemeos: Optional[List[Any]] = []
+core\biogemio_orquestrador.py:530:@app.post("/api/gateway/biogemeos")
+core\biogemio_orquestrador.py:531:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+core\biogemio_orquestrador.py:544:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{data.cliente_id}", "STATUS:OK")
+core\biogemio_orquestrador.py:545:        return JSONResponse(content={"status": "sucesso", "gateway": "biogemeos", "dados": resultado})
+core\biogemio_orquestrador.py:547:        raise HTTPException(status_code=500, detail=f"Erro no gateway de biogemeos: {str(e)}")
+core\biogemio_orquestrador.py:842:    uvicorn.run("main:app", host="127.0.0.1", port=801, reload=False)
+core\c2_audit_inspector.py:130:            report.append("                            envolve estritamente os biogemeos, cronoestetica, oximetria")
+core\c2_defense_validator.py:94:            "challenge": "Qual e a base matematica formal para conceitos proprietarios (ex: Biogemeos)?",
+core\c2_defense_validator.py:99:            "mitigation": "Ativacao estrita do Network Guard bloqueando qualquer socket fora do escopo localhost."
+core\c2_math_formal_engine.py:62:def display_biogemeos_math():
+core\c2_math_formal_engine.py:63:    print(f"{CYAN}[1/5] Modulo Matematico: Biogemeos (V_id){RESET}")
+core\c2_math_formal_engine.py:72:    print(f" Detalhe   : Alimenta diretamente os pesos W_i da matriz de identidade dos Biogemeos.\n")
+core\c2_math_formal_engine.py:97:            "biogemeos": "V_id = sum(W_i * P_i)",
+core\c2_math_formal_engine.py:112:    display_biogemeos_math()
+core\c2_math_showcase.py:62:    print(f"{CYAN}[1/3] A processar Matriz de Identidade Vetorial (Biogemeos)...{RESET}")
+core\c2_network_guard.py:39:de rede externo, garantindo isolamento total em localhost (100% off-grid).
+core\c2_network_guard.py:66:    # Testa a resolucao estrita de localhost
+core\c2_network_guard.py:68:        local_ip = socket.gethostbyname("localhost")
+core\c2_network_guard.py:69:        if local_ip in ["127.0.0.1", "::1"]:
+core\c2_network_guard.py:85:        "shield_status": "LOCKED_TO_LOCALHOST",
+core\c2_reality_engine_validator.py:43:API_BASE_URL = f"http://127.0.0.1:{FASTAPI_PORT}"
+core\c2_reality_engine_validator.py:62:        "Biogemeos_neuro.py"
+core\check_prontidao_comercial.py:99:                "Grid dos Biogemeos (.biogen-imperial-grid)": "biogen-imperial-grid",
+core\debug_dossie.py:53:# Cole a classe BiogemDigital aqui mesmo para teste rapido
+core\debug_dossie.py:54:class BiogemDigital:
+core\debug_dossie.py:92:    dados = BiogemDigital.calcular_inteligencia_preditiva(0.70, 0.75)
+core\gui_main.py:114:            "1. Biogem Engine (Dossies Master & Investidores)",
+core\gui_main.py:204:            elif nome == "1. Biogem Engine (Dossies Master & Investidores)":
+core\gui_main.py:205:                biogem_engine = carregar_modulo_por_caminho("core/biogem_engine.py", "biogem_engine")
+core\gui_main.py:206:                if biogem_engine:
+core\gui_main.py:212:                    engine = biogem_engine.BiogemEngine(tipo_relatorio="monaco", nome_cliente=nome_cliente)
+core\gui_main.py:221:                    self.log("Erro: core/biogem_engine.py nao encontrado.")
+core\interface_dashboard.py:114:    uvicorn.run(app, host="127.0.0.1", port=8000)
+core\mibo_mover_seguro.py:137:    print(f"\n{BRANCO}[3/3] A executar varredura de sintaxe em todo o ecossistema...{RESET}")
+core\mibo_predictive_diagnostic.py:68:    print(f"{BRANCO}[1/3] A executar varredura preditiva invisivel nos bastidores...{RESET}")
+core\mibo_structure_auditor.py:66:    print(f"{BRANCO}[🔍] A executar varredura completa no ecossistema...{RESET}\n")
+core\monaco_eminencia.py:67:        # Le o que foi gravado pelos modulos anteriores (Biogemeo e Consciencia)
+core\motor_ao_ vivo.py:53:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW
+core\motor_ao_ vivo.py:55:    from motor_biogemeos_neuro import MotorBiociberneticoUHNW
+core\motor_biogemeos_neuro.py:56:class MotorBiogemeosNeuro:
+core\motor_biogemeos_neuro.py:59:        print("[MOTOR MESTRE] Ecossistema TCC Ativado: Neurociencia (Lent), Frequencias e Biogemeos.")
+core\motor_biogemeos_neuro.py:101:        # 5. Calculo dos Biogemeos estruturados com os Marcos Cronologicos (5, 10 e 15 Anos)
+core\motor_biogemeos_neuro.py:102:        matriz_biogemeos = []
+core\motor_biogemeos_neuro.py:116:            dados_biogem = {
+core\motor_biogemeos_neuro.py:117:                "estagio_biogemeo": i,
+core\motor_biogemeos_neuro.py:126:            string_hash = f"{cliente_id}-biogemeos-anos-{anos_alvo}-{inflamacao_projetada}-{frequencia_sonora_hz}"
+core\motor_biogemeos_neuro.py:127:            dados_biogem["hash_auditoria_sha256"] = hashlib.sha256(string_hash.encode()).hexdigest()
+core\motor_biogemeos_neuro.py:128:            matriz_biogemeos.append(dados_biogem)
+core\motor_biogemeos_neuro.py:139:            "cronograma_biogemeos": matriz_biogemeos,
+core\motor_biogemeos_neuro.py:145:        chave_armazenamento = f"biogemeos_completo_neuro_{cliente_id.lower().replace(' ', '_')}"
+core\motor_biogemeos_neuro.py:148:        print(f"[SUCESSO ABSOLUTO] Matriz de Biogemeos com marcos de 5, 10 e 15 anos calculada!")
+core\radar_inovacao.py:34:    "biogemeos": {
+core\radar_inovacao.py:35:        "nome": "Motor Biogêmeo (Biogemeos_neuro.py / Biogênicos)",
+core\radar_inovacao.py:37:        "padroes": [r"\bbiogeme\w*", r"\bbiogên\w*", r"\bneuro\b"],
+core\recriar_audit.py:154:    print("Tecnologia & Vetores: Operacao baseada em mapeamento avancado de marcos faciais e biogemeos com vetores rigorosos 
+de")
+core\servidor_local.py:318:    uvicorn.run("servidor_local:app", host="127.0.0.1", port=8000, reload=True)
+core\stress_core_engine.py:85:TARGET_URL = "http://localhost:8000" 
+core\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+core\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+core\validador_valuation_tcc.py:130:        f" • Sincronizacao de biogemeos digitais e projecoes temporais de longevity (+5 a +15 anos).\n"
+core\visagismo_estetica_roi.py:85:class _BiogemEngineBase:
+core\visagismo_estetica_roi.py:92:def _carregar_biogem_engine() -> Any:
+core\visagismo_estetica_roi.py:94:        from core.c2_sovereign_intelligence import BiogemEngine as _EngineReal
+core\visagismo_estetica_roi.py:98:            from c2_sovereign_intelligence import BiogemEngine as _EngineReal
+core\visagismo_estetica_roi.py:101:            return _BiogemEngineBase
+core\visagismo_estetica_roi.py:104:BiogemEngine = cast(Any, _carregar_biogem_engine())
+core\visagismo_estetica_roi.py:124:class VisagismoEsteticaRoi(BiogemEngine):
+tools\audit_engine.py:93:    print("🔍 A executar varredura global compacta...\n")
+tools\diagnostico.py:22:URL = "http://127.0.0.1:801/gerar-pdf"
+tools\diagnostico.py:24:    "biogem_core", 
+tools\diagnostico_backend.py:19:BASE_URL = "http://127.0.0.1:801/api/pdf"
+tools\diagnostico_conexao.py:46:    uvicorn.run("main:app", host="127.0.0.1", port=801, reload=True)
+tools\diagnostico_painel.py:26:    caminho_orquestrador = os.path.join("core", "biogemio_orquestrador.py")
+tools\diagnostico_painel.py:30:        if os.path.exists("biogemio_orquestrador.py"):
+tools\diagnostico_painel.py:31:            caminho_orquestrador = "biogemio_orquestrador.py"
+tools\diagnostico_painel.py:36:                if "biogemio_orquestrador.py" in arquivos:
+tools\diagnostico_painel.py:37:                    encontrado = os.path.join(raiz, "biogemio_orquestrador.py")
+tools\diagnostico_painel.py:42:                print(f"[!] ERRO CRÍTICO: Não foi possível localizar o arquivo 'biogemio_orquestrador.py' em nenhuma 
+pasta.")
+tools\diagnostico_pdf.py:19:print("🔍 TTC SOBERANO - LOCALIZADOR DE PDF DO BIOGEMENGINE")
+tools\diagnostico_pdf.py:25:# 2. Tenta importar o BiogemEngine
+tools\diagnostico_pdf.py:26:BiogemEngine = None
+tools\diagnostico_pdf.py:28:    from c2_sovereign_intelligence import BiogemEngine
+tools\diagnostico_pdf.py:29:    print("[OK] BiogemEngine importado com sucesso de 'core.biogem_engine'.")
+tools\diagnostico_pdf.py:32:        from c2_sovereign_intelligence import BiogemEngine
+tools\diagnostico_pdf.py:33:        print("[OK] BiogemEngine importado com sucesso da raiz.")
+tools\diagnostico_pdf.py:35:        print("[AVISO] BiogemEngine não encontrado como módulo separado. O script usará o gerador interno de teste.")
+tools\diagnostico_sistema_master.py:98:            tem_fetch = "fetch(" in conteudo or "axios." in conteudo or "$.ajax" in conteudo
+tools\verificar_integracao.py:36:        "Scanner Biométrico": os.path.join(base_dir, "core", "biogemeo_scanner.py"),
+web\sw.js:39:      return cachedResponse || fetch(event.request);
+_archive\alertas_backup\index.html:870:    "fototipo": "Phototype",
+_archive\alertas_backup\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+_archive\alertas_backup\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+_archive\alertas_backup\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+_archive\alertas_backup\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+_archive\alertas_backup\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" data-i18n="btn-exec-scan">[+] Executar 
+Varredura & Captura Real</button>
+_archive\alertas_backup\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; 
+flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+_archive\alertas_backup\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; 
+flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+_archive\alertas_backup\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; 
+flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+_archive\alertas_backup\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+_archive\alertas_backup\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+_archive\alertas_backup\index.html:3235:                    name: "01. FOTOTIPO",
+_archive\alertas_backup\index.html:3307:                    name: "01. FOTOTIPO",
+_archive\alertas_backup\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+_archive\alertas_backup\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+_archive\alertas_backup\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+_archive\alertas_backup\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+_archive\alertas_backup\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 'user' }, 
+audio: false })
+_archive\alertas_backup\index.html:3811:                const response = await fetch('http://127.0.0.1:801/obter-link-stripe', { method: 'POST', body: 
+formData });
+_archive\alertas_backup\index.html:3828:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+_archive\alertas_backup\index.html:3843:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+_archive\alertas_backup\index.html:3864:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+_archive\alertas_backup\index.html:3892:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 'POST', body: 
+formData });
+_archive\alertas_backup\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+_archive\alertas_backup\index_otimizado.html:1232:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+_archive\alertas_backup\index_otimizado.html:1338:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+_archive\alertas_backup\index_otimizado.html:1522:        <button class="btn-master-trigger" onclick="startCinematicScan()" data-i18n="btn-exec-scan">[+] 
+Executar Varredura & Captura Real</button>
+_archive\alertas_backup\index_otimizado.html:2302:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+_archive\alertas_backup\index_otimizado.html:2303:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+_archive\alertas_backup\index_otimizado.html:2304:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+_archive\alertas_backup\index_otimizado.html:2454:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+_archive\alertas_backup\index_otimizado.html:2570:        let documentoAtualAtivo = 'biogem_core';
+_archive\alertas_backup\index_otimizado.html:2576:                    name: "01. Fototipo Base Real",
+_archive\alertas_backup\index_otimizado.html:2740:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+_archive\alertas_backup\index_otimizado.html:2754:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+_archive\alertas_backup\index_otimizado.html:2817:                "btn-back-biogem": "← Back to Digital Biogems",
+_archive\alertas_backup\index_otimizado.html:3081:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+_archive\alertas_backup\index_otimizado.html:3082:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 
+'user' }, audio: false })
+_archive\alertas_backup\index_otimizado.html:3152:                const response = await fetch('http://127.0.0.1:801/obter-link-licenciamento_executivo', 
+{ method: 'POST', body: formData });
+_archive\alertas_backup\index_otimizado.html:3169:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+_archive\alertas_backup\index_otimizado.html:3184:            frame.src = `http://127.0.0.1:801/gerar-pdf?tipo=${tipo}&lang=${pdfLang}&inline=true`;
+_archive\alertas_backup\index_otimizado.html:3205:                const res = await 
+fetch(`http://127.0.0.1:801/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+_archive\alertas_backup\index_otimizado.html:3233:                const res = await fetch('http://127.0.0.1:801/enviar-relatorio-canal', { method: 
+'POST', body: formData });
+_archive\alertas_backup\index_otimizado.html:3461:            { id: 1, title: "01. Fototipo Base", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+_archive\nivel2_backups_testes\ajustes_auditoria\atualizar_tricologia_ultra.py:275:        "sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI 
+ENGINE (TIMELINE)",
+_archive\nivel2_backups_testes\backups_patches\core_bak\tricologia_ultra_avancada.py:355:        "sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI 
+ENGINE (TIMELINE)",
+_archive\nivel2_backups_testes\tests\teste_camera.py:44:class BiogemEngine:
+_archive\nivel2_backups_testes\tests\teste_camera.py:89:    def aplicar_filtro_biogemeo(self, imagem_base, modo, anos):
+_archive\nivel2_backups_testes\tests\teste_camera.py:144:                    fetch('/capturar_manual', {method: 'POST'}).then(res => 
+res.json()).then(data => alert(data.mensagem));
+_archive\nivel2_backups_testes\tests\teste_camera.py:147:                    fetch('/disparar_varredura', {method: 'POST'}).then(res => 
+res.json()).then(data => alert(data.mensagem));
+_archive\nivel2_backups_testes\tests\teste_camera.py:150:                    fetch('/reiniciar', {method: 'POST'}).then(res => res.json()).then(data => 
+alert(data.mensagem));
+_archive\nivel2_backups_testes\tests\teste_camera.py:153:                    fetch('/status_biometria').then(res => res.json()).then(data => {
+_archive\nivel2_backups_testes\tests\teste_camera.py:211:        caminho_foto = f"core/capturas/FOTO_BIOGEME_{timestamp_str}.png"
+_archive\nivel2_backups_testes\tests\teste_camera.py:220:            print(f"[BIO-ORQUESTRADOR] Servidor rodando em http://localhost:{porta_web}")
+_archive\nivel2_backups_testes\tests\teste_camera.py:293:                    self.fase_atual = "BIOGEMEOS"
+_archive\nivel2_backups_testes\tests\teste_camera.py:308:            elif self.fase_atual == "BIOGEMEOS":
+_archive\nivel2_backups_testes\tests\teste_camera.py:314:                    p5 = self.aplicar_filtro_biogemeo(mini_base.copy(), "PRESERVAÇÃO", 5)
+_archive\nivel2_backups_testes\tests\teste_camera.py:315:                    p10 = self.aplicar_filtro_biogemeo(mini_base.copy(), "PRESERVAÇÃO", 10)
+_archive\nivel2_backups_testes\tests\teste_camera.py:316:                    p15 = self.aplicar_filtro_biogemeo(mini_base.copy(), "PRESERVAÇÃO", 15)
+_archive\nivel2_backups_testes\tests\teste_camera.py:319:                    d5 = self.aplicar_filtro_biogemeo(mini_base.copy(), "PASSIVO BIOLÓGICO", 5)
+_archive\nivel2_backups_testes\tests\teste_camera.py:320:                    d10 = self.aplicar_filtro_biogemeo(mini_base.copy(), "VULNERABILIDADE", 10)
+_archive\nivel2_backups_testes\tests\teste_camera.py:321:                    d15 = self.aplicar_filtro_biogemeo(mini_base.copy(), "ENTROPIA CELULAR", 15)
+_archive\nivel2_backups_testes\tests\teste_camera.py:372:    engine = BiogemEngine()
+_archive\nivel2_backups_testes\tests\test_bridge.py:25:    from biogemeo_orquestrador import BiogemeoOrquestradorGlobal
+_archive\nivel2_backups_testes\tests\test_bridge.py:28:        from core.biogemeo_orquestrador import BiogemeoOrquestradorGlobal
+_archive\nivel2_backups_testes\tests\test_bridge.py:31:            from core.biogemio_orquestrador import BiogemeoOrquestradorGlobal
+_archive\nivel2_backups_testes\tests\test_bridge.py:33:            BiogemeoOrquestradorGlobal = None  # type: ignore
+_archive\nivel2_backups_testes\tests\test_bridge.py:40:    if BiogemeoOrquestradorGlobal is None:
+_archive\nivel2_backups_testes\tests\test_bridge.py:45:        orquestrador = BiogemeoOrquestradorGlobal({})
+_archive\nivel2_backups_testes\tests\test_consciencia.py:53:    print("📄 CARTA DE EMISSÃO DE DOSSIÊS SOBERANOS • BIOGEM ENGINE")
+_archive\nivel2_backups_testes\test_biometria_visao_3d.py:49:    "Biogemeos & IA": [
+_archive\nivel2_backups_testes\test_biometria_visao_3d.py:50:        "biogemeo",
+_archive\nivel2_backups_testes\test_biometria_visao_3d.py:109:    "Biogemeos & IA",
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:124:    '    "biogemeos": [',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:125:    '        "core/biogemio_orquestrador.py",',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:126:    '        "core/motor_biogemeos_neuro.py",',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:270:    '        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:504:    '    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:506:    '    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:529:    '        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),',
+_archive\simulacao_segura\20261203_204146\extrair_raio_x_sistema.py:556:    '            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|e
+xclusiv|territ|licen|geo[_\\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\\.0\\.0\\.1|telemed|audit|iso|hipaa|lgpd)",',
+_archive\simulacao_segura\20261203_204146\index.html:870:    "fototipo": "Phototype",
+_archive\simulacao_segura\20261203_204146\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204146\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+_archive\simulacao_segura\20261203_204146\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+_archive\simulacao_segura\20261203_204146\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); 
+playLuxuryAcousticChime();" data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+_archive\simulacao_segura\20261203_204146\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+_archive\simulacao_segura\20261203_204146\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+_archive\simulacao_segura\20261203_204146\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+_archive\simulacao_segura\20261203_204146\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+_archive\simulacao_segura\20261203_204146\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+_archive\simulacao_segura\20261203_204146\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+_archive\simulacao_segura\20261203_204146\index.html:3235:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204146\index.html:3307:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204146\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+_archive\simulacao_segura\20261203_204146\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+_archive\simulacao_segura\20261203_204146\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+_archive\simulacao_segura\20261203_204146\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204146\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, 
+facingMode: 'user' }, audio: false })
+_archive\simulacao_segura\20261203_204146\index.html:3811:                const response = await fetch('/obter-link-stripe', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204146\index.html:3864:                const res = await 
+fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+_archive\simulacao_segura\20261203_204146\index.html:3892:                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204146\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: 
+"MESH_64N_v1" },
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:71:    "biogemeos": [
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:72:        "core/biogemio_orquestrador.py",
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:73:        "core/motor_biogemeos_neuro.py",
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:217:        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:451:    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:453:    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:476:        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),
+_archive\simulacao_segura\20261203_204146\Thierry_Global_RaioX_1.py:503:            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|exclus
+iv|territ|licen|geo[_\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\.0\.0\.1|telemed|audit|iso|hipaa|lgpd)",
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:124:    '    "biogemeos": [',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:125:    '        "core/biogemio_orquestrador.py",',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:126:    '        "core/motor_biogemeos_neuro.py",',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:270:    '        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:504:    '    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:506:    '    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:529:    '        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),',
+_archive\simulacao_segura\20261203_204429\extrair_raio_x_sistema.py:556:    '            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|e
+xclusiv|territ|licen|geo[_\\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\\.0\\.0\\.1|telemed|audit|iso|hipaa|lgpd)",',
+_archive\simulacao_segura\20261203_204429\index.html:870:    "fototipo": "Phototype",
+_archive\simulacao_segura\20261203_204429\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204429\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+_archive\simulacao_segura\20261203_204429\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+_archive\simulacao_segura\20261203_204429\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); 
+playLuxuryAcousticChime();" data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+_archive\simulacao_segura\20261203_204429\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+_archive\simulacao_segura\20261203_204429\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+_archive\simulacao_segura\20261203_204429\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+_archive\simulacao_segura\20261203_204429\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+_archive\simulacao_segura\20261203_204429\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+_archive\simulacao_segura\20261203_204429\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+_archive\simulacao_segura\20261203_204429\index.html:3235:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204429\index.html:3307:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204429\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+_archive\simulacao_segura\20261203_204429\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+_archive\simulacao_segura\20261203_204429\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+_archive\simulacao_segura\20261203_204429\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204429\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, 
+facingMode: 'user' }, audio: false })
+_archive\simulacao_segura\20261203_204429\index.html:3811:                const response = await fetch('/obter-link-stripe', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204429\index.html:3864:                const res = await 
+fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+_archive\simulacao_segura\20261203_204429\index.html:3892:                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204429\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: 
+"MESH_64N_v1" },
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:71:    "biogemeos": [
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:72:        "core/biogemio_orquestrador.py",
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:73:        "core/motor_biogemeos_neuro.py",
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:217:        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:451:    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:453:    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:476:        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),
+_archive\simulacao_segura\20261203_204429\Thierry_Global_RaioX_1.py:503:            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|exclus
+iv|territ|licen|geo[_\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\.0\.0\.1|telemed|audit|iso|hipaa|lgpd)",
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:124:    '    "biogemeos": [',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:125:    '        "core/biogemio_orquestrador.py",',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:126:    '        "core/motor_biogemeos_neuro.py",',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:270:    '        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:504:    '    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:506:    '    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:529:    '        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),',
+_archive\simulacao_segura\20261203_204735\extrair_raio_x_sistema.py:556:    '            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|e
+xclusiv|territ|licen|geo[_\\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\\.0\\.0\\.1|telemed|audit|iso|hipaa|lgpd)",',
+_archive\simulacao_segura\20261203_204735\index.html:870:    "fototipo": "Phototype",
+_archive\simulacao_segura\20261203_204735\index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204735\index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+_archive\simulacao_segura\20261203_204735\index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+_archive\simulacao_segura\20261203_204735\index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); 
+playLuxuryAcousticChime();" data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+_archive\simulacao_segura\20261203_204735\index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" 
+data-i18n="btn-exec-scan">[+] Executar Varredura & Captura Real</button>
+_archive\simulacao_segura\20261203_204735\index.html:2961:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1;" onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+_archive\simulacao_segura\20261203_204735\index.html:2962:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+_archive\simulacao_segura\20261203_204735\index.html:2963:                            <button class="btn-master-trigger" style="margin:0; padding:5px; 
+font-size:8px; flex:1; background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+_archive\simulacao_segura\20261203_204735\index.html:3113:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+_archive\simulacao_segura\20261203_204735\index.html:3229:        let documentoAtualAtivo = 'biogem_core';
+_archive\simulacao_segura\20261203_204735\index.html:3235:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204735\index.html:3307:                    name: "01. FOTOTIPO",
+_archive\simulacao_segura\20261203_204735\index.html:3399:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+_archive\simulacao_segura\20261203_204735\index.html:3413:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+_archive\simulacao_segura\20261203_204735\index.html:3476:                "btn-back-biogem": "← Back to Digital Biogems",
+_archive\simulacao_segura\20261203_204735\index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+_archive\simulacao_segura\20261203_204735\index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, 
+facingMode: 'user' }, audio: false })
+_archive\simulacao_segura\20261203_204735\index.html:3811:                const response = await fetch('/obter-link-stripe', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204735\index.html:3864:                const res = await 
+fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+_archive\simulacao_segura\20261203_204735\index.html:3892:                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: 
+formData });
+_archive\simulacao_segura\20261203_204735\index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: 
+"MESH_64N_v1" },
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:71:    "biogemeos": [
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:72:        "core/biogemio_orquestrador.py",
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:73:        "core/motor_biogemeos_neuro.py",
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:217:        "biogemeos": 
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:451:    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:453:    arq_neuro = _arquivos_eixo_tematico(raiz, todos, 
+re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:476:        
+re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),
+_archive\simulacao_segura\20261203_204735\Thierry_Global_RaioX_1.py:503:            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|exclus
+iv|territ|licen|geo[_\s-]?filter|jurisdi[cç]|enclave|clima|api|http|localhost|127\.0\.0\.1|telemed|audit|iso|hipaa|lgpd)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_ajuste_final\core\tricologia_ultra_avancada.py:298:        
+"sec8_trico_titulo": "08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_ajuste_final\core\tricologia_ultra_avancada.py:407:        
+"sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_definitivo\core\tricologia_ultra_avancada.py:298:        
+"sec8_trico_titulo": "08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_definitivo\core\tricologia_ultra_avancada.py:407:        
+"sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_fechar\core\tricologia_ultra_avancada.py:298:        "sec8_trico_titulo": 
+"08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_fechar\core\tricologia_ultra_avancada.py:407:        "sec8_trico_titulo": 
+"08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_limpo\core\tricologia_ultra_avancada.py:262:        "sec8_trico_titulo": 
+"08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_limpo\core\tricologia_ultra_avancada.py:371:        "sec8_trico_titulo": 
+"08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_reparo\core\tricologia_ultra_avancada.py:262:        "sec8_trico_titulo": 
+"08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_reparo\core\tricologia_ultra_avancada.py:371:        "sec8_trico_titulo": 
+"08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_tricologia\core\tricologia_ultra_avancada.py:297:        
+"sec8_trico_titulo": "08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_tricologia\core\tricologia_ultra_avancada.py:406:        
+"sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_trinca\core\tricologia_ultra_avancada.py:264:        "sec8_trico_titulo": 
+"08 // ACIDEZ CELULAR E MOTOR DE BIOGEMEOS (LINHA DO TEMPO)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_copia_teste_trinca\core\tricologia_ultra_avancada.py:373:        "sec8_trico_titulo": 
+"08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_arquivo_morto\restantes_20261213\_archive\nivel2_backups_testes\_snapshot_antes_reparo\core\tricologia_ultra_avancada.py:371:        
+"sec8_trico_titulo": "08 // CELLULAR ACIDITY & BIOGEMINI ENGINE (TIMELINE)",
+_backups_snapshot\snap_20261213_184540\core\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_backups_snapshot\snap_20261213_184540\core\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx1_20261213_191102\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_backups_snapshot\snap_lvx1_20261213_191102\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx2_20261213_191152\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_backups_snapshot\snap_lvx2_20261213_191152\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_200505\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_200505\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201154\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201154\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201341\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201341\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201602\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201602\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201733\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_limpo_20261213_201733\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_sec00_20261213_191528\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_sec00_20261213_191528\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_tabela_desc_20261213_192840\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_lvx_tabela_desc_20261213_192840\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_pre_revert_20261213_191926\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_backups_snapshot\snap_pre_revert_20261213_191926\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: 
+ignore[import-not-found]
+_copia_teste_fechar\core\analisador_MIBO_inovação.py:74:                mibo_inovacoes.append("Grade Imperial de Biogemeos 3D (Estereofotogrametria de 
+Alta Precisao)")
+_copia_teste_fechar\core\analisador_MIBO_inovação.py:109:    print(f"    o Mibo automatiza a evaluation de biogemeos digitais e atinge um patamar de 
+altissimo")
+_copia_teste_fechar\core\analise_colorimetria.py:77:# Tabela Mundial de Colorimetria (Baseada em circulo cromatico e fototipos)
+_copia_teste_fechar\core\analise_colorimetria.py:100:    3. Cruza com os Fototipos Mundiais e salva na Memoria Comum 🧠.
+_copia_teste_fechar\core\api_server.py:168:  uvicorn.run(app, host="127.0.0.1", port=8000)
+_copia_teste_fechar\core\app.py:156:    app.run(host='127.0.0.1', port=5000, debug=True)
+_copia_teste_fechar\core\biogemio_orquestrador.py:38:Modulo Master Central com Roteamento por Gateways (Biogemeos, Clinica e Salao/Tricologia),
+_copia_teste_fechar\core\biogemio_orquestrador.py:122:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW # type: ignore
+_copia_teste_fechar\core\biogemio_orquestrador.py:394:class BiogemeoOrquestradorMaster:
+_copia_teste_fechar\core\biogemio_orquestrador.py:404:            "tabela_biogemeos": [],
+_copia_teste_fechar\core\biogemio_orquestrador.py:438:orquestrador = BiogemeoOrquestradorMaster()
+_copia_teste_fechar\core\biogemio_orquestrador.py:450:class BiogemProcessRequest(BaseModel):
+_copia_teste_fechar\core\biogemio_orquestrador.py:470:    biogem: Optional[str] = "Manutencao 24.2%"
+_copia_teste_fechar\core\biogemio_orquestrador.py:477:    tabela_biogemeos: Optional[List[Any]] = []
+_copia_teste_fechar\core\biogemio_orquestrador.py:530:@app.post("/api/gateway/biogemeos")
+_copia_teste_fechar\core\biogemio_orquestrador.py:531:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+_copia_teste_fechar\core\biogemio_orquestrador.py:544:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{data.cliente_id}", 
+"STATUS:OK")
+_copia_teste_fechar\core\biogemio_orquestrador.py:545:        return JSONResponse(content={"status": "sucesso", "gateway": "biogemeos", "dados": 
+resultado})
+_copia_teste_fechar\core\biogemio_orquestrador.py:547:        raise HTTPException(status_code=500, detail=f"Erro no gateway de biogemeos: {str(e)}")
+_copia_teste_fechar\core\biogemio_orquestrador.py:842:    uvicorn.run("main:app", host="127.0.0.1", port=801, reload=False)
+_copia_teste_fechar\core\c2_audit_inspector.py:130:            report.append("                            envolve estritamente os biogemeos, 
+cronoestetica, oximetria")
+_copia_teste_fechar\core\c2_defense_validator.py:94:            "challenge": "Qual e a base matematica formal para conceitos proprietarios (ex: 
+Biogemeos)?",
+_copia_teste_fechar\core\c2_defense_validator.py:99:            "mitigation": "Ativacao estrita do Network Guard bloqueando qualquer socket fora do 
+escopo localhost."
+_copia_teste_fechar\core\c2_math_formal_engine.py:62:def display_biogemeos_math():
+_copia_teste_fechar\core\c2_math_formal_engine.py:63:    print(f"{CYAN}[1/5] Modulo Matematico: Biogemeos (V_id){RESET}")
+_copia_teste_fechar\core\c2_math_formal_engine.py:72:    print(f" Detalhe   : Alimenta diretamente os pesos W_i da matriz de identidade dos Biogemeos.\n")
+_copia_teste_fechar\core\c2_math_formal_engine.py:97:            "biogemeos": "V_id = sum(W_i * P_i)",
+_copia_teste_fechar\core\c2_math_formal_engine.py:112:    display_biogemeos_math()
+_copia_teste_fechar\core\c2_math_showcase.py:62:    print(f"{CYAN}[1/3] A processar Matriz de Identidade Vetorial (Biogemeos)...{RESET}")
+_copia_teste_fechar\core\c2_network_guard.py:39:de rede externo, garantindo isolamento total em localhost (100% off-grid).
+_copia_teste_fechar\core\c2_network_guard.py:66:    # Testa a resolucao estrita de localhost
+_copia_teste_fechar\core\c2_network_guard.py:68:        local_ip = socket.gethostbyname("localhost")
+_copia_teste_fechar\core\c2_network_guard.py:69:        if local_ip in ["127.0.0.1", "::1"]:
+_copia_teste_fechar\core\c2_network_guard.py:85:        "shield_status": "LOCKED_TO_LOCALHOST",
+_copia_teste_fechar\core\c2_reality_engine_validator.py:43:API_BASE_URL = f"http://127.0.0.1:{FASTAPI_PORT}"
+_copia_teste_fechar\core\c2_reality_engine_validator.py:62:        "Biogemeos_neuro.py"
+_copia_teste_fechar\core\check_prontidao_comercial.py:99:                "Grid dos Biogemeos (.biogen-imperial-grid)": "biogen-imperial-grid",
+_copia_teste_fechar\core\debug_dossie.py:53:# Cole a classe BiogemDigital aqui mesmo para teste rapido
+_copia_teste_fechar\core\debug_dossie.py:54:class BiogemDigital:
+_copia_teste_fechar\core\debug_dossie.py:92:    dados = BiogemDigital.calcular_inteligencia_preditiva(0.70, 0.75)
+_copia_teste_fechar\core\gui_main.py:114:            "1. Biogem Engine (Dossies Master & Investidores)",
+_copia_teste_fechar\core\gui_main.py:204:            elif nome == "1. Biogem Engine (Dossies Master & Investidores)":
+_copia_teste_fechar\core\gui_main.py:205:                biogem_engine = carregar_modulo_por_caminho("core/biogem_engine.py", "biogem_engine")
+_copia_teste_fechar\core\gui_main.py:206:                if biogem_engine:
+_copia_teste_fechar\core\gui_main.py:212:                    engine = biogem_engine.BiogemEngine(tipo_relatorio="monaco", nome_cliente=nome_cliente)
+_copia_teste_fechar\core\gui_main.py:221:                    self.log("Erro: core/biogem_engine.py nao encontrado.")
+_copia_teste_fechar\core\interface_dashboard.py:114:    uvicorn.run(app, host="127.0.0.1", port=8000)
+_copia_teste_fechar\core\mibo_mover_seguro.py:137:    print(f"\n{BRANCO}[3/3] A executar varredura de sintaxe em todo o ecossistema...{RESET}")
+_copia_teste_fechar\core\mibo_predictive_diagnostic.py:68:    print(f"{BRANCO}[1/3] A executar varredura preditiva invisivel nos bastidores...{RESET}")
+_copia_teste_fechar\core\mibo_structure_auditor.py:66:    print(f"{BRANCO}[🔍] A executar varredura completa no ecossistema...{RESET}\n")
+_copia_teste_fechar\core\monaco_eminencia.py:67:        # Le o que foi gravado pelos modulos anteriores (Biogemeo e Consciencia)
+_copia_teste_fechar\core\motor_ao_ vivo.py:53:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW
+_copia_teste_fechar\core\motor_ao_ vivo.py:55:    from motor_biogemeos_neuro import MotorBiociberneticoUHNW
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:56:class MotorBiogemeosNeuro:
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:59:        print("[MOTOR MESTRE] Ecossistema TCC Ativado: Neurociencia (Lent), Frequencias e 
+Biogemeos.")
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:101:        # 5. Calculo dos Biogemeos estruturados com os Marcos Cronologicos (5, 10 e 15 Anos)
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:102:        matriz_biogemeos = []
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:116:            dados_biogem = {
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:117:                "estagio_biogemeo": i,
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:126:            string_hash = 
+f"{cliente_id}-biogemeos-anos-{anos_alvo}-{inflamacao_projetada}-{frequencia_sonora_hz}"
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:127:            dados_biogem["hash_auditoria_sha256"] = hashlib.sha256(string_hash.encode()).hexdigest()
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:128:            matriz_biogemeos.append(dados_biogem)
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:139:            "cronograma_biogemeos": matriz_biogemeos,
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:145:        chave_armazenamento = f"biogemeos_completo_neuro_{cliente_id.lower().replace(' ', '_')}"
+_copia_teste_fechar\core\motor_biogemeos_neuro.py:148:        print(f"[SUCESSO ABSOLUTO] Matriz de Biogemeos com marcos de 5, 10 e 15 anos calculada!")
+_copia_teste_fechar\core\radar_inovacao.py:34:    "biogemeos": {
+_copia_teste_fechar\core\radar_inovacao.py:35:        "nome": "Motor Biogêmeo (Biogemeos_neuro.py / Biogênicos)",
+_copia_teste_fechar\core\radar_inovacao.py:37:        "padroes": [r"\bbiogeme\w*", r"\bbiogên\w*", r"\bneuro\b"],
+_copia_teste_fechar\core\recriar_audit.py:154:    print("Tecnologia & Vetores: Operacao baseada em mapeamento avancado de marcos faciais e biogemeos com 
+vetores rigorosos de")
+_copia_teste_fechar\core\servidor_local.py:318:    uvicorn.run("servidor_local:app", host="127.0.0.1", port=8000, reload=True)
+_copia_teste_fechar\core\stress_core_engine.py:85:TARGET_URL = "http://localhost:8000" 
+_copia_teste_fechar\core\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_copia_teste_fechar\core\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_copia_teste_fechar\core\validador_valuation_tcc.py:130:        f" • Sincronizacao de biogemeos digitais e projecoes temporais de longevity (+5 a +15 
+anos).\n"
+_copia_teste_fechar\core\visagismo_estetica_roi.py:85:class _BiogemEngineBase:
+_copia_teste_fechar\core\visagismo_estetica_roi.py:92:def _carregar_biogem_engine() -> Any:
+_copia_teste_fechar\core\visagismo_estetica_roi.py:94:        from core.c2_sovereign_intelligence import BiogemEngine as _EngineReal
+_copia_teste_fechar\core\visagismo_estetica_roi.py:98:            from c2_sovereign_intelligence import BiogemEngine as _EngineReal
+_copia_teste_fechar\core\visagismo_estetica_roi.py:101:            return _BiogemEngineBase
+_copia_teste_fechar\core\visagismo_estetica_roi.py:104:BiogemEngine = cast(Any, _carregar_biogem_engine())
+_copia_teste_fechar\core\visagismo_estetica_roi.py:124:class VisagismoEsteticaRoi(BiogemEngine):
+_snapshot_antes_reparo\core\analisador_MIBO_inovação.py:74:                mibo_inovacoes.append("Grade Imperial de Biogemeos 3D (Estereofotogrametria de 
+Alta Precisao)")
+_snapshot_antes_reparo\core\analisador_MIBO_inovação.py:109:    print(f"    o Mibo automatiza a evaluation de biogemeos digitais e atinge um patamar de 
+altissimo")
+_snapshot_antes_reparo\core\analise_colorimetria.py:77:# Tabela Mundial de Colorimetria (Baseada em circulo cromatico e fototipos)
+_snapshot_antes_reparo\core\analise_colorimetria.py:100:    3. Cruza com os Fototipos Mundiais e salva na Memoria Comum 🧠.
+_snapshot_antes_reparo\core\api_server.py:168:  uvicorn.run(app, host="127.0.0.1", port=8000)
+_snapshot_antes_reparo\core\app.py:156:    app.run(host='127.0.0.1', port=5000, debug=True)
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:38:Modulo Master Central com Roteamento por Gateways (Biogemeos, Clinica e Salao/Tricologia),
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:122:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW # type: ignore
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:394:class BiogemeoOrquestradorMaster:
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:404:            "tabela_biogemeos": [],
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:438:orquestrador = BiogemeoOrquestradorMaster()
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:450:class BiogemProcessRequest(BaseModel):
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:470:    biogem: Optional[str] = "Manutencao 24.2%"
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:477:    tabela_biogemeos: Optional[List[Any]] = []
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:530:@app.post("/api/gateway/biogemeos")
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:531:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:544:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{data.cliente_id}", 
+"STATUS:OK")
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:545:        return JSONResponse(content={"status": "sucesso", "gateway": "biogemeos", "dados": 
+resultado})
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:547:        raise HTTPException(status_code=500, detail=f"Erro no gateway de biogemeos: {str(e)}")
+_snapshot_antes_reparo\core\biogemio_orquestrador.py:842:    uvicorn.run("main:app", host="127.0.0.1", port=801, reload=False)
+_snapshot_antes_reparo\core\c2_audit_inspector.py:130:            report.append("                            envolve estritamente os biogemeos, 
+cronoestetica, oximetria")
+_snapshot_antes_reparo\core\c2_defense_validator.py:94:            "challenge": "Qual e a base matematica formal para conceitos proprietarios (ex: 
+Biogemeos)?",
+_snapshot_antes_reparo\core\c2_defense_validator.py:99:            "mitigation": "Ativacao estrita do Network Guard bloqueando qualquer socket fora do 
+escopo localhost."
+_snapshot_antes_reparo\core\c2_math_formal_engine.py:62:def display_biogemeos_math():
+_snapshot_antes_reparo\core\c2_math_formal_engine.py:63:    print(f"{CYAN}[1/5] Modulo Matematico: Biogemeos (V_id){RESET}")
+_snapshot_antes_reparo\core\c2_math_formal_engine.py:72:    print(f" Detalhe   : Alimenta diretamente os pesos W_i da matriz de identidade dos 
+Biogemeos.\n")
+_snapshot_antes_reparo\core\c2_math_formal_engine.py:97:            "biogemeos": "V_id = sum(W_i * P_i)",
+_snapshot_antes_reparo\core\c2_math_formal_engine.py:112:    display_biogemeos_math()
+_snapshot_antes_reparo\core\c2_math_showcase.py:62:    print(f"{CYAN}[1/3] A processar Matriz de Identidade Vetorial (Biogemeos)...{RESET}")
+_snapshot_antes_reparo\core\c2_network_guard.py:39:de rede externo, garantindo isolamento total em localhost (100% off-grid).
+_snapshot_antes_reparo\core\c2_network_guard.py:66:    # Testa a resolucao estrita de localhost
+_snapshot_antes_reparo\core\c2_network_guard.py:68:        local_ip = socket.gethostbyname("localhost")
+_snapshot_antes_reparo\core\c2_network_guard.py:69:        if local_ip in ["127.0.0.1", "::1"]:
+_snapshot_antes_reparo\core\c2_network_guard.py:85:        "shield_status": "LOCKED_TO_LOCALHOST",
+_snapshot_antes_reparo\core\c2_reality_engine_validator.py:43:API_BASE_URL = f"http://127.0.0.1:{FASTAPI_PORT}"
+_snapshot_antes_reparo\core\c2_reality_engine_validator.py:62:        "Biogemeos_neuro.py"
+_snapshot_antes_reparo\core\check_prontidao_comercial.py:99:                "Grid dos Biogemeos (.biogen-imperial-grid)": "biogen-imperial-grid",
+_snapshot_antes_reparo\core\debug_dossie.py:53:# Cole a classe BiogemDigital aqui mesmo para teste rapido
+_snapshot_antes_reparo\core\debug_dossie.py:54:class BiogemDigital:
+_snapshot_antes_reparo\core\debug_dossie.py:92:    dados = BiogemDigital.calcular_inteligencia_preditiva(0.70, 0.75)
+_snapshot_antes_reparo\core\gui_main.py:114:            "1. Biogem Engine (Dossies Master & Investidores)",
+_snapshot_antes_reparo\core\gui_main.py:204:            elif nome == "1. Biogem Engine (Dossies Master & Investidores)":
+_snapshot_antes_reparo\core\gui_main.py:205:                biogem_engine = carregar_modulo_por_caminho("core/biogem_engine.py", "biogem_engine")
+_snapshot_antes_reparo\core\gui_main.py:206:                if biogem_engine:
+_snapshot_antes_reparo\core\gui_main.py:212:                    engine = biogem_engine.BiogemEngine(tipo_relatorio="monaco", nome_cliente=nome_cliente)
+_snapshot_antes_reparo\core\gui_main.py:221:                    self.log("Erro: core/biogem_engine.py nao encontrado.")
+_snapshot_antes_reparo\core\interface_dashboard.py:114:    uvicorn.run(app, host="127.0.0.1", port=8000)
+_snapshot_antes_reparo\core\mibo_mover_seguro.py:137:    print(f"\n{BRANCO}[3/3] A executar varredura de sintaxe em todo o ecossistema...{RESET}")
+_snapshot_antes_reparo\core\mibo_predictive_diagnostic.py:68:    print(f"{BRANCO}[1/3] A executar varredura preditiva invisivel nos bastidores...{RESET}")
+_snapshot_antes_reparo\core\mibo_structure_auditor.py:66:    print(f"{BRANCO}[🔍] A executar varredura completa no ecossistema...{RESET}\n")
+_snapshot_antes_reparo\core\monaco_eminencia.py:67:        # Le o que foi gravado pelos modulos anteriores (Biogemeo e Consciencia)
+_snapshot_antes_reparo\core\motor_ao_ vivo.py:53:    from core.motor_biogemeos_neuro import MotorBiociberneticoUHNW
+_snapshot_antes_reparo\core\motor_ao_ vivo.py:55:    from motor_biogemeos_neuro import MotorBiociberneticoUHNW
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:56:class MotorBiogemeosNeuro:
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:59:        print("[MOTOR MESTRE] Ecossistema TCC Ativado: Neurociencia (Lent), Frequencias e 
+Biogemeos.")
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:101:        # 5. Calculo dos Biogemeos estruturados com os Marcos Cronologicos (5, 10 e 15 Anos)
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:102:        matriz_biogemeos = []
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:116:            dados_biogem = {
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:117:                "estagio_biogemeo": i,
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:126:            string_hash = 
+f"{cliente_id}-biogemeos-anos-{anos_alvo}-{inflamacao_projetada}-{frequencia_sonora_hz}"
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:127:            dados_biogem["hash_auditoria_sha256"] = 
+hashlib.sha256(string_hash.encode()).hexdigest()
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:128:            matriz_biogemeos.append(dados_biogem)
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:139:            "cronograma_biogemeos": matriz_biogemeos,
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:145:        chave_armazenamento = f"biogemeos_completo_neuro_{cliente_id.lower().replace(' ', '_')}"
+_snapshot_antes_reparo\core\motor_biogemeos_neuro.py:148:        print(f"[SUCESSO ABSOLUTO] Matriz de Biogemeos com marcos de 5, 10 e 15 anos calculada!")
+_snapshot_antes_reparo\core\radar_inovacao.py:34:    "biogemeos": {
+_snapshot_antes_reparo\core\radar_inovacao.py:35:        "nome": "Motor Biogêmeo (Biogemeos_neuro.py / Biogênicos)",
+_snapshot_antes_reparo\core\radar_inovacao.py:37:        "padroes": [r"\bbiogeme\w*", r"\bbiogên\w*", r"\bneuro\b"],
+_snapshot_antes_reparo\core\recriar_audit.py:154:    print("Tecnologia & Vetores: Operacao baseada em mapeamento avancado de marcos faciais e biogemeos 
+com vetores rigorosos de")
+_snapshot_antes_reparo\core\servidor_local.py:318:    uvicorn.run("servidor_local:app", host="127.0.0.1", port=8000, reload=True)
+_snapshot_antes_reparo\core\stress_core_engine.py:85:TARGET_URL = "http://localhost:8000" 
+_snapshot_antes_reparo\core\tricologia_ultra_avancada.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_snapshot_antes_reparo\core\tricologia_ultra_avancada.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+_snapshot_antes_reparo\core\validador_valuation_tcc.py:130:        f" • Sincronizacao de biogemeos digitais e projecoes temporais de longevity (+5 a +15 
+anos).\n"
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:85:class _BiogemEngineBase:
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:92:def _carregar_biogem_engine() -> Any:
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:94:        from core.c2_sovereign_intelligence import BiogemEngine as _EngineReal
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:98:            from c2_sovereign_intelligence import BiogemEngine as _EngineReal
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:101:            return _BiogemEngineBase
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:104:BiogemEngine = cast(Any, _carregar_biogem_engine())
+_snapshot_antes_reparo\core\visagismo_estetica_roi.py:124:class VisagismoEsteticaRoi(BiogemEngine):
+_snapshot_antes_reparo\main.py:175:        return "127.0.0.1"
+_snapshot_antes_reparo\main.py:181:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+_snapshot_antes_reparo\main.py:182:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+_snapshot_antes_reparo\main.py:190:        f"http://localhost:{TTC_PORT}",
+_snapshot_antes_reparo\main.py:191:        f"http://127.0.0.1:{TTC_PORT}",
+_snapshot_antes_reparo\main.py:194:        "http://localhost",
+_snapshot_antes_reparo\main.py:195:        "http://127.0.0.1",
+_snapshot_antes_reparo\main.py:629:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+_snapshot_antes_reparo\main.py:726:    
+allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+_snapshot_antes_reparo\main.py:746:class BiogemeoOrquestradorMaster:
+_snapshot_antes_reparo\main.py:758:            "tabela_biogemeos": [],
+_snapshot_antes_reparo\main.py:798:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+_snapshot_antes_reparo\main.py:800:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+_snapshot_antes_reparo\main.py:823:orquestrador = BiogemeoOrquestradorMaster()# =====================================================================
+_snapshot_antes_reparo\main.py:836:class BiogemProcessRequest(BaseModel):
+_snapshot_antes_reparo\main.py:858:    biogem: Optional[str] = "Manutenção 24.2%"
+_snapshot_antes_reparo\main.py:965:@app.get("/painel", response_class=HTMLResponse)
+_snapshot_antes_reparo\main.py:1019:@app.post("/api/gateway/biogemeos")
+_snapshot_antes_reparo\main.py:1020:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+_snapshot_antes_reparo\main.py:1037:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", "STATUS:OK")
+_snapshot_antes_reparo\main.py:1041:            "gateway": "biogemeos",
+_snapshot_antes_reparo\main.py:1285:    tipo: str = Query("biogem_core"),
+_snapshot_antes_reparo\main.py:1465:            "biogem_core",
+_snapshot_antes_reparo\main.py:1610:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+abertura_index.html:563:        window.location.href = '/painel';
+engenheiro_senio_arvore_fechamento.py:92:    "Biogemeos & IA": [
+engenheiro_senio_arvore_fechamento.py:93:        "biogemeo",
+engenheiro_senio_arvore_fechamento.py:153:    "Biogemeos & IA",
+extrair_raio_x_sistema.py:150:    '    "biogemeos": [',
+extrair_raio_x_sistema.py:151:    '        "core/biogemio_orquestrador.py",',
+extrair_raio_x_sistema.py:152:    '        "core/motor_biogemeos_neuro.py",',
+extrair_raio_x_sistema.py:296:    '        "biogemeos": re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),',
+extrair_raio_x_sistema.py:530:    '    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")',
+extrair_raio_x_sistema.py:532:    '    arq_neuro = _arquivos_eixo_tematico(raiz, todos, re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))',
+extrair_raio_x_sistema.py:555:    '        re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),',
+extrair_raio_x_sistema.py:582:    '            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|exclusiv|territ|licen|geo[_\\s-]?filter|jur
+isdi[cç]|enclave|clima|api|http|localhost|127\\.0\\.0\\.1|telemed|audit|iso|hipaa|lgpd)",',
+guardiao_organizador.py:354:    painel em /painel e Protocolo 388) e referência do Git em
+guardiao_organizador.py:855:    Move apenas arquivos .css/.js soltos fora de pastas web/painel/arquivo se explicitamente solicitado.
+index.html:870:    "fototipo": "Phototype",
+index.html:1294:    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+index.html:1304:    const stream = await navigator.mediaDevices.getUserMedia({
+index.html:1891:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+index.html:1997:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" data-i18n="btn-back-biogem">← Voltar 
+aos Biogêmeos Digitais</button>
+index.html:2181:        <button class="btn-master-trigger" onclick="startCinematicScan()" data-i18n="btn-exec-scan">[+] Executar Varredura & Captura 
+Real</button>
+index.html:2968:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1;" 
+onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+index.html:2969:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1; 
+background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+index.html:2970:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1; 
+background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+index.html:3119:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+index.html:3234:        let documentoAtualAtivo = 'biogem_core';
+index.html:3240:                    name: "01. FOTOTIPO",
+index.html:3312:                    name: "01. FOTOTIPO",
+index.html:3404:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+index.html:3418:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+index.html:3481:                "btn-back-biogem": "← Back to Digital Biogems",
+index.html:3740:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+index.html:3741:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 'user' }, audio: false })
+index.html:3811:                const response = await fetch('/obter-link-stripe', { method: 'POST', body: formData });
+index.html:3864:                const res = await fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+index.html:3892:                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: formData });
+index.html:4120:            { id: 1, title: "01. FOTOTIPO", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+index_otimizado.html:1232:                    <div class="cell-title" data-i18n="card-t1">01. FOTOTIPO</div>
+index_otimizado.html:1338:                <button class="btn-back-flow" onclick="switchStage(2); playLuxuryAcousticChime();" 
+data-i18n="btn-back-biogem">← Voltar aos Biogêmeos Digitais</button>
+index_otimizado.html:1522:        <button class="btn-master-trigger" onclick="startCinematicScan()" data-i18n="btn-exec-scan">[+] Executar Varredura & 
+Captura Real</button>
+index_otimizado.html:2302:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1;" 
+onclick="visualizarDossiêEmbutido('biogem_core')">👁️ Ver</button>
+index_otimizado.html:2303:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1; 
+background:var(--accent-clinical); color:#fff;" onclick="expandirDossiêTelaCheia('biogem_core')">⤢ Expandir</button>
+index_otimizado.html:2304:                            <button class="btn-master-trigger" style="margin:0; padding:5px; font-size:8px; flex:1; 
+background:var(--green-secure); color:#fff;" onclick="gerarEExibirRelatorioPDF('biogem_core')">📥 Baixar</button>
+index_otimizado.html:2454:            const response = await fetch('/api/v1/processar-gerenciador-mibo', {
+index_otimizado.html:2570:        let documentoAtualAtivo = 'biogem_core';
+index_otimizado.html:2576:                    name: "01. Fototipo Base Real",
+index_otimizado.html:2740:                "btn-exec-scan": "[+] Executar Varredura & Captura Real",
+index_otimizado.html:2754:                "btn-back-biogem": "← Voltar aos Biogêmeos Digitais",
+index_otimizado.html:2817:                "btn-back-biogem": "← Back to Digital Biogems",
+index_otimizado.html:3081:            if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+index_otimizado.html:3082:                navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720, facingMode: 'user' }, audio: false })
+index_otimizado.html:3152:                const response = await fetch('/obter-link-licenciamento_executivo', { method: 'POST', body: formData });
+index_otimizado.html:3205:                const res = await fetch(`/gerar-pdf?tipo=${tipoRelatorio}&lang=${pdfLang}&inline=false`, { method: 'GET' });
+index_otimizado.html:3233:                const res = await fetch('/enviar-relatorio-canal', { method: 'POST', body: formData });
+index_otimizado.html:3461:            { id: 1, title: "01. Fototipo Base", type: "safe", badge: "Aprovado", mesh: "MESH_64N_v1" },
+main.py:175:        return "127.0.0.1"
+main.py:181:    Em ambiente local/LAN sem domínio fixo definido, aceita localhost e IPs privados
+main.py:182:    (127.0.0.1, 192.168.x.x, 10.x.x.x, 172.16-31.x.x) para uso fluido em PC, tablet e celular.
+main.py:190:        f"http://localhost:{TTC_PORT}",
+main.py:191:        f"http://127.0.0.1:{TTC_PORT}",
+main.py:194:        "http://localhost",
+main.py:195:        "http://127.0.0.1",
+main.py:629:        "biogem_core": "01_Dossie_Sovereign_Intelligence",
+main.py:726:    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+main.py:746:class BiogemeoOrquestradorMaster:
+main.py:758:            "tabela_biogemeos": [],
+main.py:798:        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
+main.py:800:        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
+main.py:823:orquestrador = BiogemeoOrquestradorMaster()# =====================================================================
+main.py:836:class BiogemProcessRequest(BaseModel):
+main.py:858:    biogem: Optional[str] = "Manutenção 24.2%"
+main.py:965:@app.get("/painel", response_class=HTMLResponse)
+main.py:1019:@app.post("/api/gateway/biogemeos")
+main.py:1020:def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
+main.py:1037:        auditor_ledger.gerar_bloco_auditado("GATEWAY_BIOGEMEOS", f"PROCESSAR:{nome_cli}|{idioma}", "STATUS:OK")
+main.py:1041:            "gateway": "biogemeos",
+main.py:1285:    tipo: str = Query("biogem_core"),
+main.py:1465:            "biogem_core",
+main.py:1610:    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
+mapear_e_traduzir_10_cards.py:22:    "fototipo": "Phototype",
+mapear_motores.py:5:TERMOS = ("roi", "visagis", "tricolog", "retorno", "c2", "math", "biogem", "motor")
+organizador_biogemios.py:19:        ("01. FOTOTIPO", "card-t1"),
+Thierry_Global_RaioX_1.py:97:    "biogemeos": [
+Thierry_Global_RaioX_1.py:98:        "core/biogemio_orquestrador.py",
+Thierry_Global_RaioX_1.py:99:        "core/motor_biogemeos_neuro.py",
+Thierry_Global_RaioX_1.py:243:        "biogemeos": re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|progn[oó]st|regener|solver|mat|neuro)", re.I),
+Thierry_Global_RaioX_1.py:477:    arq_gemeos = _arquivos_do_estagio(raiz, todos, "biogemeos")
+Thierry_Global_RaioX_1.py:479:    arq_neuro = _arquivos_eixo_tematico(raiz, todos, re.compile(r"(neuro|plastic|sinap|cognit|neural|biogem)", re.I))
+Thierry_Global_RaioX_1.py:502:        re.compile(r"(biog[eê]m|biogem|bio[-_]?twin|proje[cç]|5.*10.*15|anos|calcul|mat|solver|progn[oó]st)", re.I),
+Thierry_Global_RaioX_1.py:529:            r"(offline|online|sem internet|regi[aã]o|pais|pa[ií]s|pa[ií]ses|exclusiv|territ|licen|geo[_\s-]?filter|jurisdi[c
+ç]|enclave|clima|api|http|localhost|127\.0\.0\.1|telemed|audit|iso|hipaa|lgpd)",
+tricologia_ultra_avancada.bak_20261213_195841.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_195841.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_200007.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_200007.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_200505.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_200505.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201154.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201154.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201341.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201341.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201602.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201602.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201733.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_20261213_201733.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_c2_20261213_204235.py:97:    from biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+tricologia_ultra_avancada.bak_c2_20261213_204235.py:111:        from core.biogemeos_projecao_trico import (  # type: ignore[import-not-found]
+ver-modal_html.py:6:    
+r"video-demo-modal|main-demo-iframe|abrirVideoDemonstracaoModal|fecharVideoDemonstracaoModal|FileResponse|StreamingResponse|@app\.(get|post)|def 
+video_feed|/painel|/video",
+verificar_latencia_pdf.py:13:URL_ENDPOINT = "http://127.0.0.1:801/gerar-pdf?tipo=c2&lang=pt&inline=false"
+
+

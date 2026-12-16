@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 linhas = Path("core/tricologia_ultra_avancada.py").read_text(encoding="utf-8", errors="replace").splitlines()
 print("--- TABELA SEC_00 (LINHAS 2540-2580) ---")
 for i in range(2540, min(len(linhas) + 1, 2581)):

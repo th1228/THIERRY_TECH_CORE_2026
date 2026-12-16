@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 from datetime import datetime
 import json, py_compile, shutil
 raiz = Path(".").resolve()
