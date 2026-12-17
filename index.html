@@ -1510,7 +1510,7 @@
         if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
         const deveAbrir = (abrirSeletorCamera === undefined) ? true : Boolean(abrirSeletorCamera);
         if (deveAbrir && controles.cameraInput) {
-            controles.cameraInput.click();
+            /* auto-click desativado: controles.cameraInput.click(); */
         }
     };
     const initOriginal = window.inicializarWebcamSoberana;
@@ -1545,7 +1545,7 @@
         }
         const controles = garantirControlesMobile();
         if (controles.cameraInput) {
-            controles.cameraInput.click();
+            /* auto-click desativado: controles.cameraInput.click(); */
         }
     };
     document.addEventListener('click', function (ev) {
@@ -1568,7 +1568,7 @@
             if (controles.cameraInput) {
                 setTimeout(function () {
                     if (!fotoCapturadaImg && controles.cameraInput) {
-                        controles.cameraInput.click();
+                        /* auto-click desativado: controles.cameraInput.click(); */
                     }
                 }, 80);
             }
@@ -1576,6 +1576,34 @@
     }, true);
 })();
 /* TTC_MOBILE_CAMERA_FALLBACK - Fim */
+</script>
+<script id="ttc-local-lang-auto">
+(function () {
+  try {
+    var host = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
+    var isLocalServer = (host === "127.0.0.1" || host === "localhost" || host === "192.168.1.5" || /^192\.168\.\d+\.\d+$/.test(host));
+    if (!isLocalServer) return;
+    var targetLang = "pt";
+    if (document.documentElement) {
+      document.documentElement.setAttribute("lang", "pt-BR");
+    }
+    try {
+      if (!window.localStorage.getItem("ttc_manual_lang_lock")) {
+        window.localStorage.setItem("ttc_idioma", targetLang);
+        window.localStorage.setItem("lang", targetLang);
+      }
+    } catch (e) {}
+    var fns = ["aplicarIdioma", "mudarIdioma", "setLanguage", "setLang", "changeLang"];
+    for (var i = 0; i < fns.length; i++) {
+      if (typeof window[fns[i]] === "function") {
+        window[fns[i]](targetLang);
+        break;
+      }
+    }
+  } catch (err) {
+    console.warn("[TTC Local Lang]", err);
+  }
+})();
 </script>
 </body>
 </html><div class="dashboard-grid-master">
@@ -4530,7 +4558,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
         if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
         const deveAbrir = (abrirSeletorCamera === undefined) ? true : Boolean(abrirSeletorCamera);
         if (deveAbrir && controles.cameraInput) {
-            controles.cameraInput.click();
+            /* auto-click desativado: controles.cameraInput.click(); */
         }
     };
     const initOriginal = window.inicializarWebcamSoberana;
@@ -4565,7 +4593,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
         }
         const controles = garantirControlesMobile();
         if (controles.cameraInput) {
-            controles.cameraInput.click();
+            /* auto-click desativado: controles.cameraInput.click(); */
         }
     };
     document.addEventListener('click', function (ev) {
@@ -4588,7 +4616,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
             if (controles.cameraInput) {
                 setTimeout(function () {
                     if (!fotoCapturadaImg && controles.cameraInput) {
-                        controles.cameraInput.click();
+                        /* auto-click desativado: controles.cameraInput.click(); */
                     }
                 }, 80);
             }
@@ -4596,6 +4624,34 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
     }, true);
 })();
 /* TTC_MOBILE_CAMERA_FALLBACK - Fim */
+</script>
+<script id="ttc-local-lang-auto">
+(function () {
+  try {
+    var host = (window.location && window.location.hostname) ? window.location.hostname.toLowerCase() : "";
+    var isLocalServer = (host === "127.0.0.1" || host === "localhost" || host === "192.168.1.5" || /^192\.168\.\d+\.\d+$/.test(host));
+    if (!isLocalServer) return;
+    var targetLang = "pt";
+    if (document.documentElement) {
+      document.documentElement.setAttribute("lang", "pt-BR");
+    }
+    try {
+      if (!window.localStorage.getItem("ttc_manual_lang_lock")) {
+        window.localStorage.setItem("ttc_idioma", targetLang);
+        window.localStorage.setItem("lang", targetLang);
+      }
+    } catch (e) {}
+    var fns = ["aplicarIdioma", "mudarIdioma", "setLanguage", "setLang", "changeLang"];
+    for (var i = 0; i < fns.length; i++) {
+      if (typeof window[fns[i]] === "function") {
+        window[fns[i]](targetLang);
+        break;
+      }
+    }
+  } catch (err) {
+    console.warn("[TTC Local Lang]", err);
+  }
+})();
 </script>
 </body>
 </html>
