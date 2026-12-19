@@ -266,7 +266,10 @@ class C2SovereignIntelligenceEngine:
         return _txt_c2(texto, self.lang)
 
     def _obter_anos_horizonte(self) -> List[int]:
+        marcos = [5, 10, 15]
         h = max(1, int(self.horizon))
+        filtrados = [a for a in marcos if a <= h]
+        return filtrados if filtrados else marcos
         if h == 15:
             return [5, 10, 15]
         if h < 3:
@@ -295,6 +298,8 @@ class C2SovereignIntelligenceEngine:
         sig = self._assinatura_individual_float()
         fator_ox = (self.oximetria - 95.0) * 0.25
         anos = self._obter_anos_horizonte()
+        anos_raw = list(anos) if isinstance(anos, (list, tuple)) else []
+        anos = (anos_raw + [5, 10, 15])[:3]
         return {
             "5_anos": {
                 "horizonte_anos": anos[0],
@@ -530,6 +535,11 @@ class C2SovereignIntelligenceEngine:
     ) -> List[Any]:
         t, en = self._txt, self.lang == "EN"
         anos_ciclo = self._obter_anos_horizonte()
+        _ac_raw = list(anos_ciclo) if 'anos_ciclo' in locals() and isinstance(anos_ciclo, (list, tuple)) else []
+        _ac_pad = [5, 10, 15]
+        while len(_ac_raw) < 3:
+            _ac_raw.append(_ac_pad[len(_ac_raw)])
+        anos_ciclo = _ac_raw[:3]
         subtitulo_tabela = t(f"Consolidado Plurianual ({anos_ciclo[0]}, {anos_ciclo[1]} e {anos_ciclo[2]} Anos)")
         subtitulo_marcos = t("Short and Medium-Term Milestones (3M, 6M, 1Y and 3Y)" if en else "Marcos de Curto e Médio Prazo (3M, 6M, 1A e 3A)")
         unid_fios, unid_anos = t("strands/cm2"), t("anos")
@@ -760,7 +770,7 @@ class C2SovereignIntelligenceEngine:
                 Paragraph(t(f"{r['ganho_patrimonial_net_milhoes']}{unid_m}"), styles["TableCell"]), Paragraph(t(f"{r['valuation_otimizado']:.2f}{unid_m}"), styles["TableCell"]),
                 Paragraph(t(f"{r['fator_performance']}"), styles["TableGreenCell"]), Paragraph(t(info["analise_inteligencia"]), styles["ParecerText"]),
             ])
-        t_horizontes = Table(dados_val, colWidths=[54, 41, 37, 41, 60, 70, 42, 175])
+        t_horizontes = Table(dados_val, colWidths=[48, 42, 38, 42, 54, 62, 38, 187])
         aplicar_estilo_tabela_luxo(t_horizontes, alinhar_numericos_direita=False)
         story.extend([t_horizontes, Spacer(1, 5), Paragraph(self._obter_texto_analitico_bloco_1().strip(), styles["ExecutiveSummaryBlock"]), Spacer(1, 5)])
 
@@ -768,6 +778,15 @@ class C2SovereignIntelligenceEngine:
             img_eixos = Image(caminho_grafico_eixos, width=511, height=154)
             img_eixos.hAlign = "CENTER"
             story.append(img_eixos)
+        from core.c2_graficos_soberanos import gerar_grafico_horizonte_c2 as _gerar_horizonte_c2
+        from reportlab.platypus import Image as _RLImage, Spacer as _RLSpacer
+        _lang_c2 = getattr(self, 'lang', 'EN')
+        _holder_c2 = getattr(self, 'lider', 'Holder_Soberano')
+        _png_horizonte = _gerar_horizonte_c2(payload_executivo={'iep': [86.4, 93.8, 98.2], 'coerencia': [99.1, 99.6, 99.9], 'licencas': 10, 'nos_por_licenca': 1}, lang=_lang_c2, holder_nome=_holder_c2)
+        if _png_horizonte and os.path.exists(_png_horizonte):
+            _img_horizonte = _RLImage(_png_horizonte, width=511, height=511 * (205.0 / 760.0))
+            _img_horizonte.hAlign = 'CENTER'
+            story.extend([_RLSpacer(1, 10), _img_horizonte, _RLSpacer(1, 10)])
         story.append(PageBreak())
 
         atendimentos_json = self.dados_preditivos_cliente.get("atendimentos", [])
@@ -939,7 +958,11 @@ class C2SovereignIntelligenceEngine:
             if _inflam_critica:
                 dia_apice_val = f"ALERTA: inflamação muito alta (estresse {_estresse_score}%) — adiar Janela Ouro e reavaliar com acompanhamento"
             else:
-                dia_apice_val = f"Janela Ouro estimada em {_dt_alvo.strftime('%d/%m/%Y')} ({_status_inf}, estresse {_estresse_score}%) — {_acao_orient}; sujeita a mudança com acompanhamento se a inflamação subir"
+                dia_apice_val = (
+                    f"<font size=8>Golden Window estimated for {_dt_alvo.strftime('%Y-%m-%d')} ({_status_inf}, stress {_estresse_score}%) - {_acao_orient}; subject to change with follow-up if inflammation rises</font>"
+                    if str(locals().get("lang", locals().get("idioma", "PT"))).upper().startswith("EN")
+                    else f"<font size=8>Janela Ouro estimada em {_dt_alvo.strftime('%d/%m/%Y')} ({_status_inf}, estresse {_estresse_score}%) - {_acao_orient}; sujeita a mudança se a inflamação subir</font>"
+                )
         alerta_uv_val = meteo.get("risco", t("Active Climate Monitoring" if en else "Monitoramento Climático Ativo"))
         data_coleta_val = ultimo_atd.get("data") if isinstance(ultimo_atd, dict) and ultimo_atd.get("data") else datetime.datetime.now(datetime.timezone.utc).strftime("%d/%m/%Y")
 
@@ -1129,3 +1152,4 @@ if __name__ == "__main__":
         "idioma": "PT",
     })
     print(f"Dashboard UHNW gerado com sucesso! Arquivado em: {arquivo_gerado}")
+
