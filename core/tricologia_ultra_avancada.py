@@ -1404,12 +1404,35 @@ def _elementos_graficos_tricologia_pdf(
         elementos.append(Spacer(1, 2.5 * mm))
         _pico_reg = dados.get("pico_regeneracao") or dados.get("dia_pico") or "Dia +7"
         _janela_dec = dados.get("janela_decisao") or dados.get("melhor_dia_decisao") or "Dia +5"
-        _vel_voz = dados.get("velocidade_voz") or dados.get("vel_voz_pal_min") or "118 pal/min"
-        _fala_med = dados.get("fala_medico") or "-19 em"
+        from datetime import datetime as _dt_sync, timedelta as _td_sync
+        from datetime import datetime as _dt_sync, timedelta as _td_sync
+        def _parse_data_flex(_val):
+            if not _val:
+                return None
+            _s = str(_val).strip()[:10]
+            for _fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
+                try:
+                    return _dt_sync.strptime(_s, _fmt)
+                except Exception:
+                    pass
+            return None
+        _base_raw = (dados.get("data_leitura") or dados.get("data_avaliacao") or dados.get("data_exame") or dados.get("data"))
+        _dt_base = _parse_data_flex(_base_raw) or _dt_sync.now()
+        def _data_sync(chaves, dias_padrao):
+            for _k in chaves:
+                _v = dados.get(_k)
+                if _v not in (None, "", "Dia +3", "Dia +5", "Dia +7"):
+                    _dt_v = _parse_data_flex(_v)
+                    return _dt_v.strftime("%d/%m/%Y") if _dt_v else str(_v)
+            return (_dt_base + _td_sync(days=dias_padrao)).strftime("%d/%m/%Y")
+        _pico_reg = _data_sync(("pico_regeneracao_data", "pico_regeneracao", "dia_pico"), 7)
+        _janela_dec = _data_sync(("janela_decisao_data", "janela_decisao", "melhor_dia_decisao"), 3)
+        _vel_voz = dados.get("velocidade_voz") or dados.get("vel_voz_pal_min") or "138 pal/min"
+        _fala_med = dados.get("fala_medico") or "~15 min"
         _foco_lat = dados.get("foco_lateralidade") or "Lado Direito"
         if idioma == "EN":
             _res_circ = (
-                f"<b>Summary:</b> Regeneration peak at <b>{_pico_reg}</b> | "
+                f"<b>Summary:</b> Regeneration peak on <b>{_pico_reg}</b> | "
                 f"Decision window: <b>{_janela_dec}</b> | "
                 f"Voice pace: <b>{_vel_voz}</b> | "
                 f"Physician speech: <b>{_fala_med}</b> | "
@@ -3137,6 +3160,35 @@ def _ttc_buscar_imagens_graficos_c2(raiz_projeto: Path, cliente_nome: str = ""):
             unicos.append(p.resolve())
     return unicos[:8]
 
+
+
+from datetime import datetime as _dt_circ_dyn, timedelta as _td_circ_dyn
+def _ttc_datas_dinamicas_circadiano(dados=None):
+    d = dados if isinstance(dados, dict) else {}
+    raw = (
+        d.get("data_leitura")
+        or d.get("data_avaliacao")
+        or d.get("data_exame")
+        or d.get("data")
+    )
+    dt_base = None
+    if raw:
+        s = str(raw).strip()[:10]
+        for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%d-%m-%Y"):
+            try:
+                dt_base = _dt_circ_dyn.strptime(s, fmt)
+                break
+            except Exception:
+                pass
+    if dt_base is None:
+        dt_base = _dt_circ_dyn.now()
+    pico = (dt_base + _td_circ_dyn(days=7)).strftime("%d/%m/%Y")
+    decisao = (dt_base + _td_circ_dyn(days=3)).strftime("%d/%m/%Y")
+    return {
+        "data_base": dt_base.strftime("%d/%m/%Y"),
+        "pico_regeneracao": pico,
+        "janela_decisao": decisao,
+    }
 
 def _ttc_resolver_caminho_circadiano_pdf(engine_obj=None, pasta_saida=None):
     """Resolve o caminho de trico_circadiano_decisao.png, gerando se necessário."""
