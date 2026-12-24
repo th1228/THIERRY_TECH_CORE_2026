@@ -1,36 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-import re as _re_raiz_tric_en
-
-def _normalizar_decimal_raiz_en(texto: str, idioma:
-
-str = 'EN') -> str:
-    if not isinstance(texto, str) or not texto:
-        return
-
-texto
-    if not (idioma or '').strip().upper().startswith('EN'):
-        return
-
-texto
-    protegido = _re_raiz_tric_en.sub(r'\b(\d{1.3}),(\d{3})(?!,\d{3})\b',
-
-r'\1__RMIL__\2', texto)
-    sem_data =
-
-_re_raiz_tric_en.sub(r'\b(\d{1.2})\.(\d{1.2})\.(\d{2.4})\b',
-
-r'\1__RDT__\2__RDT__\3', protegido)
-    convertido =
-
-_re_raiz_tric_en.sub(r'(?<![A-Za-z0-9_.])(\d+),(\d+)(?![A-Za-z0-9_])', r'\1.\2',
-
-sem_data)
-    return convertido.replace('__RDT__', '.').replace('__RMIL__', ',')Módulo: gerador_pdf.py
+Módulo: gerador_pdf.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
 Descrição: Orquestrador de PDFs soberanos com suporte bilíngue (PT / EN),
            marca d'água diagonal de 3 faixas na cor #046A38, sanitização
-           automática e geração de dossiê de modelagem.
+           automática, leitura defensiva de governança biométrica
+           (quality_gate, pose_3d, assimetria, delta_historico, hash_integridade)
+           e geração de dossiê de modelagem.
 """
 
 from __future__ import annotations
@@ -86,6 +62,11 @@ _MAPA_TRADUCAO_EN: Tuple[Tuple[str, str], ...] = (
 )
 
 
+def _normalizar_idioma(lang: Optional[str]) -> str:
+    codigo = str(lang or "PT").strip().upper()
+    return "EN" if codigo.startswith("EN") else "PT"
+
+
 def _remover_acentos_pt_en(texto: str) -> str:
     """Garante que nenhum caractere acentuado do PT (como ã, ç, ó) vaze no modo EN."""
     if not texto:
@@ -93,15 +74,28 @@ def _remover_acentos_pt_en(texto: str) -> str:
     return texto.translate(_TABELA_ACENTOS_PT_EN)
 
 
+def _normalizar_decimal_raiz_en(texto: str, idioma: str = "EN") -> str:
+    """Normaliza separadores decimais apenas na saída EN sem alterar datas ou milhares."""
+    if not isinstance(texto, str) or not texto:
+        return texto
+    if _normalizar_idioma(idioma) != "EN":
+        return texto
+    protegido = re.sub(r"\b(\d{1,3}),(\d{3})(?!,\d{3})\b", r"\1__RMIL__\2", texto)
+    sem_data = re.sub(r"\b(\d{1,2})\.(\d{1,2})\.(\d{2,4})\b", r"\1__RDT__\2__RDT__\3", protegido)
+    convertido = re.sub(r"(?<![A-Za-z0-9_.])(\d+),(\d+)(?![A-Za-z0-9_])", r"\1.\2", sem_data)
+    return convertido.replace("__RDT__", ".").replace("__RMIL__", ",")
+
+
 def _sanitizar_texto(texto: Any, idioma: Optional[str] = None) -> str:
-    """Remove termos restritos (ex.: herpes) e normaliza espaços."""
+    """Remove termos restritos, normaliza decimais no EN e remove acentos quando necessário."""
     if texto is None:
         return ""
     limpo = str(texto)
     limpo = re.sub(r"\bherpes(?:\s+simplex)?\b", "[sanitized record]", limpo, flags=re.IGNORECASE)
     if _normalizar_idioma(idioma) == "EN":
+        limpo = _normalizar_decimal_raiz_en(limpo, idioma="EN")
         limpo = _remover_acentos_pt_en(limpo)
-    return limpo.strip()
+    return " ".join(limpo.split()).strip()
 
 
 def _traduzir_para_en(texto: Any) -> str:
@@ -125,9 +119,70 @@ def _sanitizar_estrutura(dado: Any, idioma: Optional[str] = None) -> Any:
     return dado
 
 
-def _normalizar_idioma(lang: Optional[str]) -> str:
-    codigo = str(lang or "PT").strip().upper()
-    return "EN" if codigo.startswith("EN") else "PT"
+def montar_bloco_governanca_pdf(dados_memoria: Optional[Dict[str, Any]], idioma: str = "PT") -> Dict[str, Any]:
+    """Extrai defensivamente as chaves novas da memoria_comum para o PDF / Master."""
+    lang = _normalizar_idioma(idioma)
+    dados = dados_memoria if isinstance(dados_memoria, dict) else {}
+    gate = dados.get("quality_gate") if isinstance(dados.get("quality_gate"), dict) else {}
+    pose = dados.get("pose_3d") if isinstance(dados.get("pose_3d"), dict) else {}
+    assimetria = dados.get("assimetria") if isinstance(dados.get("assimetria"), dict) else {}
+    delta_hist = dados.get("delta_historico") if isinstance(dados.get("delta_historico"), dict) else {}
+    delta_base = dados.get("delta_baseline_sessao") if isinstance(dados.get("delta_baseline_sessao"), dict) else {}
+    rppg = dados.get("rppg") if isinstance(dados.get("rppg"), dict) else {}
+
+    motivos = gate.get("motivos") if isinstance(gate.get("motivos"), list) else []
+    status_gate = str(gate.get("status") or "SEM_GATE")
+    aprovado = bool(gate.get("aprovado", False))
+    comparavel = bool(delta_hist.get("comparavel"))
+
+    yaw = pose.get("yaw_graus", 0.0)
+    pitch = pose.get("pitch_graus", 0.0)
+    frontal = bool(pose.get("alinhamento_frontal", False))
+
+    if lang == "EN":
+        motivos_txt = ", ".join(str(m) for m in motivos) if motivos else "None"
+        frontal_txt = "Yes" if frontal else "No"
+        delta_hist_txt = (
+            f"Reflectance delta: {delta_hist.get('delta_refletancia_sessao', 0.0)} | "
+            f"Hydration delta: {delta_hist.get('delta_hidratacao_sessao', 0.0)}"
+            if comparavel
+            else f"Not comparable ({delta_hist.get('motivo', 'no_history')})"
+        )
+    else:
+        motivos_txt = ", ".join(str(m) for m in motivos) if motivos else "Nenhum"
+        frontal_txt = "Sim" if frontal else "Não"
+        delta_hist_txt = (
+            f"Delta refletância: {delta_hist.get('delta_refletancia_sessao', 0.0)} | "
+            f"Delta hidratação: {delta_hist.get('delta_hidratacao_sessao', 0.0)}"
+            if comparavel
+            else f"Não comparável ({delta_hist.get('motivo', 'sem_historico')})"
+        )
+
+    hash_integridade = str(dados.get("hash_integridade") or "NAO_GERADO")
+
+    return {
+        "status_gate": status_gate,
+        "aprovado": aprovado,
+        "motivos_gate": motivos_txt,
+        "luz_media": gate.get("luz_media", "N/D"),
+        "nitidez_media": gate.get("nitidez_media", "N/D"),
+        "desvio_cefalico_mm": gate.get("desvio_cefalico_mm", "N/D"),
+        "pose_resumo": f"Yaw {yaw}° | Pitch {pitch}° | Frontal: {frontal_txt}",
+        "assimetria_media_mm": assimetria.get("assimetria_media_mm", 0.0),
+        "assimetria_max_mm": assimetria.get("assimetria_max_mm", 0.0),
+        "delta_baseline_resumo": (
+            f"Ref: {delta_base.get('delta_refletancia', 0.0)} | "
+            f"H2O: {delta_base.get('delta_hidratacao', 0.0)} | "
+            f"Assimetria: {delta_base.get('delta_assimetria_mm', 0.0)} mm"
+        ),
+        "delta_historico_texto": delta_hist_txt,
+        "rppg_resumo": (
+            f"Status: {rppg.get('status', 'N/D')} | "
+            f"BPM: {rppg.get('bpm', 'N/D')} | "
+            f"SNR: {rppg.get('snr_db', 0.0)} dB"
+        ),
+        "hash_integridade": hash_integridade,
+    }
 
 
 def _desenhar_marca_dagua_3_faixas(
@@ -175,6 +230,7 @@ class GeradorPDFSoberano:
         horizon_years: int = 10,
         operador: str = "THIERRY TECHNOLOGY CONCEPT GLOBAL",
         telemetria: Optional[Dict[str, Any]] = None,
+        governanca: Optional[Dict[str, Any]] = None,
         lang: str = "PT",
         cor_marca_dagua: str = "#046A38",
         pasta_saida: Optional[str] = None,
@@ -191,7 +247,21 @@ class GeradorPDFSoberano:
         self.pasta_saida = pasta_saida or os.path.join(CURRENT_DIR, "pdfs_finais")
         self.extra: Dict[str, Any] = _sanitizar_estrutura(kwargs)
 
-    def _montar_secoes(self, idioma: str, anos_horizonte: int) -> List[tuple[str, str]]:
+        fonte_gov = governanca if isinstance(governanca, dict) else self.telemetria
+        self.governanca: Dict[str, Any] = montar_bloco_governanca_pdf(fonte_gov, idioma=self.lang)
+
+    def aplicar_governanca(self, dados_memoria: Optional[Dict[str, Any]], lang: Optional[str] = None) -> Dict[str, Any]:
+        """Atualiza o bloco de governança a partir de um payload da memoria_comum."""
+        idioma = _normalizar_idioma(lang if lang is not None else self.lang)
+        if isinstance(dados_memoria, dict) and dados_memoria:
+            self.telemetria.update(_sanitizar_estrutura(dados_memoria, idioma=idioma))
+        self.governanca = montar_bloco_governanca_pdf(dados_memoria or self.telemetria, idioma=idioma)
+        return self.governanca
+
+    def _montar_secoes(self, idioma: str, anos_horizonte: int) -> List[Tuple[str, str]]:
+        gov = montar_bloco_governanca_pdf(self.telemetria, idioma=idioma)
+        gov.update({k: v for k, v in self.governanca.items() if v not in (None, "")})
+
         if idioma == "EN":
             cliente_en = _traduzir_para_en(self.nome_cliente)
             empresa_en = _traduzir_para_en(self.company_name)
@@ -222,12 +292,24 @@ class GeradorPDFSoberano:
                 (
                     "2. Biometric & Optical Telemetry",
                     f"Oximetry: {oximetria_en} | "
-                    f"Diaphragmatic rhythm: {ritmo_en}. "
+                    f"Diaphragmatic rhythm: {ritmo_en} | "
+                    f"rPPG: {gov['rppg_resumo']}. "
                     f"Structural assessment: {diag_est} "
                     f"Dermal/HSV profile: {analise_derm}",
                 ),
                 (
-                    "3. Temporal Projection & Technical Protocol",
+                    "3. Deterministic Governance, Pose & Longitudinal Delta",
+                    f"Quality Gate: {gov['status_gate']} (Reasons: {gov['motivos_gate']}; "
+                    f"Light: {gov['luz_media']}; Sharpness: {gov['nitidez_media']}; "
+                    f"Head drift: {gov['desvio_cefalico_mm']} mm). "
+                    f"Pose 3D: {gov['pose_resumo']}. "
+                    f"Bilateral asymmetry: mean {gov['assimetria_media_mm']} mm / max {gov['assimetria_max_mm']} mm. "
+                    f"Session baseline: {gov['delta_baseline_resumo']}. "
+                    f"Historical delta: {gov['delta_historico_texto']}. "
+                    f"Integrity hash: {gov['hash_integridade']}.",
+                ),
+                (
+                    "4. Temporal Projection & Technical Protocol",
                     f"Projection ({anos_horizonte}y): {proj_temp} "
                     f"Recommended protocol: {rec_tec}",
                 ),
@@ -243,12 +325,24 @@ class GeradorPDFSoberano:
             (
                 "2. Telemetria Biométrica e Ótica",
                 f"Oximetria: {self.telemetria.get('oximetria', '98.6%')} | "
-                f"Ritmo diafragmático: {self.telemetria.get('ritmo_diafragma', '14 RPM')}. "
+                f"Ritmo diafragmático: {self.telemetria.get('ritmo_diafragma', '14 RPM')} | "
+                f"rPPG: {gov['rppg_resumo']}. "
                 f"Diagnóstico estrutural: {self.telemetria.get('diagnostico_estrutural', 'Simetria e estabilidade estrutural preservadas.')} "
                 f"Análise dérmica/HSV: {self.telemetria.get('analise_dermica_hsv', 'Uniformidade cromática e hidratação estáveis.')}",
             ),
             (
-                "3. Projeção Temporal e Protocolo Técnico",
+                "3. Governança Determinística, Pose 3D e Delta Longitudinal",
+                f"Quality Gate: {gov['status_gate']} (Motivos: {gov['motivos_gate']}; "
+                f"Luz média: {gov['luz_media']}; Nitidez: {gov['nitidez_media']}; "
+                f"Desvio cefálico: {gov['desvio_cefalico_mm']} mm). "
+                f"Pose 3D: {gov['pose_resumo']}. "
+                f"Assimetria bilateral: média {gov['assimetria_media_mm']} mm / máx {gov['assimetria_max_mm']} mm. "
+                f"Baseline da sessão: {gov['delta_baseline_resumo']}. "
+                f"Delta histórico: {gov['delta_historico_texto']}. "
+                f"Hash de integridade: {gov['hash_integridade']}.",
+            ),
+            (
+                "4. Projeção Temporal e Protocolo Técnico",
                 f"Projeção ({anos_horizonte} anos): {self.telemetria.get('projecao_temporal', 'Projeção de retorno e continuidade operacional.')} "
                 f"Recomendação técnica: {self.telemetria.get('recomendacao_tecnica', 'Custódia local-first e acompanhamento contínuo.')}",
             ),
@@ -259,10 +353,13 @@ class GeradorPDFSoberano:
         caminho_salvamento: Optional[str] = None,
         lang: Optional[str] = None,
         horizon_years: Optional[int] = None,
+        governanca: Optional[Dict[str, Any]] = None,
     ) -> str:
         """Gera o PDF de modelagem e retorna o caminho completo do arquivo."""
         idioma = _normalizar_idioma(lang if lang is not None else self.lang)
         anos = int(horizon_years if horizon_years is not None else self.horizon_years)
+        if isinstance(governanca, dict) and governanca:
+            self.aplicar_governanca(governanca, lang=idioma)
 
         os.makedirs(self.pasta_saida, exist_ok=True)
         destino = caminho_salvamento or os.path.join(
@@ -272,73 +369,66 @@ class GeradorPDFSoberano:
 
         secoes = self._montar_secoes(idioma, anos)
         carimbo = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        assinatura_hash = hashlib.sha256(
-            f"{self.company_name}|{self.nome_cliente}|{idioma}|{anos}|{carimbo}".encode("utf-8")
-        ).hexdigest()
+        hash_doc = self.governanca.get("hash_integridade")
+        if not hash_doc or hash_doc == "NAO_GERADO":
+            hash_doc = hashlib.sha256(
+                f"{self.company_name}|{self.nome_cliente}|{idioma}|{anos}|{carimbo}".encode("utf-8")
+            ).hexdigest()
 
         try:
             from reportlab.lib.pagesizes import A4
             from reportlab.pdfgen import canvas
+        except ImportError as exc:
+            contingencia = os.path.splitext(destino)[0] + "_contingencia.txt"
+            linhas_texto = [f"{self.company_name} ({idioma})"] + [f"{h}: {b}" for h, b in secoes]
+            linhas_texto.append(f"SHA-256: {hash_doc}")
+            with open(contingencia, "w", encoding="utf-8") as f:
+                f.write("\n".join(_sanitizar_texto(x, idioma=idioma) for x in linhas_texto))
+            raise RuntimeError(f"ReportLab indisponível; contingência salva em {contingencia}") from exc
 
-            largura, altura = A4
-            c = canvas.Canvas(destino, pagesize=A4)
-            c.setTitle(_sanitizar_texto(f"{self.company_name} - Modelagem ({idioma})", idioma=idioma))
-            c.setAuthor(_sanitizar_texto(self.operador, idioma=idioma))
+        largura, altura = A4
+        c = canvas.Canvas(destino, pagesize=A4)
+        c.setTitle(_sanitizar_texto(f"{self.company_name} - Modelagem ({idioma})", idioma=idioma))
+        c.setAuthor(_sanitizar_texto(self.operador, idioma=idioma))
 
-            _desenhar_marca_dagua_3_faixas(
-                c,
-                largura=largura,
-                altura=altura,
-                cor_hex=self.cor_marca_dagua,
-                texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
-            )
+        _desenhar_marca_dagua_3_faixas(
+            c,
+            largura=largura,
+            altura=altura,
+            cor_hex=self.cor_marca_dagua,
+            texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
+        )
 
-            c.setFont("Helvetica-Bold", 15)
-            titulo = (
-                f"{self.company_name} — MODELAGEM COMPUTACIONAL ({idioma})"
-                if idioma == "PT"
-                else f"{self.company_name} - COMPUTATIONAL MODELING ({idioma})"
-            )
-            c.drawString(48, altura - 56, _sanitizar_texto(titulo, idioma=idioma))
+        c.setFont("Helvetica-Bold", 15)
+        titulo = (
+            f"{self.company_name} — MODELAGEM COMPUTACIONAL ({idioma})"
+            if idioma == "PT"
+            else f"{self.company_name} - COMPUTATIONAL MODELING ({idioma})"
+        )
+        c.drawString(48, altura - 56, _sanitizar_texto(titulo, idioma=idioma))
 
-            c.setFont("Helvetica", 9)
-            subtitulo = (
-                f"Titular: {self.nome_cliente} | Operador: {self.operador} | Emissão: {carimbo}"
-                if idioma == "PT"
-                else f"Holder: {self.nome_cliente} | Operator: {self.operador} | Issued: {carimbo}"
-            )
-            c.drawString(48, altura - 74, _sanitizar_texto(subtitulo, idioma=idioma))
+        c.setFont("Helvetica", 9)
+        subtitulo = (
+            f"Titular: {self.nome_cliente} | Operador: {self.operador} | Emissão: {carimbo}"
+            if idioma == "PT"
+            else f"Holder: {self.nome_cliente} | Operator: {self.operador} | Issued: {carimbo}"
+        )
+        c.drawString(48, altura - 74, _sanitizar_texto(subtitulo, idioma=idioma))
 
-            y = altura - 108
-            for cabecalho, corpo in secoes:
-                c.setFont("Helvetica-Bold", 11)
-                c.drawString(48, y, _sanitizar_texto(cabecalho, idioma=idioma))
-                y -= 16
+        y = altura - 108
+        for cabecalho, corpo in secoes:
+            c.setFont("Helvetica-Bold", 11)
+            c.drawString(48, y, _sanitizar_texto(cabecalho, idioma=idioma))
+            y -= 16
 
-                c.setFont("Helvetica", 10)
-                palavras = _sanitizar_texto(corpo, idioma=idioma).split()
-                linha_atual = ""
-                for palavra in palavras:
-                    teste = f"{linha_atual} {palavra}".strip()
-                    if c.stringWidth(teste, "Helvetica", 10) <= (largura - 96):
-                        linha_atual = teste
-                    else:
-                        if y < 90:
-                            c.showPage()
-                            _desenhar_marca_dagua_3_faixas(
-                                c,
-                                largura=largura,
-                                altura=altura,
-                                cor_hex=self.cor_marca_dagua,
-                                texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
-                            )
-                            y = altura - 60
-                            c.setFont("Helvetica", 10)
-                        c.drawString(48, y, linha_atual)
-                        y -= 14
-                        linha_atual = palavra
-
-                if linha_atual:
+            c.setFont("Helvetica", 10)
+            palavras = _sanitizar_texto(corpo, idioma=idioma).split()
+            linha_atual = ""
+            for palavra in palavras:
+                teste = f"{linha_atual} {palavra}".strip()
+                if c.stringWidth(teste, "Helvetica", 10) <= (largura - 96):
+                    linha_atual = teste
+                else:
                     if y < 90:
                         c.showPage()
                         _desenhar_marca_dagua_3_faixas(
@@ -351,20 +441,25 @@ class GeradorPDFSoberano:
                         y = altura - 60
                         c.setFont("Helvetica", 10)
                     c.drawString(48, y, linha_atual)
-                    y -= 22
+                    y -= 14
+                    linha_atual = palavra
 
-            c.setFont("Helvetica-Oblique", 8)
-            c.drawString(48, 42, f"SHA-256: {assinatura_hash}")
-            c.save()
-        except ImportError:
-            linhas_texto = [f"{self.company_name} ({idioma})"] + [f"{h}: {b}" for h, b in secoes]
-            conteudo_stream = "\n".join(_sanitizar_texto(x, idioma=idioma) for x in linhas_texto)
-            with open(destino, "wb") as f:
-                f.write(
-                    b"%PDF-1.4\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n"
-                    b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n"
-                    b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] >> endobj\n"
-                    b"%%EOF\n" + conteudo_stream.encode("utf-8", errors="ignore")
-                )
+            if linha_atual:
+                if y < 90:
+                    c.showPage()
+                    _desenhar_marca_dagua_3_faixas(
+                        c,
+                        largura=largura,
+                        altura=altura,
+                        cor_hex=self.cor_marca_dagua,
+                        texto=_sanitizar_texto(self.company_name.upper(), idioma=idioma),
+                    )
+                    y = altura - 60
+                    c.setFont("Helvetica", 10)
+                c.drawString(48, y, linha_atual)
+                y -= 22
 
+        c.setFont("Helvetica-Oblique", 8)
+        c.drawString(48, 42, f"SHA-256: {hash_doc}")
+        c.save()
         return destino

@@ -2,7 +2,7 @@
 """
 ===========================================================================
 THIERRY TECHNOLOGY CONCEPT GLOBAL © 2026 | ALL RIGHTS RESERVED
-MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVE
+MIBO SOVEREIGN INTELLIGENCE FRAMEWORK - PROPRIETARY TECH DIRECTIVES
 ===========================================================================
 NOTICE: This software source code and its mathematical algorithms are the 
 intellectual property of Thierry Technology Concept Global. Unauthorized 
@@ -1293,7 +1293,19 @@ async def gerar_pdf_direto_painel(
     idioma_escolhido = normalizar_idioma(lang)
     try:
         payload_llm: Dict[str, Any] = {}
-        cliente_corpo = None
+        # === TTC_GOV_PAINEL_START ===
+        try:
+            import gerador_pdf as _ttc_gp
+            from core.memoria_comum import memoria_comum as _ttc_mem
+
+            _mem_bio = _ttc_mem.obter_dados("motor_biometrico_atual") or {}
+            _gov_pdf = _ttc_gp.montar_bloco_governanca_pdf(_mem_bio, idioma=idioma_escolhido)
+            payload_llm["telemetria_biometrica"] = _mem_bio
+            payload_llm["governanca_pdf"] = _gov_pdf
+            payload_llm["hash_integridade"] = _gov_pdf.get("hash_integridade", "NAO_GERADO")
+        except Exception as _ttc_gov_err:
+            payload_llm["governanca_pdf_erro"] = str(_ttc_gov_err)
+        # === TTC_GOV_PAINEL_END ===        cliente_corpo = None
         empresa_corpo = None
 
         if request.method == "POST":
@@ -1586,20 +1598,28 @@ def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0, lang: 
 
 
 
-# === ROTA LOCAL VIDEO DEMONSTRACAO (TCC GLOBAL) ===
+# === ROTA LOCAL VIDEO DEMONSTRACAO (TTC GLOBAL) ===
+VIDEOS_DEMO = {
+    "pt": Path("static/video/demonstracao_pt.mp4"),
+    "en": Path("static/video/demonstracao_en.mp4"),
+}
+def _resolver_video_demo(lang: str) -> Path:
+    chave = (lang or "pt").strip().lower()
+    if chave not in VIDEOS_DEMO:
+        raise HTTPException(status_code=400, detail="Idioma inválido. Use 'pt' ou 'en'.")
+    base = Path("static/video").resolve()
+    caminho = VIDEOS_DEMO[chave].resolve()
+    if base not in caminho.parents or not caminho.exists() or not caminho.is_file():
+        raise HTTPException(status_code=404, detail=f"Vídeo ({chave}) não encontrado em static/video.")
+    return caminho
+@app.get("/video-demo/{lang}")
+async def video_demo_por_idioma(lang: str):
+    caminho_video = _resolver_video_demo(lang)
+    return FileResponse(path=str(caminho_video), media_type="video/mp4", filename=caminho_video.name)
 @app.get("/video-demo")
-async def video_demo_local():
-    caminho_video = Path("static/video/demonstracao.mp4")
-    if not caminho_video.exists() or not caminho_video.is_file():
-        raise HTTPException(
-            status_code=404,
-            detail="Vídeo ainda não anexado. Salve o arquivo em static/video/demonstracao.mp4 quando estiver pronto.",
-        )
-    return FileResponse(
-        path=str(caminho_video),
-        media_type="video/mp4",
-        filename="demonstracao.mp4",
-    )
+async def video_demo_local(lang: str = "pt"):
+    caminho_video = _resolver_video_demo(lang)
+    return FileResponse(path=str(caminho_video), media_type="video/mp4", filename=caminho_video.name)
 # === FIM ROTA LOCAL VIDEO DEMONSTRACAO ===
 
 if __name__ == "__main__":
@@ -1655,3 +1675,9 @@ def _aplicar_i18n_seguro_saida(caminho_pdf, lang_code="PT"):
         return caminho_pdf
     except Exception:
         return caminho_pdf
+
+
+@app.post("/api/v1/client-log")
+async def client_log(payload: dict):
+    print("[CLIENT-CAMERA-LOG]", payload, flush=True)
+    return {"ok": True}
