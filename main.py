@@ -812,10 +812,11 @@ security_bearer = HTTPBearer()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=obter_origens_cors_permitidas(),
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
+    # _CORS_REGEX_PROD_GUARD: desativa regex LAN quando TTC_ALLOWED_ORIGINS estiver definido
+    allow_origin_regex=None if os.getenv("TTC_ALLOWED_ORIGINS", "").strip() else r"^https?://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["*"],
+    allow_headers=["X-TTC-License", "X-TTC-Node-Id", "X-TTC-Mercado", "Content-Type", "Authorization"],
 )
 
 os.makedirs(BASE_DIR / "static/results", exist_ok=True)

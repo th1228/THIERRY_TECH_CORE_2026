@@ -48,8 +48,67 @@
           "copia": "andamento_de_ajuste/snapshots/20261227_150816_33074e3/main.py"
         }
       ]
+    },
+    {
+      "commit": "4809703",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T15:11:53",
+      "mensagem": "chore(state): salva estado completo de runtime, dossies e governanca",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_151153_4809703",
+      "arquivos": [
+        {
+          "arquivo": "core/estado_sistema.json",
+          "sha256": "21392C594B248B184A78CF1226A35F1037811DF551E527D1505B733BB20635E6",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/core/estado_sistema.json"
+        },
+        {
+          "arquivo": "legal/historico_licenciamento_global.json",
+          "sha256": "F54189FEE68F54E5CDB296A03D23CBFE1A3C778C660F41B3235327E60F8CC320",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/legal/historico_licenciamento_global.json"
+        },
+        {
+          "arquivo": "monaco_security_vault/compliance_ledger_tier1.sec",
+          "sha256": "11F393EF31996BC0E19930A679D1A79D67FC4ACB0DF9678E5E9B3E6DA3EDDDD2",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/monaco_security_vault/compliance_ledger_tier1.sec"
+        },
+        {
+          "arquivo": "pdfs_finais/.cache_dossies_manifest.json",
+          "sha256": "26264D06974C7647515051F1BB0A43C1FF028F9945E5D7922D443E554A431F99",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/.cache_dossies_manifest.json"
+        },
+        {
+          "arquivo": "pdfs_finais/01_Dossie_Sovereign_Intelligence.pdf",
+          "sha256": "0FD55ABE42AEDA425AD07085E79281F9BEFCE443C2767E04E1E64F27A2728191",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/01_Dossie_Sovereign_Intelligence.pdf"
+        },
+        {
+          "arquivo": "pdfs_finais/02_Super_Retorno_Financeiro.pdf",
+          "sha256": "6DA4B49F2804B5E9570C495CEF73F71C2A555F0B9F2C1B5E3EFA2F95DEE6B89E",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/02_Super_Retorno_Financeiro.pdf"
+        },
+        {
+          "arquivo": "pdfs_finais/03_Dossie_Tricologia_Avancada.pdf",
+          "sha256": "6AD30AB76AA4EACB7020F2DAD327D9921DBBD679AB94F333435982A5119515C1",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/03_Dossie_Tricologia_Avancada.pdf"
+        },
+        {
+          "arquivo": "pdfs_finais/04_Carta_Internacional_UHNW.pdf",
+          "sha256": "E88B735590ED84E4334E7310672B2D565215419DE25B52D3F76100D4453ECF74",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/04_Carta_Internacional_UHNW.pdf"
+        },
+        {
+          "arquivo": "pdfs_finais/05_Dossie_Modelagem_Computacional.pdf",
+          "sha256": "20345F25E178C55F6D59980ABAA82E54DCB5EB13B3BBB18B94F3B4D761C5684A",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/05_Dossie_Modelagem_Computacional.pdf"
+        },
+        {
+          "arquivo": "pdfs_finais/06_Contrato_Licenciamento_Global.pdf",
+          "sha256": "CFC7CBB8DC85E3EF54D7A23F4D91BD4CFF7B4EA37D50139827A3EDF62AFFE443",
+          "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/06_Contrato_Licenciamento_Global.pdf"
+        }
+      ]
     }
   ],
-  "atualizado_em": "2026-12-27T15:08:16",
-  "ultimo_commit": "33074e3"
+  "atualizado_em": "2026-12-27T15:11:53",
+  "ultimo_commit": "4809703"
 }

@@ -1,0 +1,17 @@
+﻿app.seudominio.com {
+    encode zstd gzip
+    header {
+        Strict-Transport-Security "max-age=31536000; includeSubDomains"
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "DENY"
+        Referrer-Policy "strict-origin-when-cross-origin"
+    }
+    @stripe path /api/v1/webhooks/stripe*
+    reverse_proxy @stripe 127.0.0.1:801 {
+        flush_interval -1
+    }
+    reverse_proxy 127.0.0.1:801 {
+        header_up X-Forwarded-Proto {scheme}
+        header_up X-Real-IP {remote_host}
+    }
+}
