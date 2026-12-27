@@ -163,8 +163,16 @@
       "mensagem": "docs(audit): regista teste isolado, CORS e latencia na porta 801",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_182335_93a5e08",
       "arquivos": []
+    },
+    {
+      "commit": "71d5d16",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:26:11",
+      "mensagem": "chore(audit): atualiza estado_geral.json apos bateria na porta 801",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_182611_71d5d16",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T18:23:35",
-  "ultimo_commit": "93a5e08"
+  "atualizado_em": "2026-12-27T18:26:11",
+  "ultimo_commit": "71d5d16"
 }
