@@ -727,19 +727,82 @@ def compilar_pdf_especifico(
 _CACHE_PDF_MAIN: dict[tuple, tuple[float, Path]] = {}
 
 # === GUARD DE LICENCA TTC GLOBAL (AUTO-PATCH) ===
-from fastapi import Header, HTTPException
-def _validar_licenca_http(x_ttc_license: str | None = None) -> dict:
+from fastapi import Header, HTTPException, Request
+try:
+    import config_pagamentos as _cfg_pagamentos
+except Exception:
+    _cfg_pagamentos = None
+try:
+    from legal import licenca as _motor_licenca
+except Exception:
+    _motor_licenca = None
+def _validar_licenca_http(
+    request: Request,
+    x_ttc_license: str | None = Header(default=None, alias="X-TTC-License"),
+    x_ttc_node_id: str | None = Header(default=None, alias="X-TTC-Node-Id"),
+    x_ttc_mercado: str | None = Header(default=None, alias="X-TTC-Mercado"),
+) -> dict:
     chave = (x_ttc_license or "").strip()
     if not chave:
         raise HTTPException(
             status_code=401,
-            detail="Licenca obrigatoria (informe o header X-TTC-License).",
+            detail={"erro": "licenca_ausente", "mensagem": "Licenca obrigatoria (informe o header X-TTC-License)."},
         )
-    return {"status": "ok", "token": chave}
+    if _cfg_pagamentos is not None and hasattr(_cfg_pagamentos, "consultar_estado_licenca_token"):
+        estado = _cfg_pagamentos.consultar_estado_licenca_token(chave)
+        if not estado.get("valida"):
+            raise HTTPException(
+                status_code=int(estado.get("http_status", 403)),
+                detail={
+                    "erro": estado.get("status_licenca", "licenca_invalida"),
+                    "mensagem": estado.get("mensagem", "Licenca invalida ou bloqueada."),
+                    "data_vencimento": estado.get("data_vencimento"),
+                    "dias_atraso": estado.get("dias_atraso"),
+                },
+            )
+    node_id = (x_ttc_node_id or "").strip()
+    if not node_id and _motor_licenca is not None and hasattr(_motor_licenca, "obter_hwid"):
+        node_id = str(_motor_licenca.obter_hwid())
+    mercado = (x_ttc_mercado or "BR").strip().upper()
+    ip_cliente = request.client.host if request.client else None
+    if _motor_licenca is not None and hasattr(_motor_licenca, "validar_e_vincular_no"):
+        vinculo = _motor_licenca.validar_e_vincular_no(
+            token_soberano=chave,
+            hardware_id_atual=node_id,
+            categoria_mercado=mercado,
+            ip_cliente=ip_cliente,
+            exigir_ip_valido=False,
+        )
+        if str(vinculo.get("status", "")).lower() != "liberado":
+            raise HTTPException(
+                status_code=403,
+                detail={
+                    "erro": vinculo.get("status", "bloqueado"),
+                    "status_licenca": vinculo.get("status_licenca", "bloqueada"),
+                    "mensagem": vinculo.get("mensagem", "No ou licenca bloqueada."),
+                },
+            )
+        return {
+            "status": "ok",
+            "token": chave,
+            "node_id": node_id,
+            "mercado": mercado,
+            "status_licenca": vinculo.get("status_licenca", "ativa"),
+            "data_vencimento": vinculo.get("data_vencimento"),
+        }
+    return {"status": "ok", "token": chave, "node_id": node_id, "mercado": mercado}
 async def exigir_licenca_ativa(
+    request: Request,
     x_ttc_license: str | None = Header(default=None, alias="X-TTC-License"),
-):
-    return _validar_licenca_http(x_ttc_license)
+    x_ttc_node_id: str | None = Header(default=None, alias="X-TTC-Node-Id"),
+    x_ttc_mercado: str | None = Header(default=None, alias="X-TTC-Mercado"),
+) -> dict:
+    return _validar_licenca_http(
+        request=request,
+        x_ttc_license=x_ttc_license,
+        x_ttc_node_id=x_ttc_node_id,
+        x_ttc_mercado=x_ttc_mercado,
+    )
 # === FIM GUARD DE LICENCA TTC GLOBAL ===
 
 app = FastAPI(title="Thierry Technology Concept - Sovereign Master & Gateway Orquestrador")

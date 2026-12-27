@@ -194,6 +194,20 @@ PAYMENT_LINKS: dict[str, str] = {
     "us_premium": "https://buy.stripe.com/4gM7sL8Xofm01B2fwLeZ206",
 }
 
+EVENTOS_FALHA_PAGAMENTO = {
+    "payment_intent.payment_failed",
+    "checkout.session.expired",
+    "charge.refunded",
+    "charge.dispute.created",
+    "invoice.payment_failed",
+}
+
+EVENTOS_CONFIRMACAO_PAGAMENTO = {
+    "checkout.session.completed",
+    "payment_intent.succeeded",
+    "invoice.paid",
+}
+
 calcular_preco_praca: Any = None
 registrar_reserva_pagamento: Any = None
 confirmar_evento_webhook_verificado: Any = None
@@ -233,6 +247,20 @@ PROTOCOLOS_SEGURANCA: dict[str, Any] = {
     "ACAO_VIOLACAO": "BLOCKED_BY_GEO_PERIMETER_100KM",
     "KILL_SWITCH": "Bloqueio imediato da sessão/operação e registro em LogSeguro",
 }
+
+
+def _calcular_vencimento_iso(agora: datetime, vigencia_meses: int = 12) -> str:
+    meses = max(1, int(vigencia_meses))
+    return (agora + timedelta(days=meses * 30)).isoformat()
+
+
+def _parse_iso_dt(valor: Optional[str]) -> Optional[datetime]:
+    if not valor:
+        return None
+    try:
+        return datetime.fromisoformat(str(valor).replace("Z", "+00:00")).replace(tzinfo=None)
+    except ValueError:
+        return None
 
 
 def deve_ignorar_caminho(caminho: Path, raiz: Path) -> bool:
@@ -526,9 +554,8 @@ def verificar_bloqueio_por_atraso(
     limite_dias = max(0, int(dias_tolerancia))
     if not data_vencimento_iso:
         return {"bloqueado": False, "status": "sem_vencimento", "dias_atraso": 0, "limite_dias": limite_dias}
-    try:
-        venc_dt = datetime.fromisoformat(str(data_vencimento_iso))
-    except ValueError:
+    venc_dt = _parse_iso_dt(str(data_vencimento_iso))
+    if venc_dt is None:
         return {"bloqueado": False, "status": "vencimento_invalido", "dias_atraso": 0, "limite_dias": limite_dias}
 
     ref = agora or datetime.utcnow()
@@ -537,11 +564,26 @@ def verificar_bloqueio_por_atraso(
         return {
             "bloqueado": True,
             "status": "bloqueado_por_atraso",
+            "status_licenca": "expirada",
             "dias_atraso": dias_atraso,
             "limite_dias": limite_dias,
             "mensagem": f"Acesso bloqueado por atraso ({dias_atraso} dia(s); tolerância: {limite_dias} dia(s)).",
         }
-    return {"bloqueado": False, "status": "dentro_tolerancia_atraso", "dias_atraso": dias_atraso, "limite_dias": limite_dias}
+    if dias_atraso > 0:
+        return {
+            "bloqueado": False,
+            "status": "dentro_tolerancia_atraso",
+            "status_licenca": "em_carencia",
+            "dias_atraso": dias_atraso,
+            "limite_dias": limite_dias,
+        }
+    return {
+        "bloqueado": False,
+        "status": "vigente",
+        "status_licenca": "ativa",
+        "dias_atraso": 0,
+        "limite_dias": limite_dias,
+    }
 
 
 def _resolver_contexto_ip(
@@ -805,12 +847,19 @@ def carregar_banco_tokens() -> dict[str, Any]:
                     b = cast(dict[str, Any], json.load(f))
                     b.setdefault("tokens_ativos", {})
                     b.setdefault("reservas_pendentes", {})
+                    b.setdefault("eventos_processados", {})
                     b.setdefault("total_vagas_ocupadas", 0)
                     b.setdefault("areas_seladas_100km", [])
                     return b
             except Exception:
                 pass
-    return {"tokens_ativos": {}, "reservas_pendentes": {}, "total_vagas_ocupadas": 0, "areas_seladas_100km": []}
+    return {
+        "tokens_ativos": {},
+        "reservas_pendentes": {},
+        "eventos_processados": {},
+        "total_vagas_ocupadas": 0,
+        "areas_seladas_100km": [],
+    }
 
 
 def salvar_banco_tokens(banco: dict[str, Any]) -> None:
@@ -828,6 +877,19 @@ def salvar_banco_tokens(banco: dict[str, Any]) -> None:
         raise IOError(f"Falha ao salvar banco de tokens: {e}")
 
 
+def _localizar_reserva(banco: dict[str, Any], reserva_id: Optional[str]) -> tuple[Optional[str], Optional[dict[str, Any]]]:
+    reservas = cast(dict[str, Any], banco.get("reservas_pendentes") or {})
+    if reserva_id and reserva_id in reservas and isinstance(reservas[reserva_id], dict):
+        return reserva_id, reservas[reserva_id]
+    alvo = (reserva_id or "").strip()
+    if not alvo:
+        return None, None
+    for chave, res in reservas.items():
+        if isinstance(res, dict) and str(res.get("reserva_id") or "") == alvo:
+            return chave, res
+    return None, None
+
+
 def calcular_distancia_haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
     dlat, dlon = math.radians(lat2 - lat1), math.radians(lon2 - lon1)
     a = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat1)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
@@ -838,12 +900,10 @@ def _expirar_reservas_vencidas(banco: dict[str, Any]) -> None:
     agora = datetime.utcnow()
     for res in cast(dict[str, Any], banco["reservas_pendentes"]).values():
         if isinstance(res, dict) and res.get("status") == "RESERVADO" and res.get("expira_em"):
-            try:
-                if agora >= datetime.fromisoformat(str(res["expira_em"])):
-                    res["status"] = "EXPIRADA"
-                    res["liberada_em"] = agora.isoformat()
-            except ValueError:
-                pass
+            exp_dt = _parse_iso_dt(str(res["expira_em"]))
+            if exp_dt is not None and agora >= exp_dt:
+                res["status"] = "EXPIRADA"
+                res["liberada_em"] = agora.isoformat()
 
 
 def _contar_vagas_reservadas_ativas(banco: dict[str, Any]) -> int:
@@ -966,21 +1026,23 @@ def reservar_vaga_exclusiva(
 def liberar_ou_estornar_reserva(reserva_id: str, motivo: str = "FALHA_OU_ESTORNO") -> dict[str, Any]:
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
-        reservas = cast(dict[str, Any], banco["reservas_pendentes"])
-        res = reservas.get(reserva_id)
-        if not isinstance(res, dict):
+        chave, res = _localizar_reserva(banco, reserva_id)
+        if not chave or not isinstance(res, dict):
             return {"status": "nao_encontrado", "mensagem": f"Reserva '{reserva_id}' não localizada."}
         if res.get("status") in {"LIBERADA", "ESTORNADA", "EXPIRADA"}:
-            return {"status": "ja_processado", "reserva_id": reserva_id, "status_atual": res.get("status")}
+            return {"status": "ja_processado", "reserva_id": chave, "status_atual": res.get("status")}
         tokens = cast(list[str], res.get("tokens_emitidos", []))
         devolvidas = 0
+        agora_iso = datetime.utcnow().isoformat()
         if res.get("status") == "CONVERTIDA" and tokens:
             ativos = cast(dict[str, Any], banco["tokens_ativos"])
             for tk in tokens:
                 info = ativos.get(tk)
                 if isinstance(info, dict) and info.get("status") == "ATIVO":
                     info["status"] = "REVOGADO_POR_ESTORNO"
-                    info["revogado_em"] = datetime.utcnow().isoformat()
+                    info["status_licenca"] = "revogada"
+                    info["motivo_revogacao"] = motivo
+                    info["revogado_em"] = agora_iso
                     devolvidas += 1
             banco["areas_seladas_100km"] = [
                 a for a in cast(list[Any], banco["areas_seladas_100km"]) if isinstance(a, dict) and a.get("token_titular") not in tokens
@@ -990,12 +1052,13 @@ def liberar_ou_estornar_reserva(reserva_id: str, motivo: str = "FALHA_OU_ESTORNO
         else:
             res["status"] = "LIBERADA"
         res["motivo_liberacao"] = motivo
-        res["liberada_em"] = datetime.utcnow().isoformat()
+        res["liberada_em"] = agora_iso
         salvar_banco_tokens(banco)
         limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
         return {
             "status": "vaga_liberada",
-            "reserva_id": reserva_id,
+            "status_licenca": "revogada" if devolvidas else "liberada",
+            "reserva_id": chave,
             "novo_status": res["status"],
             "vagas_devolvidas": devolvidas,
             "vagas_disponiveis_mundo": limite - int(banco["total_vagas_ocupadas"]),
@@ -1009,37 +1072,58 @@ def processar_webhook_pagamento_licenca(
     payload_verificado: Any = None,
     assinatura_valida: bool = False,
 ) -> dict[str, Any]:
-    _ = (event_id, payload_verificado)
+    _ = payload_verificado
     if not assinatura_valida:
-        return {"status": "negado", "motivo": "assinatura_webhook_invalida"}
+        return {"status": "negado", "status_licenca": "revogada", "motivo": "assinatura_webhook_invalida"}
 
-    if tipo_evento in {"payment_intent.payment_failed", "checkout.session.expired", "charge.refunded", "charge.dispute.created"}:
+    if tipo_evento in EVENTOS_FALHA_PAGAMENTO:
         return liberar_ou_estornar_reserva(reserva_id, motivo=tipo_evento)
 
-    if tipo_evento in {"checkout.session.completed", "payment_intent.succeeded", "invoice.paid"}:
+    if tipo_evento in EVENTOS_CONFIRMACAO_PAGAMENTO:
         with trava_exclusiva_banco():
             banco = carregar_banco_tokens()
-            res = cast(dict[str, Any], banco["reservas_pendentes"]).get(reserva_id)
-            if not isinstance(res, dict):
+            eventos = cast(dict[str, Any], banco.setdefault("eventos_processados", {}))
+            if event_id and event_id in eventos:
+                prev = eventos[event_id]
+                if isinstance(prev, dict):
+                    return {**prev, "idempotente": True}
+
+            chave, res = _localizar_reserva(banco, reserva_id)
+            if not chave or not isinstance(res, dict):
                 return {"status": "erro", "mensagem": f"Reserva '{reserva_id}' não encontrada."}
             if res.get("status") == "CONVERTIDA":
-                return {"status": "ja_emitida", "reserva_id": reserva_id, "tokens_criados": res.get("tokens_emitidos", [])}
+                tokens_existentes = res.get("tokens_emitidos", [])
+                resp = {
+                    "status": "ja_emitida",
+                    "status_licenca": "ativa",
+                    "reserva_id": chave,
+                    "tokens_criados": tokens_existentes,
+                }
+                if event_id:
+                    eventos[event_id] = resp
+                    salvar_banco_tokens(banco)
+                return resp
             if res.get("status") != "RESERVADO":
-                return {"status": "erro", "mensagem": f"Reserva '{reserva_id}' inativa."}
+                return {"status": "erro", "mensagem": f"Reserva '{chave}' inativa."}
             qtd = int(res["quantidade"])
             limite = int(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["limite_total_vagas_mundo"])
             if int(banco["total_vagas_ocupadas"]) + qtd > limite:
                 return {"status": "erro", "mensagem": "Limite de 10 vagas excedido."}
             ativos = cast(dict[str, Any], banco["tokens_ativos"])
             criados: list[str] = []
+            agora_utc = datetime.utcnow()
+            venc_iso = _calcular_vencimento_iso(agora_utc, 12)
             for _ in range(qtd):
                 tok = f"TCC-SOV-{res['mercado']}-{uuid.uuid4().hex[:8].upper()}"
                 ativos[tok] = {
                     "titular": res["comprador_nome"],
                     "mercado": res["mercado"],
                     "plano": res["plano"],
-                    "reserva_origem": reserva_id,
+                    "reserva_origem": chave,
+                    "event_id_origem": event_id,
                     "vigencia_meses": 12,
+                    "data_inicio_vigencia": agora_utc.isoformat(),
+                    "data_vencimento": venc_iso,
                     "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
                     "nos_permitidos": 1,
                     "nos_registrados": [],
@@ -1047,20 +1131,27 @@ def processar_webhook_pagamento_licenca(
                     "fechado_definitivamente": False,
                     "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "status": "ATIVO",
+                    "status_licenca": "ativa",
                 }
                 criados.append(tok)
             banco["total_vagas_ocupadas"] = int(banco["total_vagas_ocupadas"]) + qtd
             res["status"] = "CONVERTIDA"
             res["tokens_emitidos"] = criados
-            res["convertida_em"] = datetime.utcnow().isoformat()
-            salvar_banco_tokens(banco)
-            return {
+            res["data_vencimento"] = venc_iso
+            res["convertida_em"] = agora_utc.isoformat()
+            resp = {
                 "status": "sucesso",
-                "reserva_id": reserva_id,
+                "status_licenca": "ativa",
+                "reserva_id": chave,
                 "titular": res["comprador_nome"],
                 "tokens_criados": criados,
+                "data_vencimento": venc_iso,
                 "vagas_restantes_mundo": limite - int(banco["total_vagas_ocupadas"]),
             }
+            if event_id:
+                eventos[event_id] = resp
+            salvar_banco_tokens(banco)
+            return resp
 
     return {"status": "ignorado", "tipo_evento": tipo_evento}
 
@@ -1105,6 +1196,8 @@ def gerar_tokens_soberanos(
             return detalhes
         ativos = cast(dict[str, Any], banco["tokens_ativos"])
         criados: list[str] = []
+        agora_utc = datetime.utcnow()
+        venc_iso = _calcular_vencimento_iso(agora_utc, 12)
         for _ in range(quantidade_licencas):
             tok = f"TCC-SOV-{categoria_mercado.upper()}-{uuid.uuid4().hex[:8].upper()}"
             ativos[tok] = {
@@ -1112,6 +1205,8 @@ def gerar_tokens_soberanos(
                 "mercado": categoria_mercado.upper(),
                 "plano": plano_nome,
                 "vigencia_meses": 12,
+                "data_inicio_vigencia": agora_utc.isoformat(),
+                "data_vencimento": venc_iso,
                 "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
                 "nos_permitidos": 1,
                 "nos_registrados": [],
@@ -1119,15 +1214,18 @@ def gerar_tokens_soberanos(
                 "fechado_definitivamente": False,
                 "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "status": "ATIVO",
+                "status_licenca": "ativa",
             }
             criados.append(tok)
         banco["total_vagas_ocupadas"] = int(banco["total_vagas_ocupadas"]) + quantidade_licencas
         salvar_banco_tokens(banco)
         return {
             "status": "sucesso",
+            "status_licenca": "ativa",
             "titular": comprador_nome,
             "quantidade_adquirida": quantidade_licencas,
             "vigencia_meses": 12,
+            "data_vencimento": venc_iso,
             "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
             "tokens_criados": criados,
             "detalhes_financeiros_pib": detalhes,
@@ -1147,7 +1245,7 @@ def validar_e_vincular_no(
 ) -> dict[str, Any]:
     ctx = _resolver_contexto_ip(ip_cliente, categoria_mercado, latitude_atual, longitude_atual, exigir_ip_valido)
     if ctx["status"] != "ok":
-        return {"status": ctx["codigo_erro"], "mensagem": ctx["mensagem"]}
+        return {"status": ctx["codigo_erro"], "status_licenca": "bloqueada", "mensagem": ctx["mensagem"]}
     lat_ef, lon_ef = ctx["latitude"], ctx["longitude"]
     raio = float(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"])
 
@@ -1155,22 +1253,30 @@ def validar_e_vincular_no(
         banco = carregar_banco_tokens()
         ativos = cast(dict[str, Any], banco["tokens_ativos"])
         if token_soberano not in ativos:
-            return {"status": "negado", "mensagem": "Token inválido ou inexistente."}
+            return {"status": "negado", "status_licenca": "invalida", "mensagem": "Token inválido ou inexistente."}
         dados = cast(dict[str, Any], ativos[token_soberano])
         if dados.get("status") != "ATIVO":
-            return {"status": "negado", "mensagem": "Token suspenso ou revogado."}
+            return {
+                "status": "negado",
+                "status_licenca": "revogada",
+                "motivo_revogacao": dados.get("motivo_revogacao"),
+                "mensagem": "Token suspenso ou revogado.",
+            }
         atraso = verificar_bloqueio_por_atraso(
             dados.get("data_vencimento"), int(dados.get("prazo_tolerancia_atraso_dias", PRAZO_BLOQUEIO_ATRASO_DIAS))
         )
         if atraso["bloqueado"]:
             return {
                 "status": atraso["status"],
+                "status_licenca": "expirada",
+                "data_vencimento": dados.get("data_vencimento"),
                 "mensagem": atraso["mensagem"],
                 "dias_atraso": atraso["dias_atraso"],
                 "limite_dias": atraso["limite_dias"],
                 "penalidade_automatica": False,
             }
 
+        status_can = str(atraso.get("status_licenca") or "ativa")
         nos = cast(list[dict[str, Any]], dados["nos_registrados"])
         limite_nos = int(dados.get("nos_permitidos", 1))
         for no in nos:
@@ -1180,10 +1286,17 @@ def validar_e_vincular_no(
                     if dist > raio:
                         return {
                             "status": "bloqueado_por_perimetro",
+                            "status_licenca": "bloqueada",
                             "mensagem": f"Fora do perímetro de {raio:.0f} km ({dist:.2f} km).",
                             "penalidade_automatica": False,
                         }
-                return {"status": "liberado", "mensagem": "Nó autenticado via Token Soberano (12 Meses)."}
+                return {
+                    "status": "liberado",
+                    "status_licenca": status_can,
+                    "data_vencimento": dados.get("data_vencimento"),
+                    "dias_atraso": atraso["dias_atraso"],
+                    "mensagem": "Nó autenticado via Token Soberano (12 Meses).",
+                }
 
         if lat_ef is not None and lon_ef is not None:
             lat1, lon1 = float(lat_ef), float(lon_ef)
@@ -1196,10 +1309,11 @@ def validar_e_vincular_no(
                                 banco, area, token_soberano, hardware_id_atual, autorizacao_proprietario_code
                             )
                             if not ok:
-                                return {"status": "bloqueado_area_selada", "mensagem": msg, "penalidade_automatica": False}
+                                return {"status": "bloqueado_area_selada", "status_licenca": "bloqueada", "mensagem": msg, "penalidade_automatica": False}
                         else:
                             return {
                                 "status": "bloqueado_definitivo_100km",
+                                "status_licenca": "bloqueada",
                                 "mensagem": f"Área selada ({dist_a:.2f} km de {raio:.0f} km).",
                                 "penalidade_automatica": False,
                             }
@@ -1211,6 +1325,7 @@ def validar_e_vincular_no(
                             if dist_o < raio:
                                 return {
                                     "status": "bloqueado_por_geodefesa",
+                                    "status_licenca": "bloqueada",
                                     "mensagem": f"A {dist_o:.2f} km de Hub protegido ({raio:.0f} km).",
                                     "detalhe_bloqueio": registrar_bloqueio_sem_multa(categoria_mercado, categoria_mercado),
                                     "penalidade_automatica": False,
@@ -1242,13 +1357,15 @@ def validar_e_vincular_no(
             salvar_banco_tokens(banco)
             return {
                 "status": "liberado",
+                "status_licenca": status_can,
+                "data_vencimento": dados.get("data_vencimento"),
                 "mensagem": f"Nó registrado e área de {raio:.0f} km selada ({len(nos)}/{limite_nos}).",
                 "nos_ativos": len(nos),
                 "nos_limite": limite_nos,
                 "area_selada_km": raio,
             }
 
-        return {"status": "bloqueado", "mensagem": f"Limite de {limite_nos} nó por vaga atingido."}
+        return {"status": "bloqueado", "status_licenca": "bloqueada", "mensagem": f"Limite de {limite_nos} nó por vaga atingido."}
 
 
 if __name__ == "__main__":
