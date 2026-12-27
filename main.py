@@ -779,11 +779,11 @@ class BiogemeoOrquestradorMaster:
         YELLOW = "\033[93m"
         RESET = "\033[0m"
 
-        print(f"{GREEN}[ OK ] [PROTOCOLO 388] Especificação P388 assegurada e ativa.{RESET}")
-        print(f"{GREEN}[ OK ] [TERMINAL DE RASTREIO] Inicializando subsistema de orquestração por Gateways...{RESET}")
+        print(f"\033[92m[ OK ] [PROTOCOLO 388] Especificação P388 assegurada e ativa.\033[0m")
+        print(f"\033[92m[ OK ] [TERMINAL DE RASTREIO] Inicializando subsistema de orquestração por Gateways...\033[0m")
         try:
             ativar_infraestrutura_vault(pasta_raiz="vault_uhnw_storage")
-            print(f"{GREEN}[ OK ] [VAULT UHNW] Infraestrutura autônoma de cofre ativada com sucesso.{RESET}")
+            print(f"\033[92m[ OK ] [VAULT UHNW] Infraestrutura autônoma de cofre ativada com sucesso.\033[0m")
         except (OSError, RuntimeError, ValueError) as e:
             print(f"{YELLOW}[AVISO VAULT]: {e}{RESET}")
 
@@ -798,19 +798,19 @@ class BiogemeoOrquestradorMaster:
         for nome_mod, ativo in status_modulos:
             tag = f"{GREEN}[ OK ]{RESET}" if ativo else f"{YELLOW}[AVISO]{RESET}"
             estado_txt = "Carregado e ativo" if ativo else "Modo fallback / não configurado"
-            print(f"{tag} [MÓDULO] {nome_mod}: {estado_txt}")
+            print(f"\033[92m{tag} [MÓDULO] {nome_mod}: {estado_txt}\033[0m")
 
-        print(f"{GREEN}[ OK ] [TTC SECURITY] Iniciando varredura de ambiente local...{RESET}")
-        print(f"{GREEN}[ OK ] Diretório seguro verificado: core/{RESET}")
-        print(f"{GREEN}[ OK ] Diretório seguro verificado: config/{RESET}")
+        print(f"\033[92m[ OK ] [TTC SECURITY] Iniciando varredura de ambiente local...\033[0m")
+        print(f"\033[92m[ OK ] Diretório seguro verificado: core/\033[0m")
+        print(f"\033[92m[ OK ] Diretório seguro verificado: config/\033[0m")
         _imprimir_status_legal()
-        print(f"{GREEN}[ OK ] [SECURITY] Nó de Hardware Validado: 3C1D41E3EE2CFC0D{RESET}")
-        print(f"{GREEN}[ OK ] [SECURITY CHECK] Soberania Local Completa | Idiomas: PT / EN.{RESET}")
+        print(f"\033[92m[ OK ] [SECURITY] Nó de Hardware Validado: 3C1D41E3EE2CFC0D\033[0m")
+        print(f"\033[92m[ OK ] [SECURITY CHECK] Soberania Local Completa | Idiomas: PT / EN.\033[0m")
         print("-----------------------------------------------------------------")
-        print(f"{CYAN}  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}{RESET}")
-        print(f"{CYAN}  ACESSO CELULAR / TABLET (MESMA REDE WI-FI) : http://{ip_rede}:{TTC_PORT}{RESET}")
-        print(f"{CYAN}  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel{RESET}")
-        print(f"{CYAN}  HEALTH CHECK      : http://{ip_rede}:{TTC_PORT}/api/v1/health{RESET}")
+        print(f"\033[92m  ACESSO COMPUTADOR : http://127.0.0.1:{TTC_PORT}\033[0m")
+        print(f"\033[92m  ACESSO CELULAR / TABLET (MESMA REDE WI-FI) : http://{ip_rede}:{TTC_PORT}\033[0m")
+        print(f"\033[92m  PAINEL DIRETO     : http://{ip_rede}:{TTC_PORT}/painel\033[0m")
+        print(f"\033[92m  HEALTH CHECK      : http://{ip_rede}:{TTC_PORT}/api/v1/health\033[0m")
         print("-----------------------------------------------------------------")
 
         logger.registrar("ORQUESTRADOR", "STARTUP", f"Ecossistema TCC Global inicializado na porta {TTC_PORT}.")
@@ -918,7 +918,7 @@ def _imprimir_status_legal() -> None:
     green = globals().get("GREEN", "")
     reset = globals().get("RESET", "")
     print(
-        f"{green}[ {estado} ] Diretório seguro verificado: legal/ "
+        f"[92m[ {estado} ] Diretório seguro verificado: legal/ (licenca.py={info['licenca_py']} | origem={info['origem']})[0m"
         f"(licenca.py={info['licenca_py']} | origem={info['origem']}){reset}"
     )
 # === TTC_LEGAL_DIRECT_END ===
@@ -1662,9 +1662,9 @@ if __name__ == "__main__":
     ip_local = obter_ip_rede_local()
     print("=================================================================")
     print("   THIÉRRY TECHNOLOGY CONCEPT GLOBAL - GATEWAY MASTER NODE       ")
-    print(f"   Servidor Soberano FastAPI Ativo na Porta {TTC_PORT} (Mônaco Tier-1)   ")
-    print(f"   PC Local           : http://127.0.0.1:{TTC_PORT}                   ")
-    print(f"   Celular / Tablet   : http://{ip_local}:{TTC_PORT}               ")
+    print(f"\033[92m   Servidor Soberano FastAPI Ativo na Porta {TTC_PORT} (Mônaco Tier-1)   \033[0m")
+    print(f"\033[92m   PC Local           : http://127.0.0.1:{TTC_PORT}                   \033[0m")
+    print(f"\033[92m   Celular / Tablet   : http://{ip_local}:{TTC_PORT}               \033[0m")
     print("=================================================================")
     uvicorn.run("main:app", host=TTC_HOST, port=TTC_PORT, reload=False)
 def _padronizar_pdf_saida_i18n(caminho_pdf, lang_code="PT"):
