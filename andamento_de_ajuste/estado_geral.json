@@ -155,8 +155,16 @@
       "mensagem": "chore(audit): finalize estado_geral after 071693e snapshot",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180358_98a485d",
       "arquivos": []
+    },
+    {
+      "commit": "93a5e08",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:23:35",
+      "mensagem": "docs(audit): regista teste isolado, CORS e latencia na porta 801",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_182335_93a5e08",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T18:03:58",
-  "ultimo_commit": "98a485d"
+  "atualizado_em": "2026-12-27T18:23:35",
+  "ultimo_commit": "93a5e08"
 }
