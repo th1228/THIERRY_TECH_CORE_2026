@@ -50,20 +50,31 @@ from dotenv import load_dotenv
 # --- CARREGAMENTO SEGURO DAS VARIÁVEIS DE AMBIENTE (.ENV) ---
 load_dotenv()
 # === CONEXAO_LICENCAS_WEBHOOK_TCC ===
-from pathlib import Path as _TCCPath
-_tcc_base = str(globals().get("BASE_DIR")) if "BASE_DIR" in globals() else str(_TCCPath(__file__).resolve().parent)
-for _p in (_tcc_base, str(_TCCPath(_tcc_base) / "legal"), str(_TCCPath(_tcc_base) / "core")):
-    if os.path.isdir(_p) and _p not in sys.path:
-        sys.path.insert(0, _p)
-
+_LICENCA_ORIGEM = None
 try:
-    from licenca import processar_webhook_pagamento_licenca, reservar_vaga_exclusiva  # type: ignore
+    from legal.licenca import (
+        processar_webhook_pagamento_licenca,
+        reservar_vaga_exclusiva,
+    )
+    _LICENCA_ORIGEM = "legal.licenca"
 except ImportError:
     try:
-        from licencas import processar_webhook_pagamento_licenca, reservar_vaga_exclusiva  # type: ignore
+        from licenca import (  # type: ignore
+            processar_webhook_pagamento_licenca,
+            reservar_vaga_exclusiva,
+        )
+        _LICENCA_ORIGEM = "licenca"
     except ImportError:
-        processar_webhook_pagamento_licenca = None
-        reservar_vaga_exclusiva = None
+        try:
+            from licencas import (  # type: ignore
+                processar_webhook_pagamento_licenca,
+                reservar_vaga_exclusiva,
+            )
+            _LICENCA_ORIGEM = "licencas"
+        except ImportError:
+            processar_webhook_pagamento_licenca = None
+            reservar_vaga_exclusiva = None
+            _LICENCA_ORIGEM = "none"
 # === FIM_CONEXAO_LICENCAS_WEBHOOK_TCC ===
 
 # --- CONFIGURAÇÕES DE REDE E AMBIENTE (MULTI-DISPOSITIVO: PC, TABLET, CELULAR) ---
@@ -792,6 +803,7 @@ class BiogemeoOrquestradorMaster:
         print(f"{GREEN}[ OK ] [TTC SECURITY] Iniciando varredura de ambiente local...{RESET}")
         print(f"{GREEN}[ OK ] Diretório seguro verificado: core/{RESET}")
         print(f"{GREEN}[ OK ] Diretório seguro verificado: config/{RESET}")
+        _imprimir_status_legal()
         print(f"{GREEN}[ OK ] [SECURITY] Nó de Hardware Validado: 3C1D41E3EE2CFC0D{RESET}")
         print(f"{GREEN}[ OK ] [SECURITY CHECK] Soberania Local Completa | Idiomas: PT / EN.{RESET}")
         print("-----------------------------------------------------------------")
@@ -889,6 +901,28 @@ class CondutaVozRequest(BaseModel):
     lang: Optional[str] = Field(default="PT")
 
 
+# === TTC_LEGAL_DIRECT_START ===
+def _estado_diretorio_legal() -> dict:
+    base = BASE_DIR if "BASE_DIR" in globals() else Path(__file__).resolve().parent
+    legal_dir = base / "legal"
+    licenca_py = legal_dir / "licenca.py"
+    return {
+        "pasta": "legal",
+        "existe": legal_dir.is_dir(),
+        "licenca_py": licenca_py.is_file(),
+        "origem": globals().get("_LICENCA_ORIGEM", "legal.licenca"),
+    }
+def _imprimir_status_legal() -> None:
+    info = _estado_diretorio_legal()
+    estado = "OK" if (info["existe"] and info["licenca_py"]) else "ALERTA"
+    green = globals().get("GREEN", "")
+    reset = globals().get("RESET", "")
+    print(
+        f"{green}[ {estado} ] Diretório seguro verificado: legal/ "
+        f"(licenca.py={info['licenca_py']} | origem={info['origem']}){reset}"
+    )
+# === TTC_LEGAL_DIRECT_END ===
+
 @app.on_event("startup")
 def startup_event() -> None:
     orquestrador.inicializar_sistema()
@@ -920,6 +954,7 @@ def health_check(lang: str = Query("PT")) -> JSONResponse:
         "porta": TTC_PORT,
         "ip_local": obter_ip_rede_local(),
         "modulos": {
+            "legal": _estado_diretorio_legal(),
             "gerenciador_mibo": GERENCIADOR_MIBO_DISPONIVEL,
             "apdp_monaco": APEX_ENGINE_DISPONIVEL,
             "vault_manager": VAULT_MANAGER_DISPONIVEL,
@@ -1305,7 +1340,8 @@ async def gerar_pdf_direto_painel(
             payload_llm["hash_integridade"] = _gov_pdf.get("hash_integridade", "NAO_GERADO")
         except Exception as _ttc_gov_err:
             payload_llm["governanca_pdf_erro"] = str(_ttc_gov_err)
-        # === TTC_GOV_PAINEL_END ===        cliente_corpo = None
+        # === TTC_GOV_PAINEL_END ===
+        cliente_corpo = None
         empresa_corpo = None
 
         if request.method == "POST":
