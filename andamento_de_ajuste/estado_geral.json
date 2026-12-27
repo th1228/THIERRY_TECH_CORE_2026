@@ -139,8 +139,16 @@
       "mensagem": "docs(audit): record license HTTP 401/403 and CORS validation milestone",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180133_a47f0e4",
       "arquivos": []
+    },
+    {
+      "commit": "071693e",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:03:09",
+      "mensagem": "chore(audit): sync estado_geral and snapshot for 17e4ad6",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180309_071693e",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T18:01:33",
-  "ultimo_commit": "a47f0e4"
+  "atualizado_em": "2026-12-27T18:03:09",
+  "ultimo_commit": "071693e"
 }
