@@ -5,7 +5,7 @@ Auditoria e precificação alinhadas ao MIBO Deep Valuation (10 Vagas | 1 Nó/Va
 """
 
 from contextlib import contextmanager
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import fnmatch
 import json
 import math
@@ -42,6 +42,7 @@ ARQUIVO_HISTORICO_LEGADO: str = os.path.join(BASE_DIR, "historico_licenciamento_
 ARQUIVO_REGISTRO_LEGADO: str = os.path.join(BASE_DIR, "registro_tokens_ativos_monaco.json")
 
 PRAZO_BLOQUEIO_ATRASO_DIAS: int = 15
+RAIO_PERIMETRO_NO_KM_PADRAO: float = 15.0
 _THREAD_LOCK = threading.RLock()
 
 PASTAS_IGNORADAS = {
@@ -230,6 +231,7 @@ CONFIGURACAO: dict[str, dict[str, Any]] = {
         "valor_base_unitario_usd": 1000000.00,
         "valor_base_unitario_eur": 999999.00,
         "raio_exclusividade_km": 100,
+        "raio_perimetro_no_km": RAIO_PERIMETRO_NO_KM_PADRAO,
         "nos_por_licenca": 1,
         "prazo_tolerancia_atraso_dias": PRAZO_BLOQUEIO_ATRASO_DIAS,
         "bloqueio_definitivo_apos_ativacao": True,
@@ -247,6 +249,10 @@ PROTOCOLOS_SEGURANCA: dict[str, Any] = {
     "ACAO_VIOLACAO": "BLOCKED_BY_GEO_PERIMETER_100KM",
     "KILL_SWITCH": "Bloqueio imediato da sessão/operação e registro em LogSeguro",
 }
+
+
+def _agora_utc_naive() -> datetime:
+    return datetime.now(timezone.utc).replace(tzinfo=None)
 
 
 def _calcular_vencimento_iso(agora: datetime, vigencia_meses: int = 12) -> str:
@@ -302,6 +308,7 @@ def _parametros_base_mibo() -> dict[str, Any]:
         "vagas_globais": int(tiers["limite_total_vagas_mundo"]),
         "nos_por_vaga": int(tiers["nos_por_licenca"]),
         "raio_exclusividade_km": float(tiers["raio_exclusividade_km"]),
+        "raio_perimetro_no_km": float(tiers.get("raio_perimetro_no_km", RAIO_PERIMETRO_NO_KM_PADRAO)),
         "vigencia_meses": 12,
         "valor_unitario_usd": float(tiers["valor_base_unitario_usd"]),
         "valor_unitario_eur": float(tiers["valor_base_unitario_eur"]),
@@ -505,7 +512,7 @@ def trava_exclusiva_banco(timeout_segundos: float = 10.0):
         while True:
             try:
                 fd = os.open(ARQUIVO_LOCK_LICENCAS, os.O_CREAT | os.O_EXCL | os.O_RDWR)
-                os.write(fd, f"{os.getpid()}|{datetime.utcnow().isoformat()}".encode("utf-8"))
+                os.write(fd, f"{os.getpid()}|{_agora_utc_naive().isoformat()}".encode("utf-8"))
                 break
             except FileExistsError:
                 try:
@@ -558,7 +565,7 @@ def verificar_bloqueio_por_atraso(
     if venc_dt is None:
         return {"bloqueado": False, "status": "vencimento_invalido", "dias_atraso": 0, "limite_dias": limite_dias}
 
-    ref = agora or datetime.utcnow()
+    ref = agora or _agora_utc_naive()
     dias_atraso = max(0, (ref.date() - venc_dt.date()).days)
     if ref > (venc_dt + timedelta(days=limite_dias)):
         return {
@@ -828,6 +835,7 @@ def obter_detalhes_licenca_com_pib(
             "valor_total_usd": v_tot if moeda == "USD" else None,
             "nos_totais": quantidade_licencas * int(tiers["nos_por_licenca"]),
             "raio_exclusividade_km": tiers["raio_exclusividade_km"],
+            "raio_perimetro_no_km": float(tiers.get("raio_perimetro_no_km", RAIO_PERIMETRO_NO_KM_PADRAO)),
             "bloqueio_definitivo_apos_ativacao": True,
             "cotas_indicacao": quantidade_licencas,
             "vigencia_meses": 12,
@@ -897,7 +905,7 @@ def calcular_distancia_haversine_km(lat1: float, lon1: float, lat2: float, lon2:
 
 
 def _expirar_reservas_vencidas(banco: dict[str, Any]) -> None:
-    agora = datetime.utcnow()
+    agora = _agora_utc_naive()
     for res in cast(dict[str, Any], banco["reservas_pendentes"]).values():
         if isinstance(res, dict) and res.get("status") == "RESERVADO" and res.get("expira_em"):
             exp_dt = _parse_iso_dt(str(res["expira_em"]))
@@ -987,7 +995,7 @@ def reservar_vaga_exclusiva(
             }
 
         reserva_id = f"RES-{mercado}-{uuid.uuid4().hex[:10].upper()}"
-        agora = datetime.utcnow()
+        agora = _agora_utc_naive()
         expira = (agora + timedelta(minutes=max(1, int(ttl_minutos)))).isoformat()
         cast(dict[str, Any], banco["reservas_pendentes"])[reserva_id] = {
             "reserva_id": reserva_id,
@@ -1033,7 +1041,7 @@ def liberar_ou_estornar_reserva(reserva_id: str, motivo: str = "FALHA_OU_ESTORNO
             return {"status": "ja_processado", "reserva_id": chave, "status_atual": res.get("status")}
         tokens = cast(list[str], res.get("tokens_emitidos", []))
         devolvidas = 0
-        agora_iso = datetime.utcnow().isoformat()
+        agora_iso = _agora_utc_naive().isoformat()
         if res.get("status") == "CONVERTIDA" and tokens:
             ativos = cast(dict[str, Any], banco["tokens_ativos"])
             for tk in tokens:
@@ -1111,7 +1119,7 @@ def processar_webhook_pagamento_licenca(
                 return {"status": "erro", "mensagem": "Limite de 10 vagas excedido."}
             ativos = cast(dict[str, Any], banco["tokens_ativos"])
             criados: list[str] = []
-            agora_utc = datetime.utcnow()
+            agora_utc = _agora_utc_naive()
             venc_iso = _calcular_vencimento_iso(agora_utc, 12)
             for _ in range(qtd):
                 tok = f"TCC-SOV-{res['mercado']}-{uuid.uuid4().hex[:8].upper()}"
@@ -1128,6 +1136,7 @@ def processar_webhook_pagamento_licenca(
                     "nos_permitidos": 1,
                     "nos_registrados": [],
                     "raio_km": 100,
+                    "raio_perimetro_no_km": RAIO_PERIMETRO_NO_KM_PADRAO,
                     "fechado_definitivamente": False,
                     "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                     "status": "ATIVO",
@@ -1196,7 +1205,7 @@ def gerar_tokens_soberanos(
             return detalhes
         ativos = cast(dict[str, Any], banco["tokens_ativos"])
         criados: list[str] = []
-        agora_utc = datetime.utcnow()
+        agora_utc = _agora_utc_naive()
         venc_iso = _calcular_vencimento_iso(agora_utc, 12)
         for _ in range(quantidade_licencas):
             tok = f"TCC-SOV-{categoria_mercado.upper()}-{uuid.uuid4().hex[:8].upper()}"
@@ -1211,6 +1220,7 @@ def gerar_tokens_soberanos(
                 "nos_permitidos": 1,
                 "nos_registrados": [],
                 "raio_km": 100,
+                "raio_perimetro_no_km": RAIO_PERIMETRO_NO_KM_PADRAO,
                 "fechado_definitivamente": False,
                 "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "status": "ATIVO",
@@ -1247,7 +1257,9 @@ def validar_e_vincular_no(
     if ctx["status"] != "ok":
         return {"status": ctx["codigo_erro"], "status_licenca": "bloqueada", "mensagem": ctx["mensagem"]}
     lat_ef, lon_ef = ctx["latitude"], ctx["longitude"]
-    raio = float(CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]["raio_exclusividade_km"])
+    fonte_geo = str(ctx.get("fonte_geo") or "")
+    tiers = CONFIGURACAO["GLOBAL_SOVEREIGN_TIERS"]
+    raio = float(tiers["raio_exclusividade_km"])
 
     with trava_exclusiva_banco():
         banco = carregar_banco_tokens()
@@ -1279,15 +1291,24 @@ def validar_e_vincular_no(
         status_can = str(atraso.get("status_licenca") or "ativa")
         nos = cast(list[dict[str, Any]], dados["nos_registrados"])
         limite_nos = int(dados.get("nos_permitidos", 1))
+        raio_no = float(dados.get("raio_perimetro_no_km", tiers.get("raio_perimetro_no_km", RAIO_PERIMETRO_NO_KM_PADRAO)))
+
         for no in nos:
             if no.get("hwid") == hardware_id_atual:
-                if no.get("lat") is not None and no.get("lon") is not None and lat_ef is not None and lon_ef is not None:
+                if (
+                    raio_no > 0
+                    and fonte_geo != "fallback_sem_ip_publico"
+                    and no.get("lat") is not None
+                    and no.get("lon") is not None
+                    and lat_ef is not None
+                    and lon_ef is not None
+                ):
                     dist = calcular_distancia_haversine_km(float(no["lat"]), float(no["lon"]), float(lat_ef), float(lon_ef))
-                    if dist > raio:
+                    if dist > raio_no:
                         return {
                             "status": "bloqueado_por_perimetro",
                             "status_licenca": "bloqueada",
-                            "mensagem": f"Fora do perímetro de {raio:.0f} km ({dist:.2f} km).",
+                            "mensagem": f"Fora do perímetro do nó de {raio_no:.0f} km ({dist:.2f} km).",
                             "penalidade_automatica": False,
                         }
                 return {
@@ -1295,6 +1316,8 @@ def validar_e_vincular_no(
                     "status_licenca": status_can,
                     "data_vencimento": dados.get("data_vencimento"),
                     "dias_atraso": atraso["dias_atraso"],
+                    "nos_ativos": len(nos),
+                    "nos_limite": limite_nos,
                     "mensagem": "Nó autenticado via Token Soberano (12 Meses).",
                 }
 
@@ -1329,7 +1352,7 @@ def validar_e_vincular_no(
                                     "mensagem": f"A {dist_o:.2f} km de Hub protegido ({raio:.0f} km).",
                                     "detalhe_bloqueio": registrar_bloqueio_sem_multa(categoria_mercado, categoria_mercado),
                                     "penalidade_automatica": False,
-                                    "kill_switch": PROTOCOLOS_SEGURANCA["KILL_SWITCH"],
+                                    "kill_switch_sinal": PROTOCOLOS_SEGURANCA["KILL_SWITCH"],
                                 }
 
         if len(nos) < limite_nos:
