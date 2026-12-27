@@ -147,8 +147,16 @@
       "mensagem": "chore(audit): sync estado_geral and snapshot for 17e4ad6",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180309_071693e",
       "arquivos": []
+    },
+    {
+      "commit": "98a485d",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:03:58",
+      "mensagem": "chore(audit): finalize estado_geral after 071693e snapshot",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180358_98a485d",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T18:03:09",
-  "ultimo_commit": "071693e"
+  "atualizado_em": "2026-12-27T18:03:58",
+  "ultimo_commit": "98a485d"
 }
