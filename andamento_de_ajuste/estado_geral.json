@@ -171,8 +171,16 @@
       "mensagem": "chore(audit): atualiza estado_geral.json apos bateria na porta 801",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_182611_71d5d16",
       "arquivos": []
+    },
+    {
+      "commit": "6f7b793",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:30:38",
+      "mensagem": "docs(audit): valida 200 em memoria e bloqueio de 2o no",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_183038_6f7b793",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T18:26:11",
-  "ultimo_commit": "71d5d16"
+  "atualizado_em": "2026-12-27T18:30:38",
+  "ultimo_commit": "6f7b793"
 }
