@@ -29,6 +29,13 @@ MAPA_IDIOMAS = {
     "05_Dossie_Modelagem_Computacional_EN.pdf": ("en-US", "05_Dossie_Modelagem_Computacional_en-US.pdf"),
     "06_Contrato_Licenciamento_Global_EN.pdf": ("en-US", "06_Contrato_Licenciamento_Global_en-US.pdf"),
     "check_rapido_tricologia.pdf": ("pt-BR", "check_rapido_tricologia_pt-BR.pdf"),
+    "01_Dossie_Sovereign_Intelligence.pdf": ("pt-BR", "01_Dossie_Sovereign_Intelligence_pt-BR.pdf"),
+    "02_Super_Retorno_Financeiro.pdf": ("pt-BR", "02_Super_Retorno_Financeiro_pt-BR.pdf"),
+    "03_Dossie_Tricologia_Avancada.pdf": ("pt-BR", "03_Dossie_Tricologia_Avancada_pt-BR.pdf"),
+    "04_Carta_Internacional_UHNW.pdf": ("pt-BR", "04_Carta_Internacional_UHNW_pt-BR.pdf"),
+    "05_Dossie_Modelagem_Computacional.pdf": ("pt-BR", "05_Dossie_Modelagem_Computacional_pt-BR.pdf"),
+    "06_Contrato_Licenciamento_Global.pdf": ("pt-BR", "06_Contrato_Licenciamento_Global_pt-BR.pdf"),
+    "modelagem_soberana_PT.pdf": ("pt-BR", "modelagem_soberana_pt-BR.pdf"),
 }
 
 

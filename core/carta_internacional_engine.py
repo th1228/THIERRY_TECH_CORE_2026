@@ -100,15 +100,15 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "rodape_linha1": "International Diplomatic Referral • Protocolo Bilateral UHNW • ISO/IEC 27001",
         "rodape_seal": "PÁGINA {pagina} • SHA-256 VERIFIED",
         "emp_sub": "THIERRY TECHNOLOGY CONCEPT GLOBAL • DIPLOMATIC AFFAIRS",
-        "doc_titulo": "Global International Diplomatic & Medical Referral Letter",
+        "doc_titulo": "Carta Internacional de Encaminhamento Diplomático & Médico",
         "doc_subtitulo": "Protocolo Privado de Encaminhamento Internacional, Integridade Documental e Governança UHNW",
-        "meta_titular": "Holder Credenciado",
+        "meta_titular": "Titular Credenciado",
         "meta_chancela": "Chancela Operacional",
         "meta_emissao": "Emissão",
         "meta_jurisdicao": "Portabilidade & Governança",
         "jurisdicao_val": (
             "Operacao autonoma em qualquer jurisdicao internacional, com portabilidade soberana e execucao clinica "
-            "complementar sob demanda por especialistas designados pelo holder."
+            "complementar sob demanda por especialistas designados pelo titular."
         ),
         "sys_over_titulo": "00 // Visão Geral do Sistema e Arquitetura Corporativa",
         "sys_over_texto": (
@@ -148,13 +148,13 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "sec3_titulo": "03 // Garantias Diplomáticas, Conformidade e Hash SHA-256",
         "sec3_corpo": (
             "<b>Instrucoes:</b> Atendimento prioritario, sigilo tecnico, zero exposicao indevida de dados sensiveis e execucao sob demanda via "
-            "especialistas designados pelo holder, observando principios de privacidade, integridade e auditoria compativeis com padroes ISO.<br/>"
+            "especialistas designados pelo titular, observando principios de privacidade, integridade e auditoria compativeis com padroes ISO.<br/>"
             "<b>Hash SHA-256:</b> {hash_sha}"
         ),
         "sec4_titulo": "04 // Chancela do Conselho Thierry Technology Concept Global",
         "sec4_corpo": (
             "Aprovado, verificado e chancelado pelo Conselho da Thierry Technology Concept Global para uso diplomatico, "
-            "institucional e executivo internacional. <b>[Status Locked @ 100% Green]</b>"
+            "institucional e executivo internacional. <b>[Status Bloqueado @ 100% Verde]</b>"
         ),
         "anexo_titulo": "05 // Anexo de Inteligência Diplomática e Diretrizes Executivas",
         "laudo_col_param": "Parâmetro / Seção",
@@ -220,7 +220,7 @@ TEXTOS_CARTA: Dict[str, Dict[str, str]] = {
         "sec4_titulo": "04 // Thierry Technology Concept Global Council Seal",
         "sec4_corpo": (
             "Approved, verified, and sealed by the Thierry Technology Concept Global Council for international diplomatic, "
-            "institutional, and executive use. <b>[Status Locked @ 100% Green]</b>"
+            "institutional, and executive use. <b>[Status Bloqueado @ 100% Verde]</b>"
         ),
         "anexo_titulo": "05 // Diplomatic Intelligence Annex and Executive Directives",
         "laudo_col_param": "Parameter / Section",

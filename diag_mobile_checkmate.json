@@ -1,0 +1,459 @@
+{
+  "gerado_em": "2026-12-26 18:19:55",
+  "index_html": {
+    "linhas": 4644,
+    "bytes": 271039,
+    "sha256": "EE3DE646E49C0356C3B8CF92AC5B37CAEE3E3BB7E85C9DBE87989C8E3364727E"
+  },
+  "scripts_temporarios_raiz": [
+    "_diag_checkmate.py",
+    "_diag_dom.py",
+    "_patch_preview.py",
+    "_patch_preview_v2.py"
+  ],
+  "total_blocos_style": 8,
+  "patches_mobile_detectados": [
+    {
+      "id": "ttc-mobile-safe-patch",
+      "linhas": "600-610",
+      "bytes": 497,
+      "sha256_curto": "BFBFCE152DC9",
+      "tem_media_mobile": false,
+      "tem_important": 0
+    },
+    {
+      "id": "ttc-mobile-biogen-fix",
+      "linhas": "1668-1703",
+      "bytes": 1029,
+      "sha256_curto": "51D623FB37A5",
+      "tem_media_mobile": true,
+      "tem_important": 24
+    }
+  ],
+  "todos_styles_resumo": [
+    {
+      "id": "(sem-id)",
+      "linhas": "10-529",
+      "bytes": 19452,
+      "sha256_curto": "BDD40D79A3CB",
+      "tem_media_mobile": true,
+      "tem_important": 49
+    },
+    {
+      "id": "auditor-tcc-styles",
+      "linhas": "533-576",
+      "bytes": 1654,
+      "sha256_curto": "33FCAD506FAE",
+      "tem_media_mobile": false,
+      "tem_important": 19
+    },
+    {
+      "id": "reparo-rodape-mesh",
+      "linhas": "578-599",
+      "bytes": 650,
+      "sha256_curto": "236F79223BD0",
+      "tem_media_mobile": false,
+      "tem_important": 18
+    },
+    {
+      "id": "ttc-mobile-safe-patch",
+      "linhas": "600-610",
+      "bytes": 497,
+      "sha256_curto": "BFBFCE152DC9",
+      "tem_media_mobile": false,
+      "tem_important": 0
+    },
+    {
+      "id": "ttc-mobile-biogen-fix",
+      "linhas": "1668-1703",
+      "bytes": 1029,
+      "sha256_curto": "51D623FB37A5",
+      "tem_media_mobile": true,
+      "tem_important": 24
+    },
+    {
+      "id": "(sem-id)",
+      "linhas": "1759-2198",
+      "bytes": 23285,
+      "sha256_curto": "5F2570CE2DA2",
+      "tem_media_mobile": false,
+      "tem_important": 36
+    },
+    {
+      "id": "(sem-id)",
+      "linhas": "2410-2480",
+      "bytes": 3035,
+      "sha256_curto": "4D2126B4B664",
+      "tem_media_mobile": false,
+      "tem_important": 4
+    },
+    {
+      "id": "(sem-id)",
+      "linhas": "2886-2944",
+      "bytes": 3415,
+      "sha256_curto": "75AC7E295D3F",
+      "tem_media_mobile": false,
+      "tem_important": 0
+    }
+  ],
+  "ids_duplicados_top30": [
+    [
+      "ttc-local-lang-auto",
+      2
+    ]
+  ],
+  "achados_layout": {
+    "fixed_sticky": {
+      "total": 5,
+      "amostra": [
+        {
+          "linha": 301,
+          "trecho": "position: fixed; top: 75px; background: var(--panel-yacht-dark);"
+        },
+        {
+          "linha": 2155,
+          "trecho": "position: fixed; inset: 0; background: rgba(1, 2, 4, 0.88); backdrop-filter: blur(15px);"
+        },
+        {
+          "linha": 2447,
+          "trecho": "position: fixed; inset: 0; background: rgba(3, 5, 8, 0.88); backdrop-filter: blur(15px);"
+        },
+        {
+          "linha": 2888,
+          "trecho": "position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(12px);"
+        },
+        {
+          "linha": 2940,
+          "trecho": "position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(15px);"
+        }
+      ]
+    },
+    "absolute": {
+      "total": 18,
+      "amostra": [
+        {
+          "linha": 486,
+          "trecho": "position: absolute !important;"
+        },
+        {
+          "linha": 1794,
+          "trecho": ".stage-pane { width: 100%; height: 100%; display: none; position: absolute; top: 0; left: 0; opacity: 0; transition: opacity 0.8s ease-in-out; }"
+        },
+        {
+          "linha": 1809,
+          "trecho": "width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); position: absolute; top: 0; left: 0; z-index: 1;"
+        },
+        {
+          "linha": 1812,
+          "trecho": "#overlay-canvas-3d { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }"
+        },
+        {
+          "linha": 1814,
+          "trecho": "position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px;"
+        },
+        {
+          "linha": 1820,
+          "trecho": "content: ''; position: absolute; inset: 0; border-radius: 16px; pointer-events: none;"
+        },
+        {
+          "linha": 1825,
+          "trecho": "position: absolute; bottom: 15px; left: 15px; right: 15px; height: 50px; background: rgba(3, 5, 8, 0.88);"
+        },
+        {
+          "linha": 1831,
+          "trecho": ".ticker-track { display: flex; gap: 12px; position: absolute; white-space: nowrap; animation: tickerSlide 7.5s linear forwards; }"
+        },
+        {
+          "linha": 1852,
+          "trecho": "position: absolute;"
+        },
+        {
+          "linha": 1864,
+          "trecho": "position: absolute;"
+        },
+        {
+          "linha": 1935,
+          "trecho": "position: absolute;"
+        },
+        {
+          "linha": 1954,
+          "trecho": "position: absolute;"
+        },
+        {
+          "linha": 2006,
+          "trecho": "position: absolute;"
+        },
+        {
+          "linha": 2032,
+          "trecho": "width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; display: block;"
+        },
+        {
+          "linha": 2104,
+          "trecho": "position: absolute; top: 8px; right: 8px; font-size: 7px; font-family: 'Courier New', Courier, monospace; padding: 2px 5px; border-radius: 4px;"
+        },
+        {
+          "linha": 2343,
+          "trecho": "<div style=\"position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.85); border: 1px solid rgba(59,94,102,0.5); padding: 6px 10px; border-ra"
+        },
+        {
+          "linha": 3019,
+          "trecho": "<div class=\"modal-drawer\" style=\"width: 780px; margin: auto; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);\">"
+        },
+        {
+          "linha": 3386,
+          "trecho": "<div style=\"position: absolute; bottom: 8px; left: 8px; right: 8px; background: var(--panel-yacht-dark); border: 1px solid var(--border-sovereign); pa"
+        }
+      ]
+    },
+    "z_index_alto": {
+      "total": 13,
+      "amostra": [
+        {
+          "linha": 180,
+          "trecho": "z-index: 50;"
+        },
+        {
+          "linha": 303,
+          "trecho": "box-shadow: var(--backlit-clinical-glow), 0 20px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; gap: 10px; z-index: 50;"
+        },
+        {
+          "linha": 502,
+          "trecho": "z-index: 30 !important;"
+        },
+        {
+          "linha": 1856,
+          "trecho": "z-index: 30;"
+        },
+        {
+          "linha": 1868,
+          "trecho": "z-index: 30;"
+        },
+        {
+          "linha": 1939,
+          "trecho": "z-index: 28;"
+        },
+        {
+          "linha": 1958,
+          "trecho": "z-index: 27;"
+        },
+        {
+          "linha": 2010,
+          "trecho": "z-index: 25;"
+        },
+        {
+          "linha": 2123,
+          "trecho": "z-index: 50;"
+        },
+        {
+          "linha": 2156,
+          "trecho": "z-index: 50; display: none; justify-content: center; align-items: center; padding: 20px;"
+        },
+        {
+          "linha": 2448,
+          "trecho": "z-index: 50; display: none; justify-content: center; align-items: center; padding: 20px;"
+        },
+        {
+          "linha": 2889,
+          "trecho": "z-index: 50; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s ease;"
+        },
+        {
+          "linha": 2941,
+          "trecho": "z-index: 50; display: none; flex-direction: column; padding: 20px;"
+        }
+      ]
+    },
+    "altura_travada": {
+      "total": 6,
+      "amostra": [
+        {
+          "linha": 392,
+          "trecho": "min-height: 100dvh;"
+        },
+        {
+          "linha": 424,
+          "trecho": "min-height: 100dvh;"
+        },
+        {
+          "linha": 2151,
+          "trecho": "background: var(--btn-glass-bg, rgba(255,255,255,0.03)); border: 1px dashed var(--border-sovereign, rgba(59, 94, 102, 0.4)); padding: 12px; border-rad"
+        },
+        {
+          "linha": 2953,
+          "trecho": "<div style=\"background: var(--btn-glass-bg); border: 1px solid var(--border-sovereign); border-radius: 8px; padding: 12px; max-height: 160px; overflow"
+        },
+        {
+          "linha": 2996,
+          "trecho": "<div style=\"background: var(--btn-glass-bg); border: 1px solid var(--border-sovereign); border-radius: 10px; padding: 14px; min-height: 130px; max-hei"
+        },
+        {
+          "linha": 3097,
+          "trecho": "<div style=\"max-height: 380px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 6px;\" id=\"geo-countries-scroll-contai"
+        }
+      ]
+    },
+    "overflow_clip_hidden": {
+      "total": 21,
+      "amostra": [
+        {
+          "linha": 68,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 98,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 129,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 337,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 394,
+          "trecho": "overflow-x: hidden;"
+        },
+        {
+          "linha": 467,
+          "trecho": "overflow-x: hidden;"
+        },
+        {
+          "linha": 480,
+          "trecho": "overflow-x: hidden;"
+        },
+        {
+          "linha": 596,
+          "trecho": "overflow: hidden !important;"
+        },
+        {
+          "linha": 1676,
+          "trecho": "overflow-x: clip !important;"
+        },
+        {
+          "linha": 1790,
+          "trecho": "position: relative; overflow: hidden; box-shadow: var(--backlit-clinical-glow, 0 0 40px rgba(59, 94, 102, 0.15)), 0 0 60px rgba(59, 94, 102, 0.08);"
+        },
+        {
+          "linha": 1803,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 1827,
+          "trecho": "z-index: 10; display: none; overflow: hidden; align-items: center; backdrop-filter: blur(10px);"
+        },
+        {
+          "linha": 1833,
+          "trecho": ".ticker-item { width: 68px; min-height: 76px; height: auto; border: 1px solid var(--accent-clinical, #3b5e66); border-radius: 6px; overflow: hidden; b"
+        },
+        {
+          "linha": 2056,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 2096,
+          "trecho": "overflow: hidden;"
+        },
+        {
+          "linha": 2115,
+          "trecho": "margin: 2px 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; position: relative; overflow: hidden;"
+        },
+        {
+          "linha": 2147,
+          "trecho": "overflow: hidden; position: relative; margin: 12px 0; box-shadow: 0 0 30px rgba(212, 175, 55, 0.5), inset 0 0 25px rgba(212, 175, 55, 0.35);"
+        },
+        {
+          "linha": 2341,
+          "trecho": "<div style=\"height: 180px; background: #ffffff; border-radius: 10px; display: flex; justify-content: center; align-items: center; position: relative; "
+        },
+        {
+          "linha": 3024,
+          "trecho": "<div style=\"position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 8px; border: 1px solid var(--border-sovereign); ba"
+        },
+        {
+          "linha": 3366,
+          "trecho": "<div style=\"flex: 1; background: var(--panel-yacht-dark); border-radius: 12px; overflow: hidden; border: 1px solid var(--border-sovereign);\">"
+        },
+        {
+          "linha": 3384,
+          "trecho": "<div style=\"position: relative; border: 2px solid var(--accent-clinical); border-radius: 12px; overflow: hidden; background: var(--btn-glass-bg); heig"
+        }
+      ]
+    },
+    "grid_5_colunas": {
+      "total": 2,
+      "amostra": [
+        {
+          "linha": 310,
+          "trecho": ".palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }"
+        },
+        {
+          "linha": 1838,
+          "trecho": "grid-template-columns: repeat(5, 1fr);"
+        }
+      ]
+    },
+    "render_grid_js": {
+      "total": 4,
+      "amostra": [
+        {
+          "linha": 1685,
+          "trecho": "#biogen-grid-container, .biogen-imperial-grid {"
+        },
+        {
+          "linha": 2215,
+          "trecho": "<div class=\"biogen-imperial-grid\" id=\"biogen-grid-container\">"
+        },
+        {
+          "linha": 4474,
+          "trecho": "function renderGrid() {"
+        },
+        {
+          "linha": 4475,
+          "trecho": "const container = document.getElementById(\"biogen-grid-container\");"
+        }
+      ]
+    },
+    "telemetria_1618": {
+      "total": 9,
+      "amostra": [
+        {
+          "linha": 2374,
+          "trecho": "<div class=\"telemetry-node\"><div class=\"telemetry-node-label\" id=\"tel-lbl-oxi\" data-i18n=\"tel-oxi\">Oximetria Tecidual</div><div class=\"telemetry-node-"
+        },
+        {
+          "linha": 2375,
+          "trecho": "<div class=\"telemetry-node\"><div class=\"telemetry-node-label\" id=\"tel-lbl-gov\" data-i18n=\"tel-gov\">Nível de Governança</div><div class=\"telemetry-node"
+        },
+        {
+          "linha": 2376,
+          "trecho": "<div class=\"telemetry-node\"><div class=\"telemetry-node-label\" id=\"tel-lbl-nodes\" data-i18n=\"tel-nodes\">Pontos de Controle</div><div class=\"telemetry-n"
+        },
+        {
+          "linha": 3624,
+          "trecho": "status: \"PROPORÇÃO ÁUREA PHI (1.618)\","
+        },
+        {
+          "linha": 3696,
+          "trecho": "status: \"GOLDEN RATIO PHI (1.618)\","
+        },
+        {
+          "linha": 4523,
+          "trecho": "document.getElementById('telemetry-freq').innerText = \"1.618 Hz\";"
+        },
+        {
+          "linha": 4524,
+          "trecho": "document.getElementById('telemetry-oxi').innerText = \"99.9%\";"
+        },
+        {
+          "linha": 4525,
+          "trecho": "document.getElementById('telemetry-gov').innerText = \"100% Tier-1\";"
+        },
+        {
+          "linha": 4526,
+          "trecho": "document.getElementById('telemetry-nodes-val').innerText = \"64 Nós\";"
+        }
+      ]
+    }
+  }
+}

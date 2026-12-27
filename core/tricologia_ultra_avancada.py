@@ -302,15 +302,15 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
     "PT": {
 
-        "divisao": "THIERRY TECHNOLOGY CONCEPT GLOBAL - DIVISAO DE TRICOLOGIA E LONGEVITY",
+        "divisao": "THIERRY TECHNOLOGY CONCEPT GLOBAL - DIVISÃO DE TRICOLOGIA E LONGEVIDADE",
 
-        "titulo": "Dossie Tecnico de Tricologia Avancada, Telemetria Hair e Matriz de Longevity",
+        "titulo": "Compêndio de Biometria Tricológica Avançada",
 
-        "subtitulo": "Report Estruturado para Auditoria Tecnica, Conformidade e Governanca",
+        "subtitulo": "Relatório Estruturado para Auditoria Técnica, Conformidade e Governança",
 
         "issuance": "Issuance",
 
-        "holder": "Holder / Cliente",
+        "holder": "Titular / Cliente",
 
         "segmento": "Segmento",
 
@@ -342,17 +342,17 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "parametros_base": "Parametros Base",
 
-        "sec_01": "01 // TABELA EVOLUTIVA DO CLIENTE: PROJECTION FOLICULAR E COA",
+        "sec_01": "01 // TABELA EVOLUTIVA DO CLIENTE: PROJEÇÃO FOLICULAR E COA",
 
         "col_horizonte": "Horizonte",
 
-        "col_densidade": "Density / Score",
+        "col_densidade": "Densidade / Índice",
 
         "col_cenario": "Cenario Tecnico",
 
         "col_coa": "COA Estimado",
 
-        "unidade_fios": "strands/cm2",
+        "unidade_fios": "fios/cm²",
 
         "sec_02": "02 // ESPECTROMETRIA, TERMOGRAFIA OPTICA E CONDICOES AMBIENTAIS",
 
@@ -370,11 +370,11 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "obs_termo": "Monitoramento termico de superficie",
 
-        "ind_hidra_anc": "Hydration / Ancoragem",
+        "ind_hidra_anc": "Hidratação / Ancoragem",
 
         "obs_hidra_anc": "Equilibrio de barreira e fixacao",
 
-        "ind_longevidade": "Longevity Estrutural",
+        "ind_longevidade": "Longevidade Estrutural",
 
         "sec_03": "03 // GOVERNANCA TECNICA E CADEIA DE CUSTODIA SHA-256",
 
@@ -422,7 +422,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "col_finalidade": "Finalidade",
 
-        "mod_1": "Modulo I - Assessment e Estabilizacao",
+        "mod_1": "Modulo I - Avaliação e Estabilização",
 
         "fin_1": "Baseline optico e protocolo inicial",
 
@@ -448,7 +448,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "estresse_txt": "Multiplicador aplicado ao cenario base",
 
-        "sec_07": "07 // EVALUATION BIOMETRICA E RISCO DE INTERVENCAO",
+        "sec_07": "07 // AVALIAÇÃO BIOMÉTRICA E RISCO DE INTERVENCAO",
 
         "sec_08": "08 // EQUILIBRIO HIDRICO, ACIDEZ CELULAR E BIOCRONOLOGIA",
 
@@ -458,7 +458,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "status_avaliado": "Avaliado",
 
-        "dir_07": "Priorizar condutas conservadoras e mensuraveis antes de intervencAes invasivas",
+        "dir_07": "Priorizar condutas conservadoras e mensuraveis antes de intervenções invasivas",
 
         "status_monitorado": "Monitorado",
 
@@ -488,7 +488,7 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "graficos_titulo": "05 // EVIDENCIAS GRAFICAS (RADAR, CURVA E NUTRACEUTICA)",
 
-        "g_radar": "Figura 1 - Indice Multidimensional / Radar Hair",
+        "g_radar": "Figura 1 - Indice Multidimensional / Radar Capilar",
 
         "sintese_radar": (
 
@@ -586,13 +586,13 @@ TEXTOS_IDIOMA: Dict[str, Dict[str, str]] = {
 
         "col_horizonte": "Horizon",
 
-        "col_densidade": "Density / Score",
+        "col_densidade": "Densidade / Índice",
 
         "col_cenario": "Technical Scenario",
 
         "col_coa": "Estimated COA",
 
-        "unidade_fios": "strands/cm2",
+        "unidade_fios": "fios/cm²",
 
         "sec_02": "02 // SPECTROMETRY, OPTICAL THERMOGRAPHY & ENVIRONMENTAL CONDITIONS",
 
@@ -2076,7 +2076,7 @@ class C2UltraAdvancedTrichologyEngine:
 
                     "1. Follicular Density & Curve",
 
-                    f"Base density {d0:.1f} strands/cm2 ({self.horizon_years}y horizon). Actionable summary: monitor periodic density checkpoints to sustain structural retention.",
+                    f"Base density {d0:.1f} fios/cm² ({self.horizon_years}y horizon). Actionable summary: monitor periodic density checkpoints to sustain structural retention.",
 
                 ],
 
@@ -2162,7 +2162,7 @@ class C2UltraAdvancedTrichologyEngine:
 
                 "1. Density Folicular e Curva",
 
-                f"Density base de {d0:.1f} strands/cm2 (horizonte de {self.horizon_years} anos). Sintese pratica: acompanhar curvas periodicas para sustentar a retencao folicular.",
+                f"Density base de {d0:.1f} fios/cm² (horizonte de {self.horizon_years} anos). Sintese pratica: acompanhar curvas periodicas para sustentar a retencao folicular.",
 
             ],
 
@@ -2208,7 +2208,7 @@ class C2UltraAdvancedTrichologyEngine:
 
             [
 
-                "7. Longevity Estrutural",
+                "7. Longevidade Estrutural",
 
                 f"Longevity em {long_score:.1f} pts. Sintese pratica: sustentar manutencao continua em vez de acoes pontuais.",
 

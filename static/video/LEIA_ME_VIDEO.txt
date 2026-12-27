@@ -2,3 +2,5 @@ Quando o profissional entregar o vídeo de demonstração:
 1. Converta/exporte em MP4 (H.264 + AAC).
 2. Salve exatamente neste caminho:
    static/video/demonstracao.mp4
+c:\Users\thelr\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\DAFE930B38045FA5B69225261C03305F343A9D2D\transfers\2026-51\TTC Global EN.mp4
+c:\Users\thelr\AppData\Local\Packages\5319275A.WhatsAppDesktop_cv1g1gvanyjgm\LocalState\sessions\DAFE930B38045FA5B69225261C03305F343A9D2D\transfers\2026-51\TTC Global PT v5.mp4

@@ -93,7 +93,7 @@ Q
 q
 1 0 0 1 348.8583 38.5 cm
 q
-BT 1 0 0 1 0 3.1 Tm 11 TL /F2 7.9 Tf .117647 .160784 .231373 rg (Issued:) Tj /F1 7.9 Tf ( 2026-12-16 23:12 UTC) Tj T* ET
+BT 1 0 0 1 0 3.1 Tm 11 TL /F2 7.9 Tf .117647 .160784 .231373 rg (Issued:) Tj /F1 7.9 Tf ( 2026-12-26 01:38 UTC) Tj T* ET
 Q
 Q
 q
@@ -257,7 +257,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 1 / 8) Tj T* ET
 Q
  
@@ -355,7 +355,7 @@ endobj
 endobj
 11 0 obj
 <<
-/Length 12329
+/Length 12330
 >>
 stream
 q
@@ -410,7 +410,7 @@ q
 1 0 0 1 78.43307 632.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 2.6 Tm /F2 7.9 Tf 10.5 TL (Density / Score) Tj T* ET
+BT 1 0 0 1 0 2.6 Tm /F2 7.9 Tf 10.5 TL (Density / Indice) Tj T* ET
 Q
 Q
 q
@@ -864,7 +864,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 2 / 8) Tj T* ET
 Q
  
@@ -944,7 +944,7 @@ endobj
 endobj
 15 0 obj
 <<
-/Length 14916
+/Length 14928
 >>
 stream
 q
@@ -969,7 +969,7 @@ q
 1 0 0 1 78.43307 71.5 cm
 q
 .015686 .415686 .219608 rg
-BT 1 0 0 1 0 2.6 Tm /F2 7.9 Tf 10.5 TL (Density / Score) Tj T* ET
+BT 1 0 0 1 0 2.6 Tm /F2 7.9 Tf 10.5 TL (Density / Indice) Tj T* ET
 Q
 Q
 q
@@ -1118,7 +1118,7 @@ q
 1 0 0 1 160.0709 49.5 cm
 q
 .117647 .160784 .231373 rg
-BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (34.0 oC) Tj T* ET
+BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (34.2 oC) Tj T* ET
 Q
 Q
 q
@@ -1167,7 +1167,7 @@ q
 1 0 0 1 282.5276 5.5 cm
 q
 .117647 .160784 .231373 rg
-BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (APPROVED) Tj T* ET
+BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (SIMULATED_TELEMETRY) Tj T* ET
 Q
 Q
 q
@@ -1238,7 +1238,7 @@ q
 1 0 0 1 149.8661 27.5 cm
 q
 .117647 .160784 .231373 rg
-BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (088a6cba33c2cf1aa8b9371edfe12e11764b86245e1ede262625618508a1f7ae) Tj T* ET
+BT 1 0 0 1 0 3.1 Tm /F1 7.9 Tf 11 TL (fa6459d0a28845c97ad78691ccc3a1db763e4058af6a2e1f8c75f6de0d70d176) Tj T* ET
 Q
 Q
 q
@@ -1677,7 +1677,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 3 / 8) Tj T* ET
 Q
  
@@ -1987,7 +1987,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 4 / 8) Tj T* ET
 Q
  
@@ -2465,7 +2465,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 5 / 8) Tj T* ET
 Q
  
@@ -2540,10 +2540,10 @@ endobj
 27 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ]
-/Length 3562
+/Length 3561
 >>
 stream
-Gb"/)h/h=/&qA57YqPLSf8(dKc/.7#aKf:@:9e&\BdPW]JP!pPNZqGcEoMH0hgPt&;iYNg0'?R/l=hLLi*rtg_f'`"'%$00W.2\o^dS7dmg'I,Ji+*4ZQPXQ1jJWh)cD^'4O#4ej+H[mRVi`WT>PPoOOUR0c%07)`0=&i^GEZlK%?UZ[c\MDIel+J!0&t(X#lF"_jTr0q)M^((8KgJlir(+I/8:1/3gt3YaS7(`lm$:/sauV5;*fpDgm;r$NtsARf/+n/a\Kp3tmmgC[Et9G!*eJc,U@4Q(PYR=ZGr@"J<#:?*h?o\n7=i!@*23KTs=L0.9s%<T?cJ29I-)(sR76g[\4AVjkCD5<ZokX/AX`*-u?qZ>&X.Of\FM,o_m=$HWJjl'Q#@3NnN</Glqfh.hqSNII%-j5<9cOhM(F.R+B\L[N9>'\Ekb9nD-q%dFNbgaN9rU6GlX7Y,q9f%#-o=$d9@T3ZCj$GQ),'>"BUB;"*K::^d$b.;6XI*M3JB#[2I.p4Ioh29;l=[H%>E8SCe`Ao#g@Pic]V-d>lMtEuql^G=nIGC'>Y!8i[/pfLSY+D]p5[FSD?Kje4Me"+_9/-[gN0pdDSM!GpUelfqb)jL?=!O9O,tg"b5J]Dno5GMp[*n>XSF]6s*#um[9d-i9+/Efoc>iCN;1+bFIG1KOh)/uUIU[Pj%U#CO,g+EMN<'GG4Q5M,PlI5-<.JN<+#LL%gVTT;]QWAhp)J+AhQn1a?%^m289Aj6_#'bK?f2IHdYr6P)14X&Z>Il3-8N*k@`(,UkFos\s7FoHf))'[q1u)^jWgHinl3O9U@325a=92CjB%esH\D7YT<oZ$*mAE[+IM!gZUK'DFMMunFP"^/2;gV.;\AS"!Z%,/>OIZN)]g%*Xm)FeM`R3nlIbG0>2'r&['qSlmkP2&QXD.m5_NDUYuK_LAJl&=Gi&k(qC"`)mfBdR=:;'n*D+c6RU2_KANAZ7@KDNH'+p:>:*Y<gm-#Z]\12%@K)T`&qE]dML27JOJ4:6k2_KY1>?e[-6"r!2%d0Wo(cAAs+f>BN+fH]t>GhOt-="nSANZeCg#WCD_N2+8k'Y@I?:ZqLgcF7^FYp9T;DD#i#cZEO;+_S;O95(s'ORtPQI@,?'KcIX(XZANe^TP,:c3A!<DPDD`+=nI4Lk^*JaG>AO@MV]e1&E5`OK+"kHgCi7E-')"g!!^@1X4r&J/"2l3GbRr6knHL3KA%?7&PXB$!*2Rlq6MDW0pEaZq4;%KAgoHR\me`M_Z56fE+:,0XO/s"nh,X]hG4nc+F(5,@_'-996l(*VdBL!UTj\sc\aPHnk'dV$^u!2NPPrnFl&H3&+I#PA.sAIQ\T2Dk?ZOQWoXOQ6,C:Y[\\r/(@%(S<#lSj*gQ1bMr'o2uC9^]+a/W;hB=:`slf3pho(VbSrc7XX,kMI1<YCf?HPq,:Uq<UCdVW@6D9Z3>Qpj)X0.fTpe3K=dAg&#(.N#P2"M\<7M^UiSGN<X6W9p`NHPM(WuA>p&n_9EC)mIGmbFI40=u$bfOIQ4[56;N^)b4LV8b<llSe,`1V4U@5N7bo'?fUHEfe374[64dgUW7:>l($g_Yk@M"l['$ZQY?c/7`q4nN(;>-(ph1[VY/\YZ3OFa=O3AKg;7hJ>J'=k/*THcJh7AT#UKuhqX$'$Ru)6@P4oa4%Eql5G`brgh3brRUi#j4Mm=,$3MCh<DP&PlPcj0;"p%e-9pfbI<&m'3;+Lojf,R5,E4YYgR"%u:_YUg=TY-[OreLjH;dq*sf"g.E%N:WPIGaT\,H_S[4c`GqiF-Z5KAWqbFI7K&!slLRrF9fr%?qdQrsC\"*an<)K8)/INR$4]4$^1TP7;it%A>X2K($gK"2+%QWX:EP\0hN3Sl&(?o?n\QL;DK=&GXfV)RMk^RN:>@hb!;1XS8+rp[-;GpP'+DF-:!<VO=W&_9,S3tG77/KMW>baU*qg!?1*`pg7LiEon/]i`1'!2Y6E!dGK8(hDdo42.]#-*u<`8&LQ!Yo7pG@.D;4I)Lk+\A4>qhf1b)sAf4I?q3V5/la5$j.WU;N.*\7p"h3fJtXZiTbdN)YaHcS$ORSX9mW[A515:G#g5JUG:&`6eu"QPGD3d7TB"b;B`QJJ\^GDZG#%`;$E4*VL^hdW@.n@7%P6ZrTSd"iSr2.^Y6:"EJ]b:17s4ffa1F.aAcTSu)E&+T)cJs2uA+.k\dtYIn*69NrQ)/?doD2LKAtDf;*1dGfou<iTABGNjH=l[)!'K0"_.47[PB2QJHU&`2f9c+;*T'.KDn(Ij1'(H/<HH+2VpP0LS]E;-rJ=`qi5lW0?gem6juR:NYld]L28CfXj8hMU]8_1WY?0?]V\hqPR`SuMFSl7]o]q^o]9cm/kGNFkT1odG-X</s30N*i4;[X+jhe.IPOTa:GO!5l-#V]7D/9-9aQl/UT/5$r[WICP!SflB+[B"q't_J6BdS\iA*_p.:F]`f$B-eC;`a`n<=l0<G3Z^P1Dk-O!pnTR9<7J3[@^'irr]j:k^g[B5lk1/c,"mb*)+FiYc"h-N's7:Hr=5o@=#u*)YRH886*A7s5T&YoYmK)/_R!rQ9,2a&S59tKAl6&g=V6'7KYHP^V5<1mm@cA[A`<Ju4Ldgn*4r.Kq+1B4,A.<\s]4?tmIDp`40$rLaCD[othdWi&J_1a(gTWg%@0SQD/::jQ/k38=9DG]mi(5O/Bm?F/-K`:`UBj;:=Fo_6N8CR`M1A'&G$0iX\A67?@hC?]^(bIAT=SN@7quVL,-tI,@Om#7/C[R#7Gdte8RqXk.`^IuB39ds).tDJf<+=#K#LF;q?\kET_OMCfir1;.Ri$HLrENU*4h&Q%[[Ro35`EOMH#1A/Q0Y3RPZ7!RCm:cE"bRHgWFTJ9HL2"6?K[.,#&Hcgc,+12C!eL,U/Rd@ncD_Sr>B!aeTPC?@Fg3NB"UIYd?f"inX+A6_4Isf*@U,(aH2&E;YB@Ic')oN".kYJ+B9=[2"?o]3":F)L4=6fG!B7,o:H_>?H4m<n0Ji4t)espffUjOZfH)_&5=E/&C;sZRrL>[M%3=0_)EJ!P^/V'$M7NgGNj"JWX8eX*P33eJo6\EQ=5rK<<Fu?AJdJpWIiZ_gPR@(.[?=f.-?-D2AjEM2&+sa^&m%>gK9?N5R1U0BS1n:G>r,9W#9">g4'$j*;"YC)YNhVM[4eTin/pD')6MRV)cl`fh9pq>#,[3F/ejB=BS/):(OLAh08RTGAaR;[iV')!rL<,_K6SY5)+<&Ggm/oe76Q0uGe!kC;/m0CbU.=J8JN4WR0g=4I_fTt.Vfr$6!NeCp0jdTS-(PjZh^gZrS9+JsmP@eR,LN$)6J-J(]DO77-MTAN=D/'PSSS#uC"bVHGLY+C47dj1TSl9FN^%'B5Eok_kMFjo&GDa(nGq?<`TW5\PLjXbqe9(Z>/[Z#ua1a:/OgX`ETX3LBBrMj!/bZ.r8'VG_`$!bI/%[/9i:e#2G(Gc=NNHu/@\:6i'rJ!PZe,q>H>[R]d1jf!$FO-^WGXkIa1r;,DR\oHkZ^TX7o`X]WrOHk24i;s;*5"GA_41H)<rFb5~>
+Gb"/)h/h=/&qA57YqPLSf8(dKc/.7#aKf:@:9e&\BdPW]JP!pPNZqGcEoMH0hgPt&;iYNg0'?R/l=hLLi*rtg_f'`"'%$00W.2\o^dS7dmg'I,Ji+*4ZQPXQ1jJWh)cD^'4O#4ej+H[mRVi`WT>PPoOOUR0c%07)`0=&i^GEZlK%?UZ[c\MDIel+J!0&t(X#lF"_jTr0q)M^((8KgJlir(+I/8:1/3gt3YaS7(`lm$:/sauV5;*fpDgm;r$NtsARf/+n/a\Kp3tmmgC[Et9G!*eJc,U@4Q(PYR=ZGr@"J<#:?*h?o\n7=i!@*23KTs=L0.9s%<T?cJ29I-)(sR76g[\4AVjkCD5<ZokX/AX`*-u?qZ>&X.Of\FM,o_m=$HWJjl'Q#@3NnN</Glqfh.hqSNII%-j5<9cOhM(F.R+B\L[N9>'\Ekb9nD-q%dFNbgaN9rU6GlX7Y,q9f%#-o=$d9@T3ZCj$GQ),'>"BUB;"*K::^d$b.;6XI*M3JB#[2I.p4Ioh29;l=[H%>E8SCe`Ao#g@Pic]V-d>lMtEuql^G=nIGC'>Y!8i[/pfLSY+D]p5[FSD?Kje4Me"+_9/-[gN0pdDSM!GpUelfqb)jL?=!O9O,tg"b5J]Dno5GMp[*n>XSF]6s*#um[9d-i9+/Efoc>iCN;1+bFIG1KOh)/uUIU[Pj%U#CO,g+EMN<'GG4Q5M,PlI5-<.JN<+#LL%gVTT;]QWAhp)J+AhQn1a?%^m289Aj6_#'bK?f2IHdYr6P)14X&Z>Il3-8N*k@`(,UkFos\s7FoHf))'[q1u)^jWgHinl3O9U@325a=92CjB%esH\D7YT<oZ$*mAE[+IM!gZUK'DFMMunFP"^/2;gV.;\AS"!Z%,/>OIZN)]g%*Xm)FeM`R3nlIbG0>2'r&['qSlmkP2&QXD.m5_NDUYuK_LAJl&=Gi&k(qC"`)mfBdR=:;'n*D+c6RU2_KANAZ7@KDNH'+p:>:*Y<gm-#Z]\12%@K)T`&qE]dML27JOJ4:6k2_KY1>?e[-6"r!2%d0Wo(cAAs+f>BN+fH]t>GhOt-="nSANZeCg#WCD_N2+8k'Y@I?:ZqLgcF7^FYp9T;DD#i#cZEO;+_S;O95(s'ORtPQI@,?'KcIX(XZANe^TP,:c3A!<DPDD`+=nI4Lk^*JaG>AO@MV]e1&E5`OK+"kHgCi7E-')"g!!^@1X4r&J/"2l3GbRr6knHL3KA%?7&PXB$!*2Rlq6MDW0pEaZq4;%KAgoHR\me`M_Z56fE+:,0XO/s"nh,X]hG4nc+F(5,@_'-996l(*VdBL!UTj\sc\aPHnk'dV$^u!2NPPrnFl&H3&+I#PA.sAIQ\T2Dk?ZOQWoXOQ6,C:Y[\\r/(@%(S<#lSj*gQ1bMr'o2uC9^]+a/W;hB=:`slf3pho(VbSrc7XX,kMI1<YCf?HPq,:Uq<UCdVW@6D9Z3>Qpj)X0.fTpe3K=dAg&#(.N#P2"M\<7M^UiSGN<X6W9p`NHPM(WuA>p&n_9EC)mIGmbFI40=u$bfOIQ4[56;N^)b4LV8b<llSe,`1V4U@5N7bo'?fUHEfe374[64dgUW7:>l($g_Yk@M"l['$ZQY?c/7`q4nN(;>-(ph1[VY/\YZ3OFa=O3AKg;7hJ>J'=k/*THcJh7AT#UKuhqX$'$Ru)6@P4oa4%Eql5G`brgh3brRUi#j4Mm=,$3MCh<DP&PlPcj0;"p%e-9pfbI<&m'3;+Lojf,R5,E4YYgR"%u:_YUg=TY-[OreLjH;dq*sf"g.E%N:WPIGaT\,H_S[4c`GqiF-Z5KAWqbFI7K&!slLRrF9fr%?qdQrsC\"*an<)K8)/INR$4]4$^1TP7;it%A>X2K($gK"2+%QWX:EP\0hN3Sl&(?o?n\QL;DK=&GXfV)RMk^RN:>@hb!;1XS8+rp[-;GpP'+DF-:!<VO=W&_9,S3tG77/KMW>baU*qg!?1*`pg7LiEon/]i`1'!2Y6E!dGK8(hDdo42.]#-*u<`8&LQ!Yo7pG@.D;4I)Lk+\A4>qhf1b)sAf4I?q3V5/la5$j.WU;N.*\7p"h3fJtXZiTbdN)YaHcS$ORSX9mW[A515:G#g5JUG:&`6eu"QPGD3d7TB"b;B`QJJ\^GDZG#%`;$E4*VL^hdW@.n@7%P6ZrTSd"iSr2.^Y6:"EJ]b:17s4ffa1F.aAcTSu)E&+T)cJs2uA+.k\dtYIn*69NrQ)/?doD2LKAtDf;*1dGfou<iTABGNjH=l[)!'K0"_.47[PB2QJHU&`2f9c+;*T'.KDn(Ij1'(H/<HH+2VpP0LS]E;-rJ=`qi5lW0?gem6juR:NYld]L28CfXj8hMU]8_1WY?0?]V\hqPR`SuMFSl7]o]q^o]9cm/kGNFkT1odG-X</s30N*i4;[X+jhe.IPOTa:GO!5l-#V]7D/9-9aQl/UT/5$r[WICP!SflB+[B"q't_J6BdS\iA*_p.:F]`f$B-eC;`a`n<=l0<G3Z^P1Dk-O!pnTR9<7J3[@^'irr]j:k^g[B5lk1/c,"mb*)+FiYc"h-N's7:Hr=5o@=#u*)YRH886*A7s5T&YoYmK)/_R!rQ9,2a&S59tKAl6&g=V6'7KYHP^V5<1mm@cA[A`<Ju4Ldgn*4r.Kq+1B4,A.<\s]4?tmIDp`40$rLaCD[othdWi&J_1a(gTWg%@0SQD/::jQ/k38=9DG]mi(5O/Bm?F/-K`:`UBj;:=Fo_6N8CR`M1A'&G$0iX\A67?@hC?]^(bIAT=SN@7quVL,-tI,@Om#7/C[R#7Gdte8RqXk.`^IuB39ds).tDJf<+=#K#LF;q?\kET_OMCfir1;.Ri$HLrENU*4h&Q%[[Ro35`EOMH#1A/Q0Y3RPZ7!RCm:cE"bRHgWFTJ9HL2"6?K[.,#&Hcgc,+12C!eL,U/Rd@ncD_Sr>B!aeTPC?@Fg3NB"UIYd?f"inX+A6_4Isf*@U,(aH2&E;YB@Ic')oN".kYJ+B9=[2"?o]3":F)L4=6fG!B7,o:H_>?H4m<n0Ji4t)espffUjOZfH)_&5=E/&C;sZRrL>[M%3=0_)EJ!P^/V'$M7NgGNj"JWX8eX*P33eJo6\EQ=5rK<<Fu?AJdJpWIiZ_gPR@(.[?=f.-?-D2AjEM2&+sa^&m%>gK9?N5R1U0BS1n:G>r,9W#9">g4'$j*;"YC)YNhVM[4eTin/pD')6MRV)cl`fh9pq>#,[3F/ejB=BS/):(OLAh08RTGAaR;[iV')!rL<,_K6SY5)+<&Ggm/oe76Q0uGe!kC;/m0CbU.=J8JN4WR0g=4I_fTt.Vfr$6!NeCp0jdTS-(PjZh^gZrS9+JsmP@eR,LN$)6J-J(]DO77-MTAN=D/'PSSS#uC"bVHGLY+C47dj1TSl9FN^%'B5Eok_kMFjo&GDa(nGq?<`TW5\PLjXbqe9(Z>/[Z#ua1a:/OgX`ETX3LBBrMj!/bZ.r8'VG_`$!bI/%[/9i:e#2G(Gc=NNHu/@\:6i'rJ!PZe,q>H>[R]d1jf!$f$qN97liLica#oFe$OO5<cd$$T"nX=5PHbCB:(BDK=?UoGk3"6Otd^~>
 endstream
 endobj
 28 0 obj
@@ -2840,7 +2840,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 7 / 8) Tj T* ET
 Q
  
@@ -2957,7 +2957,7 @@ endobj
 endobj
 36 0 obj
 <<
-/Length 3199
+/Length 3208
 >>
 stream
 q
@@ -3023,7 +3023,7 @@ Q
 q
 1 0 0 1 48.51969 134.026 cm
 q
-BT 1 0 0 1 0 14 Tm 11 TL /F2 8 Tf .278431 .333333 .411765 rg (Summary: Regeneration peak at Dia +7 | Decision window: Dia +5 | Voice pace: 118 pal/min | Physician speech: -19 em | Focus:) Tj T* (Lado Direito) Tj (.) Tj T* ET
+BT 1 0 0 1 0 14 Tm 11 TL /F2 8 Tf .278431 .333333 .411765 rg (Summary: Regeneration peak on 01/01/2027 | Decision window: 28/12/2026 | Voice pace: 138 pal/min | Physician speech: ~15 min |) Tj T* (Focus: Lado Direito) Tj (.) Tj T* ET
 Q
 Q
 q
@@ -3072,7 +3072,7 @@ BT 1 0 0 1 459.4034 813.5433 Tm (LANG: EN - AUDIT ACTIVE) Tj T* ET
 n 42.51969 34.01575 m 552.7559 34.01575 l S
 BT /F1 7.5 Tf 9 TL ET
 .278431 .333333 .411765 rg
-BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: 088a6cba33c2cf1a...) Tj T* ET
+BT 1 0 0 1 42.51969 22.67717 Tm (TTC Global - Auditable Trichology & Vitality Dossier - Hash: fa6459d0a28845c9...) Tj T* ET
 BT 1 0 0 1 518.5634 22.67717 Tm (Page 8 / 8) Tj T* ET
 Q
  
@@ -3183,36 +3183,36 @@ xref
 0000006314 00000 n 
 0000006429 00000 n 
 0000006750 00000 n 
-0000019133 00000 n 
-0000019241 00000 n 
-0000019357 00000 n 
-0000019678 00000 n 
-0000034648 00000 n 
-0000034756 00000 n 
-0000034872 00000 n 
-0000035193 00000 n 
-0000040945 00000 n 
-0000041053 00000 n 
-0000041169 00000 n 
-0000041490 00000 n 
-0000051652 00000 n 
-0000051760 00000 n 
-0000051876 00000 n 
-0000052140 00000 n 
-0000055795 00000 n 
-0000055837 00000 n 
-0000056222 00000 n 
-0000062210 00000 n 
-0000231368 00000 n 
-0000232196 00000 n 
-0000232304 00000 n 
-0000232420 00000 n 
-0000232903 00000 n 
-0000236155 00000 n 
-0000334563 00000 n 
-0000499438 00000 n 
-0000602034 00000 n 
-0000602142 00000 n 
+0000019134 00000 n 
+0000019242 00000 n 
+0000019358 00000 n 
+0000019679 00000 n 
+0000034661 00000 n 
+0000034769 00000 n 
+0000034885 00000 n 
+0000035206 00000 n 
+0000040958 00000 n 
+0000041066 00000 n 
+0000041182 00000 n 
+0000041503 00000 n 
+0000051665 00000 n 
+0000051773 00000 n 
+0000051889 00000 n 
+0000052153 00000 n 
+0000055807 00000 n 
+0000055849 00000 n 
+0000056234 00000 n 
+0000062222 00000 n 
+0000231380 00000 n 
+0000232208 00000 n 
+0000232316 00000 n 
+0000232432 00000 n 
+0000232915 00000 n 
+0000236176 00000 n 
+0000334584 00000 n 
+0000499459 00000 n 
+0000602055 00000 n 
+0000602163 00000 n 
 trailer
 <<
 /Size 42
@@ -3220,5 +3220,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-602258
+602279
 %%EOF

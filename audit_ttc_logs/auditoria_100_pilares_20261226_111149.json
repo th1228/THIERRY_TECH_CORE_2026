@@ -1,0 +1,818 @@
+{
+  "descricao_executiva": "Plataforma B2B offline-first de Biometria Tricológica e Governança: auditorias reais na raiz, encadeamento criptográfico SHA-256, marca d'água em laudos/PDFs, rastreabilidade evolutiva e score de excelência internacional.",
+  "timestamp_utc": "2026-12-26 11:11:49 UTC",
+  "raiz": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026",
+  "manifesto_sha256": "2DB55E06220514B28861353F5B0FCCFF87015A8E14C9E159BE3B74E9E3EFBF05",
+  "porta_801_ativa": true,
+  "total_arquivos": 1155,
+  "total_bytes": 86957966,
+  "score_internacional": 54.14,
+  "faixa_internacional": "EARLY / EVIDENCE INCOMPLETE",
+  "contagens": {
+    "OK": 38,
+    "PARCIAL": 32,
+    "PENDENTE_PROVA": 30
+  },
+  "pilares": [
+    {
+      "numero": 1,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Raiz do repositório íntegra e indexada",
+      "status": "OK",
+      "detalhe": "1155 arquivos",
+      "peso": 1.2
+    },
+    {
+      "numero": 2,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Entrypoint principal (main.py) presente",
+      "status": "OK",
+      "detalhe": "main.py localizado",
+      "peso": 1.2
+    },
+    {
+      "numero": 3,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Manifesto SHA-256 calculado sobre o disco",
+      "status": "OK",
+      "detalhe": "2DB55E062205",
+      "peso": 1.2
+    },
+    {
+      "numero": 4,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Guardião de segurança / Sentinel",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 5,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Motor criptográfico / CryptoEngine",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 6,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Defesa anti-reversa / AntiReverse",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 7,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Cofre / Vault UHNW",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 8,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Serviço local ativo na porta 801",
+      "status": "OK",
+      "detalhe": "porta 801 UP",
+      "peso": 1.0
+    },
+    {
+      "numero": 9,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Separação de código e artefatos de saída",
+      "status": "OK",
+      "detalhe": "segregado",
+      "peso": 0.8
+    },
+    {
+      "numero": 10,
+      "bloco": "01. Arquitetura B2B & Zero-Trust",
+      "titulo": "Leitura segura UTF-8 e AST válido",
+      "status": "OK",
+      "detalhe": "1712 símbolos",
+      "peso": 0.8
+    },
+    {
+      "numero": 11,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Base modular Python estruturada",
+      "status": "OK",
+      "detalhe": "1712 símbolos",
+      "peso": 1.0
+    },
+    {
+      "numero": 12,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Malha facial / interpolação spline",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 13,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Controle de iluminação / Ring Light",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 14,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Tricologia quantitativa / folículos",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 15,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Colorimetria calibrada",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 16,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Telemetria óptica / rPPG",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 17,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Projeção longitudinal 5/10/15 anos",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 18,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Interface web/UI integrada (.html/.js)",
+      "status": "OK",
+      "detalhe": "UI presente",
+      "peso": 1.0
+    },
+    {
+      "numero": 19,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Pipeline de PDF automatizado",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 20,
+      "bloco": "02. Telemetria & Visagismo Computacional",
+      "titulo": "Operação offline-first sem nuvem obrigatória",
+      "status": "OK",
+      "detalhe": "local-first",
+      "peso": 1.0
+    },
+    {
+      "numero": 21,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Diretório pdfs_finais populado",
+      "status": "OK",
+      "detalhe": "7 PDFs",
+      "peso": 1.2
+    },
+    {
+      "numero": 22,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Diretório pdfs_i18n populado",
+      "status": "OK",
+      "detalhe": "14 PDFs",
+      "peso": 1.2
+    },
+    {
+      "numero": 23,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Paridade de volume PT/EN nos PDFs",
+      "status": "PARCIAL",
+      "detalhe": "7 vs 14",
+      "peso": 1.0
+    },
+    {
+      "numero": 24,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Logs de auditoria/evolução presentes",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 25,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Documentação de governança/PI na raiz",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 26,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Auditoria de idioma / /Lang nos PDFs",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 0.9
+    },
+    {
+      "numero": 27,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Cadeia de memória thread-safe",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 0.9
+    },
+    {
+      "numero": 28,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Versionamento v1.0 vs v2.0 documentado",
+      "status": "PARCIAL",
+      "detalhe": "anexar doc",
+      "peso": 0.9
+    },
+    {
+      "numero": 29,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Vídeos de demonstração B2B (PT/EN)",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 0.9
+    },
+    {
+      "numero": 30,
+      "bloco": "03. Auditorias, Dossiês & i18n",
+      "titulo": "Prontidão de revisão jurídica/contábil",
+      "status": "OK",
+      "detalhe": "base reunida",
+      "peso": 1.0
+    },
+    {
+      "numero": 31,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Hash SHA-256 ('chá' criptográfico) ativo",
+      "status": "OK",
+      "detalhe": "sha256 em uso",
+      "peso": 1.5
+    },
+    {
+      "numero": 32,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Marca d'água em laudos/PDFs ou UI",
+      "status": "OK",
+      "detalhe": "detectada",
+      "peso": 1.5
+    },
+    {
+      "numero": 33,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Encadeamento imutável de eventos (chain)",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.2
+    },
+    {
+      "numero": 34,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Pseudonimização de dados sensíveis",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 35,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Dry-run, backup e rollback automatizados",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 36,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Telemetria evolutiva contínua (TTC)",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 1.0
+    },
+    {
+      "numero": 37,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Confluência Visagismo + Tricologia + Finanças",
+      "status": "OK",
+      "detalhe": "integrado",
+      "peso": 0.8
+    },
+    {
+      "numero": 38,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Detecção de falhas/erros de cliente em tempo real",
+      "status": "OK",
+      "detalhe": "detectado",
+      "peso": 0.8
+    },
+    {
+      "numero": 39,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Arquitetura modular anti-monolito",
+      "status": "OK",
+      "detalhe": "481 .py",
+      "peso": 0.6
+    },
+    {
+      "numero": 40,
+      "bloco": "04. Inovação, Marca d'Água & Integridade (SHA-256)",
+      "titulo": "Diferenciação competitiva Tier-1 B2B",
+      "status": "OK",
+      "detalhe": "manifesto ativo",
+      "peso": 0.6
+    },
+    {
+      "numero": 41,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 01",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 42,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 02",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 43,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 03",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 44,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 04",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 45,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 05",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 46,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 06",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 47,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 07",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 48,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 08",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 49,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 09",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 50,
+      "bloco": "05. Atuária, Valuation & Precificação",
+      "titulo": "05. Atuária, Valuation & Precificação — Critério 10",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar planilha/modelo externo",
+      "peso": 1.0
+    },
+    {
+      "numero": 51,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 01",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 52,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 02",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 53,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 03",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 54,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 04",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 55,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 05",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 56,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 06",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 57,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 07",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 58,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 08",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 59,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 09",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 60,
+      "bloco": "06. Governança Jurídica & INPI",
+      "titulo": "06. Governança Jurídica & INPI — Critério 10",
+      "status": "PARCIAL",
+      "detalhe": "conferir comprovantes/GRU/RPC",
+      "peso": 1.0
+    },
+    {
+      "numero": 61,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 01",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 62,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 02",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 63,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 03",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 64,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 04",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 65,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 05",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 66,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 06",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 67,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 07",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 68,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 08",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 69,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 09",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 70,
+      "bloco": "07. Operação Clínica & Pilotos",
+      "titulo": "07. Operação Clínica & Pilotos — Critério 10",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "anexar protocolo 30d/clínica-escola",
+      "peso": 1.0
+    },
+    {
+      "numero": 71,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 01",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 72,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 02",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 73,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 03",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 74,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 04",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 75,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 05",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 76,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 06",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 77,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 07",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 78,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 08",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 79,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 09",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 80,
+      "bloco": "08. UX, Prontuário & Acessibilidade",
+      "titulo": "08. UX, Prontuário & Acessibilidade — Critério 10",
+      "status": "PARCIAL",
+      "detalhe": "auditar rotas e telas na porta 801",
+      "peso": 1.0
+    },
+    {
+      "numero": 81,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 01",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 82,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 02",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 83,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 03",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 84,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 04",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 85,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 05",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 86,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 06",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 87,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 07",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 88,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 08",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 89,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 09",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 90,
+      "bloco": "09. Escalabilidade & Licenciamento",
+      "titulo": "09. Escalabilidade & Licenciamento — Critério 10",
+      "status": "PENDENTE_PROVA",
+      "detalhe": "definir contrato/nós B2B",
+      "peso": 1.0
+    },
+    {
+      "numero": 91,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 01",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 92,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 02",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 93,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 03",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 94,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 04",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 95,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 05",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 96,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 06",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 97,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 07",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 98,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 08",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 99,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 09",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    },
+    {
+      "numero": 100,
+      "bloco": "10. Prontidão Internacional (Tier-1)",
+      "titulo": "10. Prontidão Internacional (Tier-1) — Critério 10",
+      "status": "PARCIAL",
+      "detalhe": "consolidar evidências técnicas + legais",
+      "peso": 1.0
+    }
+  ]
+}

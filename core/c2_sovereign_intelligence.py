@@ -62,14 +62,14 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("Coerência Biogênica & Laudo:", "Biogenic Coherence & Report:"),
     ("Modulo Psiquico & Frequencia:", "Psychic & Frequency Module:"),
     ("Timestamp de Issuance Global:", "Global Issuance Timestamp:"),
-    ("Timestamp de Emissão Global:", "Global Issuance Timestamp:"),
+    ("Registro Temporal de Emissão Global:", "Global Issuance Timestamp:"),
     ("Hidratação Intercelular", "Intercellular Hydration"),
     ("Balanço Higrométrico:", "Hygrometric Balance:"),
-    ("Score Global de Fadiga:", "Global Fatigue Score:"),
+    ("Índice Global de Fadiga:", "Global Fatigue Score:"),
     ("Índice Preditivo (IEP):", "Predictive Index (IEP):"),
     ("Assinatura PQC (SHA-256):", "PQC Signature (SHA-256):"),
     ("Setor Alvo / Horizonte:", "Target Sector / Horizon:"),
-    ("Holder do Protocolo:", "Protocol Holder:"),
+    ("Titular do Protocolo:", "Protocol Titular:"),
     ("Frequência Sônica 528Hz", "Sonic Frequency 528Hz"),
     ("Dia Ápice Regenerativo", "Peak Regenerative Day"),
     ("Janela de Ouro (830nm)", "Golden Window (830nm)"),
@@ -88,7 +88,7 @@ _SUBSTITUICOES_EN: List[Tuple[str, str]] = [
     ("Pilar II (Escultura):", "Pillar II (Sculpting):"),
     ("Pilar III (Estímulo):", "Pillar III (Stimulation):"),
     ("Resiliência Máxima", "Maximum Resilience"),
-    ("Timestamp Global:", "Global Timestamp:"),
+    ("Registro Temporal Global:", "Global Timestamp:"),
     ("Pico Circadiano", "Circadian Peak"),
     ("Sessão Anterior", "Previous Session"),
     ("e oximetria de", "and oximetry of"),
@@ -237,7 +237,7 @@ class C2SovereignIntelligenceEngine:
         lang: str = "PT", segment: str = "UHNW / Sovereign Bio-Finance", market_segment: Optional[str] = None,
         horizon: int = 15, aum: float = 25.0, pontos_base: int = 128, ameaca: float = 0.18,
         iep: float = 92.4, oximetria: float = 98.2, frequencia_sonica: float = 528.0,
-        coerencia_biogenica: str = "99.4% - Optimal", nivel_inflamacao: str = "Baixo / Controlado",
+        coerencia_biogenica: str = "99.4% - Ótimo", nivel_inflamacao: str = "Baixo / Controlado",
         evolucao_longitudinal: Optional[Dict[str, Any]] = None, dados_preditivos_cliente: Optional[Dict[str, Any]] = None,
         sec_core: Optional[Any] = None, cor_marca_dagua: str = "#046A38", **kwargs: Any,
     ) -> None:
@@ -574,7 +574,7 @@ class C2SovereignIntelligenceEngine:
         elementos: List[Any] = [
             PageBreak(),
             Paragraph(t(f"<b>{subtitulo_tabela}</b>"), estilo_titulo),
-            Paragraph(t(f"<font color='#046A38'><b>Holder:</b></font> {self.lider} | <b>{subtitulo_tabela}</b>"), estilo_texto),
+            Paragraph(t(f"<font color='#046A38'><b>Titular:</b></font> {self.lider} | <b>{subtitulo_tabela}</b>"), estilo_texto),
             Spacer(1, 4),
         ]
 
@@ -735,14 +735,14 @@ class C2SovereignIntelligenceEngine:
             Paragraph(t("DOSSIÊ EXECUTIVO DE NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA QUÂNTICA UHNW"), styles["CapaTituloUnificado"]),
         ]
         t_capa_box = Table([
-            [Paragraph(t("<b>Holder do Protocolo:</b>"), lbl_style), Paragraph(t(f"<b>{self.lider}</b> | {self.entidade}"), cnt_style)],
+            [Paragraph(t("<b>Titular do Protocolo:</b>"), lbl_style), Paragraph(t(f"<b>{self.lider}</b> | {self.entidade}"), cnt_style)],
             [Paragraph(t("Setor Alvo / Horizonte:"), lbl_style), Paragraph(t(f"{self.segment} ({self.horizon} {unidade_ano})"), cnt_style)],
             [Paragraph(t("AUM Global UHNW:"), lbl_style), Paragraph(t(f"{self.aum:.2f} {unidade_aum}"), cnt_style)],
             [Paragraph(t("Índice Preditivo (IEP):"), lbl_style), Paragraph(t(f"<font color='#046A38'><b>{self.iep}</b></font> / 100"), cnt_style)],
             [Paragraph(t("Módulo Psíquico & Frequência:"), lbl_style), Paragraph(t(f"<b>{self.frequencia_sonica} Hz</b> | {self.coerencia_biogenica}"), cnt_style)],
             [Paragraph(t("Coerência Biogênica & Laudo:"), lbl_style), Paragraph(t(f"{self.coerencia_biogenica} ({self.nivel_inflamacao})"), cnt_style)],
             [Paragraph(t("Assinatura PQC (SHA-256):"), lbl_style), Paragraph(t(f"<font fontName='Courier' size=7>{assinatura_payload_c2[:32]}...</font>"), cnt_style)],
-            [Paragraph(t("Timestamp de Emissão Global:"), lbl_style), Paragraph(t(self.timestamp_exec), cnt_style)],
+            [Paragraph(t("Registro Temporal de Emissão Global:"), lbl_style), Paragraph(t(self.timestamp_exec), cnt_style)],
         ], colWidths=[150, 361])
         t_capa_box.setStyle(_estilo_caixa_clara(
             COR_FUNDO_ZEBRA, COR_DOURADO, 5, 8, grid_color=COR_LINHA_SUTIL,
@@ -1002,7 +1002,7 @@ class C2SovereignIntelligenceEngine:
         tabela_bloco_i = _tabela_bloco_chave_valor(
             t("<b>[BLOCO I] HISTÓRICO CLÍNICO DETALHADO & PARECER CLÍNICO/PACIENTE</b>"),
             [
-                (t("Holder do Protocolo:"), t(self.lider)),
+                (t("Titular do Protocolo:"), t(self.lider)),
                 (t("Perfil Neurológico:"), t(perfil_neuro)),
                 (t("Data da Coleta/Procedimento:"), t(f"{data_coleta_val} ({alerta_uv_val})")),
                 (t("Histórico de Tratamentos:"), t(texto_tratamentos)),
@@ -1015,28 +1015,29 @@ class C2SovereignIntelligenceEngine:
 
         story.extend([
             Paragraph(t("[ SECTION II: BIOLOGICAL-FINANCIAL NEXUS & CHRONOESTHETICS ]" if en else "[ SEÇÃO II: NEXO BIOLÓGICO-FINANCEIRO & CRONOESTÉTICA ]"), styles["SecSovereign"]),
-            Paragraph(t(f"<b>Classificação: Confidencial / Nível C-Suite (UHNW Restricted)</b> | Holder: {self.lider}"), styles["Normal"]),
+            Paragraph(t(f"<b>Classificação: Confidencial / Nível C-Suite (UHNW Restricted)</b> | Titular: {self.lider}"), styles["Normal"]),
             Spacer(1, 1 * mm), bloco_cards, Spacer(1, 5), tabela_bloco_i, PageBreak(),
         ])
+        story.append(Paragraph("Atencao, melhor dia para tomada de decisao, para fechar negocios: " + (__import__('json').loads(__import__('pathlib').Path('core/_decisao_simulada.json').read_text(encoding='utf-8')).get('data_decisao', '2026-12-24') if __import__('pathlib').Path('core/_decisao_simulada.json').exists() else '2026-12-24'), styles['Normal']))
 
         checksum_quantum = hashlib.sha256(str(self.pontos_base).encode("utf-8")).hexdigest()[:32]
         story.extend([
-            Paragraph(t("[ TECHNICAL ANNEX: TELEMETRY, ASSESSMENT & ACTION PLANS ]" if en else "[ ANEXO TÉCNICO: TELEMETRIA, ASSESSMENT & PLANOS DE AÇÃO ]"), styles["SecSovereign"]),
-            Paragraph(t(f"<b>Holder:</b> {self.lider} | <b>{'UHNW Global Audit' if en else 'Auditoria UHNW Global'}</b>"), styles["Normal"]),
+            Paragraph(t("[ TECHNICAL ANNEX: TELEMETRY, ASSESSMENT & ACTION PLANS ]" if en else "[ ANEXO TÉCNICO: TELEMETRIA, AVALIAÇÃO & PLANOS DE AÇÃO ]"), styles["SecSovereign"]),
+            Paragraph(t(f"<b>Titular:</b> {self.lider} | <b>{'UHNW Global Audit' if en else 'Auditoria UHNW Global'}</b>"), styles["Normal"]),
             Spacer(1, 4),
             _tabela_bloco_chave_valor(
-                t("<b>[BLOCO II] TELEMETRIA CLÍNICA INTERNA & ASSESSMENT AVANÇADO</b>"),
+                t("<b>[BLOCO II] TELEMETRIA CLÍNICA INTERNA & AVALIAÇÃO AVANÇADA</b>"),
                 [
                     (t("Estabilidade Microvascular:"), t(f"{'Thermal Factor' if en else 'Fator Térmico'}: <font color='#046A38'><b>{self.oximetria}%</b></font>")),
                     (t("Balanço Higrométrico:"), t(f"{'Relative Humidity' if en else 'Umidade Relativa'}: <font color='#046A38'><b>98.4%</b></font>")),
-                    (t("Score Global de Fadiga:"), t(f"<font color='#046A38'><b>25.7 / 100</b></font> ({t('Low' if en else 'Baixo')})")),
+                    (t("Índice Global de Fadiga:"), t(f"<font color='#046A38'><b>25.7 / 100</b></font> ({t('Low' if en else 'Baixo')})")),
                     (t("Tônus Muscular:"), t(f"<font color='#046A38'><b>15 {'oscillations/min' if en else 'oscilações/min'}</b></font> ({t('Balanced' if en else 'Equilibrado')})")),
                 ],
                 lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
             ),
             Spacer(1, 5),
             _tabela_bloco_chave_valor(
-                t("<b>[BLOCO III] VETORES DE ASSESSMENT FORENSE & TRICOLOGIA</b>"),
+                t("<b>[BLOCO III] VETORES DE AVALIAÇÃO FORENSE & TRICOLOGIA</b>"),
                 [
                     (t("Anatomia Muscular:"), t(self._gerar_diagnostico_tricologia_superficie())),
                     (t("Visagismo & Tricologia:"), t(f"{'Biogenic Coherence' if en else 'Coerência Biogênica'}: <font color='#046A38'><b>{self.coerencia_biogenica}</b></font>")),
@@ -1048,14 +1049,14 @@ class C2SovereignIntelligenceEngine:
                 t("<b>[BLOCO IV] PLANOS DE AÇÃO DE ALTA PERFORMANCE</b>"),
                 [
                     (t("Pilar I (Modulação):"), t("Botulinum Toxin in Upper Third with symmetry control and expressive dynamics." if en else "Toxina Botulínica no Terço Superior com controle de simetria e dinâmica expressiva.")),
-                    (t("Pilar II (Escultura):"), t("Beard geometry mapped via laser-guide and golden facial proportion." if en else "Geometria da Barba mapeada por laser-guide e proporção facial áurea.")),
+                    (t("Pilar II (Escultura):"), t("Beard geometry mapped via guia a laser and golden facial proportion." if en else "Geometria da Barba mapeada por guia a laser e proporção facial áurea.")),
                     (t("Pilar III (Estímulo):"), t(f"{'LED therapy' if en else 'LEDterapia'} <font color='#046A38'><b>830nm</b></font> + {'Frequency' if en else 'Frequência'} <font color='#046A38'><b>{self.frequencia_sonica}Hz</b></font> {'for cellular biostimulation.' if en else 'para bioestimulação celular.'}")),
                 ],
                 lbl_style, cnt_style, COR_FUNDO_ZEBRA, COR_LINHA_SUTIL,
             ),
             Spacer(1, 5),
             Paragraph(t(f"<b>Checksum C2 Quantum:</b> {checksum_quantum}"), styles["Normal"]),
-            Paragraph(t(f"<b>Timestamp Global:</b> {self.timestamp_exec}"), styles["Normal"]),
+            Paragraph(t(f"<b>Registro Temporal Global:</b> {self.timestamp_exec}"), styles["Normal"]),
         ])
 
         story.extend(self._gerar_folha_historico_anual(chave_doc=chave_doc, caminho_grafico_hist=caminho_grafico_hist))

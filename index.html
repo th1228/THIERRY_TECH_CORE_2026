@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Thierry Technology Concept Global • Terminal de Auditoria Tier-1</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -1421,207 +1421,7 @@
   window.addEventListener("beforeunload", desligarCameraLocal);
 })();
 </script>
-<script>
-</script>
-<script>
-/* TTC_MOBILE_CAMERA_FALLBACK - Inicio */
-(function () {
-    let previewImg = null;
-    let cameraInput = null;
-    let fotoCapturadaImg = null;
-    function garantirControlesMobile() {
-        const videoEl = document.querySelector('video');
-        const containerPai = (videoEl && videoEl.parentElement)
-            ? videoEl.parentElement
-            : (document.getElementById('viewportCentralMasterBox') || document.body);
-        if (!previewImg) {
-            previewImg = document.getElementById('ttc-mobile-video-feed') || document.createElement('img');
-            previewImg.id = 'ttc-mobile-video-feed';
-            previewImg.alt = 'Captura da Camera do Celular';
-            previewImg.style.display = 'none';
-            previewImg.style.width = '100%';
-            previewImg.style.height = '100%';
-            previewImg.style.objectFit = 'cover';
-            if (!previewImg.parentElement && containerPai) {
-                containerPai.appendChild(previewImg);
-            }
-        }
-        if (!cameraInput) {
-            cameraInput = document.getElementById('ttc-mobile-camera-input') || document.createElement('input');
-            cameraInput.type = 'file';
-            cameraInput.id = 'ttc-mobile-camera-input';
-            cameraInput.accept = 'image/*';
-            cameraInput.setAttribute('capture', 'user');
-            cameraInput.style.display = 'none';
-            cameraInput.addEventListener('change', function (evento) {
-                const arquivo = evento && evento.target && evento.target.files && evento.target.files[0];
-                if (!arquivo) return;
-                const urlTemporaria = URL.createObjectURL(arquivo);
-                const imagemCarregada = new Image();
-                imagemCarregada.onload = function () {
-                    fotoCapturadaImg = imagemCarregada;
-                    if (previewImg) {
-                        previewImg.src = urlTemporaria;
-                        previewImg.style.display = 'block';
-                    }
-                    if (videoEl) {
-                        videoEl.style.display = 'none';
-                    }
-                    if (typeof cameraActive !== 'undefined') {
-                        cameraActive = true;
-                    }
-                    const estadoCam = document.getElementById('txt-cam-state');
-                    if (estadoCam) estadoCam.innerText = 'CAM: LIGADA';
-                    const botaoCam = document.getElementById('btn-toggle-camera');
-                    if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
-                    try {
-                        const dadosEnvio = new FormData();
-                        dadosEnvio.append('file', arquivo, arquivo.name || 'foto_celular.jpg');
-                        fetch('/api/v1/camera/receber-frame?lang=PT', {
-                            method: 'POST',
-                            body: dadosEnvio
-                        }).catch(function () {});
-                    } catch (e) {}
-                    preencherBiogemeosComFoto(imagemCarregada);
-                    setTimeout(function () {
-                        try { URL.revokeObjectURL(urlTemporaria); } catch (e) {}
-                    }, 1000);
-                };
-                imagemCarregada.src = urlTemporaria;
-                evento.target.value = '';
-            });
-            if (!cameraInput.parentElement) {
-                document.body.appendChild(cameraInput);
-            }
-        }
-        return { videoEl: videoEl, previewImg: previewImg, cameraInput: cameraInput };
-    }
-    function preencherBiogemeosComFoto(imagemOrigem) {
-        if (!imagemOrigem) return;
-        try {
-            const larguraOrigem = imagemOrigem.videoWidth || imagemOrigem.naturalWidth || 640;
-            const alturaOrigem = imagemOrigem.videoHeight || imagemOrigem.naturalHeight || 480;
-            const canvasBase = document.createElement('canvas');
-            canvasBase.width = larguraOrigem;
-            canvasBase.height = alturaOrigem;
-            const ctxBase = canvasBase.getContext('2d');
-            if (!ctxBase) return;
-            ctxBase.drawImage(imagemOrigem, 0, 0, canvasBase.width, canvasBase.height);
-            if (typeof masterCapturedCanvases !== 'undefined') {
-                masterCapturedCanvases = [];
-                for (let idx = 1; idx <= 10; idx++) {
-                    const cardCanvas = document.createElement('canvas');
-                    cardCanvas.width = 210;
-                    cardCanvas.height = 140;
-                    const ctxCard = cardCanvas.getContext('2d');
-                    if (ctxCard) {
-                        ctxCard.drawImage(canvasBase, 0, 0, cardCanvas.width, cardCanvas.height);
-                    }
-                    masterCapturedCanvases.push(cardCanvas);
-                }
-            }
-            if (typeof renderGrid === 'function') {
-                renderGrid();
-            }
-            if (typeof setupTickerCanvasItems === 'function') {
-                setupTickerCanvasItems();
-            }
-            if (typeof masterCapturedCanvases !== 'undefined') {
-                for (let i = 0; i < masterCapturedCanvases.length; i++) {
-                    const alvoCanvas = document.getElementById('biogen-cv-' + (i + 1));
-                    if (alvoCanvas) {
-                        const ctxAlvo = alvoCanvas.getContext('2d');
-                        if (ctxAlvo) {
-                            alvoCanvas.width = alvoCanvas.clientWidth || 210;
-                            alvoCanvas.height = alvoCanvas.clientHeight || 140;
-                            ctxAlvo.drawImage(masterCapturedCanvases[i], 0, 0, alvoCanvas.width, alvoCanvas.height);
-                        }
-                    }
-                }
-            }
-        } catch (e) {}
-    }
-    window.ativarFallbackCameraMobile = function (abrirSeletorCamera) {
-        const controles = garantirControlesMobile();
-        if (controles.videoEl) {
-            controles.videoEl.style.display = 'none';
-        }
-        if (typeof cameraActive !== 'undefined') {
-            cameraActive = true;
-        }
-        const estadoCam = document.getElementById('txt-cam-state');
-        if (estadoCam) estadoCam.innerText = 'CAM: LIGADA';
-        const botaoCam = document.getElementById('btn-toggle-camera');
-        if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
-        const deveAbrir = (abrirSeletorCamera === undefined) ? true : Boolean(abrirSeletorCamera);
-        if (deveAbrir && controles.cameraInput) {
-            /* auto-click desativado: controles.cameraInput.click(); */
-        }
-    };
-    const initOriginal = window.inicializarWebcamSoberana;
-    window.inicializarWebcamSoberana = function () {
-        const temGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-        if (temGetUserMedia && typeof initOriginal === 'function') {
-            try {
-                const retorno = initOriginal.apply(this, arguments);
-                if (retorno && typeof retorno.catch === 'function') {
-                    retorno.catch(function () {
-                        window.ativarFallbackCameraMobile(true);
-                    });
-                }
-                return retorno;
-            } catch (e) {
-                window.ativarFallbackCameraMobile(true);
-                return;
-            }
-        }
-        window.ativarFallbackCameraMobile(true);
-    };
-    const capturaOriginal = window.captureBiogensFromWebcam;
-    window.captureBiogensFromWebcam = function () {
-        const videoEl = document.querySelector('video');
-        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
-        if (temVideoPronto && typeof capturaOriginal === 'function') {
-            return capturaOriginal.apply(this, arguments);
-        }
-        if (fotoCapturadaImg) {
-            preencherBiogemeosComFoto(fotoCapturadaImg);
-            return;
-        }
-        const controles = garantirControlesMobile();
-        if (controles.cameraInput) {
-            /* auto-click desativado: controles.cameraInput.click(); */
-        }
-    };
-    document.addEventListener('click', function (ev) {
-        const videoEl = document.querySelector('video');
-        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
-        if (temVideoPronto) return;
-        const botaoAlvo = ev.target && ev.target.closest
-            ? ev.target.closest('button, [role="button"], .btn, [onclick]')
-            : null;
-        if (!botaoAlvo) return;
-        const textoBotao = (botaoAlvo.innerText || botaoAlvo.textContent || '').toUpperCase();
-        const acionouCamOuCaptura =
-            textoBotao.indexOf('CAM') !== -1 ||
-            textoBotao.indexOf('CAMERA') !== -1 ||
-            textoBotao.indexOf('CÂMERA') !== -1 ||
-            textoBotao.indexOf('CAPTURA') !== -1 ||
-            textoBotao.indexOf('VARREDURA') !== -1;
-        if (acionouCamOuCaptura && !fotoCapturadaImg) {
-            const controles = garantirControlesMobile();
-            if (controles.cameraInput) {
-                setTimeout(function () {
-                    if (!fotoCapturadaImg && controles.cameraInput) {
-                        /* auto-click desativado: controles.cameraInput.click(); */
-                    }
-                }, 80);
-            }
-        }
-    }, true);
-})();
-/* TTC_MOBILE_CAMERA_FALLBACK - Fim */
-</script>
+
 <script id="ttc-local-lang-auto">
 (function () {
   try {
@@ -1650,7 +1450,215 @@
   }
 })();
 </script>
-</body>
+<script id="ttc-mobile-cam-fallback">
+(function () {
+  if (window.__TTC_CAM_FALLBACK_READY__) return;
+  window.__TTC_CAM_FALLBACK_READY__ = true;
+  var isSecure = window.isSecureContext || location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  var input = document.getElementById("ttc-native-camera-input");
+  if (!input) {
+    input = document.createElement("input");
+    input.type = "file";
+    input.id = "ttc-native-camera-input";
+    input.accept = "image/*";
+    input.setAttribute("capture", "environment");
+    input.style.display = "none";
+    document.body.appendChild(input);
+  }
+  function alimentarPainelComImagem(file) {
+    if (!file) return;
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () {
+      try {
+        var canvases = document.querySelectorAll("canvas[id^='biogen-cv-'], #capture-canvas, canvas.biogen-canvas");
+        canvases.forEach(function (cv) {
+          var ctx = cv.getContext && cv.getContext("2d");
+          if (ctx) {
+            var w = cv.width || 320;
+            var h = cv.height || 180;
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+          }
+        });
+        window.__TTC_LAST_CAPTURE_DATAURL__ = url;
+        if (typeof window.renderGrid === "function") {
+          window.renderGrid();
+        }
+      } finally {
+        setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+      }
+    };
+    img.src = url;
+  }
+  input.addEventListener("change", function () {
+    if (input.files && input.files[0]) {
+      alimentarPainelComImagem(input.files[0]);
+    }
+    input.value = "";
+  });
+  // Intercepta clique nos gatilhos de varredura quando n?o h? contexto seguro (ex.: 192.168.x.x:801)
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest("button, [role='button'], .btn-scan, #btn-varredura");
+    if (!btn) return;
+    var txt = (btn.innerText || btn.textContent || "").toUpperCase();
+    if (txt.indexOf("VARREDURA") === -1 && txt.indexOf("CAPTURA") === -1) return;
+    if (!isSecure && navigator.mediaDevices) {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      input.click();
+    }
+  }, true);
+})();
+</script>
+<script>
+/* TTC_MOBILE_CAMERA_FALLBACK - Inicio */
+(function () {
+    if (window.__TTC_CAM_FALLBACK_SINGLE__) return;
+    window.__TTC_CAM_FALLBACK_SINGLE__ = true;
+    let previewImg = null;
+    let cameraInput = null;
+    let fotoCapturadaImg = null;
+    function pintarCanvasBiogemeos(imgOrigem) {
+        if (!imgOrigem) return;
+        try {
+            if (typeof window.renderGrid === "function") {
+                window.renderGrid();
+            }
+            const canvases = document.querySelectorAll("canvas[id^='biogen-cv-']");
+            canvases.forEach(function (cv) {
+                const ctx = cv.getContext && cv.getContext("2d");
+                if (!ctx) return;
+                const w = cv.width || 210;
+                const h = cv.height || 140;
+                ctx.clearRect(0, 0, w, h);
+                ctx.drawImage(imgOrigem, 0, 0, w, h);
+            });
+            if (typeof masterCapturedCanvases !== "undefined") {
+                masterCapturedCanvases = [];
+                for (let idx = 1; idx <= 10; idx++) {
+                    const cardCanvas = document.createElement("canvas");
+                    cardCanvas.width = 210;
+                    cardCanvas.height = 140;
+                    const ctxCard = cardCanvas.getContext("2d");
+                    if (ctxCard) ctxCard.drawImage(imgOrigem, 0, 0, 210, 140);
+                    masterCapturedCanvases.push(cardCanvas);
+                }
+            }
+            if (typeof setupTickerCanvasItems === "function") {
+                setupTickerCanvasItems();
+            }
+        } catch (e) {}
+    }
+    function garantirControlesMobile() {
+        const videoEl = document.querySelector("video");
+        const containerPai = (videoEl && videoEl.parentElement)
+            ? videoEl.parentElement
+            : (document.getElementById("viewportCentralMasterBox") || document.body);
+        if (!previewImg) {
+            previewImg = document.getElementById("ttc-mobile-video-feed") || document.createElement("img");
+            previewImg.id = "ttc-mobile-video-feed";
+            previewImg.alt = "Captura da Camera do Celular";
+            previewImg.style.display = "none";
+            previewImg.style.width = "100%";
+            previewImg.style.height = "100%";
+            previewImg.style.objectFit = "cover";
+            if (!previewImg.parentElement && containerPai) containerPai.appendChild(previewImg);
+        }
+        if (!cameraInput) {
+            cameraInput = document.getElementById("ttc-mobile-camera-input") || document.createElement("input");
+            cameraInput.type = "file";
+            cameraInput.id = "ttc-mobile-camera-input";
+            cameraInput.accept = "image/*";
+            cameraInput.setAttribute("capture", "environment");
+            cameraInput.style.display = "none";
+            cameraInput.addEventListener("change", function (evento) {
+                const arquivo = evento && evento.target && evento.target.files && evento.target.files[0];
+                if (!arquivo) return;
+                const urlTemporaria = URL.createObjectURL(arquivo);
+                const imagemCarregada = new Image();
+                imagemCarregada.onload = function () {
+                    fotoCapturadaImg = imagemCarregada;
+                    if (previewImg) {
+                        previewImg.src = urlTemporaria;
+                        previewImg.style.display = "block";
+                    }
+                    if (videoEl) videoEl.style.display = "none";
+                    if (typeof cameraActive !== "undefined") cameraActive = true;
+                    const estadoCam = document.getElementById("txt-cam-state");
+                    if (estadoCam) estadoCam.innerText = "CAM: LIGADA";
+                    const botaoCam = document.getElementById("btn-toggle-camera");
+                    if (botaoCam) botaoCam.innerText = "CAM: LIGADA";
+                    try {
+                        const dadosEnvio = new FormData();
+                        dadosEnvio.append("file", arquivo, arquivo.name || "foto_celular.jpg");
+                        fetch("/api/v1/camera/receber-frame?lang=PT", { method: "POST", body: dadosEnvio }).catch(function () {});
+                    } catch (e) {}
+                    pintarCanvasBiogemeos(imagemCarregada);
+                    setTimeout(function () { pintarCanvasBiogemeos(imagemCarregada); }, 180);
+                };
+                imagemCarregada.src = urlTemporaria;
+                evento.target.value = "";
+            });
+            if (!cameraInput.parentElement) document.body.appendChild(cameraInput);
+        }
+        return { videoEl, previewImg, cameraInput };
+    }
+    window.ativarFallbackCameraMobile = function (abrirSeletorCamera) {
+        const c = garantirControlesMobile();
+        if (c.videoEl) c.videoEl.style.display = "none";
+        if (typeof cameraActive !== "undefined") cameraActive = true;
+        const estadoCam = document.getElementById("txt-cam-state");
+        if (estadoCam) estadoCam.innerText = "CAM: LIGADA";
+        const botaoCam = document.getElementById("btn-toggle-camera");
+        if (botaoCam) botaoCam.innerText = "CAM: LIGADA";
+        if ((abrirSeletorCamera === undefined ? true : Boolean(abrirSeletorCamera)) && c.cameraInput) {
+            c.cameraInput.click();
+        }
+    };
+    const initOriginal = window.inicializarWebcamSoberana;
+    window.inicializarWebcamSoberana = function () {
+        const temGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        if (temGetUserMedia && typeof initOriginal === "function") {
+            try {
+                const r = initOriginal.apply(this, arguments);
+                if (r && typeof r.catch === "function") r.catch(function () { window.ativarFallbackCameraMobile(true); });
+                return r;
+            } catch (e) {
+                window.ativarFallbackCameraMobile(true);
+                return;
+            }
+        }
+        window.ativarFallbackCameraMobile(true);
+    };
+    const capturaOriginal = window.captureBiogensFromWebcam;
+    window.captureBiogensFromWebcam = function () {
+        const videoEl = document.querySelector("video");
+        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
+        if (temVideoPronto && typeof capturaOriginal === "function") return capturaOriginal.apply(this, arguments);
+        if (fotoCapturadaImg) { pintarCanvasBiogemeos(fotoCapturadaImg); return; }
+        const c = garantirControlesMobile();
+        if (c.cameraInput) c.cameraInput.click();
+    };
+    document.addEventListener("click", function (ev) {
+        const videoEl = document.querySelector("video");
+        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
+        if (temVideoPronto) return;
+        const alvo = ev.target && ev.target.closest ? ev.target.closest("button, [role='button'], .btn, [onclick]") : null;
+        if (!alvo) return;
+        const txt = (alvo.innerText || alvo.textContent || "").toUpperCase();
+        if (["CAM", "CAMERA", "C?MERA", "CAPTURA", "VARREDURA"].some(function (k) { return txt.indexOf(k) !== -1; })) {
+            const c = garantirControlesMobile();
+            if (c.cameraInput) {
+                ev.preventDefault();
+                ev.stopImmediatePropagation();
+                c.cameraInput.click();
+            }
+        }
+    }, true);
+})();
+/* TTC_MOBILE_CAMERA_FALLBACK - Fim */
+</script>
 </html><div class="dashboard-grid-master">
         <aside class="luxury-sidebar" style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
             <div>
@@ -4484,208 +4492,8 @@ function alternarZoomVideoDemo() {
             }, 7000);
         }
     </script>
-    <script src="/static/consentimento_auxiliar.js" defer></script>
-<script>
-</script>
-<script>
-/* TTC_MOBILE_CAMERA_FALLBACK - Inicio */
-(function () {
-    let previewImg = null;
-    let cameraInput = null;
-    let fotoCapturadaImg = null;
-    function garantirControlesMobile() {
-        const videoEl = document.querySelector('video');
-        const containerPai = (videoEl && videoEl.parentElement)
-            ? videoEl.parentElement
-            : (document.getElementById('viewportCentralMasterBox') || document.body);
-        if (!previewImg) {
-            previewImg = document.getElementById('ttc-mobile-video-feed') || document.createElement('img');
-            previewImg.id = 'ttc-mobile-video-feed';
-            previewImg.alt = 'Captura da Camera do Celular';
-            previewImg.style.display = 'none';
-            previewImg.style.width = '100%';
-            previewImg.style.height = '100%';
-            previewImg.style.objectFit = 'cover';
-            if (!previewImg.parentElement && containerPai) {
-                containerPai.appendChild(previewImg);
-            }
-        }
-        if (!cameraInput) {
-            cameraInput = document.getElementById('ttc-mobile-camera-input') || document.createElement('input');
-            cameraInput.type = 'file';
-            cameraInput.id = 'ttc-mobile-camera-input';
-            cameraInput.accept = 'image/*';
-            cameraInput.setAttribute('capture', 'user');
-            cameraInput.style.display = 'none';
-            cameraInput.addEventListener('change', function (evento) {
-                const arquivo = evento && evento.target && evento.target.files && evento.target.files[0];
-                if (!arquivo) return;
-                const urlTemporaria = URL.createObjectURL(arquivo);
-                const imagemCarregada = new Image();
-                imagemCarregada.onload = function () {
-                    fotoCapturadaImg = imagemCarregada;
-                    if (previewImg) {
-                        previewImg.src = urlTemporaria;
-                        previewImg.style.display = 'block';
-                    }
-                    if (videoEl) {
-                        videoEl.style.display = 'none';
-                    }
-                    if (typeof cameraActive !== 'undefined') {
-                        cameraActive = true;
-                    }
-                    const estadoCam = document.getElementById('txt-cam-state');
-                    if (estadoCam) estadoCam.innerText = 'CAM: LIGADA';
-                    const botaoCam = document.getElementById('btn-toggle-camera');
-                    if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
-                    try {
-                        const dadosEnvio = new FormData();
-                        dadosEnvio.append('file', arquivo, arquivo.name || 'foto_celular.jpg');
-                        fetch('/api/v1/camera/receber-frame?lang=PT', {
-                            method: 'POST',
-                            body: dadosEnvio
-                        }).catch(function () {});
-                    } catch (e) {}
-                    preencherBiogemeosComFoto(imagemCarregada);
-                    setTimeout(function () {
-                        try { URL.revokeObjectURL(urlTemporaria); } catch (e) {}
-                    }, 1000);
-                };
-                imagemCarregada.src = urlTemporaria;
-                evento.target.value = '';
-            });
-            if (!cameraInput.parentElement) {
-                document.body.appendChild(cameraInput);
-            }
-        }
-        return { videoEl: videoEl, previewImg: previewImg, cameraInput: cameraInput };
-    }
-    function preencherBiogemeosComFoto(imagemOrigem) {
-        if (!imagemOrigem) return;
-        try {
-            const larguraOrigem = imagemOrigem.videoWidth || imagemOrigem.naturalWidth || 640;
-            const alturaOrigem = imagemOrigem.videoHeight || imagemOrigem.naturalHeight || 480;
-            const canvasBase = document.createElement('canvas');
-            canvasBase.width = larguraOrigem;
-            canvasBase.height = alturaOrigem;
-            const ctxBase = canvasBase.getContext('2d');
-            if (!ctxBase) return;
-            ctxBase.drawImage(imagemOrigem, 0, 0, canvasBase.width, canvasBase.height);
-            if (typeof masterCapturedCanvases !== 'undefined') {
-                masterCapturedCanvases = [];
-                for (let idx = 1; idx <= 10; idx++) {
-                    const cardCanvas = document.createElement('canvas');
-                    cardCanvas.width = 210;
-                    cardCanvas.height = 140;
-                    const ctxCard = cardCanvas.getContext('2d');
-                    if (ctxCard) {
-                        ctxCard.drawImage(canvasBase, 0, 0, cardCanvas.width, cardCanvas.height);
-                    }
-                    masterCapturedCanvases.push(cardCanvas);
-                }
-            }
-            if (typeof renderGrid === 'function') {
-                renderGrid();
-            }
-            if (typeof setupTickerCanvasItems === 'function') {
-                setupTickerCanvasItems();
-            }
-            if (typeof masterCapturedCanvases !== 'undefined') {
-                for (let i = 0; i < masterCapturedCanvases.length; i++) {
-                    const alvoCanvas = document.getElementById('biogen-cv-' + (i + 1));
-                    if (alvoCanvas) {
-                        const ctxAlvo = alvoCanvas.getContext('2d');
-                        if (ctxAlvo) {
-                            alvoCanvas.width = alvoCanvas.clientWidth || 210;
-                            alvoCanvas.height = alvoCanvas.clientHeight || 140;
-                            ctxAlvo.drawImage(masterCapturedCanvases[i], 0, 0, alvoCanvas.width, alvoCanvas.height);
-                        }
-                    }
-                }
-            }
-        } catch (e) {}
-    }
-    window.ativarFallbackCameraMobile = function (abrirSeletorCamera) {
-        const controles = garantirControlesMobile();
-        if (controles.videoEl) {
-            controles.videoEl.style.display = 'none';
-        }
-        if (typeof cameraActive !== 'undefined') {
-            cameraActive = true;
-        }
-        const estadoCam = document.getElementById('txt-cam-state');
-        if (estadoCam) estadoCam.innerText = 'CAM: LIGADA';
-        const botaoCam = document.getElementById('btn-toggle-camera');
-        if (botaoCam) botaoCam.innerText = 'CAM: LIGADA';
-        const deveAbrir = (abrirSeletorCamera === undefined) ? true : Boolean(abrirSeletorCamera);
-        if (deveAbrir && controles.cameraInput) {
-            /* auto-click desativado: controles.cameraInput.click(); */
-        }
-    };
-    const initOriginal = window.inicializarWebcamSoberana;
-    window.inicializarWebcamSoberana = function () {
-        const temGetUserMedia = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-        if (temGetUserMedia && typeof initOriginal === 'function') {
-            try {
-                const retorno = initOriginal.apply(this, arguments);
-                if (retorno && typeof retorno.catch === 'function') {
-                    retorno.catch(function () {
-                        window.ativarFallbackCameraMobile(true);
-                    });
-                }
-                return retorno;
-            } catch (e) {
-                window.ativarFallbackCameraMobile(true);
-                return;
-            }
-        }
-        window.ativarFallbackCameraMobile(true);
-    };
-    const capturaOriginal = window.captureBiogensFromWebcam;
-    window.captureBiogensFromWebcam = function () {
-        const videoEl = document.querySelector('video');
-        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
-        if (temVideoPronto && typeof capturaOriginal === 'function') {
-            return capturaOriginal.apply(this, arguments);
-        }
-        if (fotoCapturadaImg) {
-            preencherBiogemeosComFoto(fotoCapturadaImg);
-            return;
-        }
-        const controles = garantirControlesMobile();
-        if (controles.cameraInput) {
-            /* auto-click desativado: controles.cameraInput.click(); */
-        }
-    };
-    document.addEventListener('click', function (ev) {
-        const videoEl = document.querySelector('video');
-        const temVideoPronto = videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0;
-        if (temVideoPronto) return;
-        const botaoAlvo = ev.target && ev.target.closest
-            ? ev.target.closest('button, [role="button"], .btn, [onclick]')
-            : null;
-        if (!botaoAlvo) return;
-        const textoBotao = (botaoAlvo.innerText || botaoAlvo.textContent || '').toUpperCase();
-        const acionouCamOuCaptura =
-            textoBotao.indexOf('CAM') !== -1 ||
-            textoBotao.indexOf('CAMERA') !== -1 ||
-            textoBotao.indexOf('CÂMERA') !== -1 ||
-            textoBotao.indexOf('CAPTURA') !== -1 ||
-            textoBotao.indexOf('VARREDURA') !== -1;
-        if (acionouCamOuCaptura && !fotoCapturadaImg) {
-            const controles = garantirControlesMobile();
-            if (controles.cameraInput) {
-                setTimeout(function () {
-                    if (!fotoCapturadaImg && controles.cameraInput) {
-                        /* auto-click desativado: controles.cameraInput.click(); */
-                    }
-                }, 80);
-            }
-        }
-    }, true);
-})();
-/* TTC_MOBILE_CAMERA_FALLBACK - Fim */
-</script>
+    
+
 <script id="ttc-local-lang-auto">
 (function () {
   try {
@@ -4714,6 +4522,147 @@ function alternarZoomVideoDemo() {
   }
 })();
 </script>
+
+<style id="ttc-mobile-biogen-v2">
+@media (max-width: 1180px) {
+  html, body {
+    overflow-x: clip !important;
+    max-width: 100vw !important;
+  }
+  .dashboard-grid-master {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 14px !important;
+    overflow: visible !important;
+  }
+  #biogen-grid-container, .biogen-imperial-grid {
+    display: grid !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: auto !important;
+    gap: 10px !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 160px !important;
+    position: relative !important;
+    z-index: 2 !important;
+    clear: both !important;
+    overflow: visible !important;
+  }
+  #biogen-grid-container > *, .biogen-imperial-grid > *,
+  .grid-cell, .d-cell {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* TTC_MOBILE_GRID_FIX_START */
+@media (max-width: 900px) {
+  #viewportCentralMasterBox .stage-pane.active-pane,
+  #pane-stage-2.active-pane {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    display: block !important;
+  }
+  #pane-stage-2 #biogen-grid-container,
+  #pane-stage-2 .biogen-imperial-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    min-height: 160px !important;
+  }
+}
+/* TTC_MOBILE_GRID_FIX_END */
+
+/* TTC_STAGE3_MOBILE_FIX_START */
+@media (max-width: 900px) {
+  #viewportCentralMasterBox .stage-pane.active-pane,
+  #pane-stage-3.active-pane {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    display: block !important;
+  }
+}
+/* TTC_STAGE3_MOBILE_FIX_END */
+</style>
+
+<script id="ttc-mobile-grid-guard">
+(function () {
+  function ttcGarantirGradeBiogemeos() {
+    const stage2 = document.getElementById("pane-stage-2");
+    const grid = document.getElementById("biogen-grid-container");
+    if (stage2 && window.innerWidth <= 900) {
+      stage2.classList.add("active-pane");
+      stage2.style.position = "relative";
+      stage2.style.display = "block";
+      stage2.style.opacity = "1";
+    }
+    if (grid) {
+      grid.style.display = "grid";
+      grid.style.visibility = "visible";
+      grid.style.opacity = "1";
+    }
+    if (typeof window.renderGrid === "function" && grid && grid.children.length === 0) {
+      window.renderGrid();
+    }
+  }
+  window.ttcGarantirGradeBiogemeos = ttcGarantirGradeBiogemeos;
+  document.addEventListener("change", function (ev) {
+    const el = ev.target;
+    if (el && el.tagName === "INPUT" && el.type === "file") {
+      setTimeout(ttcGarantirGradeBiogemeos, 250);
+      setTimeout(ttcGarantirGradeBiogemeos, 900);
+    }
+  }, true);
+})();
+</script>
+
+
+<script id="ttc-stage3-mobile-guard">
+(function () {
+  function ttcAtivarStage3Mobile() {
+    if (window.innerWidth > 900) return;
+    document.querySelectorAll("#viewportCentralMasterBox .stage-pane").forEach(function (p) {
+      p.classList.remove("active-pane");
+      if (p.id !== "pane-stage-3") p.style.display = "none";
+    });
+    var s3 = document.getElementById("pane-stage-3");
+    if (s3) {
+      s3.classList.add("active-pane");
+      s3.style.position = "relative";
+      s3.style.display = "block";
+      s3.style.opacity = "1";
+      s3.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  window.ttcAtivarStage3Mobile = ttcAtivarStage3Mobile;
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target && ev.target.closest && ev.target.closest('[onclick*="switchStage(3)"]');
+    if (btn) setTimeout(ttcAtivarStage3Mobile, 120);
+  }, true);
+})();
+</script>
+
 </body>
 </html>
+
 

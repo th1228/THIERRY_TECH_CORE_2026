@@ -580,16 +580,16 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "rodape_seal": "GLOBAL SEAL • PAGINA {pagina} • SHA-256 SECURED",
         "emp_sub": "SOVEREIGN DEFENSE DIVISION",
         "doc_titulo": "DOSSIE DE MODELAGEM COMPUTACIONAL, VALUATION & BLINDAGEM JURIDICA DE PI",
-        "meta_titular": "Holder Soberano:",
+        "meta_titular": "Titular Soberano:",
         "meta_horizonte": "Horizonte:",
         "meta_operador": "Operador:",
-        "meta_emissao": "Issuance:",
+        "meta_emissao": "Emissão:",
         "meta_params": "Parametros In-Silico:",
         "sumario_titulo": "<b>00 // SUMARIO EXECUTIVO: MATRIZ DE MODELAGEM E GOVERNANCA JURIDICA</b>",
         "sumario_status": "<b>STATUS</b>",
         "sumario_texto": (
             "Este laudo consolida a varredura vetorial tridimensional, a valuation de ativos biogeneticos e o <b>Arcabouco Legal de Protecao de Propriedade Intelectual</b> "
-            "da <b>{company}</b> (horizonte dinamico de <b>{horizon_texto}</b> a partir da issuance). O protocolo assegura a blindagem juridica integral de dados biologicos, "
+            "da <b>{company}</b> (horizonte dinamico de <b>{horizon_texto}</b> a partir da emissão). O protocolo assegura a blindagem juridica integral de dados biologicos, "
             "algoritmos computacionais proprietarios e registros institucionais via e-INPI sob governanca soberana UHNW."
         ),
         "kpi_titulo": "<b>METRICAS COMPUTACIONAIS CONSOLIDADAS (KPIs)</b>",
@@ -601,14 +601,14 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "kpi_m5": "Valuation da Matriz UHNW",
         "bloco1_titulo": "01 // MODELAGEM MATRICIAL E GEOMETRIA ESPACIAL 3D",
         "b1_m1_nome": "Tensor de Tensegridade Cutanea",
-        "b1_m1_desc": "Mapeamento vetorial de alta density (<font color='#065F46'><b>{pontos}</b></font>) pontos fiduciais.<br/><b>Status:</b> <font color='#065F46'>{status}</font>",
-        "b1_m2_nome": "Analysis de Desvio da Proporcao Aurea",
+        "b1_m1_desc": "Mapeamento vetorial de alta densidade (<font color='#065F46'><b>{pontos}</b></font>) pontos fiduciais.<br/><b>Status:</b> <font color='#065F46'>{status}</font>",
+        "b1_m2_nome": "Análise de Desvio da Proporcao Aurea",
         "b1_m2_desc": "Computacao de desvio estrutural em relacao ao phi de referencia (Desvio: <font color='#065F46'><b>{desvio}%</b></font>).<br/><b>Vulnerabilidade:</b> {vuln}",
         "b1_m3_nome": "Calibracao Termica e Microvascular",
         "b1_m3_desc": "Otimizacao periferica cruzando oximetria (<font color='#065F46'><b>{oxi}</b></font>) e ritmo respiratorio (<font color='#065F46'><b>{diaf}</b></font>).",
         "bloco2_titulo": "02 // VALUATION PATRIMONIAL E ENGENHARIA ATUARIAL",
-        "b2_m1_nome": "Projection de Custos Evitados (Horizonte Dinamico)",
-        "b2_m1_desc": "Calculo atuarial comparativo ao custo de intervencoes para o horizonte de <font color='#065F46'><b>{horizon_texto}</b></font> a partir da issuance.<br/><b>Economia Liquida:</b> {custo}",
+        "b2_m1_nome": "Projeção de Custos Evitados (Horizonte Dinamico)",
+        "b2_m1_desc": "Calculo atuarial comparativo ao custo de intervencoes para o horizonte de <font color='#065F46'><b>{horizon_texto}</b></font> a partir da emissão.<br/><b>Economia Liquida:</b> {custo}",
         "b2_m2_nome": "Valuation do Capital de Imagem (UHNW Standard)",
         "b2_m2_desc": "Valoracao de ativos intangiveis de imagem corporal e estrutura corporativa.<br/><b>Valor da Matriz:</b> {val}",
         "b2_m3_nome": "Diretriz Tatica de Engenharia Reversa",
@@ -619,7 +619,7 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "b3_m2_nome": "Registro de Patentes e Segredos Industriais",
         "b3_m2_desc": "Utilizacao de estrategias avancadas de salvaguarda, incluindo submissao de registros no portal oficial <font color='#065F46'><b>e-INPI</b></font> e protecao rigorosa de segredos industriais contra engenharia reversa.",
         "b3_m3_nome": "Clausulas de Nao Concorrencia e Retencao",
-        "b3_m3_desc": "Aplicacao de restricoes contratuais severas assegurando que toda inovacao derivada permaneca sob controle exclusivo e intransferivel do holder (<font color='#065F46'><b>Art. 5º, XXVII, CF</b></font>).",
+        "b3_m3_desc": "Aplicacao de restricoes contratuais severas assegurando que toda inovacao derivada permaneca sob controle exclusivo e intransferivel do titular (<font color='#065F46'><b>Art. 5º, XXVII, CF</b></font>).",
         "bloco4_titulo": "04 // GOVERNANCA DE LICENCIAMENTO E AUDITORIA RIGOROSA",
         "b4_m1_nome": "Contratos de Licenciamento Exclusivo",
         "b4_m1_desc": "Estipulacao de diretrizes contratuais onde qualquer uso comercial ou tecnologico por terceiros requer autorizacao previa e chancela do Conselho Soberano (<font color='#065F46'><b>Arts. 126/135 LPI</b></font>).",
@@ -654,7 +654,7 @@ TEXTOS_MONACO: Dict[str, Dict[str, str]] = {
         "meta_titular": "Sovereign Holder:",
         "meta_horizonte": "Horizon:",
         "meta_operador": "Operator:",
-        "meta_emissao": "Issuance:",
+        "meta_emissao": "Emissão:",
         "meta_params": "In-Silico Parameters:",
         "sumario_titulo": "<b>00 // EXECUTIVE SUMMARY: MODELING MATRIX & LEGAL GOVERNANCE</b>",
         "sumario_status": "<b>STATUS</b>",
@@ -833,7 +833,7 @@ class C2MonacoModelingEngine:
                     f"do capital de imagem institucional no segmento de {segmento_exibido}."
                 )
                 diretriz_alinhamento = (
-                    f"Alinhamento estrutural submetrico ativo a partir da issuance, mitigando riscos de desvalorizacao para o holder {titular_exibido} "
+                    f"Alinhamento estrutural submetrico ativo a partir da emissão, mitigando riscos de desvalorizacao para o titular {titular_exibido} "
                     f"ao longo do horizonte de {horizon_texto}."
                 )
             else:
@@ -1008,7 +1008,7 @@ class C2MonacoModelingEngine:
             ],
             [
                 Paragraph(_sanitizar_texto_monaco(txt["sumario_texto"].format(company=empresa_nome, horizon_texto=horizon_exibido), self.lang), style_cell_text_dark),
-                Paragraph("<font color='#065F46'><b>SECURE // LOCKED</b></font>", style_formula_dark),
+                Paragraph("<font color='#065F46'><b>SEGURO // BLOQUEADO</b></font>", style_formula_dark),
             ]
         ]
         tabela_sumario = Table(sumario_linhas, colWidths=[largura_util - 85.0, 85.0])
@@ -1143,7 +1143,7 @@ class C2MonacoModelingEngine:
                 (
                     txt["b3_m3_nome"],
                     _sanitizar_texto_monaco(txt["b3_m3_desc"], self.lang),
-                    "Non-Compete // Lock"
+                    "Não-Concorrência // Bloqueado"
                 ),
             ]),
             (txt["bloco4_titulo"], [
@@ -1160,7 +1160,7 @@ class C2MonacoModelingEngine:
                 (
                     txt["b4_m3_nome"],
                     _sanitizar_texto_monaco(txt["b4_m3_desc"].format(hash_sha=hash_sha256_gerado[:16] + "..."), self.lang),
-                    "SHA-256 [Verified]"
+                    "SHA-256 [Verificado]"
                 ),
             ]),
         ]
