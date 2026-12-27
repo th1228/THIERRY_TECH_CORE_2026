@@ -179,8 +179,36 @@
       "mensagem": "docs(audit): valida 200 em memoria e bloqueio de 2o no",
       "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_183038_6f7b793",
       "arquivos": []
+    },
+    {
+      "commit": "5ac8ec8",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:49:21",
+      "mensagem": "chore(audit): atualiza estado_geral e compliance_ledger_tier1",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_184921_5ac8ec8",
+      "arquivos": [
+        {
+          "arquivo": "monaco_security_vault/compliance_ledger_tier1.sec",
+          "sha256": "ADE14FA46FFFE8B43F4E079369C0331613FAC817D06D4AE1349360A903F23CCF",
+          "copia": "andamento_de_ajuste/snapshots/20261227_184921_5ac8ec8/monaco_security_vault/compliance_ledger_tier1.sec"
+        }
+      ]
+    },
+    {
+      "commit": "012ea4c",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T19:38:40",
+      "mensagem": "feat(licenca): separa perimetro do no e evita falsos bloqueios",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_193840_012ea4c",
+      "arquivos": [
+        {
+          "arquivo": "legal/licenca.py",
+          "sha256": "2BD4E144EBF4249B614182566C25B4C35615A68E180C022C1ABAA2011D245092",
+          "copia": "andamento_de_ajuste/snapshots/20261227_193840_012ea4c/legal/licenca.py"
+        }
+      ]
     }
   ],
-  "atualizado_em": "2026-12-27T18:30:38",
-  "ultimo_commit": "6f7b793"
+  "atualizado_em": "2026-12-27T19:38:40",
+  "ultimo_commit": "012ea4c"
 }
