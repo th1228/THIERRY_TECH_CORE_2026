@@ -107,8 +107,40 @@
           "copia": "andamento_de_ajuste/snapshots/20261227_151153_4809703/pdfs_finais/06_Contrato_Licenciamento_Global.pdf"
         }
       ]
+    },
+    {
+      "commit": "17e4ad6",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T15:28:18",
+      "mensagem": "chore(prod): harden CORS middleware and add Caddy reverse proxy template",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_152818_17e4ad6",
+      "arquivos": [
+        {
+          "arquivo": "Caddyfile",
+          "sha256": "A735861FF9E29646907476142E9702B2978B3370FA76986D0663B109659F171F",
+          "copia": "andamento_de_ajuste/snapshots/20261227_152818_17e4ad6/Caddyfile"
+        },
+        {
+          "arquivo": "main.py",
+          "sha256": "72850B96ACF41C50E21395FDCBB8A2A3DD1FCAF0E287248151B2B9A2A1475C6E",
+          "copia": "andamento_de_ajuste/snapshots/20261227_152818_17e4ad6/main.py"
+        },
+        {
+          "arquivo": "monaco_security_vault/compliance_ledger_tier1.sec",
+          "sha256": "96E6312C56A1D21DA9927B3FDA5D4A618628228FD25A5F636A5E7658EE3EE935",
+          "copia": "andamento_de_ajuste/snapshots/20261227_152818_17e4ad6/monaco_security_vault/compliance_ledger_tier1.sec"
+        }
+      ]
+    },
+    {
+      "commit": "a47f0e4",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T18:01:33",
+      "mensagem": "docs(audit): record license HTTP 401/403 and CORS validation milestone",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_180133_a47f0e4",
+      "arquivos": []
     }
   ],
-  "atualizado_em": "2026-12-27T15:11:53",
-  "ultimo_commit": "4809703"
+  "atualizado_em": "2026-12-27T18:01:33",
+  "ultimo_commit": "a47f0e4"
 }
