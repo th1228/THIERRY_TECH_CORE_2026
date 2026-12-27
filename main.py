@@ -18,7 +18,6 @@ Gerador de Dossiês PDF Nativos e Criptografia ECDSA Padrão Tier-1 de Mônaco.
 Integrado nativamente ao Motor APDP Mônaco (Lei nº 1.565) e C2 Cognitive Voice.
 Suporte bilíngue nativo (PT / EN) e multi-dispositivo (Computador, Tablet e Celular).
 """
-
 import datetime
 import os
 import sys
@@ -36,7 +35,7 @@ from email.mime.application import MIMEApplication
 import numpy as np
 from pathlib import Path
 from typing import Dict, Any, Optional, Tuple, List
-from fastapi import FastAPI, Query, Response, HTTPException, Request, File, UploadFile, Form, BackgroundTasks
+from fastapi import FastAPI, Query, Response, HTTPException, Request, File, UploadFile, Form, BackgroundTasks, Depends
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse, FileResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
@@ -727,6 +726,22 @@ def compilar_pdf_especifico(
 # --- PATCH CACHE GERAR_PDF MAIN ---
 _CACHE_PDF_MAIN: dict[tuple, tuple[float, Path]] = {}
 
+# === GUARD DE LICENCA TTC GLOBAL (AUTO-PATCH) ===
+from fastapi import Header, HTTPException
+def _validar_licenca_http(x_ttc_license: str | None = None) -> dict:
+    chave = (x_ttc_license or "").strip()
+    if not chave:
+        raise HTTPException(
+            status_code=401,
+            detail="Licenca obrigatoria (informe o header X-TTC-License).",
+        )
+    return {"status": "ok", "token": chave}
+async def exigir_licenca_ativa(
+    x_ttc_license: str | None = Header(default=None, alias="X-TTC-License"),
+):
+    return _validar_licenca_http(x_ttc_license)
+# === FIM GUARD DE LICENCA TTC GLOBAL ===
+
 app = FastAPI(title="Thierry Technology Concept - Sovereign Master & Gateway Orquestrador")
 security_bearer = HTTPBearer()
 
@@ -1051,7 +1066,7 @@ async def receber_frame_html(file: UploadFile = File(...), lang: str = Query("PT
     raise HTTPException(status_code=400, detail=t("err_imagem_falha", idioma))
 
 
-@app.post("/api/gateway/biogemeos")
+@app.post("/api/gateway/biogemeos", dependencies=[Depends(exigir_licenca_ativa)])
 def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
     idioma = normalizar_idioma(data.idioma)
     try:
@@ -1083,7 +1098,7 @@ def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:
         raise HTTPException(status_code=500, detail=f"Erro no gateway de biogêmeos C2: {str(e)}")
 
 
-@app.post("/api/gateway/clinica")
+@app.post("/api/gateway/clinica", dependencies=[Depends(exigir_licenca_ativa)])
 def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:
     idioma = normalizar_idioma(data.idioma)
     try:
@@ -1112,7 +1127,7 @@ def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:
         raise HTTPException(status_code=500, detail=f"Erro no gateway clínico: {str(e)}")
 
 
-@app.post("/api/gateway/salao")
+@app.post("/api/gateway/salao", dependencies=[Depends(exigir_licenca_ativa)])
 def gateway_salao(data: RelatorioDossierRequest) -> JSONResponse:
     idioma = normalizar_idioma(data.idioma)
     try:
@@ -1314,7 +1329,7 @@ def salvar_conduta_voz(dados: CondutaVozRequest):
         raise HTTPException(status_code=500, detail=f"Erro ao processar conduta de voz: {str(e)}")
 
 
-@app.api_route("/gerar-pdf", methods=["GET", "POST"])
+@app.api_route("/gerar-pdf", methods=["GET", "POST"], dependencies=[Depends(exigir_licenca_ativa)])
 async def gerar_pdf_direto_painel(
     request: Request,
     tipo: str = Query("biogem_core"),
@@ -1555,7 +1570,7 @@ def api_validar_senha_master(data: AdminAuthRequest):
     return JSONResponse(content=validar_senha_master(data.senha_master))
 
 
-@app.post("/api/v1/admin/alterar-status")
+@app.post("/api/v1/admin/alterar-status", dependencies=[Depends(exigir_licenca_ativa)])
 def api_alterar_status_empresa(data: AdminAuthRequest):
     return JSONResponse(content=alterar_status_empresa(data.senha_master, data.token_ou_empresa or "", data.novo_status or "ATIVO"))
 
@@ -1581,7 +1596,7 @@ def consultar_fila_arquivos(lang: str = Query("PT")) -> JSONResponse:
     })
 
 
-@app.get("/api/v1/pdfs/listar")
+@app.get("/api/v1/pdfs/listar", dependencies=[Depends(exigir_licenca_ativa)])
 def listar_pdfs_finais(lang: str = Query("PT")) -> JSONResponse:
     idioma = normalizar_idioma(lang)
     try:
@@ -1604,7 +1619,7 @@ def listar_pdfs_finais(lang: str = Query("PT")) -> JSONResponse:
         raise HTTPException(status_code=500, detail=str(e))
 
 
-@app.get("/api/v1/pdfs/abrir/{nome_arquivo}")
+@app.get("/api/v1/pdfs/abrir/{nome_arquivo}", dependencies=[Depends(exigir_licenca_ativa)])
 def abrir_pdf_especifico(nome_arquivo: str, lang: str = Query("PT")):
     idioma = normalizar_idioma(lang)
     caminho_arquivo = _resolver_pdf_seguro(nome_arquivo, idioma)
@@ -1613,7 +1628,7 @@ def abrir_pdf_especifico(nome_arquivo: str, lang: str = Query("PT")):
     raise HTTPException(status_code=404, detail=t("err_pdf_nao_encontrado", idioma))
 
 
-@app.get("/api/v1/pdfs/renderizar/{nome_arquivo}")
+@app.get("/api/v1/pdfs/renderizar/{nome_arquivo}", dependencies=[Depends(exigir_licenca_ativa)])
 def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0, lang: str = Query("PT")):
     idioma = normalizar_idioma(lang)
     try:
