@@ -1,0 +1,55 @@
+{
+  "projeto": "THIERRY_TECH_CORE_2026",
+  "registros": [
+    {
+      "commit": "573274b",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T14:36:05",
+      "mensagem": "feat(licenca): guard exigir_licenca_ativa nas 8 rotas e hook post-commit",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_143605_573274b",
+      "arquivos": [
+        {
+          "arquivo": "aplicar_guard_licenca.py",
+          "sha256": "534BA123B2371BF1BA788760BA34E9F1034620C75E6B29AF5D81FE277FB31006",
+          "copia": "andamento_de_ajuste/snapshots/20261227_143605_573274b/aplicar_guard_licenca.py"
+        },
+        {
+          "arquivo": "injetar_deps_licenca.py",
+          "sha256": "AC8C0A91899C9F09E654D51228233DED94ECE4C47AD97EE5AA4AF8E4A81D072B",
+          "copia": "andamento_de_ajuste/snapshots/20261227_143605_573274b/injetar_deps_licenca.py"
+        },
+        {
+          "arquivo": "main.py",
+          "sha256": "F1BE4483AF7719AA360145CBDD5769D1CDA02E3C6AFB68A129EDF0B3B865EA98",
+          "copia": "andamento_de_ajuste/snapshots/20261227_143605_573274b/main.py"
+        }
+      ]
+    },
+    {
+      "commit": "33074e3",
+      "branch": "feat/demo-videos",
+      "data": "2026-12-27T15:08:16",
+      "mensagem": "feat(auth): integra guard de licenca HTTP e valida 401/403 na porta 801",
+      "pasta_snapshot": "andamento_de_ajuste/snapshots/20261227_150816_33074e3",
+      "arquivos": [
+        {
+          "arquivo": "config_pagamentos.py",
+          "sha256": "329B828A69AA80390FF34C98B0F192E2B0BC3BA076F59B555C2575F7E0317192",
+          "copia": "andamento_de_ajuste/snapshots/20261227_150816_33074e3/config_pagamentos.py"
+        },
+        {
+          "arquivo": "legal/licenca.py",
+          "sha256": "765267FC8AC05D80D0CA3355889151EDEADAD3B16B4DCA6F0E2E41D349081F12",
+          "copia": "andamento_de_ajuste/snapshots/20261227_150816_33074e3/legal/licenca.py"
+        },
+        {
+          "arquivo": "main.py",
+          "sha256": "3F45E1B439929CD0990625E48FC85D6B98F8B04C1A12428CA8B35F6486FF4C54",
+          "copia": "andamento_de_ajuste/snapshots/20261227_150816_33074e3/main.py"
+        }
+      ]
+    }
+  ],
+  "atualizado_em": "2026-12-27T15:08:16",
+  "ultimo_commit": "33074e3"
+}
