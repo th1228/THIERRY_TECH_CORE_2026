@@ -736,12 +736,30 @@ try:
     from legal import licenca as _motor_licenca
 except Exception:
     _motor_licenca = None
+# === TTC_ADMIN_KEY_BYPASS ===
+import hmac, os
+def _autorizado_por_senha_admin(request: Request) -> bool:
+    chave_env = (os.getenv("TTC_ADMIN_KEY") or "").strip()
+    chave_req = (request.headers.get("X-TTC-Admin-Key") or "").strip()
+    if chave_env and chave_req and hmac.compare_digest(chave_env, chave_req):
+        return True
+    try:
+        if chave_req and callable(validar_senha_master):
+            res = validar_senha_master(chave_req)
+            if isinstance(res, dict) and (res.get("valido") is True or res.get("status") in ("ok", "autorizado", "valido")):
+                return True
+    except Exception:
+        pass
+    return False
+# === FIM TTC_ADMIN_KEY_BYPASS ===
 def _validar_licenca_http(
     request: Request,
     x_ttc_license: str | None = Header(default=None, alias="X-TTC-License"),
     x_ttc_node_id: str | None = Header(default=None, alias="X-TTC-Node-Id"),
     x_ttc_mercado: str | None = Header(default=None, alias="X-TTC-Mercado"),
 ) -> dict:
+    if _autorizado_por_senha_admin(request):
+        return {"status": "ok", "modo": "admin_senha_global", "ip": request.client.host if request.client else "unknown"}
     chave = (x_ttc_license or "").strip()
     if not chave:
         raise HTTPException(

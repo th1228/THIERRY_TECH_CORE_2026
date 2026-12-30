@@ -1,4 +1,11 @@
-# -*- coding: utf-8 -*-
+﻿def _ttc_normalizar_horizonte(valor, padrao=10):
+    if isinstance(valor, (list, tuple)):
+        nums = [int(x) for x in valor if isinstance(x, (int, float, str)) and str(x).strip().isdigit()]
+        return max(1, max(nums)) if nums else int(padrao)
+    try:
+        return max(1, int(valor))
+    except Exception:
+        return int(padrao)# -*- coding: utf-8 -*-
 """
 Modulo Mestre: gerador_dossies_master.py
 Sistema: Thierry Technology Concept Global - Sovereign C2 Defense Engine
@@ -905,13 +912,13 @@ def _executar_motor_1(
         try:
             engine_1 = C2SovereignIntelligenceEngine(  # type: ignore
                 ceo_name=nome_titular_efetivo, company_name=company_name,
-                market_segment=market_segment, horizon_years=horizon_years,
+                market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
                 telemetria=pacote, lang=idioma_limpo, cor_marca_dagua=cor_marca_dagua,
             )
         except TypeError:
             engine_1 = C2SovereignIntelligenceEngine(  # type: ignore
                 ceo_name=nome_titular_efetivo, company_name=company_name,
-                market_segment=market_segment, horizon_years=horizon_years,
+                market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
                 telemetria=pacote, lang=idioma_limpo,
             )
         caminho_1 = os.path.join(pasta_finais, "01_Dossie_Sovereign_Intelligence.pdf")
@@ -949,7 +956,7 @@ def _executar_motor_2(
         try:
             engine_2 = C2SovereignROIEngine(  # type: ignore
                 holder=nome_titular_efetivo, titular=nome_titular_efetivo,
-                market_segment=market_segment, horizon_years=horizon_years,
+                market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
                 dados_caso=dados_m2, telemetria=dados_m2, lang=idioma_limpo,
                 cor_marca_dagua=cor_marca_dagua,
             )
@@ -1056,14 +1063,14 @@ def _executar_motor_5(
         try:
             engine_5 = C2MonacoModelingEngine(  # type: ignore
                 ceo_name=nome_titular_efetivo, company_name=company_name,
-                market_segment=market_segment, horizon_years=horizon_years,
+                market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
                 operador=operador, telemetria=pacote, lang=idioma_limpo,
                 cor_marca_dagua=cor_marca_dagua,
             )
         except TypeError:
             engine_5 = C2MonacoModelingEngine(  # type: ignore
                 ceo_name=nome_titular_efetivo, company_name=company_name,
-                market_segment=market_segment, horizon_years=horizon_years,
+                market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
                 operador=operador, telemetria=pacote, lang=idioma_limpo,
             )
         caminho_5 = os.path.join(pasta_finais, "05_Dossie_Modelagem_Computacional.pdf")
@@ -1251,13 +1258,13 @@ def compilar_dossies_bilingue(
     return {
         "PT": compilar_dossies_master(
             ceo_name=ceo_name, company_name=company_name,
-            market_segment=market_segment, horizon_years=horizon_years,
+            market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
             operador=operador, telemetria_dinamica=telemetria_dinamica,
             lang="PT", cor_marca_dagua=cor_marca_dagua,
         ),
         "EN": compilar_dossies_master(
             ceo_name=ceo_name, company_name=company_name,
-            market_segment=market_segment, horizon_years=horizon_years,
+            market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
             operador=operador, telemetria_dinamica=telemetria_dinamica,
             lang="EN", cor_marca_dagua=cor_marca_dagua,
         ),
@@ -1357,7 +1364,7 @@ def compilar_dossies_com_biometria_e_json(
 
     pdfs = compilar_dossies_master(
         ceo_name=ceo_name, company_name=company_name,
-        market_segment=market_segment, horizon_years=horizon_years,
+        market_segment=market_segment, horizon_years=_ttc_normalizar_horizonte(horizon_years),
         operador=operador,
         telemetria_dinamica=telemetria_extra if telemetria_extra else None,
         lang=idioma_limpo, cor_marca_dagua=cor_marca_dagua,
@@ -1460,3 +1467,4 @@ def ttc_anexar_circadiano_ao_pdf(
         print(f"[AVISO] Falha geral em ttc_anexar_circadiano_ao_pdf: {exc}")
         return destino_story_ou_html
 # === TTC_ANEXO_CIRCADIANO_DOSSIE_MASTER_FIM ===
+

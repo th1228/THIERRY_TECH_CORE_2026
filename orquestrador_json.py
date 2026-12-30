@@ -12,11 +12,11 @@ agreement is strictly prohibited under international copyright frameworks.
 """
 
 """
-Orquestrador Multi-IA com Sanitização, Resiliência, JSON Estruturado e Fallback Soberano
-Thierry Technology Concept Global - Execução Soberana
-Integrado ao Gerador Master de Dossiês PDF e Memória Comum
+Orquestrador Multi-IA com Sanitização, Resiliência, JSON Estruturado,
+Modo Offline Soberano (TTC_OFFLINE_MODE) e Cache LRU Limitado.
 """
 
+from collections import OrderedDict
 import hashlib
 import json
 import os
@@ -27,8 +27,12 @@ import urllib.error
 import urllib.request
 from typing import Any, Dict, List, Optional, Tuple
 
-from google import genai
-from google.genai import types
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:
+    genai = None  # type: ignore[assignment]
+    types = None  # type: ignore[assignment]
 
 # --- CORREÇÃO DE CAMINHO (INSERE RAIZ DO PROJETO E PASTA ATUAL NO INÍCIO DO SYS.PATH) ---
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -80,11 +84,25 @@ def _carregar_env_local() -> None:
 
 _carregar_env_local()
 
+
+def _parse_bool_env(nome: str, padrao: bool = False) -> bool:
+    raw = os.environ.get(nome, "").strip().lower()
+    if not raw:
+        return padrao
+    return raw in ("1", "true", "yes", "on", "sim")
+
+
+# --- MODO OFFLINE ESTRITO (ZERO CHAMADAS EXTERNAS QUANDO ATIVO) ---
+TTC_OFFLINE_MODE: bool = _parse_bool_env("TTC_OFFLINE_MODE", padrao=False)
+
 # --- HORIZONTES DE PROJEÇÃO PADRÃO ---
 HORIZONTES_PROJECTION: List[int] = [5, 10, 15]
 
 # --- TIMEOUT PARA REQUISIÇÕES EXTERNAS (SEGUNDOS) ---
 TIMEOUT_REQUISICAO_SEGUNDOS: int = 20
+
+# --- LIMITE DO CACHE LRU EM MEMÓRIA ---
+MAX_CACHE_ENTRADAS: int = 256
 
 # --- CHAVES JSON OBRIGATÓRIAS ---
 CHAVES_JSON_DOSSIE: List[str] = [
@@ -120,7 +138,7 @@ PROVEDORES_OPENAI_COMPATIVEIS: List[Dict[str, str]] = [
     },
 ]
 
-_CACHE_DOSSIE: Dict[str, Dict[str, Any]] = {}
+_CACHE_DOSSIE: "OrderedDict[str, Dict[str, Any]]" = OrderedDict()
 
 try:
     from memoria_comum import instancia_memoria as memoria
@@ -188,7 +206,6 @@ def _remover_mencao_herpes(texto: str) -> str:
     return limpo.strip()
 
 
-# --- SANITIZAÇÃO ---
 def _sanitizar_texto_base(texto: str, max_chars: Optional[int] = None) -> str:
     """Remove caracteres de controle perigosos/inválidos e normaliza UTF-8."""
     if not isinstance(texto, str):
@@ -225,6 +242,21 @@ def _sanitizar_saida(texto: str) -> str:
     limpo = _remover_mencao_herpes(limpo)
     limpo = re.sub(r"\n{4,}", "\n\n\n", limpo)
     return limpo
+
+
+def _cache_get(chave: str) -> Optional[Dict[str, Any]]:
+    item = _CACHE_DOSSIE.get(chave)
+    if item is None:
+        return None
+    _CACHE_DOSSIE.move_to_end(chave)
+    return dict(item)
+
+
+def _cache_put(chave: str, valor: Dict[str, Any]) -> None:
+    _CACHE_DOSSIE[chave] = dict(valor)
+    _CACHE_DOSSIE.move_to_end(chave)
+    while len(_CACHE_DOSSIE) > MAX_CACHE_ENTRADAS:
+        _CACHE_DOSSIE.popitem(last=False)
 
 
 def consolidar_dados_memoria() -> Any:
@@ -301,7 +333,6 @@ def _extrair_json_4_chaves(
         return base_fallback
 
     limpo = texto_bruto.strip()
-    # Remove cercas de código ```json ... ```
     limpo = re.sub(r"^```(?:json)?\s*", "", limpo, flags=re.IGNORECASE)
     limpo = re.sub(r"\s*```$", "", limpo)
 
@@ -327,7 +358,6 @@ def _extrair_json_4_chaves(
         except Exception:
             continue
 
-    # Caso venha texto corrido sem JSON válido, aproveita o conteúdo sanitizado e completa faltantes
     texto_limpo = _remover_mencao_herpes(_sanitizar_saida(limpo))
     return {
         "diagnostico_estrutural": texto_limpo or base_fallback["diagnostico_estrutural"],
@@ -361,21 +391,36 @@ def _formatar_dossie_legivel(secoes: Dict[str, str], idioma_limpo: str) -> str:
     return "\n\n".join(blocos)
 
 
-def _criar_cliente_rapido(chave_api: str) -> genai.Client:
+def _criar_cliente_rapido(chave_api: str) -> Any:
+    if genai is None:
+        return None
     try:
-        http_opts = types.HttpOptions(timeout=int(TIMEOUT_REQUISICAO_SEGUNDOS))
-        return genai.Client(api_key=chave_api, http_options=http_opts)
+        if types is not None:
+            http_opts = types.HttpOptions(timeout=int(TIMEOUT_REQUISICAO_SEGUNDOS))
+            return genai.Client(api_key=chave_api, http_options=http_opts)
+        return genai.Client(api_key=chave_api)
     except Exception:
         return genai.Client(api_key=chave_api)
 
 
-def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -> Optional[str]:
+def _tentar_gemini(
+    prompt_master: str,
+    idioma_limpo: str,
+    max_tentativas: int,
+) -> Tuple[Optional[str], Optional[str]]:
+    if genai is None:
+        print("[AVISO OFFLINE/SDK] Pacote google-genai indisponível; pulando cadeia Gemini.")
+        return None, None
+
     chave_final = obter_chave_gemini()
     if not chave_final:
         print("[AVISO AMBIENTE/CHAVE] Chave Gemini não encontrada; pulando cadeia Gemini.")
-        return None
+        return None, None
 
     client = _criar_cliente_rapido(chave_final)
+    if client is None:
+        return None, None
+
     limite_tentativas = max(1, int(max_tentativas))
 
     for indice_modelo, modelo_atual in enumerate(MODELOS_GEMINI):
@@ -392,7 +437,7 @@ def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -
                 )
                 texto_cru = getattr(response, "text", None)
                 if texto_cru is not None and str(texto_cru).strip():
-                    return _sanitizar_saida(str(texto_cru))
+                    return _sanitizar_saida(str(texto_cru)), f"gemini:{modelo_atual}"
                 raise ValueError("Resposta vazia retornada pelo modelo Gemini.")
             except Exception as e:
                 print(f"[AVISO DE REDE] Falha em {modelo_atual}: {e}")
@@ -403,17 +448,17 @@ def _tentar_gemini(prompt_master: str, idioma_limpo: str, max_tentativas: int) -
         if indice_modelo < len(MODELOS_GEMINI) - 1:
             print(f"[INFO] Alternando de '{modelo_atual}' para '{MODELOS_GEMINI[indice_modelo + 1]}'...")
 
-    return None
+    return None, None
 
 
 def _tentar_provedor_openai_compativel(
     cfg: Dict[str, str],
     prompt_master: str,
     idioma_limpo: str,
-) -> Optional[str]:
+) -> Tuple[Optional[str], Optional[str]]:
     chave = os.environ.get(cfg["env_key"], "").strip()
     if not chave:
-        return None
+        return None, None
 
     url = os.environ.get(cfg["env_url"], "").strip() or cfg["url_padrao"]
     modelo = os.environ.get(cfg["env_model"], "").strip() or cfg["modelo_padrao"]
@@ -449,24 +494,27 @@ def _tentar_provedor_openai_compativel(
             if escolhas:
                 mensagem = (escolhas[0].get("message") or {}).get("content") or ""
                 if mensagem.strip():
-                    return _sanitizar_saida(mensagem)
-        return None
+                    return _sanitizar_saida(mensagem), f"{cfg['nome'].lower()}:{modelo}"
+        return None, None
     except urllib.error.HTTPError as e_http:
         print(f"[AVISO PROVEDOR {cfg['nome']}] HTTP {e_http.code}: {e_http.reason}")
-        return None
+        return None, None
     except Exception as e:
         print(f"[AVISO PROVEDOR {cfg['nome']}] Falha: {e}")
-        return None
+        return None, None
 
 
 def gerar_secoes_dossie_json(
     lang: str = "PT",
     max_tentativas: int = 1,
-    horizontes: List[int] = HORIZONTES_PROJECTION,
+    horizontes: Optional[List[int]] = None,
     dados_entrada: Optional[Any] = None,
+    offline_mode: Optional[bool] = None,
 ) -> Tuple[Dict[str, str], Any]:
-    """Gera as 4 seções estruturadas em JSON preservando os valores numéricos calculados."""
+    """Gera as 4 seções estruturadas em JSON. Se offline_mode=True, não faz chamadas externas."""
+    modo_offline_ativo = TTC_OFFLINE_MODE if offline_mode is None else bool(offline_mode)
     dados_ecosistema = dados_entrada if dados_entrada is not None else consolidar_dados_memoria()
+
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
     if idioma_limpo not in ("PT", "EN"):
         idioma_limpo = "PT"
@@ -478,29 +526,39 @@ def gerar_secoes_dossie_json(
     resumo_sanitizado = _sanitizar_payload(dados_ecosistema, max_chars=5000)
 
     chave_cache = hashlib.sha256(
-        f"JSON4|{idioma_limpo}|{rotulo_horizontes}|{resumo_sanitizado}".encode("utf-8")
+        f"JSON4|OFFLINE={int(modo_offline_ativo)}|{idioma_limpo}|{rotulo_horizontes}|{resumo_sanitizado}".encode("utf-8")
     ).hexdigest()
 
-    if chave_cache in _CACHE_DOSSIE:
+    cache_hit = _cache_get(chave_cache)
+    if cache_hit is not None:
         secoes_cache = {
             k: _remover_mencao_herpes(str(v)) if isinstance(v, str) else v
-            for k, v in _CACHE_DOSSIE[chave_cache].items()
+            for k, v in cache_hit.items()
         }
         texto_cache = _formatar_dossie_legivel(secoes_cache, idioma_limpo)
         salvar_na_memoria_comum("secoes_dossie_json", secoes_cache)
         salvar_na_memoria_comum("analise_gemini_recente", texto_cache)
         salvar_na_memoria_comum("analise_gemini", texto_cache)
         salvar_na_memoria_comum("horizontes_projecao", horizontes_lista)
+        salvar_na_memoria_comum("modo_execucao_llm", "LOCAL_CONTINGENCY" if modo_offline_ativo else "CACHE_ONLINE")
         return secoes_cache, dados_ecosistema
 
-    diretriz_idioma = (
-        "Write all JSON values strictly in fluent, high-level international English."
-        if idioma_limpo == "EN"
-        else "Escreva todos os valores do JSON estritamente em Português claro, elegante, preciso e executivo."
-    )
+    if modo_offline_ativo:
+        print(
+            "\n[MODO OFFLINE ATIVO - TTC_OFFLINE_MODE] "
+            "Chamadas externas bloqueadas. Gerando dossiê local determinístico..."
+        )
+        secoes_final = _json_contingencia(idioma_limpo, rotulo_horizontes)
+        fonte_usada = "LOCAL_CONTINGENCY"
+    else:
+        diretriz_idioma = (
+            "Write all JSON values strictly in fluent, high-level international English."
+            if idioma_limpo == "EN"
+            else "Escreva todos os valores do JSON estritamente em Português claro, elegante, preciso e executivo."
+        )
 
-    prompt_master = _sanitizar_texto_base(
-        f"""
+        prompt_master = _sanitizar_texto_base(
+            f"""
 [DIRECTIVA SOBERANA: APEX PROTOCOL UHNW - REDACAO TECNICA]
 {diretriz_idioma}
 
@@ -521,33 +579,37 @@ Responda EXCLUSIVAMENTE com um objeto JSON válido contendo exatamente estas 4 c
   "recomendacao_tecnica": "..."
 }}
 """,
-        max_chars=12000,
-    )
-
-    resposta_bruta: Optional[str] = _tentar_gemini(prompt_master, idioma_limpo, max_tentativas)
-
-    if not resposta_bruta:
-        for provedor in PROVEDORES_OPENAI_COMPATIVEIS:
-            resposta_bruta = _tentar_provedor_openai_compativel(provedor, prompt_master, idioma_limpo)
-            if resposta_bruta:
-                break
-
-    if not resposta_bruta:
-        print(
-            "\n[ALERTA CRÍTICO] Nenhuma IA externa respondeu a tempo. "
-            "Ativando Contingência Soberana local em JSON..."
+            max_chars=12000,
         )
-        secoes_final = _json_contingencia(idioma_limpo, rotulo_horizontes)
-    else:
-        secoes_final = _extrair_json_4_chaves(resposta_bruta, idioma_limpo, rotulo_horizontes)
 
-    _CACHE_DOSSIE[chave_cache] = dict(secoes_final)
+        resposta_bruta, fonte_usada = _tentar_gemini(prompt_master, idioma_limpo, max_tentativas)
+
+        if not resposta_bruta:
+            for provedor in PROVEDORES_OPENAI_COMPATIVEIS:
+                resposta_bruta, fonte_usada = _tentar_provedor_openai_compativel(
+                    provedor, prompt_master, idioma_limpo
+                )
+                if resposta_bruta:
+                    break
+
+        if not resposta_bruta:
+            print(
+                "\n[ALERTA CRÍTICO] Nenhuma IA externa respondeu a tempo. "
+                "Ativando Contingência Soberana local em JSON..."
+            )
+            secoes_final = _json_contingencia(idioma_limpo, rotulo_horizontes)
+            fonte_usada = "LOCAL_CONTINGENCY"
+        else:
+            secoes_final = _extrair_json_4_chaves(resposta_bruta, idioma_limpo, rotulo_horizontes)
+
+    _cache_put(chave_cache, secoes_final)
     texto_formatado = _formatar_dossie_legivel(secoes_final, idioma_limpo)
 
     salvar_na_memoria_comum("secoes_dossie_json", secoes_final)
     salvar_na_memoria_comum("analise_gemini_recente", texto_formatado)
     salvar_na_memoria_comum("analise_gemini", texto_formatado)
     salvar_na_memoria_comum("horizontes_projecao", horizontes_lista)
+    salvar_na_memoria_comum("modo_execucao_llm", fonte_usada or "LOCAL_CONTINGENCY")
 
     return secoes_final, dados_ecosistema
 
@@ -555,8 +617,9 @@ Responda EXCLUSIVAMENTE com um objeto JSON válido contendo exatamente estas 4 c
 def gerar_dossie_com_gemini(
     lang: str = "PT",
     max_tentativas: int = 1,
-    horizontes: List[int] = HORIZONTES_PROJECTION,
+    horizontes: Optional[List[int]] = None,
     dados_entrada: Optional[Any] = None,
+    offline_mode: Optional[bool] = None,
 ) -> Tuple[str, Any]:
     """Mantém a assinatura original retornando o texto formatado das 4 seções e os dados."""
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
@@ -568,6 +631,7 @@ def gerar_dossie_com_gemini(
         max_tentativas=max_tentativas,
         horizontes=horizontes,
         dados_entrada=dados_entrada,
+        offline_mode=offline_mode,
     )
     return _formatar_dossie_legivel(secoes_json, idioma_limpo), dados_ecosistema
 
@@ -576,7 +640,7 @@ def disparar_compilacao_pdf(
     conteudo_llm: str,
     dados_memoria: Any,
     lang: str = "PT",
-    horizontes: List[int] = HORIZONTES_PROJECTION,
+    horizontes: Optional[List[int]] = None,
     secoes_json: Optional[Dict[str, str]] = None,
 ) -> Dict[str, str]:
     idioma_limpo = str(lang).upper() if lang and isinstance(lang, str) else "PT"
@@ -598,6 +662,7 @@ def disparar_compilacao_pdf(
         "analise_gemini_recente": conteudo_limpo,
         "memoria_sistema": dados_memoria,
         "horizontes_anos": horizontes_lista,
+        "ttc_offline_mode": TTC_OFFLINE_MODE,
     }
     if secoes_ativas:
         secoes_filtradas = {
@@ -640,7 +705,7 @@ def disparar_compilacao_pdf(
 
 if __name__ == "__main__":
     print("\n" + "═" * 70)
-    print("   GERADOR DE DOSSIÊS EXECUTIVOS UHNW - MULTI-IA & SANITIZAÇÃO")
+    print(f"   GERADOR DE DOSSIÊS EXECUTIVOS UHNW | TTC_OFFLINE_MODE={TTC_OFFLINE_MODE}")
     print("═" * 70)
 
     idioma_bruto = "PT"

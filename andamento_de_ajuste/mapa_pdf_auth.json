@@ -1,0 +1,442 @@
+{
+  "main_py": "C:\\projetos python\\THIERRY_TECHNOLOGY_CORE\\THIERRY_TECH_CORE_2026\\main.py",
+  "total_linhas": 1798,
+  "rotas_filtradas": [
+    {
+      "linha": 319,
+      "assinatura": "def alterar_status_empresa(senha_digitada: str, token_ou_empresa: str, novo_status: str) -> Dict[str, Any]:"
+    },
+    {
+      "linha": 321,
+      "assinatura": "def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:"
+    },
+    {
+      "linha": 332,
+      "assinatura": "def alterar_status_empresa(senha_digitada: str, token_ou_empresa: str, novo_status: str) -> Dict[str, Any]:"
+    },
+    {
+      "linha": 338,
+      "assinatura": "def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:"
+    },
+    {
+      "linha": 358,
+      "assinatura": "def gerar_token_titular_global() -> str:"
+    },
+    {
+      "linha": 441,
+      "assinatura": "def _resolver_pdf_seguro(nome_arquivo: str, lang: str = \"PT\") -> Path:"
+    },
+    {
+      "linha": 627,
+      "assinatura": "def compilar_pdf_especifico("
+    },
+    {
+      "linha": 739,
+      "assinatura": "def _validar_licenca_http("
+    },
+    {
+      "linha": 794,
+      "assinatura": "async def exigir_licenca_ativa("
+    },
+    {
+      "linha": 1133,
+      "assinatura": "@app.post(\"/api/gateway/biogemeos\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1165,
+      "assinatura": "@app.post(\"/api/gateway/clinica\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1166,
+      "assinatura": "def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:"
+    },
+    {
+      "linha": 1194,
+      "assinatura": "@app.post(\"/api/gateway/salao\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1195,
+      "assinatura": "def gateway_salao(data: RelatorioDossierRequest) -> JSONResponse:"
+    },
+    {
+      "linha": 1257,
+      "assinatura": "@app.post(\"/obter-link-licenca-executiva\")"
+    },
+    {
+      "linha": 1397,
+      "assinatura": "async def gerar_pdf_direto_painel("
+    },
+    {
+      "linha": 1554,
+      "assinatura": "@app.post(\"/api/pdf/{tipo_relatorio}\")"
+    },
+    {
+      "linha": 1555,
+      "assinatura": "def gerador_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierRequest):"
+    },
+    {
+      "linha": 1632,
+      "assinatura": "@app.post(\"/api/v1/admin/validar-senha\")"
+    },
+    {
+      "linha": 1633,
+      "assinatura": "def api_validar_senha_master(data: AdminAuthRequest):"
+    },
+    {
+      "linha": 1637,
+      "assinatura": "@app.post(\"/api/v1/admin/alterar-status\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1638,
+      "assinatura": "def api_alterar_status_empresa(data: AdminAuthRequest):"
+    },
+    {
+      "linha": 1642,
+      "assinatura": "@app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")"
+    },
+    {
+      "linha": 1643,
+      "assinatura": "def api_verificar_vigencia(token_ou_empresa: str):"
+    },
+    {
+      "linha": 1647,
+      "assinatura": "@app.get(\"/api/v1/admin/listar-empresas\")"
+    },
+    {
+      "linha": 1663,
+      "assinatura": "@app.get(\"/api/v1/pdfs/listar\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1664,
+      "assinatura": "def listar_pdfs_finais(lang: str = Query(\"PT\")) -> JSONResponse:"
+    },
+    {
+      "linha": 1686,
+      "assinatura": "@app.get(\"/api/v1/pdfs/abrir/{nome_arquivo}\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1687,
+      "assinatura": "def abrir_pdf_especifico(nome_arquivo: str, lang: str = Query(\"PT\")):"
+    },
+    {
+      "linha": 1695,
+      "assinatura": "@app.get(\"/api/v1/pdfs/renderizar/{nome_arquivo}\", dependencies=[Depends(exigir_licenca_ativa)])"
+    },
+    {
+      "linha": 1696,
+      "assinatura": "def renderizar_pagina_pdf_como_imagem(nome_arquivo: str, pagina: int = 0, lang: str = Query(\"PT\")):"
+    },
+    {
+      "linha": 1749,
+      "assinatura": "def _padronizar_pdf_saida_i18n(caminho_pdf, lang_code=\"PT\"):"
+    },
+    {
+      "linha": 1782,
+      "assinatura": "def _aplicar_i18n_seguro_saida(caminho_pdf, lang_code=\"PT\"):"
+    }
+  ],
+  "trechos_chave": [
+    {
+      "linha_inicio": 318,
+      "codigo": "318:         return _val_master(s=senha_digitada)\n319:     def alterar_status_empresa(senha_digitada: str, token_ou_empresa: str, novo_status: str) -> Dict[str, Any]:\n320:         return _alt_status(s=senha_digitada, t=token_ou_empresa, ns=novo_status)\n321:     def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:\n322:         return _ver_vigencia(t=token_ou_empresa)\n323:     def carregar_dados_empresas() -> Dict[str, Any]:\n324:         return _carregar_empresas()\n325: except ImportError:\n326:     def validar_senha_master(senha_digitada: str) -> Dict[str, Any]:\n327:         return {\n328:             \"status\": \"erro\",\n329:             \"modo_fallback\": True,"
+    },
+    {
+      "linha_inicio": 320,
+      "codigo": "320:         return _alt_status(s=senha_digitada, t=token_ou_empresa, ns=novo_status)\n321:     def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:\n322:         return _ver_vigencia(t=token_ou_empresa)\n323:     def carregar_dados_empresas() -> Dict[str, Any]:\n324:         return _carregar_empresas()\n325: except ImportError:\n326:     def validar_senha_master(senha_digitada: str) -> Dict[str, Any]:\n327:         return {\n328:             \"status\": \"erro\",\n329:             \"modo_fallback\": True,\n330:             \"mensagem\": \"Módulo verificar_senha_master indisponível; validação real não executada.\"\n331:         }"
+    },
+    {
+      "linha_inicio": 331,
+      "codigo": "331:         }\n332:     def alterar_status_empresa(senha_digitada: str, token_ou_empresa: str, novo_status: str) -> Dict[str, Any]:\n333:         return {\n334:             \"status\": \"erro\",\n335:             \"modo_fallback\": True,\n336:             \"mensagem\": \"Módulo verificar_senha_master indisponível; alteração não executada.\"\n337:         }\n338:     def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:\n339:         return {\n340:             \"status\": \"indisponivel\",\n341:             \"modo_fallback\": True,\n342:             \"mensagem\": \"Módulo verificar_senha_master indisponível; vigência não verificada.\""
+    },
+    {
+      "linha_inicio": 337,
+      "codigo": "337:         }\n338:     def verificar_vigencia_licenca(token_ou_empresa: str) -> Dict[str, Any]:\n339:         return {\n340:             \"status\": \"indisponivel\",\n341:             \"modo_fallback\": True,\n342:             \"mensagem\": \"Módulo verificar_senha_master indisponível; vigência não verificada.\"\n343:         }\n344:     def carregar_dados_empresas() -> Dict[str, Any]:\n345:         return {\"tokens_ativos\": {}, \"total_vagas_ocupadas\": 0, \"modo_fallback\": True}\n346: \n347: ValidadorLocal: Any = None\n348: try:"
+    },
+    {
+      "linha_inicio": 357,
+      "codigo": "357:         return False  # type: ignore\n358:     def gerar_token_titular_global() -> str:\n359:         return \"TCC-GLOBAL-FALLBACK\"  # type: ignore\n360: \n361: memoria_global: Any = None\n362: try:\n363:     from memoria_comum import memoria_global as _mem_global  # type: ignore\n364:     memoria_global = _mem_global\n365: except ImportError:\n366:     try:\n367:         from core.memoria_comum import memoria_global as _mem_global  # type: ignore\n368:         memoria_global = _mem_global"
+    },
+    {
+      "linha_inicio": 440,
+      "codigo": "440: \n441: def _resolver_pdf_seguro(nome_arquivo: str, lang: str = \"PT\") -> Path:\n442:     base_resolvida = PASTA_PDFS_FINAIS.resolve()\n443:     alvo_resolvido = (PASTA_PDFS_FINAIS / nome_arquivo).resolve()\n444:     if alvo_resolvido.parent != base_resolvida or not alvo_resolvido.is_relative_to(base_resolvida):\n445:         raise HTTPException(status_code=400, detail=t(\"err_arquivo_invalido\", lang))\n446:     return alvo_resolvido\n447: \n448: \n449: def _enviar_email_smtp_background(\n450:     smtp_host: str,\n451:     smtp_port: int,"
+    },
+    {
+      "linha_inicio": 626,
+      "codigo": "626: # =====================================================================\n627: def compilar_pdf_especifico(\n628:     tipo_limpo: str,\n629:     nome_cli: str,\n630:     empresa_cli: str,\n631:     operador_cli: str,\n632:     lang: str = \"PT\",\n633:     dados_orquestrador_llm: Optional[Dict[str, Any]] = None\n634: ) -> str:\n635:     idioma = normalizar_idioma(lang)\n636:     nome_limpo_input, empresa_limpa_input = _resolver_cliente_empresa(nome_cli, empresa_cli)\n637: "
+    },
+    {
+      "linha_inicio": 738,
+      "codigo": "738:     _motor_licenca = None\n739: def _validar_licenca_http(\n740:     request: Request,\n741:     x_ttc_license: str | None = Header(default=None, alias=\"X-TTC-License\"),\n742:     x_ttc_node_id: str | None = Header(default=None, alias=\"X-TTC-Node-Id\"),\n743:     x_ttc_mercado: str | None = Header(default=None, alias=\"X-TTC-Mercado\"),\n744: ) -> dict:\n745:     chave = (x_ttc_license or \"\").strip()\n746:     if not chave:\n747:         raise HTTPException(\n748:             status_code=401,\n749:             detail={\"erro\": \"licenca_ausente\", \"mensagem\": \"Licenca obrigatoria (informe o header X-TTC-License).\"},"
+    },
+    {
+      "linha_inicio": 793,
+      "codigo": "793:     return {\"status\": \"ok\", \"token\": chave, \"node_id\": node_id, \"mercado\": mercado}\n794: async def exigir_licenca_ativa(\n795:     request: Request,\n796:     x_ttc_license: str | None = Header(default=None, alias=\"X-TTC-License\"),\n797:     x_ttc_node_id: str | None = Header(default=None, alias=\"X-TTC-Node-Id\"),\n798:     x_ttc_mercado: str | None = Header(default=None, alias=\"X-TTC-Mercado\"),\n799: ) -> dict:\n800:     return _validar_licenca_http(\n801:         request=request,\n802:         x_ttc_license=x_ttc_license,\n803:         x_ttc_node_id=x_ttc_node_id,\n804:         x_ttc_mercado=x_ttc_mercado,"
+    },
+    {
+      "linha_inicio": 1132,
+      "codigo": "1132: \n1133: @app.post(\"/api/gateway/biogemeos\", dependencies=[Depends(exigir_licenca_ativa)])\n1134: def gateway_biogemeos(data: BiogemProcessRequest) -> JSONResponse:\n1135:     idioma = normalizar_idioma(data.idioma)\n1136:     try:\n1137:         if SovereignC2DefenseEngine is None:\n1138:             raise HTTPException(status_code=503, detail=\"SovereignC2DefenseEngine indisponível.\")\n1139: \n1140:         nome_cli, entidade_cli = _resolver_cliente_empresa(data.cliente_id, data.empresa)\n1141: \n1142:         motor_mestre = SovereignC2DefenseEngine(\n1143:             codinome_lider=nome_cli,"
+    },
+    {
+      "linha_inicio": 1164,
+      "codigo": "1164: \n1165: @app.post(\"/api/gateway/clinica\", dependencies=[Depends(exigir_licenca_ativa)])\n1166: def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:\n1167:     idioma = normalizar_idioma(data.idioma)\n1168:     try:\n1169:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1170: \n1171:         dossie_clinico = {\n1172:             \"cliente\": nome_cli,\n1173:             \"empresa\": empresa_cli,\n1174:             \"idioma\": idioma,\n1175:             \"modulo\": t(\"modulo_clinica\", idioma),"
+    },
+    {
+      "linha_inicio": 1165,
+      "codigo": "1165: @app.post(\"/api/gateway/clinica\", dependencies=[Depends(exigir_licenca_ativa)])\n1166: def gateway_clinica(data: RelatorioDossierRequest) -> JSONResponse:\n1167:     idioma = normalizar_idioma(data.idioma)\n1168:     try:\n1169:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1170: \n1171:         dossie_clinico = {\n1172:             \"cliente\": nome_cli,\n1173:             \"empresa\": empresa_cli,\n1174:             \"idioma\": idioma,\n1175:             \"modulo\": t(\"modulo_clinica\", idioma),\n1176:             \"simetria_facial\": \"98.2%\","
+    },
+    {
+      "linha_inicio": 1193,
+      "codigo": "1193: \n1194: @app.post(\"/api/gateway/salao\", dependencies=[Depends(exigir_licenca_ativa)])\n1195: def gateway_salao(data: RelatorioDossierRequest) -> JSONResponse:\n1196:     idioma = normalizar_idioma(data.idioma)\n1197:     try:\n1198:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1199: \n1200:         metricas_tricologia = {\n1201:             \"cliente\": nome_cli,\n1202:             \"empresa\": empresa_cli,\n1203:             \"idioma\": idioma,\n1204:             \"modulo\": t(\"modulo_salao\", idioma),"
+    },
+    {
+      "linha_inicio": 1194,
+      "codigo": "1194: @app.post(\"/api/gateway/salao\", dependencies=[Depends(exigir_licenca_ativa)])\n1195: def gateway_salao(data: RelatorioDossierRequest) -> JSONResponse:\n1196:     idioma = normalizar_idioma(data.idioma)\n1197:     try:\n1198:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1199: \n1200:         metricas_tricologia = {\n1201:             \"cliente\": nome_cli,\n1202:             \"empresa\": empresa_cli,\n1203:             \"idioma\": idioma,\n1204:             \"modulo\": t(\"modulo_salao\", idioma),\n1205:             \"densidade_fio\": t(\"densidade_alta\", idioma),"
+    },
+    {
+      "linha_inicio": 1256,
+      "codigo": "1256: \n1257: @app.post(\"/obter-link-licenca-executiva\")\n1258: @app.post(\"/obter-link-stripe\")\n1259: async def obter_link_stripe(tier: str = Form(...), lang: str = Form(\"PT\")):\n1260:     idioma = normalizar_idioma(lang)\n1261:     tier_chave = tier.strip().lower().replace(\"-\", \"_\")\n1262:     link = None\n1263:     try:\n1264:         if callable(get_link):\n1265:             link = get_link(tier_chave)\n1266:     except (KeyError, TypeError, ValueError, AttributeError):\n1267:         pass"
+    },
+    {
+      "linha_inicio": 1396,
+      "codigo": "1396: @app.api_route(\"/gerar-pdf\", methods=[\"GET\", \"POST\"], dependencies=[Depends(exigir_licenca_ativa)])\n1397: async def gerar_pdf_direto_painel(\n1398:     request: Request,\n1399:     tipo: str = Query(\"biogem_core\"),\n1400:     lang: str = Query(\"PT\"),\n1401:     cliente: Optional[str] = Query(None),\n1402:     empresa: Optional[str] = Query(None),\n1403:     email: Optional[str] = Query(\"contato@tccglobal.com\"),\n1404:     operador: Optional[str] = Query(\"THIERRY (TCC SOBERANO)\"),\n1405:     inline: bool = Query(False)\n1406: ):\n1407:     idioma_escolhido = normalizar_idioma(lang)"
+    },
+    {
+      "linha_inicio": 1553,
+      "codigo": "1553: \n1554: @app.post(\"/api/pdf/{tipo_relatorio}\")\n1555: def gerador_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierRequest):\n1556:     idioma_escolhido = normalizar_idioma(data.idioma)\n1557:     try:\n1558:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1559:         operador_cli = data.operador or \"THIERRY (TCC SOBERANO)\"\n1560:         tipo_limpo = tipo_relatorio.lower().strip()\n1561: \n1562:         caminho_gerado = Path(compilar_pdf_especifico(\n1563:             tipo_limpo,\n1564:             nome_cli,"
+    },
+    {
+      "linha_inicio": 1554,
+      "codigo": "1554: @app.post(\"/api/pdf/{tipo_relatorio}\")\n1555: def gerador_pdf_dinamico_backend(tipo_relatorio: str, data: RelatorioDossierRequest):\n1556:     idioma_escolhido = normalizar_idioma(data.idioma)\n1557:     try:\n1558:         nome_cli, empresa_cli = _resolver_cliente_empresa(data.cliente, data.empresa)\n1559:         operador_cli = data.operador or \"THIERRY (TCC SOBERANO)\"\n1560:         tipo_limpo = tipo_relatorio.lower().strip()\n1561: \n1562:         caminho_gerado = Path(compilar_pdf_especifico(\n1563:             tipo_limpo,\n1564:             nome_cli,\n1565:             empresa_cli,"
+    },
+    {
+      "linha_inicio": 1631,
+      "codigo": "1631: \n1632: @app.post(\"/api/v1/admin/validar-senha\")\n1633: def api_validar_senha_master(data: AdminAuthRequest):\n1634:     return JSONResponse(content=validar_senha_master(data.senha_master))\n1635: \n1636: \n1637: @app.post(\"/api/v1/admin/alterar-status\", dependencies=[Depends(exigir_licenca_ativa)])\n1638: def api_alterar_status_empresa(data: AdminAuthRequest):\n1639:     return JSONResponse(content=alterar_status_empresa(data.senha_master, data.token_ou_empresa or \"\", data.novo_status or \"ATIVO\"))\n1640: \n1641: \n1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")"
+    },
+    {
+      "linha_inicio": 1632,
+      "codigo": "1632: @app.post(\"/api/v1/admin/validar-senha\")\n1633: def api_validar_senha_master(data: AdminAuthRequest):\n1634:     return JSONResponse(content=validar_senha_master(data.senha_master))\n1635: \n1636: \n1637: @app.post(\"/api/v1/admin/alterar-status\", dependencies=[Depends(exigir_licenca_ativa)])\n1638: def api_alterar_status_empresa(data: AdminAuthRequest):\n1639:     return JSONResponse(content=alterar_status_empresa(data.senha_master, data.token_ou_empresa or \"\", data.novo_status or \"ATIVO\"))\n1640: \n1641: \n1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")\n1643: def api_verificar_vigencia(token_ou_empresa: str):"
+    },
+    {
+      "linha_inicio": 1636,
+      "codigo": "1636: \n1637: @app.post(\"/api/v1/admin/alterar-status\", dependencies=[Depends(exigir_licenca_ativa)])\n1638: def api_alterar_status_empresa(data: AdminAuthRequest):\n1639:     return JSONResponse(content=alterar_status_empresa(data.senha_master, data.token_ou_empresa or \"\", data.novo_status or \"ATIVO\"))\n1640: \n1641: \n1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")\n1643: def api_verificar_vigencia(token_ou_empresa: str):\n1644:     return JSONResponse(content=verificar_vigencia_licenca(token_ou_empresa))\n1645: \n1646: \n1647: @app.get(\"/api/v1/admin/listar-empresas\")"
+    },
+    {
+      "linha_inicio": 1637,
+      "codigo": "1637: @app.post(\"/api/v1/admin/alterar-status\", dependencies=[Depends(exigir_licenca_ativa)])\n1638: def api_alterar_status_empresa(data: AdminAuthRequest):\n1639:     return JSONResponse(content=alterar_status_empresa(data.senha_master, data.token_ou_empresa or \"\", data.novo_status or \"ATIVO\"))\n1640: \n1641: \n1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")\n1643: def api_verificar_vigencia(token_ou_empresa: str):\n1644:     return JSONResponse(content=verificar_vigencia_licenca(token_ou_empresa))\n1645: \n1646: \n1647: @app.get(\"/api/v1/admin/listar-empresas\")\n1648: def api_listar_empresas():"
+    },
+    {
+      "linha_inicio": 1641,
+      "codigo": "1641: \n1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")\n1643: def api_verificar_vigencia(token_ou_empresa: str):\n1644:     return JSONResponse(content=verificar_vigencia_licenca(token_ou_empresa))\n1645: \n1646: \n1647: @app.get(\"/api/v1/admin/listar-empresas\")\n1648: def api_listar_empresas():\n1649:     return JSONResponse(content=carregar_dados_empresas())\n1650: \n1651: \n1652: @app.get(\"/api/v1/fila-arquivos\")"
+    },
+    {
+      "linha_inicio": 1642,
+      "codigo": "1642: @app.get(\"/api/v1/admin/verificar-vigencia/{token_ou_empresa}\")\n1643: def api_verificar_vigencia(token_ou_empresa: str):\n1644:     return JSONResponse(content=verificar_vigencia_licenca(token_ou_empresa))\n1645: \n1646: \n1647: @app.get(\"/api/v1/admin/listar-empresas\")\n1648: def api_listar_empresas():\n1649:     return JSONResponse(content=carregar_dados_empresas())\n1650: \n1651: \n1652: @app.get(\"/api/v1/fila-arquivos\")\n1653: def consultar_fila_arquivos(lang: str = Query(\"PT\")) -> JSONResponse:"
+    },
+    {
+      "linha_inicio": 1646,
+      "codigo": "1646: \n1647: @app.get(\"/api/v1/admin/listar-empresas\")\n1648: def api_listar_empresas():\n1649:     return JSONResponse(content=carregar_dados_empresas())\n1650: \n1651: \n1652: @app.get(\"/api/v1/fila-arquivos\")\n1653: def consultar_fila_arquivos(lang: str = Query(\"PT\")) -> JSONResponse:\n1654:     idioma = normalizar_idioma(lang)\n1655:     return JSONResponse(content={\n1656:         \"status\": t(\"sucesso\", idioma),\n1657:         \"idioma\": idioma,"
+    }
+  ],
+  "html_hits": [
+    {
+      "arquivo": "index.html",
+      "linha": 1595,
+      "trecho": "fetch(\"/api/v1/camera/receber-frame?lang=PT\", { method: \"POST\", body: dadosEnvio }).catch(function () {});"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2473,
+      "trecho": "<button class=\"btn-master-trigger\" onclick=\"openAdminPanelModal()\" data-i18n=\"btn-admin-panel\">[⚙️] PAINEL DE ADMINISTRAÇÃO</button>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2475,
+      "trecho": "<button class=\"btn-master-trigger locked-report\" id=\"btn-open-pdf-modal\" onclick=\"openPdfModal()\" data-i18n=\"btn-gen-pdf\">Gerar Relatórios PDF</button>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2537,
+      "trecho": "<!-- Barra de Integração com Pílula de Voltar, Voz, PDF e Chave -->"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2548,
+      "trecho": "<button class=\"lang-btn\" onclick=\"gerarPdfComHistorico()\" style=\"font-size: 10px; padding: 7px 12px; display: flex; align-items: center; gap: 4px; border-color: var(--accent-clinic"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2549,
+      "trecho": "📄 <span id=\"uhnw-btn-pdf-text\">Gerar Relatório PDF</span>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2608,
+      "trecho": "<input type=\"password\" placeholder=\"123\" style=\"background: rgba(255,255,255,0.05); border: 1px solid var(--border-sovereign); border-radius: 6px; padding: 7px; color: var(--text-p"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2651,
+      "trecho": "pdf: \"Gerar Relatório PDF\","
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2657,
+      "trecho": "alertPdf: \"📄 Compilando Relatório de Auditoria PDF criptografado para: \","
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2674,
+      "trecho": "pdf: \"Generate PDF Report\","
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2680,
+      "trecho": "alertPdf: \"📄 Compiling encrypted PDF Audit Report for: \","
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2729,
+      "trecho": "document.getElementById('uhnw-btn-pdf-text').textContent = t.pdf;"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2776,
+      "trecho": "function gerarPdfComHistorico() {"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2781,
+      "trecho": "if (typeof openPdfModal === 'function') {"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2782,
+      "trecho": "openPdfModal();"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2784,
+      "trecho": "console.warn(t.alertPdf + clientName + \" (HIPAA & GDPR Compliant).\");"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2895,
+      "trecho": ".pdf-fullscreen-modal {"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 2899,
+      "trecho": ".pdf-fullscreen-modal.active-modal { display: flex; }"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3164,
+      "trecho": "<div class=\"modal-overlay\" id=\"admin-panel-modal\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3167,
+      "trecho": "<span data-i18n=\"admin-modal-title\">[⚙️] PAINEL DE ADMINISTRAÇÃO • TTC Global</span>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3168,
+      "trecho": "<button class=\"modal-close-btn\" onclick=\"closeAdminPanelModal()\">✕</button>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3171,
+      "trecho": "<div id=\"admin-auth-screen\" style=\"display: flex; flex-direction: column; gap: 12px; padding: 10px 0;\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3172,
+      "trecho": "<div style=\"font-size: 11px; color: var(--text-secondary);\" data-i18n=\"admin-auth-desc\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3176,
+      "trecho": "<div class=\"sub-tag-label\" style=\"font-size:9px; color:var(--text-secondary); margin-bottom:3px;\" data-i18n=\"admin-pwd-label\">Senha de Acesso Mestre (`master_password`)</div>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3177,
+      "trecho": "<input type=\"password\" class=\"client-input-field\" id=\"admin-master-pwd\" placeholder=\"Digite a chave secreta...\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3180,
+      "trecho": "<div class=\"sub-tag-label\" style=\"font-size:9px; color:var(--text-secondary); margin-bottom:3px;\" data-i18n=\"admin-date-label\">Data de Liberação Sênior (`bypass_date`)</div>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3181,
+      "trecho": "<input type=\"date\" class=\"client-input-field\" id=\"admin-bypass-date\" value=\"2030-12-31\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3183,
+      "trecho": "<button class=\"btn-master-trigger btn-apex-primary-scan\" onclick=\"authenticateAdminSystem()\" style=\"margin-top: 5px;\" data-i18n=\"admin-btn-auth\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3188,
+      "trecho": "<div id=\"admin-dashboard-screen\" style=\"display: none; flex-direction: column; gap: 12px; padding: 10px 0;\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3189,
+      "trecho": "<div style=\"font-size: 11px; color: var(--green-secure); font-weight: bold; background: rgba(5, 150, 105, 0.1); border: 1px solid rgba(5, 150, 105, 0.3); padding: 10px; border-radi"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3194,
+      "trecho": "<div class=\"sub-tag-label\" style=\"font-size:9px; color:var(--text-secondary); margin-bottom:3px;\" data-i18n=\"admin-expiry-label\">Validade da Licença Global</div>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3195,
+      "trecho": "<input type=\"date\" class=\"client-input-field\" id=\"admin-expiry-date\" value=\"2030-12-31\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3198,
+      "trecho": "<div class=\"sub-tag-label\" style=\"font-size:9px; color:var(--text-secondary); margin-bottom:3px;\" data-i18n=\"admin-lock-label\">Status do Gatekeeper</div>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3199,
+      "trecho": "<select id=\"admin-system-lock-state\" class=\"client-input-field\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3200,
+      "trecho": "<option value=\"unlocked\" data-i18n=\"admin-lock-opt1\">Totalmente Liberado (UHNW Bypass)</option>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3201,
+      "trecho": "<option value=\"locked\" data-i18n=\"admin-lock-opt2\">Bloqueado por Conformidade</option>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3206,
+      "trecho": "<div class=\"sub-tag-label\" style=\"font-size:9px; color:var(--text-secondary); margin-bottom:3px;\" data-i18n=\"admin-identity-label\">Identidade do Administrador / Licenciado</div>"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3207,
+      "trecho": "<input type=\"text\" class=\"client-input-field\" id=\"admin-identity-override\" value=\"THIÉBRY RODRIGUES (TTC Global)\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3210,
+      "trecho": "<button class=\"btn-master-trigger btn-apex-primary-scan\" onclick=\"updateCompanyLicenseStatus()\" style=\"margin:0; flex:1;\" data-i18n=\"admin-btn-save\">"
+    },
+    {
+      "arquivo": "index.html",
+      "linha": 3213,
+      "trecho": "<button class=\"btn-master-trigger\" onclick=\"lockAdminSystem()\" style=\"margin:0; background: var(--red-alert); color:#fff; width: 140px; border:none; font-weight: bold;\" data-i18n=\""
+    }
+  ]
+}

@@ -1391,5 +1391,123 @@ def validar_e_vincular_no(
         return {"status": "bloqueado", "status_licenca": "bloqueada", "mensagem": f"Limite de {limite_nos} nó por vaga atingido."}
 
 
+
+# --- COFRE DE TOKENS & CONTROLE ADMIN TTC GLOBAL ---
+ARQUIVO_COFRE_EMISSOES: str = os.path.join(BASE_DIR, "cofre_emissoes_licencas.json")
+ARQUIVO_ESTADO_ADMIN: str = os.path.join(BASE_DIR, "estado_sistema_admin.json")
+def registrar_no_cofre_emissao(
+    tokens: list[str],
+    titular: str,
+    mercado: str,
+    plano: str,
+    origem: str = "emissao",
+    reserva_id: Optional[str] = None,
+    email_cliente: Optional[str] = None,
+    data_vencimento: Optional[str] = None,
+) -> dict[str, Any]:
+    with trava_exclusiva_banco():
+        registros: list[dict[str, Any]] = []
+        if os.path.exists(ARQUIVO_COFRE_EMISSOES):
+            try:
+                with open(ARQUIVO_COFRE_EMISSOES, "r", encoding="utf-8") as f:
+                    bruto = json.load(f)
+                    if isinstance(bruto, list):
+                        registros = bruto
+            except Exception:
+                registros = []
+        entrada = {
+            "id_emissao": f"COFRE-{uuid.uuid4().hex[:10].upper()}",
+            "data_criacao": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "origem": origem,
+            "reserva_id": reserva_id,
+            "titular": titular,
+            "email_cliente": email_cliente or "",
+            "mercado": (mercado or "").upper(),
+            "plano": plano,
+            "tokens": list(tokens),
+            "data_vencimento": data_vencimento,
+            "reenvios": 0,
+            "ultimo_reenvio": None,
+        }
+        registros.insert(0, entrada)
+        tmp = ARQUIVO_COFRE_EMISSOES + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(registros, f, indent=2, ensure_ascii=False)
+        os.replace(tmp, ARQUIVO_COFRE_EMISSOES)
+        return entrada
+def consultar_cofre_emissoes(busca: str = "") -> list[dict[str, Any]]:
+    if not os.path.exists(ARQUIVO_COFRE_EMISSOES):
+        return []
+    try:
+        with open(ARQUIVO_COFRE_EMISSOES, "r", encoding="utf-8") as f:
+            registros = json.load(f)
+        if not isinstance(registros, list):
+            return []
+    except Exception:
+        return []
+    termo = (busca or "").strip().lower()
+    if not termo:
+        return registros
+    return [r for r in registros if termo in json.dumps(r, ensure_ascii=False).lower()]
+def ler_estado_sistema_admin() -> dict[str, Any]:
+    if os.path.exists(ARQUIVO_ESTADO_ADMIN):
+        try:
+            with open(ARQUIVO_ESTADO_ADMIN, "r", encoding="utf-8") as f:
+                dados = json.load(f)
+                if isinstance(dados, dict):
+                    dados.setdefault("bloqueado_global", False)
+                    dados.setdefault("tokens_bloqueados", [])
+                    dados.setdefault("bypass_date", None)
+                    dados.setdefault("motivo", "")
+                    return dados
+        except Exception:
+            pass
+    return {
+        "bloqueado_global": False,
+        "tokens_bloqueados": [],
+        "bypass_date": None,
+        "motivo": "",
+    }
+def alterar_controle_acesso_admin(
+    acao: str,
+    token: Optional[str] = None,
+    motivo: Optional[str] = None,
+    bypass_date: Optional[str] = None,
+) -> dict[str, Any]:
+    acao_norm = (acao or "").strip().lower()
+    with trava_exclusiva_banco():
+        estado = ler_estado_sistema_admin()
+        banco = carregar_banco_tokens()
+        ativos = cast(dict[str, Any], banco.get("tokens_ativos") or {})
+        if token:
+            tok = token.strip()
+            bloqueados = set(estado.get("tokens_bloqueados") or [])
+            if acao_norm == "bloquear":
+                bloqueados.add(tok)
+                if tok in ativos and isinstance(ativos[tok], dict):
+                    ativos[tok]["status"] = "SUSPENSO_ADMIN"
+                    ativos[tok]["status_licenca"] = "bloqueada"
+                    ativos[tok]["motivo_revogacao"] = motivo or "Bloqueado pelo admin TTC"
+            elif acao_norm == "desbloquear":
+                bloqueados.discard(tok)
+                if tok in ativos and isinstance(ativos[tok], dict):
+                    ativos[tok]["status"] = "ATIVO"
+                    ativos[tok]["status_licenca"] = "ativa"
+                    ativos[tok].pop("motivo_revogacao", None)
+            estado["tokens_bloqueados"] = sorted(bloqueados)
+            salvar_banco_tokens(banco)
+        elif acao_norm in {"bloquear", "desbloquear"}:
+            estado["bloqueado_global"] = (acao_norm == "bloquear")
+        if bypass_date is not None:
+            estado["bypass_date"] = bypass_date
+        estado["motivo"] = motivo or ""
+        estado["atualizado_em"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        tmp = ARQUIVO_ESTADO_ADMIN + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            json.dump(estado, f, indent=2, ensure_ascii=False)
+        os.replace(tmp, ARQUIVO_ESTADO_ADMIN)
+        return estado
+
+
 if __name__ == "__main__":
     GerenciadorLicenciamentoForensico().executar_auditoria_completa()

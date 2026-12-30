@@ -1,4 +1,4 @@
-import re
+﻿import re
 # -*- coding: utf-8 -*-
 import datetime, hashlib, json, os, re, time, unicodedata
 from pathlib import Path
@@ -245,7 +245,12 @@ class C2SovereignIntelligenceEngine:
         self.entidade = str(company_name).strip() or "Thierry Technology Concept Global"
         self.lang = (str(lang).strip().upper() if lang else "PT") or "PT"
         self.segment = str(market_segment or segment)
-        self.horizon = max(1, int(kwargs.get("horizon_years", horizon)))
+        _h_raw = kwargs.get("horizon_years", 10)
+        if isinstance(_h_raw, (list, tuple)):
+            _h_val = max([int(x) for x in _h_raw if isinstance(x, (int, float, str)) and str(x).strip().isdigit()], default=10)
+        else:
+            _h_val = _h_raw
+        self.horizon = max(1, int(_h_val))
         self.aum = float(kwargs.get("aum_milhoes", aum))
         self.pontos_base = int(pontos_base)
         self.ameaca = float(ameaca)
@@ -1153,4 +1158,5 @@ if __name__ == "__main__":
         "idioma": "PT",
     })
     print(f"Dashboard UHNW gerado com sucesso! Arquivado em: {arquivo_gerado}")
+
 
