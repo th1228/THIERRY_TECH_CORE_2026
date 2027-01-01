@@ -2443,12 +2443,12 @@
             🛡️ APEX PROTOCOL [CONTEXTO UHNW]
         </button>
 
-        <input type="hidden" id="client-name-input" value="THIÉBRY RODRIGUES">
+        <input type="hidden" id="client-name-input" value="THIERRY RODRIGUES">
         <input type="hidden" id="client-company-input" value="Thierry Technology Concept Global">
         <input type="hidden" id="client-email-input" value="theiry10rd@gmail.com">
         <input type="hidden" id="client-phone-input" value="+55 (98) 99999-9999">
         <input type="hidden" id="client-market-segment" value="Tecnologia & Visagismo / Intangíveis">
-        <input type="hidden" id="client-horizon-years" value="10">
+        <input type="hidden" id="client-horizon-years" value="10"><s></s>
 
         <div style="background: rgba(59, 94, 102, 0.05); border: 1px solid var(--border-sovereign); border-radius: 8px; padding: 6px 8px; margin: 4px 0; display: flex; align-items: flex-start; gap: 8px;">
             <input type="checkbox" id="biometric-consent-checkbox" style="margin-top: 2px; accent-color: var(--accent-clinical); cursor: pointer;" onchange="verificarConsentimentoBiometrico()">
@@ -2504,7 +2504,7 @@
         <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; font-size: 10.5px; font-family: monospace; background: rgba(59, 94, 102, 0.08); padding: 12px; border-radius: 8px; border: 1px solid var(--border-sovereign); align-items: center;">
             <div>
                 <strong id="uhnw-lbl-patient" style="display: block; margin-bottom: 2px;">PACIENTE:</strong> 
-                <span id="uhnw-client-display" style="color: var(--accent-clinical); font-weight: bold; font-size: 11px;">THIÉBRY RODRIGUES</span>
+                <span id="uhnw-client-display" style="color: var(--accent-clinical); font-weight: bold; font-size: 11px;">THIERRY RODRIGUES</span>
             </div>
             <div>
                 <strong id="uhnw-lbl-doctor" style="display: block; margin-bottom: 2px;">MÉDICO RESPONSÁVEL / CRM:</strong> 
@@ -2587,7 +2587,7 @@
 
             <div style="display: flex; flex-direction: column; gap: 4px;">
                 <label style="font-size: 9.5px; font-weight: bold; text-transform: uppercase; color: var(--text-secondary);">Titular da Licença:</label>
-                <input type="text" id="stripe-holder-name" value="THIÉBRY RODRIGUES" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-sovereign); border-radius: 6px; padding: 8px; color: var(--text-primary); font-size: 11px; outline: none;" readonly>
+                <input type="text" id="stripe-holder-name" value="THIERRY RODRIGUES" style="background: rgba(255,255,255,0.05); border: 1px solid var(--border-sovereign); border-radius: 6px; padding: 8px; color: var(--text-primary); font-size: 11px; outline: none;" readonly>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 8px; background: rgba(59, 94, 102, 0.05); border: 1px solid var(--border-sovereign); border-radius: 8px; padding: 12px;">
@@ -2750,7 +2750,7 @@
             const clientNameInput = document.getElementById('client-name-input');
             const displayEl = document.getElementById('uhnw-client-display');
             if (displayEl) {
-                displayEl.textContent = (clientNameInput && clientNameInput.value) ? clientNameInput.value : "THIÉBRY RODRIGUES";
+                displayEl.textContent = (clientNameInput && clientNameInput.value) ? clientNameInput.value : "THIERRY RODRIGUES";
             }
             renderizarHistoricoUHNW();
         }
@@ -2774,12 +2774,26 @@
     }
 
     function gerarPdfComHistorico() {
-        if (typeof playLuxuryAcousticChime === 'function') playLuxuryAcousticChime();
-        const clientName = document.getElementById('client-name-input') ? document.getElementById('client-name-input').value : "THIÉBRY RODRIGUES";
-        const t = traducoesUHNW[idiomaAtualUHNW];
-        fecharModalHistoricoUHNW();
-        if (typeof openPdfModal === 'function') {
-            openPdfModal();
+            const clientName = document.getElementById('client-name-input') ? document.getElementById('client-name-input').value : 'THIÉRY RODRIGUES';
+            const t = traducoesUHNW[idiomaAtualUHNW];
+            fecharModalHistoricoUHNW();
+            if (typeof openPdfModal === 'function') {
+                openPdfModal();
+                const isMobile = window.matchMedia && window.matchMedia('(max-width: 768px)').matches;
+                if (isMobile) {
+                    const urlPdf = `${window.location.origin}/api/v1/pdfs/abrir/01_Dossie_Sovereign_Intelligence.pdf`;
+                    setTimeout(() => {
+                        const frame = document.getElementById('pdf-embedded-frame');
+                        if (!frame || !frame.src || frame.src === 'about:blank') {
+                            window.open(urlPdf, '_blank', 'noopener,noreferrer');
+                        }
+                    }, 350);
+                }
+            } else {
+                const msg = (t && t.alertPdf) ? t.alertPdf : 'Não foi possível abrir o modal de PDF.';
+                console.warn(msg);
+                alert(msg);
+            }
         } else {
             console.warn(t.alertPdf + clientName + " (HIPAA & GDPR Compliant).");
         }
@@ -3000,7 +3014,7 @@ Nenhum dado sensível ou imagem facial bruta é armazenada permanentemente em se
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 5px;">
             <div>
                 <div class="sub-tag-label" style="font-size:9px; color:var(--text-secondary); margin-bottom:3px;" data-i18n="cred-lbl-name">Nome Completo do CEO / Alvo (`ceo_name`)</div>
-                <input type="text" class="client-input-field" id="modal-ceo-name" value="THIÉBRY RODRIGUES">
+                <input type="text" class="client-input-field" id="modal-ceo-name" value="THIERRY RODRIGUES">
             </div>
             <div>
                 <div class="sub-tag-label" style="font-size:9px; color:var(--text-secondary); margin-bottom:3px;" data-i18n="cred-lbl-company">Holding ou Corporação (`company_name`)</div>
@@ -4112,7 +4126,7 @@ function alternarZoomVideoDemo() {
             } catch (error) { console.warn('Erro ao carregar checkout.'); }
         }
 
-        function openPdfModal() { if(!scanCompletedFlag) return; document.getElementById('pdf-report-modal').classList.add('active-modal'); }
+        function openPdfModal() { const sessaoMobile = Boolean(window.__TTC_MOBILE_UNLOCK__ || document.cookie.includes('ttc_master_session')); if (!scanCompletedFlag && !sessaoMobile) return; document.getElementById('pdf-report-modal').classList.add('active-modal'); }
         function closePdfModal() { document.getElementById('pdf-report-modal').classList.remove('active-modal'); }
 
         function visualizarDossiêEmbutido(tipo) {
@@ -4771,7 +4785,164 @@ window.TTCAdminGate = {
 })();
 </script>
 
+
+<!-- TTC_PDF_MASTER_GATE -->
+<div id="pdf-master-gate" style="display:none;padding:12px;border:1px solid #333;border-radius:8px;margin:8px 0;">
+  <p id="pdf-gate-title">Senha master necess?ria para abrir os PDFs e sincronizar o painel.</p>
+  <input id="pdf-master-input" type="password" autocomplete="current-password" placeholder="Senha master / Master key" />
+  <button id="pdf-master-btn" type="button">Ativar senha master</button>
+  <span id="pdf-gate-msg" role="status"></span>
+</div>
+<script>
+(function () {
+  const GATE_COPY = {
+    PT: {
+      title: "Senha master necess?ria para abrir os PDFs e sincronizar o painel.",
+      btn: "Ativar senha master",
+      err: "Senha master inv?lida ou sess?o expirada.",
+      ok: "Modo master ativo. Abrindo painel e PDFs..."
+    },
+    EN: {
+      title: "Master key required to unlock PDFs and sync the admin panel.",
+      btn: "Activate master key",
+      err: "Invalid master key or expired session.",
+      ok: "Master mode active. Opening panel and PDFs..."
+    }
+  };
+  window.TTC_PDF_GATE = {
+    show(lang = "PT") {
+      const c = GATE_COPY[lang] || GATE_COPY.PT;
+      const g = document.getElementById("pdf-master-gate");
+      if (!g) return;
+      document.getElementById("pdf-gate-title").textContent = c.title;
+      document.getElementById("pdf-master-btn").textContent = c.btn;
+      g.style.display = "block";
+    },
+    async unlock(lang = "PT", endpoint = "/api/v1/admin/validar-senha") {
+      const c = GATE_COPY[lang] || GATE_COPY.PT;
+      const senha = document.getElementById("pdf-master-input")?.value || "";
+      const msg = document.getElementById("pdf-gate-msg");
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-TTC-Admin-Key": senha, "X-TTC-Admin-Token": senha },
+        credentials: "include",
+        body: JSON.stringify({ senha_master: senha, senha })
+      });
+      if (!res.ok) {
+        if (msg) msg.textContent = c.err;
+        return false;
+      }
+      if (msg) msg.textContent = c.ok;
+      document.getElementById("pdf-master-gate").style.display = "none";
+      window.dispatchEvent(new CustomEvent("ttc:master-unlocked", { detail: { lang, senha } }));
+      return true;
+    },
+    async loadIframe(iframe, url, lang = "PT", senha = "") {
+      const headers = senha ? { "X-TTC-Admin-Key": senha, "X-TTC-Admin-Token": senha } : {};
+      const res = await fetch(url, { headers, credentials: "include" });
+      if (res.status === 401 || res.status === 403) {
+        this.show(lang);
+        return;
+      }
+      const blob = await res.blob();
+      if (iframe.dataset.blobUrl) URL.revokeObjectURL(iframe.dataset.blobUrl);
+      const blobUrl = URL.createObjectURL(blob);
+      iframe.dataset.blobUrl = blobUrl;
+      iframe.src = blobUrl;
+    }
+  };
+  document.addEventListener("click", (ev) => {
+    if (ev.target && ev.target.id === "pdf-master-btn") {
+      const lang = (window.TTC_LANG || "PT").toUpperCase();
+      window.TTC_PDF_GATE.unlock(lang);
+    }
+  });
+})();
+</script>
+
+
+<script>
+// TTC_PDF_GATE_WIRE
+(function () {
+  if (window.__TTC_PDF_GATE_WIRED__) return;
+  window.__TTC_PDF_GATE_WIRED__ = true;
+  function getLang() {
+    return (window.TTC_LANG || document.documentElement.lang || "PT").toString().toUpperCase().startsWith("EN") ? "EN" : "PT";
+  }
+  function getIframes() {
+    return Array.from(document.querySelectorAll("iframe"));
+  }
+  window.addEventListener("ttc:master-unlocked", (ev) => {
+    const lang = (ev.detail && ev.detail.lang) || getLang();
+    const senha = (ev.detail && ev.detail.senha) || "";
+    getIframes().forEach((fr) => {
+      const src = fr.dataset.ttcPdfUrl || fr.getAttribute("src") || "";
+      if (src && src.includes("/gerar-pdf") && window.TTC_PDF_GATE) {
+        fr.dataset.ttcPdfUrl = src;
+        window.TTC_PDF_GATE.loadIframe(fr, src, lang, senha);
+      }
+    });
+  });
+  document.addEventListener("click", (ev) => {
+    const target = ev.target && ev.target.closest("button,a");
+    if (!target) return;
+    const txt = (target.textContent || "").trim().toLowerCase();
+    if (txt.includes("bloquear sistema")) {
+      getIframes().forEach((fr) => {
+        if (fr.dataset.blobUrl) {
+          URL.revokeObjectURL(fr.dataset.blobUrl);
+          delete fr.dataset.blobUrl;
+        }
+        fr.removeAttribute("src");
+      });
+      if (window.TTC_PDF_GATE) window.TTC_PDF_GATE.show(getLang());
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
 
 
+
+<script>
+/* TTC_MOBILE_GATE_PATCH_V2 */
+(function() {
+  const TTC_ALVOS = {"licenca_ids": ["btn-open-stripe-modal", "btn-open-pdf-modal"], "pdf_ids": ["btn-open-stripe-modal", "btn-open-pdf-modal", "ttc-local-lang-auto"]};
+  function aplicarEstadoBotoes(liberado) {
+    const todosIds = [...new Set([...(TTC_ALVOS.licenca_ids || []), ...(TTC_ALVOS.pdf_ids || [])])];
+    const nodos = [];
+    todosIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) nodos.push(el);
+    });
+    document.querySelectorAll("button, [role='button'], a").forEach(el => {
+      const txt = (el.textContent || "").toUpperCase();
+      if (txt.includes("ATIVAR LICEN") || txt.includes("GERAR RELAT")) {
+        nodos.push(el);
+      }
+    });
+    [...new Set(nodos)].forEach(el => {
+      el.disabled = !liberado;
+      el.style.pointerEvents = liberado ? "auto" : "none";
+      el.style.opacity = liberado ? "1" : "";
+      el.classList.toggle("disabled", !liberado);
+      el.classList.toggle("opacity-50", !liberado);
+      el.classList.toggle("pointer-events-none", !liberado);
+      if (liberado) {
+        el.dataset.ttcMobileUnlocked = "1";
+      }
+    });
+  }
+  window.ttcSincronizarBotoesMobile = function(sessaoOk, capturaOk) {
+    const ok = Boolean(sessaoOk && (capturaOk || window.__TTC_MOBILE_UNLOCK__ || document.cookie.includes("ttc_master_session")));
+    aplicarEstadoBotoes(ok);
+  };
+  document.addEventListener("DOMContentLoaded", () => {
+    if (document.cookie.includes("ttc_master_session")) {
+      window.ttcSincronizarBotoesMobile(true, true);
+    }
+  });
+})();
+</script>
